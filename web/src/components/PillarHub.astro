@@ -114,7 +114,7 @@ const checklistItems = isFa
 
     <div class="showcase-grid">
       {featuredProjects.map((proj) => (
-        <article class="showcase-card">
+        <article class={`showcase-card ${featuredProjects.length === 1 ? "showcase-card--featured" : ""}`}>
           <div class="showcase-media">
             {proj.cardPreview ? (
               <img

@@ -310,7 +310,7 @@ const downloadsSub = isFa
         </div>
       ) : (
         project.screenshots.length > 0 && (
-          <div class="phone-gallery">
+          <div class={`phone-gallery phone-gallery--${project.screenshots.length}`}>
             {project.screenshots.map((shot) => (
               <figure style="margin:0;">
                 <div class="phone-frame">
