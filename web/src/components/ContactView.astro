@@ -12,13 +12,25 @@ const data = CONTACT_COPY[lang];
 ---
 
 <section class="product-hero">
-  <div class="container">
-    <div class="eyebrow eyebrow--seo">
-      <span class="eyebrow-rule" aria-hidden="true"></span>
-      <span>{data.eyebrow}</span>
+  <div class="container archive-hero-grid">
+    <div>
+      <div class="eyebrow eyebrow--seo">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{data.eyebrow}</span>
+      </div>
+      <h1 class="display-type pillar-h1">{data.h1}</h1>
+      <p class="pillar-lead">{data.lead}</p>
     </div>
-    <h1 class="display-type pillar-h1">{data.h1}</h1>
-    <p class="pillar-lead">{data.lead}</p>
+
+    <aside class="hero-aside-card">
+      <strong style="display:block;color:var(--ink-primary);font-size:14px;">
+        {isFa ? "چارچوب گفتگو و پاسخ" : "Direct Technical Review"}
+      </strong>
+      <ul>
+        <li>{isFa ? "ارتباط مستقیم به دو زبان فارسی و انگلیسی" : "Bilingual EN & FA communication"}</li>
+        <li>{isFa ? "ارسال بدون اسکریپت ردیابی با پیش‌نویس ایمیل" : "Zero third-party trackers or cookies"}</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
@@ -32,14 +44,16 @@ const data = CONTACT_COPY[lang];
         data-fa={isFa ? "1" : "0"}
         novalidate
       >
-        <div class="field">
-          <label for="c-name">{data.nameLabel}</label>
-          <input id="c-name" name="name" type="text" required autocomplete="name" />
-        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">{data.nameLabel}</label>
+            <input id="c-name" name="name" type="text" required autocomplete="name" />
+          </div>
 
-        <div class="field">
-          <label for="c-email">{data.emailLabel}</label>
-          <input id="c-email" name="email" type="email" required autocomplete="email" />
+          <div class="field">
+            <label for="c-email">{data.emailLabel}</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email" />
+          </div>
         </div>
 
         <div class="field">

@@ -285,11 +285,11 @@ html[dir="rtl"] .mobile-drawer {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
+  min-height: 44px;
   min-width: 44px;
-  padding-inline: 22px;
+  padding-inline: 18px;
   border-radius: var(--radius-xs);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   border: 1px solid transparent;
@@ -751,7 +751,7 @@ html[lang="fa"] .diptych-lead {
    SELECTED SYSTEMS LEDGER (MOBILE-FIRST REFINED)
    ================================================================ */
 .section-band {
-  padding-block: clamp(28px, 3.8vw, 48px);
+  padding-block: clamp(24px, 3.2vw, 40px);
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -905,49 +905,60 @@ html[lang="fa"] .diptych-lead {
 .pillar-hero {
   background-color: var(--bg-page);
   border-bottom: 1px solid var(--border-subtle);
-  padding-top: clamp(22px, 3.2vw, 38px);
+  padding-top: clamp(10px, 1.4vw, 18px);
 }
 
 .pillar-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-  gap: clamp(20px, 3.5vw, 44px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.18fr) minmax(260px, 0.82fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
 }
 
 .pillar-copy {
-  padding-bottom: clamp(24px, 3.4vw, 42px);
+  padding-block: clamp(16px, 2.2vw, 28px);
 }
 
 .pillar-h1 {
   font-size: clamp(1.9rem, 3.1vw, 2.95rem);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .pillar-lead {
-  font-size: clamp(0.98rem, 1.18vw, 1.1rem);
+  font-size: clamp(0.98rem, 1.18vw, 1.08rem);
   color: var(--ink-secondary);
   max-width: 58ch;
-  margin: 0 0 22px;
+  margin: 0 0 18px;
 }
 
 .cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .thinker-frame {
   position: relative;
+  align-self: end;
   width: 100%;
-  max-width: 440px;
+  max-width: 390px;
   margin-inline: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1 / 1.05;
+  overflow: hidden;
+}
+
+.thinker-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .thinker-frame img {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
+  height: 113.5%;
   object-fit: contain;
   object-position: bottom center;
   display: block;
@@ -955,20 +966,21 @@ html[lang="fa"] .diptych-lead {
 
 @media (max-width: 860px) {
   .pillar-hero {
-    padding-top: 16px;
+    padding-top: 8px;
   }
   .pillar-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 14px;
   }
   /* Mobile Continuity Fix: Thinker portrait stays at TOP matching Homepage Split Diptych */
   .thinker-frame {
     order: -1;
-    max-width: 290px;
+    max-width: 265px;
+    aspect-ratio: 1 / 1.05;
     border-bottom: 1px solid var(--border-subtle);
   }
   .pillar-copy {
-    padding-bottom: 32px;
+    padding-block: 8px 24px;
   }
 }
 
@@ -976,8 +988,8 @@ html[lang="fa"] .diptych-lead {
 .showcase-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 20px;
-  margin-top: 28px;
+  gap: 18px;
+  margin-top: 22px;
 }
 
 .showcase-card {
@@ -1046,14 +1058,14 @@ html[lang="fa"] .diptych-lead {
 .product-hero {
   background-color: var(--bg-page);
   border-bottom: 1px solid var(--border-subtle);
-  padding-block: clamp(22px, 3vw, 38px);
+  padding-block: clamp(16px, 2.2vw, 28px);
 }
 
 .archive-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
-  gap: clamp(20px, 3.2vw, 44px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.32fr) minmax(260px, 0.68fr);
+  gap: clamp(18px, 2.6vw, 36px);
+  align-items: center;
 }
 
 .hero-aside-card {
@@ -1227,9 +1239,25 @@ html[lang="fa"] .download-card-os {
 
 .phone-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
-  margin-top: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 240px));
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.hero-phones-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 430px;
+  margin-inline: auto;
+  align-items: start;
+  padding-bottom: 10px;
+}
+
+.hero-phone-single {
+  max-width: 240px;
+  margin-inline: auto;
 }
 
 .phone-frame {
@@ -1240,11 +1268,31 @@ html[lang="fa"] .download-card-os {
   box-shadow: 0 14px 36px rgba(20, 20, 19, 0.07);
 }
 
+.phone-frame--compact {
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.phone-frame--offset {
+  transform: translateY(10px);
+}
+
 .phone-frame img {
   width: 100%;
   height: auto;
   border-radius: 10px;
   display: block;
+}
+
+@media (max-width: 560px) {
+  .phone-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hero-phones-pair {
+    max-width: 340px;
+    gap: 10px;
+  }
 }
 
 .vault-showcase {
@@ -1384,8 +1432,8 @@ html[lang="fa"] .download-card-os {
 .faq-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 18px;
-  margin-top: 26px;
+  gap: 16px;
+  margin-top: 20px;
 }
 
 .faq-item {
@@ -1474,21 +1522,33 @@ html[lang="fa"] .faq-a {
 .form-panel {
   background-color: var(--surface-primary);
   border: 1px solid var(--border-strong);
-  padding: clamp(22px, 3vw, 34px);
+  padding: clamp(18px, 2.4vw, 26px);
   border-radius: var(--radius-xs);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .field label {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-primary);
 }
@@ -1497,10 +1557,10 @@ html[lang="fa"] .faq-a {
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 9px 12px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
   border: 1px solid var(--border-strong);
@@ -1508,7 +1568,7 @@ html[lang="fa"] .faq-a {
 }
 
 .field textarea {
-  min-height: 132px;
+  min-height: 98px;
   resize: vertical;
 }
 

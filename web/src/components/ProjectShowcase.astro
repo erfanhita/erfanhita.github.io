@@ -169,17 +169,40 @@ const downloadsSub = isFa
         )}
 
         {project.visualKind === "phones" && project.screenshots[0] && (
-          <div style="max-width:340px;margin-inline:auto;">
-            <div class="phone-frame">
-              <img
-                src={project.screenshots[0].src}
-                alt={project.screenshots[0].alt}
-                width="780"
-                height="1688"
-                fetchpriority="high"
-              />
+          project.screenshots[1] ? (
+            <div class="hero-phones-pair">
+              <div class="phone-frame phone-frame--compact">
+                <img
+                  src={project.screenshots[0].src}
+                  alt={project.screenshots[0].alt}
+                  width="780"
+                  height="1688"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="phone-frame phone-frame--compact phone-frame--offset">
+                <img
+                  src={project.screenshots[1].src}
+                  alt={project.screenshots[1].alt}
+                  width="780"
+                  height="1688"
+                  fetchpriority="high"
+                />
+              </div>
             </div>
-          </div>
+          ) : (
+            <div class="hero-phone-single">
+              <div class="phone-frame phone-frame--compact">
+                <img
+                  src={project.screenshots[0].src}
+                  alt={project.screenshots[0].alt}
+                  width="780"
+                  height="1688"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+          )
         )}
       </div>
     </div>
@@ -223,7 +246,7 @@ const downloadsSub = isFa
 
 <!-- Verified Codebase Metrics Strip (when not already inside vault) -->
 {project.visualKind !== "vault" && project.metrics.length > 0 && (
-  <section class="section-band section-band--alt" style="padding-block:28px;">
+  <section class="section-band section-band--alt" style="padding-block:20px;">
     <div class="container">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
         {project.metrics.map((m) => (
