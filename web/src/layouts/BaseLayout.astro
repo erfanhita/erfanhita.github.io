@@ -143,6 +143,19 @@ const routeGraph: Array<Record<string, unknown>> = [
     publisher: { "@id": personEntityId },
   },
   {
+    "@type": "Brand",
+    "@id": `${siteOrigin}/#brand`,
+    name: "Erfan Hita",
+    alternateName: "عرفان هیتا",
+    url: `${siteOrigin}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteOrigin}/brand/eh-icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+  },
+  {
     "@type": "BreadcrumbList",
     "@id": `${canonicalUrl}#breadcrumb`,
     itemListElement: breadcrumbItems,
@@ -274,7 +287,7 @@ const fullJsonLd = {
   "@graph": routeGraph,
 };
 
-// Pre-Launch Noindex Lock: defaults strictly to FALSE unless explicitly unlocked at Go-Live
+// Search Indexing Gate: unlocked cleanly when PUBLIC_ALLOW_INDEXING === "true"
 const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === "true";
 
 const brand = isFa ? "عرفان هیتا" : "Erfan Hita";
@@ -345,6 +358,13 @@ const footerSocialLinks: Array<{
     </>
   )}
   <title>{title}</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
+  <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#F4F2EC" />
   <meta name="description" content={description} />
   {!allowIndexing && (
     <>
@@ -381,7 +401,10 @@ const footerSocialLinks: Array<{
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-wordmark" href={homeHref}>{brand}</a>
+      <a class="brand-wordmark" href={homeHref}>
+        <img class="brand-mark-img" src="/brand/eh-mark.webp" alt="" width="30" height="30" decoding="async" />
+        <span>{brand}</span>
+      </a>
       <nav class="nav-desktop" aria-label={isFa ? "منوی اصلی" : "Primary Navigation"}>
         {navItems.map((item) => (
           <a
@@ -417,7 +440,10 @@ const footerSocialLinks: Array<{
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
   <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label={isFa ? "منوی موبایل" : "Mobile Navigation"}>
     <div class="drawer-header">
-      <span class="brand-wordmark">{brand}</span>
+      <span class="brand-wordmark">
+        <img class="brand-mark-img" src="/brand/eh-mark.webp" alt="" width="28" height="28" decoding="async" />
+        <span>{brand}</span>
+      </span>
       <button type="button" class="drawer-close" data-drawer-close aria-label={closeLabel}>✕</button>
     </div>
     <nav aria-label={isFa ? "مسیرهای موبایل" : "Mobile Routes"}>
@@ -433,10 +459,13 @@ const footerSocialLinks: Array<{
 
   <footer class="site-footer">
     <div class="container footer-grid">
-      <div style="font-size:13.5px;color:var(--ink-secondary);">
-        {isFa
-          ? "عرفان هیتا — مهندسی نرم‌افزار چندسکویی و معماری سئو تکنیکال."
-          : "Erfan Hita — Technical SEO Architecture & Multi-Platform Software Engineering."}
+      <div style="display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink-secondary);">
+        <img class="brand-mark-img brand-mark-img--footer" src="/brand/eh-mark.webp" alt="" width="24" height="24" loading="lazy" />
+        <span>
+          {isFa
+            ? "عرفان هیتا — مهندسی نرم‌افزار چندسکویی و معماری سئو تکنیکال."
+            : "Erfan Hita — Technical SEO Architecture & Multi-Platform Software Engineering."}
+        </span>
       </div>
       <div class="footer-links">
         <div class="footer-group">

@@ -66,7 +66,7 @@ export const FULL_ARTICLES: Record<
       "View Source reflects exact HTTP response bytes returned at status 200 before any JavaScript runs.",
       "Rendered DOM shows the final Chromium tree after hydration scripts, router effects, and API calls complete.",
       "Delayed canonical tags, click-only cards missing <a href> attributes, and mismatched alternates break crawling quietly.",
-      "SerpTect compares both layers across 226 Python modules and catches 585 px title overflows pre-launch.",
+      "SerpTect compares both layers across 226 Python modules and catches 585 px title overflows before publishing.",
     ],
     sections: [
       {

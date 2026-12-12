@@ -260,12 +260,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       heroLead:
         "Managing site migrations and cannibalization checks across dozens of scattered spreadsheets breaks down quickly. SerpTect brings multi-engine crawls, 21-field URL trees, and bilingual FastAPI dashboards together inside one isolated Python workspace.",
       oneLiner:
-        "Python technical SEO engine with 226 modules, 95 FastAPI routes, and 316 automated tests for audits and URL architecture.",
+        "Python technical SEO engine with 226 modules, 91 FastAPI routes, and 316 automated tests for audits and URL architecture.",
       statusLabel: "In Development",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (95 Routes)", "SQLite", "Playwright", "pytest (316 Tests)", "MCP"],
+      stack: ["Python 3.12", "FastAPI (91 Routes)", "SQLite", "Playwright", "pytest (316 Tests)", "MCP"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
@@ -274,7 +274,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: "226", label: "Python Modules" },
-        { value: "95", label: "FastAPI Web Routes" },
+        { value: "91", label: "FastAPI Web Routes" },
         { value: "316", label: "Automated Tests" },
         { value: "EN / FA", label: "Bilingual Web UI" },
       ],
@@ -309,7 +309,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Public Code Boundary",
           heading: "Open Engine, Clean Tenant Separation",
-          body: "The Apache 2.0 release on GitHub publishes 226 Python modules, the 95-route EN/FA FastAPI interface, and 316 passing pytest checks while excluding private client tenant SQLite files and agency SOP notes cleanly at the repository boundary.",
+          body: "The Apache 2.0 release on GitHub publishes 226 Python modules, the 91-route EN/FA FastAPI interface, and 316 passing pytest checks while excluding private client tenant SQLite files and agency SOP notes cleanly at the repository boundary.",
         },
       ],
       relatedLinks: [
@@ -723,12 +723,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       heroLead:
         "برای پایان دادن به فایل‌های پراکنده اکسل و تداخل کلمات کلیدی، سرپتکت را نوشتم. این سیستم یک هسته پایتونی با پنل محلی FastAPI است که کرال سایت، درخت ۲۱ ستونی صفحات و نقشه ریدایرکت را یکجا و با ایزولاسیون کامل مدیریت می‌کند.",
       oneLiner:
-        "سیستم پایتونی خودکارسازی سئو با ۲۲۶ ماژول، ۹۵ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
+        "سیستم پایتونی خودکارسازی سئو با ۲۲۶ ماژول، ۹۱ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
       statusLabel: "در حال توسعه",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (۹۵ مسیر)", "SQLite", "Playwright", "pytest (۳۱۶ تست)", "MCP"],
+      stack: ["Python 3.12", "FastAPI (۹۱ مسیر)", "SQLite", "Playwright", "pytest (۳۱۶ تست)", "MCP"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
@@ -737,7 +737,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: "۲۲۶", label: "ماژول پایتون" },
-        { value: "۹۵", label: "مسیر API و وب" },
+        { value: "۹۱", label: "مسیر API و وب" },
         { value: "۳۱۶", label: "تست خودکار" },
         { value: "FA / EN", label: "پنل وب دوزبانه" },
       ],
@@ -1532,7 +1532,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedEyebrow: "Live Example",
       relatedTitle: "Verified on this 34-page bilingual blueprint",
       relatedBody:
-        "This website runs on the exact 34-page bilingual architecture verified by SerpTect's cannibalization checks and pre-launch crawl gates.",
+        "This website runs on the exact 34-page bilingual architecture verified by SerpTect's cannibalization checks and automated HTML and canonical gates.",
       relatedPrimary: { label: "Inspect SerpTect →", href: "/projects/serptect/" },
       relatedLinks: [
         { label: "Technical SEO Audit →", href: "/seo/technical-audit/" },
@@ -1580,8 +1580,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           eyebrow: "02 · Internal Control Plane",
-          heading: "95-Route Local Workspace",
-          body: "SerpTect turns scattered command-line scripts into a structured visual workflow across 226 Python modules and 95 API routes, backed by strict per-tenant SQLite WAL isolation and 316 passing automated pytest checks.",
+          heading: "91-Route Local Workspace",
+          body: "SerpTect turns scattered command-line scripts into a structured visual workflow across 226 Python modules and 91 API routes, backed by strict per-tenant SQLite WAL isolation and 316 passing automated pytest checks.",
           tags: ["Tenant Isolation", "316 Tests", "MCP Integration"],
         },
         {
@@ -1716,7 +1716,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "02 · Python Control Planes",
           heading: "FastAPI Backends & Automated Verification",
-          body: "SerpTect organizes 226 Python modules and 95 FastAPI routes around repository-level SQLite WAL connections per tenant, verified by 316 passing pytest checks. Isolating each client tenant inside its own database eliminates lock contention and prevents cross-project contamination.",
+          body: "SerpTect organizes 226 Python modules and 91 FastAPI routes around repository-level SQLite WAL connections per tenant, verified by 316 passing pytest checks. Isolating each client tenant inside its own database eliminates lock contention and prevents cross-project contamination.",
           tags: ["FastAPI", "SQLite", "316 Tests", "CI/CD Gates"],
         },
         {
@@ -1921,7 +1921,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           eyebrow: "۰۲ · میز کار وب",
-          heading: "۹۵ مسیر عملیاتی در یک پنل محلی",
+          heading: "۹۱ مسیر عملیاتی در یک پنل محلی",
           body: "سرپتکت اسکریپت‌های پراکنده را در قالب ۲۲۶ ماژول پایتون، رابط وب دوزبانه و ۳۱۶ تست خودکار با دیتابیس‌های کاملاً مجزای SQLite به هم متصل می‌کند.",
           tags: ["۳۱۶ تست", "تفکیک پروژه", "MCP"],
         },
@@ -2058,13 +2058,13 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۲ · بک‌اند پایتون",
           heading: "پلتفرم FastAPI و پایپ‌لاین تست",
-          body: "سرپتکت با ۲۲۶ ماژول پایتون، ۹۵ مسیر وب و ۳۱۶ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد و داده‌های هر وب‌سایت را در دیتابیس SQLite WAL اختصاصی خود ایزوله می‌کند.",
+          body: "سرپتکت با ۲۲۶ ماژول پایتون، ۹۱ مسیر وب و ۳۱۶ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد و داده‌های هر وب‌سایت را در دیتابیس SQLite WAL اختصاصی خود ایزوله می‌کند.",
           tags: ["FastAPI", "SQLite WAL", "۳۱۶ تست", "تست خودکار"],
         },
         {
           eyebrow: "۰۳ · زیرساخت استقرار و ابزارسازی",
           heading: "پایپ‌لاین‌های استاتیک و یکپارچه‌سازی MCP",
-          body: "از اتصال MCP در ابزارهای سئو گرفته تا استقرار خودکار همین سایت روی GitHub Pages پشت CDN آروان، قوانین بررسی سلامت لینک‌ها و قفل پیش‌لانچ به‌شکل اتوماتیک قبل از انتشار اجرا می‌شوند.",
+          body: "از اتصال MCP در ابزارهای سئو گرفته تا استقرار خودکار همین سایت روی GitHub Pages پشت CDN آروان، قوانین بررسی سلامت لینک‌ها، کنونیکال و رندر به‌شکل اتوماتیک قبل از انتشار اجرا می‌شوند.",
           tags: ["MCP Protocol", "CI/CD استاتیک", "ایزولاسیون امن"],
         },
       ],
@@ -2119,7 +2119,7 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
         findings: [
           "Exact 1:1 alignment between brand entity, erfanhita.com, and github.com/erfanhita",
           "34-page reciprocal EN + /fa/ architecture verified with zero keyword cannibalization",
-          "Static Astro output deployed to GitHub Pages behind ArvanCloud CDN under a strict pre-launch noindex lock",
+          "Static Astro output deployed to GitHub Pages behind ArvanCloud CDN with verified canonicals, hreflang links, and open crawl readiness",
         ],
         linkLabel: "Read 21-Field Website Architecture →",
         linkHref: "/seo/website-architecture/",
@@ -2149,7 +2149,7 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
         summary:
           "Manual spot-checks miss subtle metadata regressions such as 585px Persian titles or 939px meta descriptions after rapid UI edits. Wiring SerpTect's Scrapy + Playwright pipeline directly into local tenant SQLite databases turned full-site technical QA into an automated verification gate.",
         findings: [
-          "226 Python modules and 95 FastAPI routes verified by 316 passing pytest checks",
+          "226 Python modules and 91 FastAPI routes verified by 316 passing pytest checks",
           "Scrapy crawler extracts status codes, pixel widths, hreflang pairs, and @graph JSON-LD in 2.8 seconds",
           "Schema/GEO analyzer verifies AI crawler rules, /llms.txt, and structured entities automatically",
         ],
@@ -2176,7 +2176,7 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
         findings: [
           "انطباق ۱ به ۱ نام برند، دامنه erfanhita.com و پروفایل گیت‌هاب",
           "طراحی ۳۴ صفحه هم‌ارز فارسی و انگلیسی با تگ‌های دقیق hreflang",
-          "استقرار روی GitHub Pages و CDN ابرآروان برای دسترسی پایدار از ایران و جهان با قفل پیش‌لانچ noindex",
+          "استقرار روی GitHub Pages و CDN ابرآروان برای دسترسی پایدار از ایران و جهان با نقشه سایت، کنونیکال و رندر تأییدشده",
         ],
         linkLabel: "مشاهده معماری ۲۱ ستونی سایت ←",
         linkHref: "/fa/seo/website-architecture/",
@@ -2206,9 +2206,9 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
         summary:
           "بررسی چشمی پس از هر تغییر رابط کاربری معمولاً جزئیاتی مثل سرریز شدن عرض پیکسلی تایتل فارسی بالای ۵۸۰ پیکسل یا نبود فیلد license در اسکیما را از قلم می‌اندازد. اجرای کرالر Scrapy سرپتکت و اتصال آن به دیتابیس اختصاصی تننت این بررسی را خودکار کرد.",
         findings: [
-          "۲۲۶ ماژول پایتون و ۹۵ مسیر وب تحت پوشش ۳۱۶ تست خودکار pytest",
+          "۲۲۶ ماژول پایتون و ۹۱ مسیر وب تحت پوشش ۳۱۶ تست خودکار pytest",
           "بررسی هم‌زمان سورس خام HTML، عرض پیکسلی تایتل و متا، hreflang و @graph JSON-LD",
-          "اصلاح ۱۰۰٪ عنوان‌ها و متای ۳۴ صفحه پیش از باز کردن قفل ایندکس",
+          "اصلاح ۱۰۰٪ عنوان‌ها و متای ۳۴ صفحه پیش از انتشار نهایی",
         ],
         linkLabel: "روش ممیزی سئو تکنیکال ←",
         linkHref: "/fa/seo/technical-audit/",
@@ -2338,7 +2338,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         title: "Zero Cannibalization",
-        text: "This website follows the same 34-page bilingual 21-field blueprint and pre-launch noindex verification gates built inside SerpTect.",
+        text: "This website follows the same 34-page bilingual 21-field blueprint and automated HTML, canonical, and Schema/GEO verification gates built inside SerpTect.",
       },
     ],
     crossLinks: [
@@ -2386,7 +2386,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         title: "تست‌شده روی سایت خودم",
-        text: "ساختار ۳۴ صفحه‌ای همین وب‌سایت با قوانین ۲۱ ستونی سرپتکت چیده شده و تا لحظه تایید نهایی با noindex محافظت می‌شود.",
+        text: "ساختار ۳۴ صفحه‌ای همین وب‌سایت با قوانین ۲۱ ستونی سرپتکت چیده شده و با تست‌های خودکار لینک، کنونیکال و رندر موبایل کنترل می‌شود.",
       },
     ],
     crossLinks: [
