@@ -19,13 +19,24 @@ const lead = isFa
 ---
 
 <section class="product-hero">
-  <div class="container">
-    <div class="eyebrow eyebrow--seo">
-      <span class="eyebrow-rule" aria-hidden="true"></span>
-      <span>{eyebrow}</span>
+  <div class="container archive-hero-grid">
+    <div>
+      <div class="eyebrow eyebrow--seo">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{eyebrow}</span>
+      </div>
+      <h1 class="display-type pillar-h1">{h1}</h1>
+      <p class="pillar-lead" style="margin-bottom:0;">{lead}</p>
     </div>
-    <h1 class="display-type pillar-h1">{h1}</h1>
-    <p class="pillar-lead">{lead}</p>
+    <div class="hero-aside-card">
+      <strong style="color:var(--ink-primary);font-weight:600;display:block;">
+        {isFa ? "تفکیک دسترسی محصولات" : "Repository & Store Split"}
+      </strong>
+      <ul>
+        <li>{isFa ? "منبع‌باز (Apache 2.0): آرژیوا و سرپتکت" : "Open Source (Apache 2.0): ARZHIVA & SerpTect"}</li>
+        <li>{isFa ? "انتشار مارکت‌ها: رتا نوت و ببری خان" : "Store Releases: RATA Note & Babri Khan"}</li>
+      </ul>
+    </div>
   </div>
 </section>
 

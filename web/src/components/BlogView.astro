@@ -12,13 +12,32 @@ const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
 ---
 
 <section class="product-hero">
-  <div class="container">
-    <div class="eyebrow eyebrow--seo">
-      <span class="eyebrow-rule" aria-hidden="true"></span>
-      <span>{eyebrow}</span>
+  <div class="container archive-hero-grid">
+    <div>
+      <div class="eyebrow eyebrow--seo">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{eyebrow}</span>
+      </div>
+      <h1 class="display-type pillar-h1">{data.h1}</h1>
+      <p class="pillar-lead" style="margin-bottom:0;">{data.lead}</p>
     </div>
-    <h1 class="display-type pillar-h1">{data.h1}</h1>
-    <p class="pillar-lead">{data.lead}</p>
+    <div class="hero-aside-card">
+      <strong style="color:var(--ink-primary);font-weight:600;display:block;">
+        {isFa ? "استاندارد انتشار محتوا" : "Publishing Standard"}
+      </strong>
+      <ul>
+        <li>
+          {isFa
+            ? "انتشار مستقل بر پایه کد، تست خودکار و تجربه واقعی"
+            : "Grounded in reproducible crawls, tests, and real tradeoffs"}
+        </li>
+        <li>
+          {isFa
+            ? "نگارش بومی در هر زبان بدون ترجمه ماشینی"
+            : "Native per-language guides with zero broken hreflang"}
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -45,29 +64,15 @@ const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
       </article>
     ))}
 
-    <div class="editorial-byline" style="flex-direction:column;align-items:stretch;">
-      <ul class="spec-checklist" style="margin-bottom:14px;">
-        <li>
-          {isFa
-            ? "انتشار مستقل هر مقاله بر پایه کد، تست‌های خودکار و تجربه واقعی پیاده‌سازی"
-            : "Every essay documents reproducible crawl checks, benchmarks, and production tradeoffs"}
-        </li>
-        <li>
-          {isFa
-            ? "تولید بومی و جداگانه در فارسی و انگلیسی بدون ترجمه ماشینی میان دو زبان"
-            : "Written natively per language with zero broken bilingual hreflang links"}
-        </li>
-      </ul>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;">
-        <span>
-          {isFa ? "نگارش و ممیزی مقالات توسط " : "Editorial author: "}
-          <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
-        </span>
-        <div class="editorial-byline-links">
-          <a href={isFa ? "/fa/case-studies/" : "/case-studies/"}>{isFa ? "مطالعات موردی ←" : "Case Studies →"}</a>
-          <a href={isFa ? "/fa/projects/" : "/projects/"}>{isFa ? "فهرست محصولات ←" : "Products →"}</a>
-          <a href={isFa ? "/fa/contact/" : "/contact/"}>{isFa ? "تماس ←" : "Contact →"}</a>
-        </div>
+    <div class="editorial-byline">
+      <span>
+        {isFa ? "نگارش و ممیزی مقالات توسط " : "Editorial author: "}
+        <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+      </span>
+      <div class="editorial-byline-links">
+        <a href={isFa ? "/fa/case-studies/" : "/case-studies/"}>{isFa ? "مطالعات موردی ←" : "Case Studies →"}</a>
+        <a href={isFa ? "/fa/projects/" : "/projects/"}>{isFa ? "فهرست محصولات ←" : "Products →"}</a>
+        <a href={isFa ? "/fa/contact/" : "/contact/"}>{isFa ? "تماس ←" : "Contact →"}</a>
       </div>
     </div>
   </div>

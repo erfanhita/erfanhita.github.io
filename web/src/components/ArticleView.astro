@@ -56,39 +56,56 @@ const articleSchema: Record<string, unknown> = {
         </span>
       </nav>
 
-      <div class={`eyebrow eyebrow--${article.pillar}`}>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span>{article.eyebrow}</span>
-      </div>
+      <div class="article-hero-grid">
+        <div>
+          <div class={`eyebrow eyebrow--${article.pillar}`}>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span>{article.eyebrow}</span>
+          </div>
 
-      <h1 class="display-type pillar-h1" style="max-width:26ch;">{article.h1}</h1>
-      <p class="pillar-lead">{article.lead}</p>
+          <h1 class="display-type pillar-h1" style="max-width:26ch;">{article.h1}</h1>
+          <p class="pillar-lead">{article.lead}</p>
 
-      <div class="article-meta-bar">
-        <span>
-          {isFa ? "نویسنده: " : "Author: "}
-          <a href={aboutHref}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
-        </span>
-        <span aria-hidden="true">·</span>
-        <time datetime={article.updatedDate}>
-          {isFa ? `به‌روزرسانی: ${article.updatedDate}` : `Updated: ${article.updatedDate}`}
-        </time>
-        <span aria-hidden="true">·</span>
-        <span>{article.readingTime}</span>
+          <div class="article-meta-bar">
+            <span>
+              {isFa ? "نویسنده: " : "Author: "}
+              <a href={aboutHref}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+            </span>
+            <span aria-hidden="true">·</span>
+            <time datetime={article.updatedDate}>
+              {isFa ? `به‌روزرسانی: ${article.updatedDate}` : `Updated: ${article.updatedDate}`}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{article.readingTime}</span>
+          </div>
+        </div>
+
+        <aside class="article-tldr" aria-label={article.tldrHeading}>
+          <h2 class="article-tldr-title">{article.tldrHeading}</h2>
+          <ul>
+            {article.tldrPoints.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
 
   <section class="section-band">
-    <div class="container article-layout article-prose">
-      <div class="article-tldr">
-        <h2 class="article-tldr-title">{article.tldrHeading}</h2>
+    <div class="container article-body-grid">
+      <nav class="article-toc" aria-label={isFa ? "سرفصل‌های مقاله" : "On this page"}>
+        <div class="article-toc-title">{isFa ? "فهرست بخش‌ها" : "Sections"}</div>
         <ul>
-          {article.tldrPoints.map((pt) => (
-            <li>{pt}</li>
+          {article.sections.map((sec) => (
+            <li>
+              <a href={`#${sec.id}`}>{sec.heading}</a>
+            </li>
           ))}
         </ul>
-      </div>
+      </nav>
+
+      <div class="article-layout article-prose">
 
       {article.sections.map((sec) => (
         <article class="article-section" id={sec.id}>
@@ -159,6 +176,7 @@ const articleSchema: Record<string, unknown> = {
           ))}
           <a href={contactHref}>{isFa ? "همکاری و تماس" : "Collaborate"}</a>
         </div>
+      </div>
       </div>
     </div>
   </section>

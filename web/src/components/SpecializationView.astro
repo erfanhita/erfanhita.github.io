@@ -24,16 +24,25 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
       <span aria-current="page" style="color:var(--ink-primary);">{data.crumb}</span>
     </nav>
 
-    <div class={`eyebrow eyebrow--${data.pillar}`}>
-      <span class="eyebrow-rule" aria-hidden="true"></span>
-      <span>{data.eyebrow}</span>
-    </div>
-    <h1 class="display-type pillar-h1" style="max-width:24ch;">{data.h1}</h1>
-    <p class="pillar-lead">{data.lead}</p>
+    <div class="archive-hero-grid">
+      <div>
+        <div class={`eyebrow eyebrow--${data.pillar}`}>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span>{data.eyebrow}</span>
+        </div>
+        <h1 class="display-type pillar-h1" style="max-width:24ch;">{data.h1}</h1>
+        <p class="pillar-lead" style="margin-bottom:0;">{data.lead}</p>
+      </div>
 
-    <div class="cta-group">
-      <a class={btnClass} href={data.primaryCta.href}>{data.primaryCta.label}</a>
-      <a class="btn btn-outline" href={data.secondaryCta.href}>{data.secondaryCta.label}</a>
+      <div class="hero-aside-card">
+        <div class="cta-group" style="margin-bottom:10px;">
+          <a class={btnClass} href={data.primaryCta.href}>{data.primaryCta.label}</a>
+          <a class="btn btn-outline" href={data.secondaryCta.href}>{data.secondaryCta.label}</a>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-muted);">
+          {isFa ? "شاخه تخصصی قابل بررسی در مدارک و پروژه‌ها" : "Backed by verifiable source code and crawl diagnostics"}
+        </div>
+      </div>
     </div>
   </div>
 </section>
