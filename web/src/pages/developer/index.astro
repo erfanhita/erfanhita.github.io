@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PillarHub from "../../components/PillarHub.astro";
+import { PILLAR_PAGES_CLEAN, PROJECTS } from "../../data/siteContent";
+
+const data = PILLAR_PAGES_CLEAN.en.dev;
+const featured = PROJECTS.en.filter((p) => p.pillar === "dev");
+---
+
+<BaseLayout
+  lang="en"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath="/developer/"
+  altPath="/fa/developer/"
+  pillar="dev"
+  navActive="dev"
+>
+  <PillarHub lang="en" data={data} featuredProjects={featured} />
+</BaseLayout>

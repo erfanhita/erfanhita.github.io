@@ -1,0 +1,32 @@
+# Dependencies & Build
+node_modules/
+dist/
+.astro/
+.wrangler/
+.netlify/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Internal Studio Docs, Raw Photography, SEO Databases & Private Workspace Files (root-scoped only)
+/AGENTS.md
+/SESSION_CONTINUITY.md
+/assets/
+/data/
+/design/
+/infra/
+/netlify.toml
+/strategy/
+/tenants/
+*.psd
+*.raw
+*.cr2
+*.arw
+*.dng
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp

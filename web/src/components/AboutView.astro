@@ -1,0 +1,108 @@
+---
+import SocialIcon from "./SocialIcon.astro";
+import { ABOUT_COPY, SOCIAL_PROFILES, type Lang } from "../data/siteContent";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+const data = ABOUT_COPY[lang];
+---
+
+<section class="pillar-hero">
+  <div class="container pillar-grid">
+    <div class="pillar-copy">
+      <div class="eyebrow eyebrow--seo">
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{data.eyebrow}</span>
+      </div>
+      <h1 class="display-type pillar-h1">{data.h1}</h1>
+      <p class="pillar-lead">{data.lead}</p>
+      <div class="cta-group">
+        <a class="btn btn-solid" href={isFa ? "/fa/projects/" : "/projects/"}>
+          {isFa ? "مشاهده محصولات ←" : "Browse Products →"}
+        </a>
+        <a class="btn btn-outline" href={isFa ? "/fa/contact/" : "/contact/"}>
+          {isFa ? "ارتباط مستقیم" : "Get in Touch"}
+        </a>
+      </div>
+    </div>
+
+    <div class="thinker-frame" transition:name="erfan-portrait">
+      <picture>
+        <source
+          srcset="/assets/erfan-thinker-seo-suit-sm.avif 480w, /assets/erfan-thinker-seo-suit.avif 960w"
+          sizes="(max-width:860px) 290px, 440px"
+          type="image/avif"
+        />
+        <img
+          src="/assets/erfan-thinker-seo-suit.webp"
+          alt={isFa ? "عرفان هیتا" : "Erfan Hita portrait"}
+          width="960"
+          height="1200"
+          fetchpriority="high"
+        />
+      </picture>
+    </div>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    <article class="editorial-split">
+      <div>
+        <div class="eyebrow eyebrow--dev">{isFa ? "پشت صحنه کاری" : "Background"}</div>
+        <h2 class="display-type spec-title">{data.bioHeading}</h2>
+      </div>
+      <div>
+        <p class="spec-body" style="margin-bottom:14px;">{data.bioBody1}</p>
+        <p class="spec-body">{data.bioBody2}</p>
+        <div class="profile-links-bar">
+          <a
+            class="social-pill"
+            href={SOCIAL_PROFILES.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SocialIcon name="linkedin" size={15} />
+            <span>{isFa ? "لینکدین ↗" : "LinkedIn ↗"}</span>
+          </a>
+          <a
+            class="social-pill"
+            href={SOCIAL_PROFILES.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SocialIcon name="telegram" size={15} />
+            <span>
+              {isFa ? "تلگرام" : "Telegram"} (<bdi dir="ltr" class="mono">@Erfan_Hita</bdi>) ↗
+            </span>
+          </a>
+          <a
+            class="social-pill"
+            href={SOCIAL_PROFILES.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <SocialIcon name="github" size={15} />
+            <span>{isFa ? "گیت‌هاب ↗" : "GitHub ↗"}</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div style="padding-top:32px;">
+      <h2 class="display-type section-title" style="margin-bottom:20px;">{data.principlesHeading}</h2>
+      <div class="showcase-grid" style="margin-top:0;">
+        {data.principles.map((p) => (
+          <article class="showcase-card" style="padding:22px;">
+            <h3 class="display-type" style="font-size:20px;margin:0 0 10px;">{p.title}</h3>
+            <p style="margin:0;color:var(--ink-secondary);font-size:14.5px;">{p.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ProjectShowcase from "../../../components/ProjectShowcase.astro";
+import { PROJECTS } from "../../../data/siteContent";
+
+const project = PROJECTS.en.find((p) => p.slug === "serptect")!;
+const related = PROJECTS.en.filter((p) => p.slug !== "serptect");
+---
+
+<BaseLayout
+  lang="en"
+  title={project.metaTitle}
+  description={project.metaDescription}
+  canonicalPath={project.path}
+  altPath={project.altPath}
+  pillar={project.pillar}
+  navActive="projects"
+>
+  <ProjectShowcase lang="en" project={project} relatedProjects={related} />
+</BaseLayout>

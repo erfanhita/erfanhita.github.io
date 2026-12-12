@@ -1,0 +1,45 @@
+---
+import { CASE_STUDIES, type Lang } from "../data/siteContent";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+const data = CASE_STUDIES[lang];
+const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <div class="eyebrow eyebrow--seo">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span>{eyebrow}</span>
+    </div>
+    <h1 class="display-type pillar-h1">{data.h1}</h1>
+    <p class="pillar-lead">{data.lead}</p>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    {data.items.map((item) => (
+      <article class="editorial-split">
+        <div>
+          <div class={`eyebrow eyebrow--${item.pillar}`}>{item.eyebrow}</div>
+          <h2 class="display-type spec-title">{item.title}</h2>
+        </div>
+        <div>
+          <p class="spec-body" style="margin-bottom:16px;">{item.summary}</p>
+          <ul style="margin:0 0 18px;padding-inline-start:20px;color:var(--ink-secondary);">
+            {item.findings.map((f) => (
+              <li style="margin-bottom:6px;">{f}</li>
+            ))}
+          </ul>
+          <a class="ed-link" href={item.linkHref}>{item.linkLabel}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

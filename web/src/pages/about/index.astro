@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AboutView from "../../components/AboutView.astro";
+import { ABOUT_COPY, PERSON_JSONLD_EN } from "../../data/siteContent";
+
+const data = ABOUT_COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath="/about/"
+  altPath="/fa/about/"
+  navActive="about"
+  jsonLd={PERSON_JSONLD_EN}
+>
+  <AboutView lang="en" />
+</BaseLayout>

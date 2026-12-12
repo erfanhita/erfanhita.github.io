@@ -1,0 +1,79 @@
+---
+import type { SpecializationPageData } from "../data/siteContent";
+
+interface Props {
+  lang: "en" | "fa";
+  data: SpecializationPageData;
+}
+
+const { lang, data } = Astro.props;
+const isFa = lang === "fa";
+const homeHref = isFa ? "/fa/" : "/";
+const homeLabel = isFa ? "خانه" : "Home";
+const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label={isFa ? "مسیر صفحه" : "Breadcrumb"}>
+      <a href={homeHref}>{homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={data.parentHref}>{data.parentLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" style="color:var(--ink-primary);">{data.crumb}</span>
+    </nav>
+
+    <div class={`eyebrow eyebrow--${data.pillar}`}>
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span>{data.eyebrow}</span>
+    </div>
+    <h1 class="display-type pillar-h1" style="max-width:24ch;">{data.h1}</h1>
+    <p class="pillar-lead">{data.lead}</p>
+
+    <div class="cta-group">
+      <a class={btnClass} href={data.primaryCta.href}>{data.primaryCta.label}</a>
+      <a class="btn btn-outline" href={data.secondaryCta.href}>{data.secondaryCta.label}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    {data.blocks.map((blk) => (
+      <article class="editorial-split">
+        <div>
+          <div class={`eyebrow eyebrow--${data.pillar}`}>{blk.eyebrow}</div>
+          <h2 class="display-type spec-title">{blk.heading}</h2>
+        </div>
+        <div>
+          <p class="spec-body">{blk.body}</p>
+          {blk.tags && blk.tags.length > 0 && (
+            <div class="tag-list">
+              {blk.tags.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="editorial-split" style="border-bottom:0;padding-block:0;">
+      <div>
+        <div class={`eyebrow eyebrow--${data.pillar}`}>{data.relatedEyebrow}</div>
+        <h2 class="display-type section-title">{data.relatedTitle}</h2>
+      </div>
+      <div>
+        <p class="spec-body" style="margin-bottom:20px;">{data.relatedBody}</p>
+        <div class="cta-group">
+          <a class={btnClass} href={data.relatedPrimary.href}>{data.relatedPrimary.label}</a>
+          <a class="btn btn-outline" href={data.parentHref}>{data.backLabel}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

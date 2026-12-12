@@ -1,0 +1,73 @@
+---
+import { PROJECTS, type Lang } from "../data/siteContent";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+const items = PROJECTS[lang];
+
+const eyebrow = isFa ? "فهرست محصولات و ابزارها" : "Products & Systems";
+const h1 = isFa
+  ? "سیستم‌های سئو و اپلیکیشن‌های منتشرشده"
+  : "Four systems built cleanly from requirements to release.";
+const lead = isFa
+  ? "هر پروژه صفحه اختصاصی خود را دارد که تصاویر واقعی رابط کاربری، ساختار فنی و وضعیت دقیق منبع‌باز یا خصوصی بودن آن را نشان می‌دهد."
+  : "Each project has a dedicated breakdown page with real interface screenshots, architectural notes, and an honest statement of its license and store status.";
+const ctaLabel = isFa ? "ورود به صفحه محصول و تصاویر ←" : "Open Showcase & Screenshots →";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <div class="eyebrow eyebrow--seo">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span>{eyebrow}</span>
+    </div>
+    <h1 class="display-type pillar-h1">{h1}</h1>
+    <p class="pillar-lead">{lead}</p>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    <div class="showcase-grid" style="margin-top:0;">
+      {items.map((proj) => (
+        <article class="showcase-card">
+          <div class="showcase-media">
+            {proj.cardPreview && (
+              <img
+                src={proj.cardPreview.src}
+                alt={proj.cardPreview.alt}
+                loading="lazy"
+                style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
+              />
+            )}
+          </div>
+          <div class="showcase-body">
+            <div class="badges">
+              <span class={`badge badge--${proj.statusTone}`}>{proj.statusLabel}</span>
+              <span class={`badge badge--${proj.sourceTone}`}>{proj.sourceLabel}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img class="card-brand-logo" src={proj.logo.src} alt={proj.logo.alt} width="30" height="30" loading="lazy" />
+              <h2 class="display-type" style="font-size:22px;margin:0;">
+                <a href={proj.path}>{proj.name}</a>
+              </h2>
+            </div>
+            <p>{proj.oneLiner}</p>
+            <div class="tag-list" style="margin-top:4px;">
+              {proj.stack.slice(0, 4).map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+            <div style="margin-top:auto;padding-top:8px;">
+              <a class="ed-link" href={proj.path}>{ctaLabel}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

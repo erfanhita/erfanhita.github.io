@@ -1,0 +1,433 @@
+---
+import { ClientRouter } from "astro:transitions";
+import SocialIcon from "../components/SocialIcon.astro";
+import { SOCIAL_PROFILES } from "../data/siteContent";
+import "../styles/tokens.css";
+import "../styles/site.css";
+
+interface Props {
+  lang: "en" | "fa";
+  title: string;
+  description: string;
+  canonicalPath: string;
+  altPath: string;
+  pillar?: "" | "seo" | "dev";
+  navActive?: string;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  altPath,
+  pillar = "",
+  navActive = "",
+  ogImage,
+  jsonLd,
+} = Astro.props;
+
+const isFa = lang === "fa";
+const dir = isFa ? "rtl" : "ltr";
+const siteOrigin = "https://erfanhita.com";
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const enUrl = isFa ? `${siteOrigin}${altPath}` : canonicalUrl;
+const faUrl = isFa ? canonicalUrl : `${siteOrigin}${altPath}`;
+
+const resolvedOgImagePath =
+  ogImage ||
+  (canonicalPath.includes("/serptect")
+    ? "/images/projects/serptect-overview.webp"
+    : canonicalPath.includes("/arzhiva")
+      ? "/images/projects/arzhiva-ui-1.webp"
+      : canonicalPath.includes("/rata-note")
+        ? isFa
+          ? "/images/projects/rata-fa-home.webp"
+          : "/images/projects/rata-live-1.webp"
+        : canonicalPath.includes("/babri-khan")
+          ? "/images/projects/babrikhan-hero-banner.webp"
+          : pillar === "dev"
+            ? "/assets/erfan-diptych-dev-hoodie.webp"
+            : "/assets/erfan-diptych-seo-suit.webp");
+const ogImageUrl = `${siteOrigin}${resolvedOgImagePath}`;
+
+const personEntityId = `${siteOrigin}/#person`;
+const websiteEntityId = `${siteOrigin}/#website`;
+
+const SEGMENT_LABELS: Record<string, { en: string; fa: string }> = {
+  seo: { en: "Technical SEO", fa: "سئو" },
+  "technical-audit": { en: "Technical SEO Audit", fa: "ممیزی سئو تکنیکال" },
+  "website-architecture": { en: "Website Architecture", fa: "معماری سایت" },
+  automation: { en: "SEO Automation", fa: "اتوماسیون سئو" },
+  developer: { en: "Software Engineering", fa: "برنامه‌نویسی" },
+  "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "فلاتر و چندسکویی" },
+  "architecture-backend-ai": { en: "Software Architecture", fa: "معماری نرم‌افزار" },
+  projects: { en: "Projects", fa: "پروژه‌ها" },
+  serptect: { en: "SerpTect", fa: "سرپتکت" },
+  arzhiva: { en: "ARZHIVA", fa: "آرژیوا" },
+  "rata-note": { en: "RATA Note", fa: "رتا نوت" },
+  "babri-khan": { en: "Babri Khan", fa: "ببری خان" },
+  "case-studies": { en: "Case Studies", fa: "مطالعات موردی" },
+  blog: { en: "Blog", fa: "مقالات" },
+  about: { en: "About", fa: "درباره من" },
+  contact: { en: "Contact", fa: "تماس" },
+};
+
+const rawSegs = canonicalPath.split("/").filter(Boolean);
+const routeSegs = isFa && rawSegs[0] === "fa" ? rawSegs.slice(1) : rawSegs;
+const breadcrumbItems: Array<Record<string, unknown>> = [
+  {
+    "@type": "ListItem",
+    position: 1,
+    name: isFa ? "خانه" : "Home",
+    item: `${siteOrigin}${isFa ? "/fa/" : "/"}`,
+  },
+];
+let accPath = isFa ? "/fa" : "";
+routeSegs.forEach((seg, idx) => {
+  accPath += `/${seg}`;
+  const lbl = SEGMENT_LABELS[seg]?.[lang] || seg;
+  breadcrumbItems.push({
+    "@type": "ListItem",
+    position: idx + 2,
+    name: lbl,
+    item: `${siteOrigin}${accPath}/`,
+  });
+});
+
+const routeGraph: Array<Record<string, unknown>> = [
+  {
+    "@type": "Person",
+    "@id": personEntityId,
+    name: "Erfan Hita",
+    alternateName: "عرفان هیتا",
+    url: `${siteOrigin}/`,
+    jobTitle: isFa
+      ? "متخصص سئو تکنیکال و مهندس نرم‌افزار"
+      : "Technical SEO Specialist & Software Engineer",
+    sameAs: [
+      SOCIAL_PROFILES.github,
+      SOCIAL_PROFILES.linkedin,
+      SOCIAL_PROFILES.telegram,
+    ],
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteEntityId,
+    url: `${siteOrigin}/`,
+    name: isFa ? "عرفان هیتا | سئو و توسعه نرم‌افزار" : "Erfan Hita | Technical SEO & Software Engineering",
+    inLanguage: ["en", "fa"],
+    publisher: { "@id": personEntityId },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbItems,
+  },
+];
+
+const isHome = canonicalPath === "/" || canonicalPath === "/fa/";
+const isAbout = canonicalPath === "/about/" || canonicalPath === "/fa/about/";
+const isContact = canonicalPath === "/contact/" || canonicalPath === "/fa/contact/";
+const isBlog = canonicalPath === "/blog/" || canonicalPath === "/fa/blog/";
+const isCollection =
+  canonicalPath === "/projects/" ||
+  canonicalPath === "/fa/projects/" ||
+  canonicalPath === "/case-studies/" ||
+  canonicalPath === "/fa/case-studies/";
+
+const pageType = isHome || isAbout
+  ? "ProfilePage"
+  : isContact
+    ? "ContactPage"
+    : isBlog
+      ? "Blog"
+      : isCollection
+        ? "CollectionPage"
+        : "WebPage";
+
+routeGraph.push({
+  "@type": pageType,
+  "@id": `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: lang,
+  isPartOf: { "@id": websiteEntityId },
+  about: { "@id": personEntityId },
+  breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
+});
+
+if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
+  routeGraph.push({
+    "@type": "ProfessionalService",
+    "@id": `${canonicalUrl}#service`,
+    name: title,
+    description,
+    url: canonicalUrl,
+    provider: { "@id": personEntityId },
+    areaServed: isFa ? "IR" : "Worldwide",
+    availableLanguage: ["en", "fa"],
+  });
+} else if (canonicalPath.includes("/projects/serptect/")) {
+  routeGraph.push({
+    "@type": "SoftwareSourceCode",
+    name: "SerpTect",
+    description,
+    url: canonicalUrl,
+    codeRepository: "https://github.com/erfanhita/serptect",
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    programmingLanguage: ["Python", "JavaScript", "HTML/CSS"],
+    runtimePlatform: "FastAPI / SQLite / Playwright",
+    author: { "@id": personEntityId },
+  });
+} else if (canonicalPath.includes("/projects/arzhiva/")) {
+  routeGraph.push({
+    "@type": "SoftwareSourceCode",
+    name: "ARZHIVA",
+    description,
+    url: canonicalUrl,
+    codeRepository: "https://github.com/erfanhita/arzhiva",
+    license: "https://www.apache.org/licenses/LICENSE-2.0",
+    programmingLanguage: "Kotlin",
+    operatingSystem: "Android, Windows, Linux, macOS",
+    author: { "@id": personEntityId },
+  });
+} else if (canonicalPath.includes("/projects/rata-note/")) {
+  routeGraph.push({
+    "@type": "SoftwareApplication",
+    name: "RATA Note",
+    description,
+    url: canonicalUrl,
+    applicationCategory: "ProductivityApplication",
+    operatingSystem: "Android",
+    softwareVersion: "1.5.0+10",
+    author: { "@id": personEntityId },
+  });
+} else if (canonicalPath.includes("/projects/babri-khan/")) {
+  routeGraph.push({
+    "@type": "SoftwareApplication",
+    name: "Babri Khan",
+    description,
+    url: canonicalUrl,
+    applicationCategory: "GameApplication",
+    operatingSystem: "Android",
+    softwareVersion: "1.2.0",
+    author: { "@id": personEntityId },
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    routeGraph.push(...jsonLd);
+  } else if (!isHome && !isAbout) {
+    routeGraph.push(jsonLd);
+  }
+}
+
+const fullJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": routeGraph,
+};
+
+// Pre-Launch Noindex Lock: defaults strictly to FALSE unless explicitly unlocked at Go-Live
+const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === "true";
+
+const brand = isFa ? "عرفان هیتا" : "Erfan Hita";
+const homeHref = isFa ? "/fa/" : "/";
+const altLabel = isFa ? "EN" : "FA";
+const menuLabel = isFa ? "منو" : "Menu";
+const closeLabel = isFa ? "بستن منو" : "Close menu";
+
+const navItems = isFa
+  ? [
+      { key: "seo", label: "سئو", href: "/fa/seo/" },
+      { key: "dev", label: "برنامه‌نویسی", href: "/fa/developer/" },
+      { key: "projects", label: "پروژه‌ها", href: "/fa/projects/" },
+      { key: "about", label: "درباره من", href: "/fa/about/" },
+      { key: "contact", label: "تماس", href: "/fa/contact/" },
+    ]
+  : [
+      { key: "seo", label: "SEO", href: "/seo/" },
+      { key: "dev", label: "Developer", href: "/developer/" },
+      { key: "projects", label: "Projects", href: "/projects/" },
+      { key: "about", label: "About", href: "/about/" },
+      { key: "contact", label: "Contact", href: "/contact/" },
+    ];
+
+const footerInternalLinks = isFa
+  ? [
+      { label: "مطالعات موردی", href: "/fa/case-studies/" },
+      { label: "مقالات", href: "/fa/blog/" },
+      { label: "تماس", href: "/fa/contact/" },
+    ]
+  : [
+      { label: "Case Studies", href: "/case-studies/" },
+      { label: "Blog", href: "/blog/" },
+      { label: "Contact", href: "/contact/" },
+    ];
+
+const footerSocialLinks: Array<{
+  icon: "linkedin" | "telegram" | "github";
+  label: string;
+  href: string;
+}> = isFa
+  ? [
+      { icon: "telegram", label: "تلگرام", href: SOCIAL_PROFILES.telegram },
+      { icon: "linkedin", label: "لینکدین", href: SOCIAL_PROFILES.linkedin },
+      { icon: "github", label: "گیت‌هاب", href: SOCIAL_PROFILES.github },
+    ]
+  : [
+      { icon: "linkedin", label: "LinkedIn", href: SOCIAL_PROFILES.linkedin },
+      { icon: "telegram", label: "Telegram", href: SOCIAL_PROFILES.telegram },
+      { icon: "github", label: "GitHub", href: SOCIAL_PROFILES.github },
+    ];
+---
+
+<!DOCTYPE html>
+<html lang={lang} dir={dir} data-pillar={pillar || undefined}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!allowIndexing && (
+    <>
+      <meta name="robots" content="noindex, nofollow, noarchive" />
+      <meta name="googlebot" content="noindex, nofollow" />
+    </>
+  )}
+  <link rel="canonical" href={canonicalUrl} />
+  <link rel="alternate" hreflang="en" href={enUrl} />
+  <link rel="alternate" hreflang="fa" href={faUrl} />
+  <link rel="alternate" hreflang="x-default" href={enUrl} />
+  <meta property="og:type" content={isHome || isAbout ? "profile" : "website"} />
+  <meta property="og:site_name" content={brand} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:locale" content={isFa ? "fa_IR" : "en_US"} />
+  <meta property="og:locale:alternate" content={isFa ? "en_US" : "fa_IR"} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImageUrl} />
+  <ClientRouter />
+  <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-wordmark" href={homeHref}>{brand}</a>
+      <nav class="nav-desktop" aria-label={isFa ? "منوی اصلی" : "Primary Navigation"}>
+        {navItems.map((item) => (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={item.key === navActive ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <div class="header-actions">
+        <a
+          class="lang-switch"
+          href={altPath}
+          aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"}
+        >
+          {altLabel}
+        </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-open
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          {menuLabel}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label={isFa ? "منوی موبایل" : "Mobile Navigation"}>
+    <div class="drawer-header">
+      <span class="brand-wordmark">{brand}</span>
+      <button type="button" class="drawer-close" data-drawer-close aria-label={closeLabel}>✕</button>
+    </div>
+    <nav aria-label={isFa ? "مسیرهای موبایل" : "Mobile Routes"}>
+      {navItems.map((item) => (
+        <a class="drawer-link" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+  </aside>
+
+  <main>
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div style="font-size:13.5px;color:var(--ink-secondary);">
+        {isFa
+          ? "عرفان هیتا — مهندسی نرم‌افزار چندسکویی و معماری سئو تکنیکال."
+          : "Erfan Hita — Technical SEO Architecture & Multi-Platform Software Engineering."}
+      </div>
+      <div class="footer-links">
+        <div class="footer-group">
+          {footerInternalLinks.map((lnk) => (
+            <a href={lnk.href}>{lnk.label}</a>
+          ))}
+        </div>
+        <span class="footer-sep" aria-hidden="true"></span>
+        <div class="footer-group">
+          {footerSocialLinks.map((lnk) => (
+            <a
+              class="footer-social-link"
+              href={lnk.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SocialIcon name={lnk.icon} size={15} />
+              <span>{lnk.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function bindDrawer() {
+      const openBtn = document.querySelector("[data-drawer-open]");
+      const closeBtn = document.querySelector("[data-drawer-close]");
+      const drawer = document.getElementById("mobile-drawer");
+      const backdrop = document.getElementById("drawer-backdrop");
+      if (!openBtn || !drawer || !backdrop) return;
+
+      const setOpen = (isOpen: boolean) => {
+        drawer.classList.toggle("open", isOpen);
+        backdrop.classList.toggle("open", isOpen);
+        drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+        openBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        if (isOpen && closeBtn instanceof HTMLElement) closeBtn.focus();
+      };
+
+      openBtn.addEventListener("click", () => setOpen(true));
+      closeBtn?.addEventListener("click", () => setOpen(false));
+      backdrop.addEventListener("click", () => setOpen(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open")) setOpen(false);
+      });
+    }
+
+    document.addEventListener("astro:page-load", bindDrawer);
+  </script>
+</body>
+</html>

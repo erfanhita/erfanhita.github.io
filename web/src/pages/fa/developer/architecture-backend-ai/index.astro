@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SpecializationView from "../../../../components/SpecializationView.astro";
+import { SPECIALIZATIONS } from "../../../../data/siteContent";
+
+const data = SPECIALIZATIONS.fa["architecture-backend-ai"];
+---
+
+<BaseLayout
+  lang="fa"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath={data.path}
+  altPath={data.altPath}
+  pillar="dev"
+  navActive="dev"
+>
+  <SpecializationView lang="fa" data={data} />
+</BaseLayout>

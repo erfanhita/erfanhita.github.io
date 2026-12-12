@@ -1,0 +1,383 @@
+---
+import type { ProjectItem } from "../data/siteContent";
+
+interface Props {
+  lang: "en" | "fa";
+  project: ProjectItem;
+  relatedProjects: ProjectItem[];
+}
+
+const { lang, project, relatedProjects } = Astro.props;
+const isFa = lang === "fa";
+
+const homeHref = isFa ? "/fa/" : "/";
+const projectsHref = isFa ? "/fa/projects/" : "/projects/";
+const homeLabel = isFa ? "خانه" : "Home";
+const projectsLabel = isFa ? "پروژه‌ها" : "Projects";
+const galleryHeading = isFa ? "تصاویر واقعی از رابط کاربری" : "Real Interface & Screens";
+const archHeading = isFa ? "معماری و جزئیات فنی" : "Architecture & Engineering Breakdown";
+const linksHeading = isFa ? "دسترسی و لینک‌های رسمی" : "Official Access & Repositories";
+const moreHeading = isFa ? "دیگر پروژه‌ها" : "More Products";
+const inspectLabel = isFa ? "مشاهده صفحه محصول ←" : "Inspect Product →";
+const downloadBtnLabel = isFa ? "دانلود مستقیم ↓" : "Direct Download ↓";
+const downloadsHeading = isFa ? "دانلود مستقیم آخرین نسخه (v1.0.0)" : "Download Latest Release Directly (v1.0.0)";
+const downloadsSub = isFa
+  ? "دریافت مستقیم فایل نصبی برای ویندوز، لینوکس، مک و اندروید بدون نیاز به جستجو در گیت‌هاب"
+  : "Direct installer files for Windows, Linux, macOS, and Android — no need to browse GitHub";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label={isFa ? "مسیر صفحه" : "Breadcrumb"}>
+      <a href={homeHref}>{homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={projectsHref}>{projectsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" style="color:var(--ink-primary);">{project.name}</span>
+    </nav>
+
+    <div class="product-hero-grid">
+      <div>
+        <div class="product-brand-lockup">
+          <img
+            class="product-brand-logo"
+            src={project.logo.src}
+            alt={project.logo.alt}
+            width="56"
+            height="56"
+            fetchpriority="high"
+          />
+          <div>
+            <div class="mono" style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px;">
+              {project.brandSubtitle}
+            </div>
+            <div class="badges">
+              <span class={`badge badge--${project.statusTone}`}>{project.statusLabel}</span>
+              <span class={`badge badge--${project.sourceTone}`}>{project.sourceLabel}</span>
+            </div>
+          </div>
+        </div>
+
+        <h1 class="display-type pillar-h1">{project.heroTitle}</h1>
+        <p class="pillar-lead">{project.heroLead}</p>
+
+        <div class="tag-list" style="margin-bottom:24px;">
+          {project.stack.map((tech) => (
+            <span class="tag">{tech}</span>
+          ))}
+        </div>
+
+        <div class="cta-group">
+          {project.downloads && project.downloads.length > 0 && (
+            <a class={project.pillar === "seo" ? "btn btn-solid" : "btn btn-dev"} href="#downloads">
+              {isFa ? "دانلود مستقیم ویندوز / لینوکس / اندروید ↓" : "Download Win / Linux / Android ↓"}
+            </a>
+          )}
+          {project.externalLinks.map((lnk, idx) => (
+            <a
+              class={idx === 0 && !(project.downloads && project.downloads.length > 0)
+                ? (project.pillar === "seo" ? "btn btn-solid" : "btn btn-dev")
+                : "btn btn-outline"}
+              href={lnk.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lnk.label}
+            </a>
+          ))}
+          <a class="btn btn-outline" href={project.pillarHref}>
+            {project.backPillarLabel}
+          </a>
+        </div>
+      </div>
+
+      <!-- Bespoke Hero Visual Frame per Product Type -->
+      <div>
+        {project.visualKind === "browser" && project.screenshots[0] && (
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>{project.browserLabel || "serptect.local"}</span>
+              <span>FastAPI Web UI</span>
+            </div>
+            <img
+              src={project.screenshots[0].src}
+              alt={project.screenshots[0].alt}
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            />
+          </div>
+        )}
+
+        {project.visualKind === "banner" && project.heroBanner && (
+          <div class="banner-frame">
+            <img
+              src={project.heroBanner.src}
+              alt={project.heroBanner.alt}
+              width="1280"
+              height="720"
+              fetchpriority="high"
+            />
+          </div>
+        )}
+
+        {project.visualKind === "vault" && (
+          <div class="vault-showcase">
+            <div class="vault-header">
+              <img src={project.logo.src} alt={project.logo.alt} width="52" height="52" />
+              <div>
+                <div class="mono" style="font-size:11.5px;color:var(--accent-dev);text-transform:uppercase;">
+                  Kotlin Multiplatform · Compose
+                </div>
+                <strong class="display-type" style="font-size:22px;display:block;">ARZHIVA</strong>
+              </div>
+            </div>
+
+            <!-- Architectural Zero-Knowledge Data-Flow Diagram -->
+            <div class="diagram-box" style="padding:16px;">
+              <svg viewBox="0 0 560 120" width="560" height="120" style="width:100%;height:auto;display:block;" role="img" aria-label={isFa ? "معماری رمزنگاری ARZHIVA" : "ARZHIVA client-side encryption pipeline"}>
+                <rect x="6" y="28" width="140" height="64" rx="4" fill="#FCFBF8" stroke="#1E4656" stroke-width="1.4" />
+                <text x="76" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">Local File</text>
+                <text x="76" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Chunk + AES-256</text>
+
+                <line x1="146" y1="60" x2="204" y2="60" stroke="#1E4656" stroke-width="1.4" />
+                <polygon points="204,55 214,60 204,65" fill="#1E4656" />
+
+                <rect x="214" y="28" width="144" height="64" rx="4" fill="#F2F4F7" stroke="#1E4656" stroke-width="1.4" />
+                <text x="286" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">TDLib Private</text>
+                <text x="286" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Telegram Channel</text>
+
+                <line x1="358" y1="60" x2="408" y2="60" stroke="#1E4656" stroke-width="1.4" />
+                <polygon points="408,55 418,60 408,65" fill="#1E4656" />
+
+                <rect x="418" y="28" width="136" height="64" rx="4" fill="#FCFBF8" stroke="#1E4656" stroke-width="1.4" />
+                <text x="486" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">Room + WebDAV</text>
+                <text x="486" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Android & Desktop</text>
+              </svg>
+            </div>
+
+            <div class="vault-metrics">
+              {project.metrics.map((m) => (
+                <div class="vault-cell">
+                  <strong>{m.value}</strong>
+                  <span>{m.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {project.visualKind === "phones" && project.screenshots[0] && (
+          <div style="max-width:340px;margin-inline:auto;">
+            <div class="phone-frame">
+              <img
+                src={project.screenshots[0].src}
+                alt={project.screenshots[0].alt}
+                width="780"
+                height="1688"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Direct Download Matrix for Windows, Linux, Android (no GitHub browsing needed) -->
+{project.downloads && project.downloads.length > 0 && (
+  <section id="downloads" class="section-band section-band--alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{downloadsHeading}</h2>
+        <span class="mono" style="font-size:12px;color:var(--ink-muted);">{downloadsSub}</span>
+      </div>
+
+      <div class="downloads-grid">
+        {project.downloads.map((dl) => (
+          <article class="download-card">
+            <div>
+              <div class="download-card-os">{dl.os}</div>
+              <h3 class="display-type">{dl.title}</h3>
+              <p style="margin-top:6px;">{dl.meta}</p>
+            </div>
+            <div style="margin-top:8px;">
+              <a
+                class="btn btn-dev"
+                style="width:100%;"
+                href={dl.href}
+                download
+                rel="noopener noreferrer"
+              >
+                {dl.buttonLabel || downloadBtnLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- Verified Codebase Metrics Strip (when not already inside vault) -->
+{project.visualKind !== "vault" && project.metrics.length > 0 && (
+  <section class="section-band section-band--alt" style="padding-block:28px;">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;">
+        {project.metrics.map((m) => (
+          <div class="vault-cell">
+            <strong>{m.value}</strong>
+            <span>{m.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- Real Interface Screenshot Gallery (Desktop Window & Mobile Phone Frames) -->
+{((project.desktopScreenshots && project.desktopScreenshots.length > 0) || project.screenshots.length > 0) && (
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{galleryHeading}</h2>
+        <span class="mono" style="font-size:12px;color:var(--ink-muted);">
+          {project.galleryNote}
+        </span>
+      </div>
+
+      {project.desktopScreenshots && project.desktopScreenshots.length > 0 && (
+        <div class="desktop-gallery">
+          {project.desktopScreenshots.map((shot) => (
+            <figure style="margin:0;">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span>{shot.caption}</span>
+                </div>
+                <img src={shot.src} alt={shot.alt} loading="lazy" />
+              </div>
+              <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
+                <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
+                {shot.detail}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {project.visualKind === "browser" ? (
+        <div class="desktop-gallery">
+          {project.screenshots.map((shot) => (
+            <figure style="margin:0;">
+              <div class="browser-frame">
+                <div class="browser-chrome">
+                  <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span>{shot.caption}</span>
+                </div>
+                <img src={shot.src} alt={shot.alt} loading="lazy" />
+              </div>
+              <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
+                {shot.detail}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        project.screenshots.length > 0 && (
+          <div class="phone-gallery">
+            {project.screenshots.map((shot) => (
+              <figure style="margin:0;">
+                <div class="phone-frame">
+                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                </div>
+                <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
+                  <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
+                  {shot.detail}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )
+      )}
+    </div>
+  </section>
+)}
+
+<!-- Deep Engineering Sections -->
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{archHeading}</h2>
+    </div>
+
+    <div>
+      {project.sections.map((sec) => (
+        <article class="editorial-split">
+          <div>
+            <div class={`eyebrow eyebrow--${project.pillar}`}>{sec.eyebrow}</div>
+            <h3 class="display-type spec-title">{sec.heading}</h3>
+          </div>
+          <div>
+            <p class="spec-body">{sec.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Official Access & Licensing Clarity Band -->
+<section class="section-band">
+  <div class="container">
+    <div class="editorial-split" style="border-bottom:0;padding-block:0;">
+      <div>
+        <div class={`eyebrow eyebrow--${project.pillar}`}>{project.sourceLabel}</div>
+        <h2 class="display-type section-title">{linksHeading}</h2>
+      </div>
+      <div>
+        <p class="spec-body" style="margin-bottom:20px;">{project.licensingNote}</p>
+        <div class="cta-group">
+          {project.externalLinks.map((lnk, idx) => (
+            <a
+              class={idx === 0 ? (project.pillar === "seo" ? "btn btn-solid" : "btn btn-dev") : "btn btn-outline"}
+              href={lnk.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lnk.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Products Cross-Link -->
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{moreHeading}</h2>
+    </div>
+    <div>
+      {relatedProjects.map((rel) => (
+        <article class="ledger-row">
+          <a class="ledger-name" href={rel.path}>
+            <img class="card-brand-logo" src={rel.logo.src} alt={rel.logo.alt} width="30" height="30" loading="lazy" />
+            <span>{rel.name}</span>
+          </a>
+          <p class="ledger-desc">{rel.oneLiner}</p>
+          <div class="badges">
+            <span class={`badge badge--${rel.statusTone}`}>{rel.statusLabel}</span>
+          </div>
+          <div class="row-actions">
+            <a class="row-btn" href={rel.path}>{inspectLabel}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import type { ProjectItem } from "../data/siteContent";
+
+interface Props {
+  lang: "en" | "fa";
+  heading: string;
+  subtitle: string;
+  projects: ProjectItem[];
+}
+
+const { lang, heading, subtitle, projects } = Astro.props;
+const isFa = lang === "fa";
+const viewLabel = isFa ? "مشاهده صفحه محصول ←" : "Inspect Product →";
+---
+
+<section class="section-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{heading}</h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{subtitle}</span>
+    </div>
+
+    <div>
+      {projects.map((proj) => (
+        <article class="ledger-row">
+          <a class="ledger-name" href={proj.path}>
+            <img class="card-brand-logo" src={proj.logo.src} alt={proj.logo.alt} width="30" height="30" loading="lazy" />
+            <span>{proj.name}</span>
+          </a>
+
+          <p class="ledger-desc">{proj.oneLiner}</p>
+
+          <div class="badges">
+            <span class={`badge badge--${proj.statusTone}`}>{proj.statusLabel}</span>
+            <span class={`badge badge--${proj.sourceTone}`}>{proj.sourceLabel}</span>
+          </div>
+
+          <div class="row-actions">
+            <a class="row-btn" href={proj.path}>
+              {viewLabel}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import ContactView from "../../../components/ContactView.astro";
+import { CONTACT_COPY } from "../../../data/siteContent";
+
+const data = CONTACT_COPY.fa;
+---
+
+<BaseLayout
+  lang="fa"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath="/fa/contact/"
+  altPath="/contact/"
+  navActive="contact"
+>
+  <ContactView lang="fa" />
+</BaseLayout>

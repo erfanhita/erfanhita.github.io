@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CaseStudiesView from "../../components/CaseStudiesView.astro";
+import { CASE_STUDIES } from "../../data/siteContent";
+
+const data = CASE_STUDIES.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath="/case-studies/"
+  altPath="/fa/case-studies/"
+>
+  <CaseStudiesView lang="en" />
+</BaseLayout>

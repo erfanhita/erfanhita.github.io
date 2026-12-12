@@ -1,0 +1,41 @@
+---
+import { BLOG_COPY, type Lang } from "../data/siteContent";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+const data = BLOG_COPY[lang];
+const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <div class="eyebrow eyebrow--seo">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span>{eyebrow}</span>
+    </div>
+    <h1 class="display-type pillar-h1">{data.h1}</h1>
+    <p class="pillar-lead">{data.lead}</p>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    {data.slots.map((slot) => (
+      <article class="editorial-split">
+        <div>
+          <div class={`eyebrow eyebrow--${slot.pillar}`}>{slot.eyebrow}</div>
+          <span class="badge badge--dev" style="margin-bottom:10px;">{slot.status}</span>
+          <h2 class="display-type spec-title">{slot.title}</h2>
+        </div>
+        <div>
+          <p class="spec-body" style="margin-bottom:16px;">{slot.summary}</p>
+          <a class="ed-link" href={slot.href}>{slot.linkLabel}</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

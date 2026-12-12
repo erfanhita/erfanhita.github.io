@@ -1,0 +1,143 @@
+---
+import SocialIcon from "./SocialIcon.astro";
+import { CONTACT_COPY, type Lang } from "../data/siteContent";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+const data = CONTACT_COPY[lang];
+---
+
+<section class="product-hero">
+  <div class="container">
+    <div class="eyebrow eyebrow--seo">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      <span>{data.eyebrow}</span>
+    </div>
+    <h1 class="display-type pillar-h1">{data.h1}</h1>
+    <p class="pillar-lead">{data.lead}</p>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    <div class="product-hero-grid" style="align-items:start;">
+      <form
+        id="contact-form"
+        class="form-panel"
+        data-email={data.emailAddress}
+        data-fa={isFa ? "1" : "0"}
+        novalidate
+      >
+        <div class="field">
+          <label for="c-name">{data.nameLabel}</label>
+          <input id="c-name" name="name" type="text" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="c-email">{data.emailLabel}</label>
+          <input id="c-email" name="email" type="email" required autocomplete="email" />
+        </div>
+
+        <div class="field">
+          <label for="c-topic">{data.topicLabel}</label>
+          <select id="c-topic" name="topic">
+            {data.topics.map((t) => (
+              <option value={t}>{t}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="c-message">{data.messageLabel}</label>
+          <textarea id="c-message" name="message" required></textarea>
+        </div>
+
+        <p id="c-status" role="status" aria-live="polite" style="margin:0;font-size:13.5px;color:var(--accent-dev);display:none;"></p>
+
+        <div>
+          <button type="submit" class="btn btn-solid">{data.submitLabel}</button>
+        </div>
+      </form>
+
+      <div class="vault-showcase">
+        <div>
+          <div class="eyebrow eyebrow--dev">{data.directHeading}</div>
+          <p style="margin:0;color:var(--ink-secondary);font-size:14.5px;">{data.directDesc}</p>
+        </div>
+
+        <div class="channel-list">
+          {data.channels.map((ch) => (
+            <a
+              class="channel-item"
+              href={ch.href}
+              target={ch.external ? "_blank" : undefined}
+              rel={ch.external ? "noopener noreferrer" : undefined}
+            >
+              <span class="channel-icon">
+                <SocialIcon name={ch.id} size={18} />
+              </span>
+              <span class="channel-body">
+                <span class="channel-top">
+                  <strong class="channel-title">{ch.title}</strong>
+                  <bdi dir="ltr" class="channel-handle mono">{ch.handle}</bdi>
+                </span>
+                <span class="channel-sub">{ch.subtitle}</span>
+              </span>
+              <span class="channel-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function bindContactForm() {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
+
+    const status = document.getElementById("c-status");
+    const targetEmail = form.getAttribute("data-email") || "erfan.hita@gmail.com";
+    const isFa = form.getAttribute("data-fa") === "1";
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (document.getElementById("c-name") as HTMLInputElement)?.value.trim();
+      const email = (document.getElementById("c-email") as HTMLInputElement)?.value.trim();
+      const topic = (document.getElementById("c-topic") as HTMLSelectElement)?.value.trim();
+      const message = (document.getElementById("c-message") as HTMLTextAreaElement)?.value.trim();
+
+      if (!name || !email || !message) {
+        if (status) {
+          status.style.display = "block";
+          status.style.color = "#8A2B24";
+          status.textContent = isFa
+            ? "لطفاً نام، ایمیل و متن پیام را کامل کنید."
+            : "Please enter your name, email address, and message.";
+        }
+        return;
+      }
+
+      const subject = encodeURIComponent(`[erfanhita.com] ${topic} — ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\nTopic: ${topic}\n\n${message}`);
+
+      if (status) {
+        status.style.display = "block";
+        status.style.color = "var(--accent-dev)";
+        status.textContent = isFa
+          ? "در حال باز کردن پیش‌نویس ایمیل با اطلاعات شما..."
+          : "Opening your prepared email draft...";
+      }
+
+      window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+    });
+  }
+
+  document.addEventListener("astro:page-load", bindContactForm);
+</script>

@@ -1,0 +1,159 @@
+---
+import type { PillarPageData, ProjectItem } from "../data/siteContent";
+
+interface Props {
+  lang: "en" | "fa";
+  data: PillarPageData;
+  featuredProjects: ProjectItem[];
+}
+
+const { lang, data, featuredProjects } = Astro.props;
+const isFa = lang === "fa";
+const isSeo = data.pillar === "seo";
+
+const portraitAvifSm = isSeo
+  ? "/assets/erfan-thinker-seo-suit-sm.avif"
+  : "/assets/erfan-thinker-dev-hoodie-sm.avif";
+const portraitAvif = isSeo
+  ? "/assets/erfan-thinker-seo-suit.avif"
+  : "/assets/erfan-thinker-dev-hoodie.avif";
+const portraitWebp = isSeo
+  ? "/assets/erfan-thinker-seo-suit.webp"
+  : "/assets/erfan-thinker-dev-hoodie.webp";
+
+const primaryBtnClass = isSeo ? "btn btn-solid" : "btn btn-dev";
+const productCta = isFa ? "ورود به صفحه محصول و تصاویر ←" : "Explore Product & Screenshots →";
+const specCta = isFa ? "مطالعه جزئیات ←" : "Read Breakdown →";
+---
+
+<section class="pillar-hero">
+  <div class="container pillar-grid">
+    <div class="pillar-copy">
+      <div class={`eyebrow eyebrow--${data.pillar}`}>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{data.eyebrow}</span>
+      </div>
+      <h1 class="display-type pillar-h1">{data.h1}</h1>
+      <p class="pillar-lead">{data.lead}</p>
+      <!-- Zero outbound GitHub links in Hero: internal product & consultation funnel only -->
+      <div class="cta-group">
+        <a class={primaryBtnClass} href={data.primaryCta.href}>{data.primaryCta.label}</a>
+        <a class="btn btn-outline" href={data.secondaryCta.href}>{data.secondaryCta.label}</a>
+      </div>
+    </div>
+
+    <div class="thinker-frame" transition:name="erfan-portrait">
+      <picture>
+        <source
+          srcset={`${portraitAvifSm} 480w, ${portraitAvif} 960w`}
+          sizes="(max-width:860px) 290px, 440px"
+          type="image/avif"
+        />
+        <img
+          src={portraitWebp}
+          alt={data.portraitAlt}
+          width="960"
+          height="1200"
+          fetchpriority="high"
+        />
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- Flagship Product Showcase Band (Internal Product Funnel with Real UI Previews) -->
+<section class="section-band">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{data.productsHeading}</h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{data.productsSub}</span>
+    </div>
+
+    <div class="showcase-grid">
+      {featuredProjects.map((proj) => (
+        <article class="showcase-card">
+          <div class="showcase-media">
+            {proj.cardPreview ? (
+              <img
+                src={proj.cardPreview.src}
+                alt={proj.cardPreview.alt}
+                loading="lazy"
+                style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
+              />
+            ) : null}
+          </div>
+
+          <div class="showcase-body">
+            <div class="badges">
+              <span class={`badge badge--${proj.statusTone}`}>{proj.statusLabel}</span>
+              <span class={`badge badge--${proj.sourceTone}`}>{proj.sourceLabel}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img class="card-brand-logo" src={proj.logo.src} alt={proj.logo.alt} width="30" height="30" loading="lazy" />
+              <h3 class="display-type">
+                <a href={proj.path}>{proj.name}</a>
+              </h3>
+            </div>
+            <p>{proj.oneLiner}</p>
+            <div style="margin-top:auto;padding-top:8px;">
+              <a class="ed-link" href={proj.path}>{productCta}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Level 3 Specializations Band -->
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{data.specializationsHeading}</h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{data.specializationsSub}</span>
+    </div>
+
+    <div>
+      {data.specializations.map((spec) => (
+        <article class="editorial-split">
+          <div>
+            <div class={`eyebrow eyebrow--${data.pillar}`}>{spec.tag}</div>
+            <h3 class="display-type spec-title">
+              <a href={spec.href}>{spec.title}</a>
+            </h3>
+          </div>
+          <div>
+            <p class="spec-body">{spec.summary}</p>
+            <div class="tag-list">
+              {spec.tags.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+            <div style="margin-top:14px;">
+              <a class="ed-link" href={spec.href}>{specCta}</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- Working Principles Band -->
+<section class="section-band">
+  <div class="container">
+    <div class="editorial-split" style="border-bottom:0;padding-block:0;">
+      <div>
+        <div class={`eyebrow eyebrow--${data.pillar}`}>{data.noteEyebrow}</div>
+        <h2 class="display-type section-title">{data.noteTitle}</h2>
+      </div>
+      <div>
+        <p class="spec-body" style="margin-bottom:20px;">{data.noteBody}</p>
+        <div class="cta-group">
+          <a class={primaryBtnClass} href={data.bottomCta.href}>{data.bottomCta.label}</a>
+          <a class="btn btn-outline" href={data.otherPillarCta.href}>{data.otherPillarCta.label}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

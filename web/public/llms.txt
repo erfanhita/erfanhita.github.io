@@ -1,0 +1,31 @@
+# Erfan Hita (عرفان هیتا)
+
+> Official bilingual portfolio & technical profile of Erfan Hita: 50% Technical SEO Architect and 50% Multi-Platform Software Engineer.
+> Root website: https://erfanhita.com/ (English default) | https://erfanhita.com/fa/ (Persian RTL)
+
+## Core Capabilities
+
+- **Technical SEO & Search Architecture (`/seo/`, `/fa/seo/`)**:
+  - [Technical SEO Audit](https://erfanhita.com/seo/technical-audit/): View-Source vs Playwright DOM rendering diffs, redirect chain resolution, indexability & canonical governance.
+  - [21-Field Website Architecture](https://erfanhita.com/seo/website-architecture/): SERP-evidence-first parent/child hierarchies, cannibalization prevention, URL migration, and bilingual hreflang design.
+  - [SEO Automation](https://erfanhita.com/seo/automation/): Custom Python, FastAPI, SQLite, and Playwright crawlers & GSC diagnostics.
+- **Software Engineering (`/developer/`, `/fa/developer/`)**:
+  - [Flutter & Cross-Platform Engineering](https://erfanhita.com/developer/flutter-cross-platform/): Flutter + BLoC + Hive, Kotlin Multiplatform (Compose Multiplatform), and native Android (Jetpack Compose).
+  - [Software Architecture, Encryption & Tooling](https://erfanhita.com/developer/architecture-backend-ai/): Modular KMP/Python system boundaries, client-side AES-256-GCM encryption, Room DB, FastAPI APIs, and automated testing.
+
+## Flagship Products & Open Source (`/projects/`, `/fa/projects/`)
+
+- [SerpTect](https://erfanhita.com/projects/serptect/) — Multi-tenant Python SEO automation & 21-field URL architecture workspace with a bilingual EN/FA FastAPI Web UI (Public Repository: https://github.com/erfanhita/serptect · In Development).
+- [ARZHIVA](https://erfanhita.com/projects/arzhiva/) — Open-source (Apache 2.0) Kotlin Multiplatform + Compose Multiplatform encrypted Telegram cloud file manager across Android, Windows, Linux, and macOS (https://github.com/erfanhita/arzhiva).
+- [RATA Note](https://erfanhita.com/projects/rata-note/) — Released (Cafe Bazaar & Myket, Closed Source) bilingual EN/FA offline-first Flutter notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus app.
+- [Babri Khan](https://erfanhita.com/projects/babri-khan/) — Released (Cafe Bazaar & Myket, Closed Source) native Android (Kotlin + Jetpack Compose) Persian party & word-guessing game with gyroscope controls and low-latency AudioTrack SFX.
+
+## Verification, About & Contact
+
+- [Case Studies](https://erfanhita.com/case-studies/) | [مطالعات موردی](https://erfanhita.com/fa/case-studies/)
+- [About Erfan Hita](https://erfanhita.com/about/) | [درباره عرفان هیتا](https://erfanhita.com/fa/about/)
+- [Contact](https://erfanhita.com/contact/) | [تماس با عرفان هیتا](https://erfanhita.com/fa/contact/)
+- LinkedIn: https://www.linkedin.com/in/erfan-hita/
+- Telegram: https://t.me/Erfan_Hita (@Erfan_Hita)
+- GitHub: https://github.com/erfanhita
+- Email: erfan.hita@gmail.com

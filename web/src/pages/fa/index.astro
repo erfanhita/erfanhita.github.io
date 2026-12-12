@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SplitDiptych from "../../components/SplitDiptych.astro";
+import SelectedSystems from "../../components/SelectedSystems.astro";
+import { HOME_COPY, PERSON_JSONLD_FA, PROJECTS } from "../../data/siteContent";
+
+const copy = HOME_COPY.fa;
+---
+
+<BaseLayout
+  lang="fa"
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  canonicalPath="/fa/"
+  altPath="/"
+  jsonLd={PERSON_JSONLD_FA}
+>
+  <SplitDiptych lang="fa" />
+  <SelectedSystems
+    lang="fa"
+    heading={copy.ledgerHeading}
+    subtitle={copy.ledgerSub}
+    projects={PROJECTS.fa}
+  />
+</BaseLayout>

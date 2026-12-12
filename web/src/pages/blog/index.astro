@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogView from "../../components/BlogView.astro";
+import { BLOG_COPY } from "../../data/siteContent";
+
+const data = BLOG_COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={data.metaTitle}
+  description={data.metaDescription}
+  canonicalPath="/blog/"
+  altPath="/fa/blog/"
+>
+  <BlogView lang="en" />
+</BaseLayout>

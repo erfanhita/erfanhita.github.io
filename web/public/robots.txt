@@ -1,0 +1,30 @@
+# Pre-Launch Noindex Lock (strategy/02-prelaunch-noindex-guardrails.md)
+# Unlock ONLY after explicit Owner Go-Live approval.
+User-agent: *
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# GO-LIVE READY TEMPLATE (Uncomment & remove Disallow: / ONLY at Owner Go-Live)
+# ---------------------------------------------------------------------------
+# User-agent: *
+# Allow: /
+#
+# User-agent: Googlebot
+# Allow: /
+#
+# User-agent: OAI-SearchBot
+# Allow: /
+#
+# User-agent: ChatGPT-User
+# Allow: /
+#
+# User-agent: ClaudeBot
+# Allow: /
+#
+# User-agent: PerplexityBot
+# Allow: /
+#
+# User-agent: Google-Extended
+# Allow: /
+#
+# Sitemap: https://erfanhita.com/sitemap-index.xml
