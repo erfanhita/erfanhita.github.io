@@ -6,6 +6,11 @@ export interface NavCta {
   href: string;
 }
 
+export interface FaqEntry {
+  q: string;
+  a: string;
+}
+
 export interface ProductShot {
   src: string;
   alt: string;
@@ -41,6 +46,8 @@ export interface ProjectItem {
   slug: "serptect" | "arzhiva" | "rata-note" | "babri-khan";
   name: string;
   brandSubtitle: string;
+  inspectLabel: string;
+  archHeading: string;
   logo: {
     src: string;
     alt: string;
@@ -77,8 +84,10 @@ export interface ProjectItem {
   screenshots: ProductShot[];
   downloads?: ProductDownload[];
   sections: ProductSection[];
+  relatedLinks: NavCta[];
   licensingNote: string;
   externalLinks: ExternalLink[];
+  faq: FaqEntry[];
 }
 
 export interface SpecCard {
@@ -109,6 +118,7 @@ export interface PillarPageData {
   noteBody: string;
   bottomCta: NavCta;
   otherPillarCta: NavCta;
+  faq: FaqEntry[];
 }
 
 export interface SpecializationPageData {
@@ -137,11 +147,15 @@ export interface SpecializationPageData {
     body: string;
     tags?: string[];
   }>;
+  deliverablesHeading: string;
+  deliverables: string[];
   relatedEyebrow: string;
   relatedTitle: string;
   relatedBody: string;
   relatedPrimary: NavCta;
+  relatedLinks: NavCta[];
   backLabel: string;
+  faq: FaqEntry[];
 }
 
 export interface CaseStudyEntry {
@@ -151,6 +165,8 @@ export interface CaseStudyEntry {
   findings: string[];
   linkLabel: string;
   linkHref: string;
+  secondaryLinkLabel: string;
+  secondaryLinkHref: string;
   pillar: Pillar;
 }
 
@@ -162,6 +178,8 @@ export interface ArticleSlot {
   status: string;
   href: string;
   linkLabel: string;
+  secondaryHref: string;
+  secondaryLabel: string;
 }
 
 export const SOCIAL_PROFILES = {
@@ -223,6 +241,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "serptect",
       name: "SerpTect",
       brandSubtitle: "SEO Automation Workspace",
+      inspectLabel: "Inspect SerpTect Engine →",
+      archHeading: "How SerpTect Runs Multi-Tenant Audits and 21-Field Trees",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "SerpTect official emblem",
@@ -234,12 +254,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/serptect/",
       metaTitle: "SerpTect — Python SEO Automation & 21-Field Engine — Erfan Hita",
       metaDescription:
-        "SerpTect by Erfan Hita: 226 Python modules, bilingual EN/FA FastAPI Web UI, multi-engine crawl audits, 21-field mapping, and 316 passing pytest checks.",
+        "SerpTect by Erfan Hita: 226 Python modules, EN/FA FastAPI Web UI, multi-engine crawl audits, 21-field mapping, and 316 passing pytest checks.",
       heroTitle: "SerpTect — SEO Automation & Architecture Engine",
       heroLead:
-        "I got tired of debugging cannibalization across scattered spreadsheets. So I built SerpTect: a Python engine and local FastAPI workspace that keeps site crawls, 21-field keyword trees, and URL redirect maps in one place.",
+        "Managing site migrations and cannibalization checks across dozens of scattered spreadsheets breaks down quickly. SerpTect brings multi-engine crawls, 21-field URL trees, and bilingual FastAPI dashboards together inside one isolated Python workspace.",
       oneLiner:
-        "Python technical SEO engine & 95-route FastAPI workspace for audits, 21-field architecture, and migrations.",
+        "Python technical SEO engine with 226 modules, 95 FastAPI routes, and 316 automated tests for audits and URL architecture.",
       statusLabel: "In Development",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
@@ -278,29 +298,50 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Architecture Engine",
           heading: "Why 21 fields beat a flat keyword list",
-          body: "Most keyword tools dump a CSV of queries and volumes, leaving you to guess which page owns what. SerpTect forces every URL through a 21-field tree covering parent/child depth, existing equity, canonical rules, and real SERP evidence. If two pages compete for the same search intent, the validation script catches it before a line of HTML ships.",
+          body: "Most keyword exports dump queries and volumes into a flat CSV, leaving teams to guess which URL owns a modifier. SerpTect passes every candidate URL through a 21-field tree tracking parent-child hierarchy, existing equity, canonical targets, and live SERP proof. For example, during an architecture review on erfanhita.com, the matrix separated 34 English and Persian routes across 3 depth levels so zero commercial terms collide across sibling pages.",
         },
         {
           eyebrow: "Technical Auditing",
           heading: "View-Source vs Rendered DOM & Redirect Chains",
-          body: "Modern JS sites often look fine in Chrome while serving broken headers or missing links in raw HTML. SerpTect compares static responses against Playwright-rendered DOM states, flags multi-hop redirect chains, checks Schema/GEO readiness, and logs exact field diffs per crawl.",
+          body: "Modern JavaScript frontends frequently look complete in a browser while omitting links, headings, or canonical tags in raw server responses. SerpTect pairs Scrapy extraction with Playwright DOM rendering, flags multi-hop 301/302 loops, measures desktop title and description pixel widths against 580px and 920px limits, and runs Schema/GEO checks against 27 AI crawler directives.",
         },
         {
           eyebrow: "Public Code Boundary",
           heading: "Open Engine, Clean Tenant Separation",
-          body: "The public GitHub release contains the 226 sanitized Python modules, bilingual EN/FA FastAPI dashboard, and 316-test suite without exposing private client databases or proprietary agency workflows.",
+          body: "The Apache 2.0 release on GitHub publishes 226 Python modules, the 95-route EN/FA FastAPI interface, and 316 passing pytest checks while excluding private client tenant SQLite files and agency SOP notes cleanly at the repository boundary.",
         },
       ],
+      relatedLinks: [
+        { label: "Technical SEO Audit Methodology →", href: "/seo/technical-audit/" },
+        { label: "21-Field Website Architecture →", href: "/seo/website-architecture/" },
+        { label: "Python SEO Automation →", href: "/seo/automation/" },
+      ],
       licensingNote:
-        "SerpTect is open-source software licensed under Apache 2.0 on GitHub. The public release includes all 226 engine modules, the bilingual EN/FA FastAPI Web UI, and tests—with private client tenants strictly excluded.",
+        "SerpTect is open-source software licensed under Apache 2.0 on GitHub. The public release includes 226 engine modules, the bilingual EN/FA FastAPI Web UI, and 316 automated checks, with private client tenants excluded.",
       externalLinks: [
         { label: "Inspect SerpTect on GitHub (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+      ],
+      faq: [
+        {
+          q: "How does SerpTect differ from standard cloud SEO crawlers?",
+          a: "SerpTect runs locally in Python and stores each website inside an isolated SQLite database alongside 21-field keyword architecture rules, Search Console deltas, and Playwright DOM comparisons.",
+        },
+        {
+          q: "Does the public SerpTect repository expose client SEO data?",
+          a: "No, the public Apache 2.0 repository only ships the 226 engine modules, FastAPI dashboard, and 316 test suites while excluding private client tenants and Search Console exports.",
+        },
+        {
+          q: "Can SerpTect audit both English LTR and Persian RTL sites?",
+          a: "Yes, both the FastAPI interface and technical extractors support English and Persian pages, measuring title pixel width, hreflang reciprocity, and Schema/GEO readiness on each language variant.",
+        },
       ],
     },
     {
       slug: "arzhiva",
       name: "ARZHIVA",
       brandSubtitle: "Kotlin Multiplatform Vault",
+      inspectLabel: "Explore ARZHIVA Vault →",
+      archHeading: "Inside ARZHIVA's Shared Kotlin Core and Encrypted Storage",
       logo: {
         src: "/images/projects/arzhiva-icon.png",
         alt: "ARZHIVA official icon",
@@ -317,7 +358,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       heroLead:
         "An open-source Kotlin Multiplatform application that splits, encrypts, and indexes your files locally before storing chunks inside private Telegram channels via TDLib, running natively on Android, Windows, Linux, and macOS.",
       oneLiner:
-        "Open-source KMP + Compose Multiplatform encrypted storage manager backed by TDLib and local Room indexing.",
+        "Open-source KMP + Compose Multiplatform vault backed by AES-256-GCM chunk encryption, TDLib transport, and Room indexing.",
       statusLabel: "Open Source",
       statusTone: "os",
       sourceLabel: "Apache 2.0",
@@ -408,30 +449,51 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "Shared Core",
-          heading: "One Kotlin codebase across Mobile and Desktop",
-          body: "Instead of rewriting crypto and indexing logic per operating system, ARZHIVA keeps chunking, key derivation, TDLib transport coordination, and local Room database queries inside shared Kotlin Multiplatform source sets. Platform targets thin out to native file pickers and desktop WebDAV mounting.",
+          heading: "One Kotlin codebase across 839 files and 4 platforms",
+          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA keeps file chunking, key derivation, TDLib transport coordination, and local Room indexing inside shared Kotlin Multiplatform source sets across 839 `.kt` files. Desktop targets then expose a local WebDAV bridge on `127.0.0.1:8551` so media players and file managers mount encrypted folders directly.",
         },
         {
           eyebrow: "Privacy Model",
           heading: "Client-Side AES-256-GCM Before Upload",
-          body: "Plaintext bytes and original filenames never leave the device unencrypted. Every chunk gets authenticated encryption on your machine before TDLib transfers it to your private Telegram channel, so storage providers only see opaque blocks.",
+          body: "Plaintext bytes and original filenames never leave your device unencrypted. For example, a 1.5 GB video splits into verified `3x512M` encrypted blocks with AES-256-GCM authentication tags before TDLib sends anything to your private Telegram storage channel.",
         },
         {
           eyebrow: "Documentation & Tests",
           heading: "Four Architecture Decision Records & Automated Verification",
-          body: "Core tradeoffs around chunk boundaries, concurrency, and local cache eviction live inside four written ADRs in the repository, backed by 100 passing unit tests across the shared and desktop/Android Gradle targets.",
+          body: "Core tradeoffs covering chunk boundaries, concurrency limits, and local cache eviction are documented in four ADRs inside the repository and verified by 100 unit tests spanning shared, Android, and desktop Gradle modules.",
         },
       ],
+      relatedLinks: [
+        { label: "Flutter & Kotlin Multiplatform Engineering →", href: "/developer/flutter-cross-platform/" },
+        { label: "Modular Architecture & AES-256-GCM →", href: "/developer/architecture-backend-ai/" },
+        { label: "ARZHIVA Case Study →", href: "/case-studies/" },
+      ],
       licensingNote:
-        "ARZHIVA is open-source software licensed under Apache 2.0. You can audit the full 839-file Kotlin tree, architecture decision records, and test suites directly on GitHub.",
+        "ARZHIVA is open-source software licensed under Apache 2.0. You can audit all 839 Kotlin source files, architecture decision records, and test suites directly on GitHub or install v1.0.0 binaries above.",
       externalLinks: [
         { label: "Browse ARZHIVA on GitHub (Apache 2.0) ↗", href: "https://github.com/erfanhita/arzhiva" },
+      ],
+      faq: [
+        {
+          q: "Can Telegram read the files or filenames stored through ARZHIVA?",
+          a: "No, ARZHIVA encrypts every file chunk and metadata payload on your device using AES-256-GCM before TDLib uploads the opaque blocks to your private Telegram channel.",
+        },
+        {
+          q: "Do I need an external server or subscription to run ARZHIVA?",
+          a: "No external backend is involved. ARZHIVA connects directly from your device to your Telegram account through TDLib and stores the local search index in SQLite Room.",
+        },
+        {
+          q: "Which operating systems have prebuilt installers in v1.0.0?",
+          a: "Release v1.0.0 provides signed downloads for Windows (.msi), Linux (.AppImage and .deb), macOS (.dmg on GitHub Releases), and Android (.apk).",
+        },
       ],
     },
     {
       slug: "rata-note",
       name: "RATA Note",
       brandSubtitle: "Bilingual Notes & Daily Focus",
+      inspectLabel: "See RATA Note Features →",
+      archHeading: "How RATA Note Pairs Offline Hive Boxes with Dual Calendars",
       logo: {
         src: "/images/projects/rata-logo.png",
         alt: "RATA Note official icon",
@@ -446,7 +508,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "RATA Note v1.5.0+10 built with Flutter, BLoC, and Hive: bilingual EN/FA notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus timer.",
       heroTitle: "RATA Note — Bilingual Notes & Daily Focus",
       heroLead:
-        "A fast, offline-first Flutter workspace built for bilingual readers who switch between English and Persian all day—pairing an automatic Jalali/Gregorian planner with rich notes, checklists, PDF export, and a Pomodoro timer.",
+        "An offline-first Flutter workspace built for bilingual readers who switch between English and Persian throughout the day, pairing automatic Jalali/Gregorian scheduling with rich notes, checklists, PDF export, and a 25:00 Pomodoro timer.",
       oneLiner:
         "Published Flutter app (v1.5.0+10) combining offline Hive storage, rich Quill editing, Jalali/Gregorian dates, and Pomodoro.",
       statusLabel: "Released",
@@ -490,25 +552,45 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "State & Speed",
           heading: "Clean BLoC Architecture Over Local Hive Storage",
-          body: "RATA Note opens immediately with zero mandatory sign-up or cloud latency. Notes, daily tasks, and focus logs persist locally via Hive adapters, driven by predictable BLoC state transitions so filtering 500+ notes stays fluid on mid-range phones.",
+          body: "RATA Note launches directly into your notes without mandatory sign-up walls or network waits. Notes, daily tasks, and Pomodoro logs write to local Hive boxes managed by predictable BLoC state streams so searching across 500+ saved entries stays responsive on mid-range phones.",
         },
         {
           eyebrow: "Bilingual Ergonomics",
           heading: "Built-In Gregorian & Jalali Precision",
-          body: "Most productivity apps bolt on RTL as an afterthought, breaking mixed English code snippets inside Persian notes. RATA handles directional alignment cleanly per paragraph and adapts its calendar logic between Jalali and Gregorian views automatically.",
+          body: "Most productivity apps bolt RTL support on late, scrambling mixed English snippets inside Persian lines. For example, writing an English variable name inside a Persian note often flips punctuation order; RATA sets direction per block and adapts calendar headers automatically between Jalali and Gregorian dates.",
         },
       ],
+      relatedLinks: [
+        { label: "Flutter & Cross-Platform Craft →", href: "/developer/flutter-cross-platform/" },
+        { label: "Software Architecture Principles →", href: "/developer/architecture-backend-ai/" },
+      ],
       licensingNote:
-        "RATA Note is a commercial closed-source mobile application published on Cafe Bazaar and Myket. Source code remains private to protect in-app product infrastructure; install the live release below.",
+        "RATA Note is a commercial closed-source mobile application published on Cafe Bazaar and Myket. Source code remains private to protect in-app product infrastructure; install v1.5.0+10 via the stores below.",
       externalLinks: [
         { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
         { label: "Get on Myket ↗", href: "https://myket.ir/app/ir.hita.rata" },
+      ],
+      faq: [
+        {
+          q: "Does RATA Note require an internet connection or cloud account?",
+          a: "No, RATA Note runs offline-first on local Hive storage so notes, checklists, PDF exports, and Pomodoro focus sessions open immediately without an account.",
+        },
+        {
+          q: "How does the bilingual calendar work in RATA Note?",
+          a: "Switching between English and Persian automatically switches date formatting between Gregorian and Jalali calendars while keeping paragraph alignment clean for mixed-direction writing.",
+        },
+        {
+          q: "Where can I install the official RATA Note Android release?",
+          a: "Version 1.5.0+10 is officially distributed on Cafe Bazaar and Myket under package ID ir.hita.rata; source code remains private.",
+        },
       ],
     },
     {
       slug: "babri-khan",
       name: "Babri Khan",
       brandSubtitle: "Native Android Party Game",
+      inspectLabel: "View Babri Khan Gameplay →",
+      archHeading: "Sensor Tuning, AudioTrack Latency, and Store Builds in Babri Khan",
       logo: {
         src: "/images/projects/babrikhan-logo.png",
         alt: "Babri Khan official game emblem",
@@ -523,9 +605,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Babri Khan v1.2.0: native Kotlin + Jetpack Compose Android Persian party game with gyroscope tilt detection, AudioTrack SFX, and store builds.",
       heroTitle: "Babri Khan — Native Android Party Game",
       heroLead:
-        "A high-energy Persian group word-guessing game built purely with Kotlin and Jetpack Compose. Players hold the phone to their forehead while gyroscope sensors and real-time AudioTrack sound cues turn every pass or guess into instant table feedback.",
+        "A fast-paced Persian group word-guessing game built purely with native Kotlin and Jetpack Compose. Players hold the phone to their forehead while calibrated gyroscope tilt detection and AudioTrack sound cues turn every pass or guess into immediate table feedback.",
       oneLiner:
-        "Published native Kotlin + Jetpack Compose party game (v1.2.0) with gyroscope controls and low-latency AudioTrack SFX.",
+        "Published native Kotlin + Jetpack Compose party game (v1.2.0) across 70+ topic decks with gyroscope tilt and AudioTrack SFX.",
       statusLabel: "Released",
       statusTone: "rel",
       sourceLabel: "Closed Source",
@@ -542,7 +624,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: "v1.2.0", label: "Production Version" },
-        { value: "Compose", label: "100% Declarative UI" },
+        { value: "70+", label: "Topic Word Decks" },
         { value: "IMU", label: "Gyroscope Tilt Controls" },
         { value: "2 Stores", label: "Bazaar & Myket" },
       ],
@@ -583,19 +665,37 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Hardware & Sound",
           heading: "Zero-Lag Sensor Input & Direct AudioTrack Buffers",
-          body: "MediaPlayer instances lag when triggered rapidly during frantic rounds. Babri Khan synthesizes and feeds PCM buffers through Android's low-latency AudioTrack alongside calibrated accelerometer/gyroscope thresholds so tilt scoring feels immediate.",
+          body: "Standard MediaPlayer calls stall when rapid card flips happen several times per second. Babri Khan synthesizes PCM sound buffers directly through Android's low-latency AudioTrack API alongside calibrated accelerometer and gyroscope thresholds, so slight hand jitter never triggers accidental skips.",
         },
         {
           eyebrow: "Distribution Engineering",
           heading: "Dedicated Gradle Product Flavors per Store",
-          body: "Separate Bazaar, Myket, and Dev flavors handle store-specific billing SDKs, deep links, and update APIs cleanly from a single Kotlin module graph without cluttering gameplay code.",
+          body: "Separate Bazaar, Myket, and Dev build flavors isolate store-specific billing SDKs, update checks, and deep links inside a unified Jetpack Compose module graph without polluting gameplay state.",
         },
       ],
+      relatedLinks: [
+        { label: "Native Android & Jetpack Compose Craft →", href: "/developer/flutter-cross-platform/" },
+        { label: "Clean Module Boundaries →", href: "/developer/architecture-backend-ai/" },
+      ],
       licensingNote:
-        "Babri Khan is a closed-source commercial Android game available on Cafe Bazaar and Myket. The source repository stays private; download the signed store build below.",
+        "Babri Khan is a closed-source commercial Android game available on Cafe Bazaar and Myket. The source repository stays private; download the signed v1.2.0 store release below.",
       externalLinks: [
         { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "Get on Myket ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
+      ],
+      faq: [
+        {
+          q: "Can groups play Babri Khan offline without internet access?",
+          a: "Yes, all 70+ Persian topic decks, round timers, gyroscope tilt controls, and post-round scoreboards run completely offline on a single Android phone.",
+        },
+        {
+          q: "Why did Babri Khan choose Jetpack Compose and AudioTrack instead of a heavy game engine?",
+          a: "Word-guessing rounds depend on crisp RTL Persian typography and instant audio/sensor feedback instead of 3D textures, so native Compose keeps APK size small and AudioTrack prevents playback stutter.",
+        },
+        {
+          q: "Is Babri Khan open source?",
+          a: "No, Babri Khan is a closed-source commercial release published separately for Cafe Bazaar and Myket using Gradle product flavors.",
+        },
       ],
     },
   ],
@@ -604,6 +704,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "serptect",
       name: "سرپتکت (SerpTect)",
       brandSubtitle: "میز کار اتوماسیون سئو",
+      inspectLabel: "بررسی سیستم سرپتکت ←",
+      archHeading: "نحوه اجرای ممیزی چندپروژه‌ای و معماری ۲۱ ستونی در سرپتکت",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "لوگوی سرپتکت",
@@ -618,9 +720,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "آشنایی با سرپتکت ساخته عرفان هیتا: ۲۲۶ ماژول پایتون، پنل وب دوزبانه FastAPI، ممیزی رندر و کرال، نقشه ۲۱ ستونی صفحات و ۳۱۶ تست خودکار.",
       heroTitle: "سرپتکت (SerpTect) — موتور معماری و اتوماسیون سئو",
       heroLead:
-        "برای پایان دادن به جدول‌های پراکنده و تداخل کلمات کلیدی، سرپتکت را نوشتم. این سیستم یک هسته پایتونی با پنل محلی FastAPI است که کرال سایت، درخت ۲۱ ستونی صفحات و نقشه ریدایرکت را یکجا مدیریت می‌کند.",
+        "برای پایان دادن به فایل‌های پراکنده اکسل و تداخل کلمات کلیدی، سرپتکت را نوشتم. این سیستم یک هسته پایتونی با پنل محلی FastAPI است که کرال سایت، درخت ۲۱ ستونی صفحات و نقشه ریدایرکت را یکجا و با ایزولاسیون کامل مدیریت می‌کند.",
       oneLiner:
-        "سیستم پایتونی خودکارسازی سئو و پنل ۹۵ مسیره FastAPI برای ممیزی فنی، معماری ۲۱ ستونی و مهاجرت دامنه.",
+        "سیستم پایتونی خودکارسازی سئو با ۲۲۶ ماژول، ۹۵ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
       statusLabel: "در حال توسعه",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
@@ -659,29 +761,50 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "موتور معماری",
           heading: "چرا یک فایل کلمات کلیدی جای ساختار درختی را نمی‌گیرد",
-          body: "ابزارهای معمول فقط یک لیست خام از حجم جستجو خروجی می‌دهند و تصمیم‌گیری درباره ساخت یا ادغام صفحه را رها می‌کنند. در سرپتکت، هر URL از فیلتر ۲۱ ستونی شامل عمق والد و فرزند، اعتبار لینک‌های قبلی و شواهد واقعی صفحه نتایج گوگل عبور می‌کند تا تداخل موضوعی قبل از اجرا حذف شود.",
+          body: "ابزارهای معمول فقط یک فهرست خام از حجم جستجو خروجی می‌دهند و تصمیم‌گیری درباره نگهداری یا ادغام صفحات را رها می‌کنند. در سرپتکت، هر آدرس از جدول ۲۱ ستونی شامل عمق والد و فرزند، اعتبار لینک‌های قبلی و شواهد واقعی صفحه نتایج گوگل عبور می‌کند تا تداخل موضوعی پیش از پیاده‌سازی حذف شود. برای نمونه، ساختار ۳۴ صفحه‌ای همین وب‌سایت دقیقاً با همین ماتریس بدون تداخل کلمه کلیدی چیده شده است.",
         },
         {
           eyebrow: "ممیزی فنی",
           heading: "مقایسه سورس خام با خروجی رندرشده و زنجیره ریدایرکت",
-          body: "بسیاری از سایت‌های جاوااسکریپتی در ظاهر مرورگر سالم به نظر می‌رسند اما در HTML اولیه تگ‌های کنونیکال یا لینک‌های مهم را ندارند. سرپتکت پاسخ خام سرور را با خروجی Playwright مقایسه می‌کند، ریدایرکت‌های چندمرحله‌ای را می‌یابد و وضعیت Schema و GEO را می‌سنجد.",
+          body: "بسیاری از سایت‌های جاوااسکریپتی در ظاهر مرورگر سالم دیده می‌شوند اما در HTML اولیه تگ‌های کنونیکال یا لینک‌های مهم را ندارند. سرپتکت پاسخ خام Scrapy را با خروجی رندرشده Playwright می‌سنجد، ریدایرکت‌های چندمرحله‌ای را پیدا می‌کند، عرض پیکسلی عنوان و متادیسکریپشن را تا سقف ۵۸۰ و ۹۲۰ پیکسل کنترل می‌کند و وضعیت اسکیما و دسترسی ۲۷ ربات هوش مصنوعی را می‌سنجد.",
         },
         {
           eyebrow: "مرزبندی انتشار عمومی",
           heading: "انتشار کد موتور اصلی بدون داده‌های شخصی",
-          body: "نسخه عمومی گیت‌هاب شامل ۲۲۶ ماژول پایتونی، رابط کاربری وب و مجموعه تست‌ها است و تمام کلیدها، دیتابیس مشتریان و اسکیل‌های خصوصی از آن جدا مانده‌اند.",
+          body: "نسخه عمومی گیت‌هاب تحت مجوز Apache 2.0 شامل ۲۲۶ ماژول پایتونی، رابط کاربری وب دوزبانه و ۳۱۶ تست خودکار است و تمام کلیدها، دیتابیس پروژه‌های شخصی و اسکیل‌های اختصاصی کاملاً جدا نگه‌داشته شده‌اند.",
         },
       ],
+      relatedLinks: [
+        { label: "روش اجرای ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
+        { label: "معماری ۲۱ ستونی سایت و کیورد ریسرچ ←", href: "/fa/seo/website-architecture/" },
+        { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
+      ],
       licensingNote:
-        "سرپتکت به‌صورت منبع‌باز و تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. تمام ۲۲۶ ماژول پایتونی، رابط وب دوزبانه فارسی و انگلیسی و تست‌ها در دسترس هستند و داده‌های شخصی پروژه‌ها کاملاً جدا نگه‌داشته می‌شوند.",
+        "سرپتکت به‌صورت منبع‌باز و تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. تمام ۲۲۶ ماژول پایتونی، رابط وب دوزبانه فارسی و انگلیسی و ۳۱۶ تست در دسترس هستند و داده‌های شخصی پروژه‌ها کاملاً جدا نگه‌داشته می‌شوند.",
       externalLinks: [
         { label: "مشاهده سرپتکت در گیت‌هاب (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+      ],
+      faq: [
+        {
+          q: "تفاوت سرپتکت با خزنده‌های ابری آماده چیست؟",
+          a: "سرپتکت روی سیستم شما اجرا می‌شود و اطلاعات هر وب‌سایت را در دیتابیس ایزوله‌ی SQLite کنار درخت ۲۱ ستونی، داده‌های سرچ کنسول و مقایسه رندر Playwright نگهداری می‌کند.",
+        },
+        {
+          q: "آیا در مخزن عمومی گیت‌هاب سرپتکت داده‌های شخصی مشتریان قرار دارد؟",
+          a: "خیر، در نسخه عمومی فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده است و تمام دیتابیس‌ها و اطلاعات پروژه‌های واقعی در فضای محلی باقی می‌مانند.",
+        },
+        {
+          q: "آیا سرپتکت برای سایت‌های دوزبانه فارسی و انگلیسی کاربرد دارد؟",
+          a: "بله، هر دو زبان در پنل FastAPI و خزنده پشتیبانی می‌شوند و عرض پیکسلی تایتل، تگ‌های hreflang، کنونیکال و اسکیما برای هر دو زبان بررسی می‌شود.",
+        },
       ],
     },
     {
       slug: "arzhiva",
       name: "آرژیوا (ARZHIVA)",
       brandSubtitle: "فضای ابری رمزنگاری‌شده چندسکویی",
+      inspectLabel: "بررسی مخزن و دانلود آرژیوا ←",
+      archHeading: "جزئیات هسته مشترک کاتلین و رمزنگاری فایل در آرژیوا",
       logo: {
         src: "/images/projects/arzhiva-icon.png",
         alt: "لوگوی آرژیوا",
@@ -691,14 +814,14 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/arzhiva/",
       altPath: "/projects/arzhiva/",
-      metaTitle: "فضای ابری تلگرام و مدیریت فایل با آرژیوا (ARZHIVA) — عرفان هیتا",
+      metaTitle: "آرژیوا (ARZHIVA) | فضای ابری و مدیر فایل تلگرام — عرفان هیتا",
       metaDescription:
-        "آرژیوا اثر عرفان هیتا: نرم‌افزار منبع‌باز Kotlin Multiplatform برای رمزنگاری سمت کلاینت و نگهداری فایل‌ها در کانال شخصی تلگرام روی اندروید و دسکتاپ.",
+        "آرژیوا (ARZHIVA): ابزار منبع‌باز Kotlin Multiplatform برای رمزنگاری AES-256-GCM و نگهداری فایل در کانال شخصی تلگرام روی موبایل و دسکتاپ.",
       heroTitle: "آرژیوا — مخزن رمزنگاری‌شده چندسکویی",
       heroLead:
         "یک نرم‌افزار منبع‌باز با Kotlin Multiplatform که فایل‌ها را روی دستگاه شما تکه‌تکه و رمزنگاری می‌کند و از طریق TDLib در کانال شخصی تلگرام نگه می‌دارد؛ با یک هسته مشترک برای اندروید، ویندوز، لینوکس و مک.",
       oneLiner:
-        "مدیر فایل رمزنگاری‌شده و منبع‌باز با KMP و Compose Multiplatform، مبتنی بر TDLib و دیتابیس Room.",
+        "مدیر فایل رمزنگاری‌شده و منبع‌باز با KMP و Compose Multiplatform، مبتنی بر رمزنگاری AES-256-GCM و TDLib.",
       statusLabel: "منبع‌باز",
       statusTone: "os",
       sourceLabel: "لایسنس Apache 2.0",
@@ -789,30 +912,51 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "هسته مشترک",
-          heading: "یک کدبیس کاتلین برای موبایل و دسکتاپ",
-          body: "به‌جای دوباره‌کاری منطق رمزنگاری و ایندکس برای هر سیستم‌عامل، بخش تقسیم فایل، تولید کلید، ارتباط TDLib و جستجوی محلی Room در لایه مشترک Kotlin Multiplatform نوشته شده است و خروجی دسکتاپ دسترسی WebDAV نیز ارائه می‌دهد.",
+          heading: "یک کدبیس کاتلین در ۸۳۹ فایل برای موبایل و دسکتاپ",
+          body: "دوباره‌کاری منطق رمزنگاری و ایندکس برای هر سیستم‌عامل به‌سرعت باعث ناهماهنگی می‌شود. در آرژیوا تمام بخش‌های تقسیم فایل، تولید کلید، ارتباط TDLib و جستجوی محلی Room در قالب ۸۳۹ فایل کاتلین در لایه مشترک قرار گرفته‌اند و در دسکتاپ سرویس WebDAV روی 127.0.0.1:8551 درایو رمزنگاری‌شده را مستقیماً به سیستم‌عامل متصل می‌کند.",
         },
         {
           eyebrow: "مدل امنیتی",
           heading: "رمزنگاری AES-256-GCM پیش از خروج از دستگاه",
-          body: "هیچ فایل یا نام اصلی فایل بدون رمزنگاری آپلود نمی‌شود. تمام قطعات فایل پیش از ارسال از طریق TDLib با الگوریتم AES-256-GCM روی دستگاه کاربر قفل می‌شوند.",
+          body: "هیچ فایل یا نام اصلی فایل بدون رمزنگاری آپلود نمی‌شود. برای نمونه، یک ویدیوی ۱.۵ گیگابایتی روی دستگاه به سه تکه ۵۱۲ مگابایتی تقسیم می‌شود و تمام قطعات قبل از ارسال از طریق TDLib با الگوریتم AES-256-GCM روی دستگاه کاربر قفل می‌شوند.",
         },
         {
           eyebrow: "تست و مستندسازی",
           heading: "مستندات تصمیم معماری و تست‌های خودکار",
-          body: "تمامی تصمیم‌های فنی درباره مرز تکه‌های فایل، مدیریت همزمانی و کش محلی در چهار سند ADR ثبت شده‌اند و بیش از ۱۰۰ تست در هر دو تارگت اندروید و دسکتاپ صحت عملکرد را بررسی می‌کنند.",
+          body: "تمامی تصمیم‌های فنی درباره مرز تکه‌های فایل، مدیریت همزمانی و کش محلی در چهار سند ADR ثبت شده‌اند و ۱۰۰ تست خودکار در هر دو تارگت اندروید و دسکتاپ صحت عملکرد را بررسی می‌کنند.",
         },
       ],
+      relatedLinks: [
+        { label: "تجربه توسعه چندسکویی با کاتلین و فلاتر ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "معماری نرم‌افزار، رمزنگاری و تست ←", href: "/fa/developer/architecture-backend-ai/" },
+        { label: "مطالعه موردی کامل آرژیوا ←", href: "/fa/case-studies/" },
+      ],
       licensingNote:
-        "آرژیوا به‌صورت کامل تحت مجوز Apache 2.0 منتشر شده است. ساختار کد، تست‌ها و مستندات معماری به‌صورت آزاد در گیت‌هاب قابل بررسی هستند.",
+        "آرژیوا به‌صورت کامل تحت مجوز Apache 2.0 منتشر شده است. ساختار ۸۳۹ فایلی کد، ۱۰۰ تست و مستندات معماری به‌صورت آزاد در گیت‌هاب قابل بررسی هستند و نصاب‌های نسخه ۱.۰.۰ بالا در دسترس شما قرار دارند.",
       externalLinks: [
         { label: "مشاهده کد در گیت‌هاب (Apache 2.0) ↗", href: "https://github.com/erfanhita/arzhiva" },
+      ],
+      faq: [
+        {
+          q: "آیا تلگرام می‌تواند محتوا یا نام فایل‌های ذخیره شده با آرژیوا را ببیند؟",
+          a: "خیر، آرژیوا پیش از ارسال هر تکه توسط TDLib تمام داده‌ها و نام فایل‌ها را روی خود دستگاه با الگوریتم AES-256-GCM رمزنگاری می‌کند.",
+        },
+        {
+          q: "آیا آرژیوا به سرور واسط یا خرید اشتراک نیاز دارد؟",
+          a: "آرژیوا بدون هیچ سرور میانجی عمل می‌کند و مستقیماً از دستگاه شما از طریق TDLib به حساب شخصی تلگرام متصل می‌شود.",
+        },
+        {
+          q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
+          a: "نسخه ۱.۰.۰ دارای فایل نصب مستقیم برای ویندوز (.msi)، لینوکس (.AppImage و .deb)، مک (.dmg در صفحه گیت‌هاب) و اندروید (.apk) است.",
+        },
       ],
     },
     {
       slug: "rata-note",
       name: "رتا نوت (RATA Note)",
       brandSubtitle: "یادداشت، برنامه‌ریزی و تمرکز دوزبانه",
+      inspectLabel: "مشاهده امکانات رتا نوت ←",
+      archHeading: "ساختار آفلاین Hive و تقویم هوشمند در اپلیکیشن رتا نوت",
       logo: {
         src: "/images/projects/rata-logo.png",
         alt: "لوگوی اپلیکیشن رتا نوت",
@@ -824,7 +968,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/rata-note/",
       metaTitle: "رتا نوت (RATA Note) | اپلیکیشن یادداشت و پومودورو — عرفان هیتا",
       metaDescription:
-        "رتا نوت نسخه ۱.۵.۰ ساخته‌شده با فلاتر، BLoC و Hive: یادداشت‌های دوزبانه فارسی و انگلیسی، تقویم شمسی و میلادی خودکار، خروجی PDF و پومودورو.",
+        "رتا نوت نسخه ۱.۵.۰ با فلاتر، BLoC و Hive: یادداشت‌های دوزبانه فارسی و انگلیسی، تقویم شمسی و میلادی، خروجی PDF و پومودورو.",
       heroTitle: "رتا نوت — یادداشت و برنامه‌ریزی دوزبانه",
       heroLead:
         "یک اپلیکیشن سریع و آفلاین با فلاتر برای کاربرانی که هم‌زمان با متن فارسی و انگلیسی کار می‌کنند؛ شامل تقویم هوشمند شمسی و میلادی، ویرایشگر پیشرفته متن، خروجی PDF و تایمر تمرکز پومودورو.",
@@ -871,13 +1015,17 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "سرعت و معماری",
           heading: "مدیریت وضعیت BLoC روی دیتابیس آفلاین Hive",
-          body: "رتا نوت بدون صفحه‌های ثبت‌نام وقت‌گیر و معطلی سرور اجرا می‌شود. تمام یادداشت‌ها و تاریخچه تمرکز در دیتابیس پرسرعت Hive ذخیره می‌شوند تا پیمایش و فیلتر صدها یادداشت روی گوشی‌های میان‌رده کاملاً روان باشد.",
+          body: "رتا نوت بدون صفحه‌های ثبت‌نام وقت‌گیر و معطلی سرور اجرا می‌شود. تمام یادداشت‌ها و تاریخچه تمرکز در دیتابیس پرسرعت Hive ذخیره می‌شوند تا پیمایش و فیلتر بیش از ۵۰۰ یادداشت روی گوشی‌های میان‌رده کاملاً روان باشد.",
         },
         {
           eyebrow: "تجربه دوزبانه",
           heading: "هماهنگی دقیق تقویم شمسی، میلادی و متن دوجهته",
-          body: "بسیاری از ابزارهای خارجی هنگام ترکیب جملات فارسی با اصطلاحات فنی انگلیسی دچار به‌هم‌ریختگی جهت متن می‌شوند. رتا نوت تراز متن را در هر بخش درست نگه می‌دارد و تقویم خود را مطابق زبان انتخابی به‌طور خودکار به شمسی یا میلادی تغییر می‌دهد.",
+          body: "بسیاری از ابزارهای خارجی هنگام ترکیب جملات فارسی با اصطلاحات فنی انگلیسی دچار به‌هم‌ریختگی جهت متن می‌شوند. برای نمونه، نوشتن نام یک متغیر انگلیسی در پاراگراف فارسی در اپ‌های آماده معمولاً نقطه‌گذاری را جابه‌جا می‌کند؛ رتا نوت تراز متن را در هر بخش درست نگه می‌دارد و تقویم را مطابق زبان انتخابی به‌طور خودکار بین شمسی و میلادی تغییر می‌دهد.",
         },
+      ],
+      relatedLinks: [
+        { label: "برنامه‌نویسی فلاتر و موبایل ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "معماری داده و مدیریت وضعیت ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
         "رتا نوت یک محصول تجاری با سورس خصوصی است و هم‌اکنون در کافه‌بازار و مایکت منتشر شده است. برای حفظ حقوق محصول و زیرساخت انتشار، مخزن گیت‌هاب آن خصوصی می‌ماند و نسخه رسمی از استورها قابل دریافت است.",
@@ -885,11 +1033,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "دریافت از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
         { label: "دریافت از مایکت ↗", href: "https://myket.ir/app/ir.hita.rata" },
       ],
+      faq: [
+        {
+          q: "آیا استفاده از رتا نوت به اینترنت یا ساخت حساب کاربری نیاز دارد؟",
+          a: "خیر، رتا نوت به‌صورت کاملاً آفلاین روی حافظه محلی Hive کار می‌کند و یادداشت‌ها، چک‌لیست‌ها، تایمر پومودورو و خروجی PDF بدون نیاز به ورود یا اینترنت اجرا می‌شوند.",
+        },
+        {
+          q: "تغییر تقویم شمسی و میلادی در رتا نوت چگونه انجام می‌شود؟",
+          a: "با انتخاب زبان فارسی یا انگلیسی در برنامه، تقویم و تاریخ یادداشت‌ها به‌صورت خودکار بین هجری شمسی و میلادی جابه‌جا می‌شوند.",
+        },
+        {
+          q: "اپلیکیشن رتا نوت را از کجا می‌توان نصب کرد؟",
+          a: "نسخه رسمی رتا نوت (v1.5.0+10) با شناسه ir.hita.rata از کافه‌بازار و مایکت قابل دریافت است و سورس کد آن خصوصی نگه داشته می‌شود.",
+        },
+      ],
     },
     {
       slug: "babri-khan",
       name: "ببری خان",
       brandSubtitle: "بازی دورهمی و حدس کلمه اندروید",
+      inspectLabel: "بررسی بازی ببری خان ←",
+      archHeading: "تنظیم سنسور ژیروسکوپ، صدای کم‌تاخیر و بیلدهای مارکت در ببری خان",
       logo: {
         src: "/images/projects/babrikhan-logo.png",
         alt: "لوگوی بازی ببری خان",
@@ -901,12 +1065,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/babri-khan/",
       metaTitle: "بازی دورهمی و حدس کلمه ببری خان | بازی اندروید — عرفان هیتا",
       metaDescription:
-        "ببری خان نسخه ۱.۲.۰ با کاتلین نیتیو و Jetpack Compose: بازی دورهمی و حدس کلمه گروهی با سنسور ژیروسکوپ و افکت صوتی بدون تاخیر روی بازار و مایکت.",
+        "ببری خان نسخه ۱.۲.۰ با کاتلین نیتیو و Jetpack Compose: بازی دورهمی و حدس کلمه گروهی با سنسور ژیروسکوپ و صدای بدون تاخیر روی بازار و مایکت.",
       heroTitle: "ببری خان — بازی دورهمی و حدس کلمه اندروید",
       heroLead:
         "یک بازی گروهی و پرهیجان با کاتلین نیتیو و Jetpack Compose. گوشی روی پیشانی قرار می‌گیرد و سنسور حرکتی ژیروسکوپ به همراه افکت‌های صوتی بدون تاخیر AudioTrack، پاسخ درست و رد کردن کارت را در لحظه ثبت می‌کنند.",
       oneLiner:
-        "بازی اندرویدی منتشرشده با کاتلین و Jetpack Compose (v1.2.0) همراه با کنترل ژیروسکوپی و موتور صوتی کم‌تاخیر.",
+        "بازی اندرویدی منتشرشده با کاتلین و Jetpack Compose (v1.2.0) با بیش از ۷۰ بسته موضوعی، کنترل ژیروسکوپی و صدای کم‌تاخیر.",
       statusLabel: "منتشرشده",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
@@ -923,7 +1087,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: "v1.2.0", label: "نسخه منتشرشده" },
-        { value: "Compose", label: "رابط کاربری نیتیو" },
+        { value: "۷۰+", label: "بسته موضوعی کلمات" },
         { value: "ژیروسکوپ", label: "تشخیص حرکت گوشی" },
         { value: "۲ استور", label: "کافه‌بازار و مایکت" },
       ],
@@ -972,11 +1136,29 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           body: "پیکربندی بیلدهای جداگانه در Gradle باعث شده اتصال پرداخت و بررسی نسخه هر مارکت بدون شلوغ شدن کدهای اصلی بازی مدیریت شود.",
         },
       ],
+      relatedLinks: [
+        { label: "مهندسی کاتلین نیتیو و فلاتر ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "اصول معماری نرم‌افزار ←", href: "/fa/developer/architecture-backend-ai/" },
+      ],
       licensingNote:
         "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت عرضه می‌شود. سورس آن در گیت‌هاب عمومی نمی‌شود و نسخه اصلی مستقیماً از استورهای ایرانی قابل نصب است.",
       externalLinks: [
         { label: "نصب از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "نصب از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
+      ],
+      faq: [
+        {
+          q: "آیا بازی ببری خان بدون اینترنت و در جمع اجرا می‌شود؟",
+          a: "بله، تمام بیش از ۷۰ دسته‌بندی موضوعی، تایمر دورها، تشخیص ژیروسکوپ و جدول امتیاز ببری خان به‌صورت کاملاً آفلاین روی یک گوشی اندرویدی اجرا می‌شوند.",
+        },
+        {
+          q: "چرا ببری خان به‌جای موتور بازی‌سازی سنگین با Jetpack Compose نوشته شده است؟",
+          a: "بازی‌های حدس کلمه به خوانایی بالای تایپوگرافی فارسی، حجم کم فایل نصب و واکنش سریع صوتی نیاز دارند؛ ترکیب کاتلین نیتیو و AudioTrack دقیقا همین سرعت را بدون مصرف اضافی باتری فراهم می‌کند.",
+        },
+        {
+          q: "ببری خان را از کدام مارکت‌ها می‌توان دانلود کرد؟",
+          a: "نسخه رسمی ۱.۲.۰ ببری خان به‌صورت جداگانه برای کافه‌بازار و مایکت منتشر شده و مخزن سورس آن خصوصی است.",
+        },
       ],
     },
   ],
@@ -991,14 +1173,14 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         "Technical SEO audits, 21-field multi-level site architecture, crawling automation, and SerpTect engineering by Erfan Hita.",
       eyebrow: "SEARCH & ARCHITECTURE",
       h1: "Technical SEO built from crawl data and code.",
-      lead: "I treat search architecture as engineering. Before writing headings or briefs, I map parent-child URL trees, compare raw HTML against rendered DOM, eliminate cannibalization, and automate repetitive checks inside SerpTect.",
+      lead: "I treat search architecture as engineering. Before writing headings or briefs, I map parent-child URL trees, compare raw HTML against rendered DOM, eliminate cannibalization, and automate repeating audits inside SerpTect.",
       portraitAlt: "Erfan Hita in navy suit representing SEO architecture",
       primaryCta: { label: "Inspect SerpTect System →", href: "/projects/serptect/" },
       secondaryCta: { label: "Request an Architecture Audit", href: "/contact/" },
       productsHeading: "SEO Engineering Showcase",
-      productsSub: "Inspect the internal system and real UI first",
+      productsSub: "Inspect the internal system and real UI screens",
       specializationsHeading: "Core SEO Specializations",
-      specializationsSub: "Three focused disciplines — zero filler",
+      specializationsSub: "Three focused disciplines across crawling, URL structure, and Python",
       specializations: [
         {
           tag: "01 · Crawl & Rendering",
@@ -1026,15 +1208,29 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
       ],
       noteEyebrow: "Methodology",
-      noteTitle: "No guesswork metrics. Honest provenance.",
+      noteTitle: "Verifiable crawl data and strict source provenance.",
       noteBody:
-        "Every recommendation separates first-party Search Console measurements from model hypotheses. Existing traffic-bearing URLs are audited for equity before any merge, split, or 301 redirect is approved.",
+        "Every report separates first-party Search Console metrics from field observations and model hypotheses. Existing URLs are audited for impressions, clicks, and referring links before any merge, split, or 301 redirect happens.",
       bottomCta: { label: "View Technical Case Studies →", href: "/case-studies/" },
       otherPillarCta: { label: "Switch to Software Engineering", href: "/developer/" },
+      faq: [
+        {
+          q: "What happens during a technical SEO audit by Erfan Hita?",
+          a: "The audit inspects raw View Source HTML alongside Playwright-rendered DOM, maps every HTTP redirect hop, validates canonical and hreflang pairs, checks indexation blockers, and logs concrete template-level fixes.",
+        },
+        {
+          q: "Why does your website architecture method require 21 fields per page?",
+          a: "A flat keyword sheet cannot prevent overlapping pages. Using 21 structured fields forces each URL to document its parent page, search intent, live SERP evidence, legacy equity, and priority before development starts.",
+        },
+        {
+          q: "Do you rewrite or delete existing URLs on established sites?",
+          a: "No URL is deleted or merged blindly. Legacy pages first go through Search Console, backlink, and revenue checks so working pages receive KEEP or OPTIMIZE actions while true duplicates receive clean 301 redirects.",
+        },
+      ],
     },
     dev: {
       pillar: "dev",
-      metaTitle: "Software Engineer — Kotlin Multiplatform & Flutter — Erfan Hita",
+      metaTitle: "Software Engineer | Kotlin Multiplatform & Flutter — Erfan Hita",
       metaDescription:
         "Kotlin Multiplatform, native Jetpack Compose Android apps, offline-first Flutter workspaces, and clean software architecture by Erfan Hita.",
       eyebrow: "CODE & PRODUCTS",
@@ -1044,7 +1240,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       primaryCta: { label: "Browse Shipped Products →", href: "/projects/" },
       secondaryCta: { label: "Discuss a Software Build", href: "/contact/" },
       productsHeading: "Shipped Products & Open Source",
-      productsSub: "Real screens, honest license status, zero hype",
+      productsSub: "Real interface screens and verified repository status",
       specializationsHeading: "Engineering Focus",
       specializationsSub: "Clean architecture, hardware polish, offline resilience",
       specializations: [
@@ -1061,16 +1257,30 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           title: "Software Architecture, Encryption & Tooling",
           href: "/developer/architecture-backend-ai/",
           summary:
-            "Build clear module boundaries, client-side encryption workflows, local Python/FastAPI control planes, and practical AI tooling verified by automated tests.",
+            "Build clear module boundaries, client-side encryption workflows, local Python/FastAPI control planes, and automated test suites verifying every change.",
           tags: ["AES-256-GCM", "FastAPI", "Modular Architecture", "Automated Testing"],
         },
       ],
       noteEyebrow: "Shipping Standard",
       noteTitle: "Real devices, real stores, transparent code status.",
       noteBody:
-        "Open-source systems like ARZHIVA publish full code and architecture decisions under Apache 2.0. Commercial store products like RATA Note and Babri Khan show real screenshots and link directly to Cafe Bazaar and Myket while keeping private code protected.",
+        "Open-source systems like ARZHIVA publish 839 Kotlin source files, 100 unit tests, and 4 architecture decision records under Apache 2.0. Store releases like RATA Note and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
       bottomCta: { label: "Inspect SerpTect Web Workspace →", href: "/projects/serptect/" },
       otherPillarCta: { label: "Switch to SEO Architecture", href: "/seo/" },
+      faq: [
+        {
+          q: "When do you choose Kotlin Multiplatform over Flutter?",
+          a: "Kotlin Multiplatform works best when an app shares complex cryptographic, file I/O, or native TDLib logic across Android and desktop OS targets (like ARZHIVA across 4 OSes), while Flutter fits mobile-first UI speed (like RATA Note).",
+        },
+        {
+          q: "Which of your software projects are open source vs closed source?",
+          a: "ARZHIVA and the sanitized core engine of SerpTect are open source under Apache 2.0 on GitHub, whereas commercial store apps RATA Note (v1.5.0+10) and Babri Khan (v1.2.0) stay private to protect store infrastructure.",
+        },
+        {
+          q: "How do you handle bilingual English and Persian interfaces in mobile apps?",
+          a: "Interfaces set explicit directional alignment per paragraph, load native Persian weights properly without broken cursive shaping, and map localized dates such as automatic Jalali and Gregorian calendar views cleanly.",
+        },
+      ],
     },
   },
   fa: {
@@ -1078,7 +1288,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       pillar: "seo",
       metaTitle: "متخصص سئو و مشاور سئو | سئو داخلی و معماری سایت — عرفان هیتا",
       metaDescription:
-        "مشاوره و ممیزی فنی سئو، سئو داخلی، معماری ۲۱ ستونی سایت، کنترل کنیبالیزیشن و سیستم خودکارسازی سرپتکت اثر عرفان هیتا برای رشد پایدار ارگانیک.",
+        "مشاوره و ممیزی فنی سئو، معماری ۲۱ ستونی سایت، رفع تداخل کلمات کلیدی و سیستم خودکارسازی سرپتکت اثر عرفان هیتا.",
       eyebrow: "جستجو و معماری رشد",
       h1: "سئو تکنیکال بر پایه داده کرال و مهندسی وب.",
       lead: "سئو برای من با کد و ساختار شروع می‌شود، نه با شعارهای تکراری. پیش از تولید محتوا، درخت والد و فرزند آدرس‌ها را طراحی می‌کنم، خروجی سورس خام را با DOM رندرشده مقایسه می‌کنم و تداخل صفحات را در سیستم سرپتکت از بین می‌برم.",
@@ -1121,6 +1331,20 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         "در تمام گزارش‌ها، میان داده‌های واقعی Google Search Console و فرضیه‌های تحلیلی مرز روشن می‌گذارم و پیش از حذف، ادغام یا ریدایرکت هر صفحه قدیمی، تمام ارزش بک‌لینک و ترافیک آن را بررسی می‌کنم.",
       bottomCta: { label: "مشاهده مطالعات موردی ←", href: "/fa/case-studies/" },
       otherPillarCta: { label: "ورود به بخش برنامه‌نویسی", href: "/fa/developer/" },
+      faq: [
+        {
+          q: "در ممیزی سئو تکنیکال دقیقاً چه مواردی روی سایت بررسی می‌شود؟",
+          a: "کد HTML اولیه (View Source) در کنار خروجی رندرشده مرورگر، زنجیره‌های ریدایرکت ۳۰۱/۳۰۲، تگ‌های کنونیکال و hreflang، وضعیت ایندکس‌پذیری، سرعت پاسخ سرور و ساختار اسکیما بررسی و با راه‌حل دقیق مستند می‌شوند.",
+        },
+        {
+          q: "چرا در معماری سایت به جای جدول ساده کلمات کلیدی از استاندارد ۲۱ ستونی استفاده می‌کنید؟",
+          a: "یک جدول ساده مشخص نمی‌کند کدام صفحه مالک اصلی یک عبارت است و چه صفحه‌هایی نباید ساخته شوند؛ مدل ۲۱ ستونی شواهد SERP، والد و فرزند، قصد کاربر و اعتبار URLهای قبلی را پیش از اجرا قفل می‌کند.",
+        },
+        {
+          q: "آیا هنگام طراحی معماری جدید، آدرس‌های قدیمی سایت حذف می‌شوند؟",
+          a: "خیر، هیچ URL قدیمی بدون بررسی کلیک، ایمپرشن، بک‌لینک و درآمد در سرچ کنسول تغییر داده یا حذف نمی‌شود؛ صفحات سالم با برچسب KEEP حفظ می‌شوند و فقط صفحات تکراری با ۳۰۱ تمیز ادغام می‌گردند.",
+        },
+      ],
     },
     dev: {
       pillar: "dev",
@@ -1151,16 +1375,30 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           title: "معماری نرم‌افزار، رمزنگاری و بک‌اند",
           href: "/fa/developer/architecture-backend-ai/",
           summary:
-            "طراحی مرز ماژول‌های پایدار، رمزنگاری سمت کلاینت، سرویس‌های پایتون و FastAPI و ابزارهای هوشمند مبتنی بر تست خودکار.",
+            "طراحی مرز ماژول‌های پایدار، رمزنگاری سمت کلاینت، سرویس‌های پایتون و FastAPI و ابزارهای مبتنی بر تست خودکار.",
           tags: ["AES-256-GCM", "FastAPI", "معماری ماژولار", "تست خودکار"],
         },
       ],
       noteEyebrow: "استاندارد انتشار",
       noteTitle: "اجرای واقعی روی گوشی و شفافیت کامل در کد.",
       noteBody:
-        "پروژه‌های منبع‌باز مثل آرژیوا با کد کامل و مستندات معماری زیر مجوز Apache 2.0 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا نوت و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
+        "پروژه‌های منبع‌باز مثل آرژیوا با ۸۳۹ فایل کاتلین، ۱۰۰ تست و ۴ سند معماری زیر مجوز Apache 2.0 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا نوت و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
       bottomCta: { label: "بررسی رابط وب سرپتکت ←", href: "/fa/projects/serptect/" },
       otherPillarCta: { label: "ورود به بخش سئو", href: "/fa/seo/" },
+      faq: [
+        {
+          q: "در پروژه‌های واقعی چه زمانی سراغ Kotlin Multiplatform می‌روید و چه زمانی فلاتر؟",
+          a: "وقتی محصولی مثل آرژیوا نیاز به اشتراک‌گذاری منطق رمزنگاری، کار با فایل یا TDLib هم‌زمان روی اندروید و سه سیستم‌عامل دسکتاپ دارد، KMP انتخاب دقیق‌تری است؛ برای اپلیکیشن‌های موبایلی سریع و دوزبانه مثل رتا نوت، فلاتر سرعت ساخت بالاتری می‌دهد.",
+        },
+        {
+          q: "کدام پروژه‌های شما منبع‌باز هستند و کدام‌ها سورس بسته دارند؟",
+          a: "آرژیوا و موتور پاک‌سازی‌شده سرپتکت تحت لایسنس Apache 2.0 در گیت‌هاب عمومی منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا نوت (v1.5.0+10) و ببری خان (v1.2.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
+        },
+        {
+          q: "پشتیبانی واقعی از فارسی و انگلیسی در اپ‌های موبایل چطور انجام می‌شود؟",
+          a: "چیدمان متون در سطح پاراگراف برای جلوگیری از به‌هم‌ریختگی عبارات دوجهته تنظیم می‌شود، فونت‌های استاندارد بدون شکستگی حروف نمایش داده می‌شوند و تقویم جلالی و میلادی خودکار با زبان کاربر هماهنگ می‌ماند.",
+        },
+      ],
     },
   },
 };
@@ -1170,7 +1408,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "technical-audit": {
       key: "technical-audit",
       pillar: "seo",
-      metaTitle: "Technical SEO Audit — View Source, Crawl & Indexing — Erfan Hita",
+      metaTitle: "Technical SEO Audit | View Source & Crawl — Erfan Hita",
       metaDescription:
         "Deep technical SEO audits comparing View Source vs rendered DOM, fixing redirect chains, crawl waste, canonicals, and schema markup.",
       path: "/seo/technical-audit/",
@@ -1180,29 +1418,61 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "Technical SEO Audit",
       eyebrow: "Technical SEO · Crawl & Indexing",
       h1: "Find what blocks search engines between server response and rendered DOM.",
-      lead: "A clean visual website can still hide soft 404s, broken canonical tags, client-only links, and multi-hop redirects. I inspect raw server responses alongside browser rendering so search bots index the exact pages that generate value.",
+      lead: "A clean visual website can still hide soft 404s, broken canonical tags, client-only links, and multi-hop redirects. Inspecting raw server HTML alongside browser rendering exposes the exact defects stopping search bots from indexing priority pages.",
       primaryCta: { label: "Inspect SerpTect Audit Engine →", href: "/projects/serptect/" },
       secondaryCta: { label: "Request an Audit", href: "/contact/" },
       blocks: [
         {
           eyebrow: "01 · Rendering Gap",
           heading: "View Source vs Rendered DOM Verification",
-          body: "Inspect HTTP status codes, raw HTML headings, canonical tags, and internal anchors before JavaScript runs, then compare against live Chromium DOM output.",
+          body: "Inspect HTTP status codes, raw HTML headings, canonical tags, and internal anchors before JavaScript executes, then diff them against live Chromium DOM output. For example, an SPA route that renders its H1 or pagination links only after client hydration leaves Google's first crawl pass nearly empty.",
           tags: ["HTTP Headers", "Canonical Rules", "Playwright Diff"],
         },
         {
           eyebrow: "02 · Equity Flow",
           heading: "Redirect Chain & Crawl Waste Cleanup",
-          body: "Trace multi-hop 301/302 chains, parameterized duplicate URLs, and faceted archive traps back to one clean rule per problem.",
+          body: "Trace multi-hop 301/302 chains, parameterized duplicate URLs, and faceted archive traps back to one concrete rule per defective pattern. Cutting 3-hop legacy redirect loops and blocking junk filter parameters restores crawl budget cleanly to commercial and product pages.",
           tags: ["Redirect Chains", "Crawl Budget", "Robots & Sitemap"],
         },
+        {
+          eyebrow: "03 · Schema & AI Visibility",
+          heading: "Structured Data, Hreflang & Crawler Controls",
+          body: "Validate JSON-LD @graph entities, reciprocal en/fa/x-default hreflang pairs, XML sitemap coverage, and robots directives across search and AI retrieval bots. Every recommendation points directly to the exact layout file, server rule, or header responsible for fixing it.",
+          tags: ["JSON-LD @graph", "Hreflang Reciprocity", "GEO Readiness"],
+        },
       ],
-      relatedEyebrow: "Tooling",
-      relatedTitle: "Run checks cleanly with SerpTect",
+      deliverablesHeading: "What every technical SEO audit delivers",
+      deliverables: [
+        "Raw HTML vs Chromium Playwright rendering diff across critical templates",
+        "Exact hop-by-hop redirect remediation map with zero target guessing",
+        "Pixel-width audit (<= 580px titles, <= 920px descriptions) and canonical check",
+        "Reciprocal bilingual hreflang, XML sitemap, and Schema/GEO validation report",
+      ],
+      relatedEyebrow: "Tooling & Proof",
+      relatedTitle: "Executed reproducibly inside SerpTect",
       relatedBody:
-        "Every technical audit workflow runs reproducibly inside SerpTect without fragile manual spreadsheet joins.",
-      relatedPrimary: { label: "View SerpTect Architecture →", href: "/projects/serptect/" },
+        "Every technical audit workflow runs deterministically inside SerpTect across 316 automated checks, pairing Scrapy crawl graphs with clean SQLite diffing.",
+      relatedPrimary: { label: "Inspect SerpTect Engine →", href: "/projects/serptect/" },
+      relatedLinks: [
+        { label: "21-Field Website Architecture →", href: "/seo/website-architecture/" },
+        { label: "Python SEO Automation →", href: "/seo/automation/" },
+        { label: "Read Technical Case Studies →", href: "/case-studies/" },
+      ],
       backLabel: "Back to SEO Pillar",
+      faq: [
+        {
+          q: "Why do you compare raw View Source against Playwright rendered DOM?",
+          a: "Search engines inspect initial HTML quickly while full JavaScript rendering runs separately and costs crawl budget, so essential titles, body copy, canonicals, and links must exist cleanly in static View Source.",
+        },
+        {
+          q: "How many pages can SerpTect check during a technical audit?",
+          a: "SerpTect crawls small 34-page sites like erfanhita.com in under 3 seconds and scales to multi-thousand URL sites via async Scrapy workers paired with SQLite WAL tracking.",
+        },
+        {
+          q: "Will changing redirects hurt pages that already rank?",
+          a: "No, working URLs with existing traffic or backlinks are preserved cleanly while multi-hop chains are flattened to single-step 301 rules pointing directly to the matching canonical URL.",
+        },
+      ],
     },
     "website-architecture": {
       key: "website-architecture",
@@ -1217,29 +1487,61 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "Website Architecture",
       eyebrow: "Website Architecture · 21-Field Method",
       h1: "Multi-level URL hierarchies backed by SERP evidence.",
-      lead: "Good architecture solves two problems at once: users immediately grasp where they are, and search engines never wonder which of three overlapping pages should rank for the same query.",
+      lead: "Good site architecture solves two problems simultaneously: visitors immediately understand where they sit inside the hierarchy, and search engines never hesitate over which overlapping page should rank for a commercial query.",
       primaryCta: { label: "See 21-Field Mapping in SerpTect →", href: "/projects/serptect/" },
       secondaryCta: { label: "Plan Site Architecture", href: "/contact/" },
       blocks: [
         {
           eyebrow: "01 · Separation Rules",
           heading: "Category, Brand, Location & Modifier Clarity",
-          body: "Decisions to create a new page or fold a modifier into an existing hub depend on live SERP proof—never on arbitrary volume thresholds alone.",
+          body: "Decisions to create a dedicated URL or fold an attribute into a parent hub rest on live Google SERP proof first. For example, if at least one competitor ranks a dedicated page targeting a modifier or product subtype in its SEO title, that intent earns its own dedicated node inside the multi-level tree.",
           tags: ["SERP Evidence First", "Intent Clustering", "Parent / Child Tree"],
         },
         {
           eyebrow: "02 · Existing Equity",
           heading: "KEEP, MERGE, SPLIT & Redirect Discipline",
-          body: "No existing URL is deleted or merged blindly. Every legacy page passes Search Console, backlink, and revenue checks before any action is locked.",
+          body: "No existing URL is deleted or merged blindly. Every legacy page passes Google Search Console impressions, click history, backlink value, and conversion role checks before receiving one explicit action—KEEP, OPTIMIZE, SPLIT, MERGE, or REDIRECT.",
           tags: ["Equity Preservation", "Zero Cannibalization", "EN + /fa/ Hreflang"],
         },
+        {
+          eyebrow: "03 · Bilingual Parity",
+          heading: "Clean Root EN + /fa/ Subfolder Ownership",
+          body: "Bilingual websites need independent native keyword targeting per language instead of literal translations. For example, on erfanhita.com, all 17 English pages and 17 Persian /fa/ pages trace back to a unified 21-field matrix with zero broken hreflang references and zero automatic IP redirects.",
+          tags: ["34-Page Blueprint", "Native Keyword Mapping", "Trailing Slash Hygiene"],
+        },
+      ],
+      deliverablesHeading: "Outputs inside every 21-field architecture pack",
+      deliverables: [
+        "Complete 21-field URL specification CSV, JSON, and workbook across 3+ levels",
+        "Competitor SERP evidence log justifying every standalone page decision",
+        "Legacy URL preservation ledger (KEEP / OPTIMIZE / MERGE / 301 mapping)",
+        "Two-part SEO title framework and pixel-width targets matched to each keyword",
       ],
       relatedEyebrow: "Live Example",
-      relatedTitle: "Built on the same 34-page standard",
+      relatedTitle: "Verified on this 34-page bilingual blueprint",
       relatedBody:
-        "This website itself runs on an explicit 34-page bilingual blueprint verified by automated cannibalization and hreflang checks.",
+        "This website runs on the exact 34-page bilingual architecture verified by SerpTect's cannibalization checks and pre-launch crawl gates.",
       relatedPrimary: { label: "Inspect SerpTect →", href: "/projects/serptect/" },
+      relatedLinks: [
+        { label: "Technical SEO Audit →", href: "/seo/technical-audit/" },
+        { label: "Python SEO Automation →", href: "/seo/automation/" },
+        { label: "Read Brand SERP Case Study →", href: "/case-studies/" },
+      ],
       backLabel: "Back to SEO Pillar",
+      faq: [
+        {
+          q: "When should a keyword modifier get a separate page instead of staying on a parent page?",
+          a: "Whenever live Google search results show at least one dedicated page targeting that modifier as its main topic in the SEO title, or when the user's intent requires a distinct answer.",
+        },
+        {
+          q: "Should Persian and English pages share identical translated titles and keywords?",
+          a: "No, search demand and user phrasing differ across languages, so Persian /fa/ pages target real Persian queries verified via SEO Signal while English pages target global technical phrasing.",
+        },
+        {
+          q: "How does a 21-field map prevent keyword cannibalization?",
+          a: "Each row assigns exactly one primary keyword and search intent owner to one URL while checking parent, child, and sibling pages for overlap prior to publishing.",
+        },
+      ],
     },
     automation: {
       key: "automation",
@@ -1254,33 +1556,65 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "SEO Automation",
       eyebrow: "SEO Automation · Engineering",
       h1: "Turn repeating SEO audits into deterministic software.",
-      lead: "When a check matters on every deployment—broken hreflang pairs, canonical drift, redirect loops, or stale meta tags—I write Python scripts and CI checks rather than hoping manual spot-checks catch them.",
+      lead: "When a technical check matters on every release—missing hreflang pairs, accidental noindex tags, canonical drift, or broken redirect rules—writing deterministic Python pipelines catches regressions before search crawlers encounter them.",
       primaryCta: { label: "Explore SerpTect System →", href: "/projects/serptect/" },
       secondaryCta: { label: "Discuss Custom Tooling", href: "/contact/" },
       blocks: [
         {
           eyebrow: "01 · Custom Pipelines",
           heading: "Crawl Verification & Telemetry Normalization",
-          body: "Ingest Search Console exports, merge URL variants cleanly, validate structured data, and flag post-deploy regressions automatically.",
+          body: "Ingest Search Console exports, merge trailing-slash and protocol URL variants accurately, verify Schema/GEO JSON-LD graphs, and trigger Playwright checks after deployments. For example, running SerpTect's auditor across all 34 routes catches a 585px over-length title or 939px description in under 3 seconds.",
           tags: ["Python", "Playwright", "SQLite", "FastAPI"],
         },
         {
           eyebrow: "02 · Internal Control Plane",
           heading: "95-Route Local Workspace",
-          body: "SerpTect turns standalone command-line scripts into a structured visual workflow with strict tenant isolation and audit trails.",
-          tags: ["Tenant Isolation", "315 Tests", "MCP Integration"],
+          body: "SerpTect turns scattered command-line scripts into a structured visual workflow across 226 Python modules and 95 API routes, backed by strict per-tenant SQLite WAL isolation and 316 passing automated pytest checks.",
+          tags: ["Tenant Isolation", "316 Tests", "MCP Integration"],
         },
+        {
+          eyebrow: "03 · Safe Guardrails",
+          heading: "Data Provenance & Pre-Launch Safety Gates",
+          body: "Automated SEO pipelines often fail quietly when mock numbers leak into client briefs or staging servers go live without noindex locks. Every pipeline enforces explicit data-provenance tags and fail-closed verification gates before export or deployment.",
+          tags: ["Strict Provenance", "Fail-Closed QA", "GSC Diagnostics"],
+        },
+      ],
+      deliverablesHeading: "Automation modules built and verified",
+      deliverables: [
+        "Scrapy + Playwright multi-engine crawler storing snapshots in per-tenant SQLite",
+        "Automated Google Search Console delta and cannibalization detectors",
+        "CI/CD pre-launch guardrails preventing accidental staging indexation or broken links",
+        "Structured .xlsx, .docx, and CSV brief exporters aligned with 21-field trees",
       ],
       relatedEyebrow: "Flagship Tool",
       relatedTitle: "Inside SerpTect",
-      relatedBody: "See real Web UI screens and module counts from the production automation workspace.",
-      relatedPrimary: { label: "Open SerpTect Page →", href: "/projects/serptect/" },
+      relatedBody: "See live bilingual FastAPI interface screens, test counts, and the Apache 2.0 public release on the SerpTect product page.",
+      relatedPrimary: { label: "Inspect SerpTect Engine →", href: "/projects/serptect/" },
+      relatedLinks: [
+        { label: "Technical SEO Audit →", href: "/seo/technical-audit/" },
+        { label: "Software Architecture & FastAPI →", href: "/developer/architecture-backend-ai/" },
+        { label: "Read Engineering Notes →", href: "/blog/" },
+      ],
       backLabel: "Back to SEO Pillar",
+      faq: [
+        {
+          q: "What tasks in SEO actually benefit from custom Python automation?",
+          a: "Large multi-thousand-row Search Console variant merging, pre-deploy broken-link and noindex regression tests, redirect chain verification, and 21-field cannibalization linting benefit far more than generic copy generators.",
+        },
+        {
+          q: "Does SerpTect replace Google Search Console or analytics tools?",
+          a: "No, SerpTect ingests real Google Search Console telemetry and pairs it with HTML crawl snapshots so analysis relies on verified first-party numbers.",
+        },
+        {
+          q: "Are the 316 tests run against production client databases?",
+          a: "No, dedicated test isolation guards block test suites from ever touching production tenant SQLite files and run deterministically on temporary fixtures.",
+        },
+      ],
     },
     "flutter-cross-platform": {
       key: "flutter-cross-platform",
       pillar: "dev",
-      metaTitle: "Flutter, Kotlin Multiplatform & Android Engineering — Erfan Hita",
+      metaTitle: "Flutter & Kotlin Multiplatform Engineering — Erfan Hita",
       metaDescription:
         "Cross-platform Flutter apps, Kotlin Multiplatform desktop and mobile builds, Jetpack Compose UI, and shipped store releases.",
       path: "/developer/flutter-cross-platform/",
@@ -1290,28 +1624,59 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "Flutter & Cross-Platform",
       eyebrow: "Mobile & Desktop · Shipped Builds",
       h1: "Apps designed for smooth gesture feel and offline trust.",
-      lead: "Shared codebases only help users when they feel natural on every screen. Whether building Kotlin Multiplatform desktop/Android tools or native Jetpack Compose and Flutter apps, I tune typography, local storage, and frame timing carefully.",
-      primaryCta: { label: "See RATA Note Screenshots →", href: "/projects/rata-note/" },
-      secondaryCta: { label: "See Babri Khan →", href: "/projects/babri-khan/" },
+      lead: "Shared codebases only help users when they feel crisp on every device. Whether shipping Kotlin Multiplatform desktop/Android tools or native Jetpack Compose and Flutter applications, attention stays on responsive UI timing, local storage reliability, and true bilingual RTL/LTR craft.",
+      primaryCta: { label: "See RATA Note Features →", href: "/projects/rata-note/" },
+      secondaryCta: { label: "View Babri Khan Modes →", href: "/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "01 · Shipped Product",
           heading: "Flutter + BLoC + Hive Offline Precision",
-          body: "RATA Note boots directly into local encrypted Hive data without server round-trips, combining rich editing, bilingual RTL/LTR support, and a Pomodoro timer.",
-          tags: ["Flutter v1.5.0", "BLoC", "Hive", "Jalali / Gregorian"],
+          body: "RATA Note (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into encrypted local Hive boxes with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro timers, rich Quill editing, and instant PDF generation responsive on mid-tier Android phones.",
+          tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "Jalali / Gregorian"],
         },
         {
-          eyebrow: "02 · Native Craft",
+          eyebrow: "02 · Native & Multiplatform Craft",
           heading: "Kotlin Multiplatform & Jetpack Compose",
-          body: "From ARZHIVA across Android and three desktop OS targets to Babri Khan's hardware-sensor gameplay on Android, Kotlin carries both shared business logic and crisp declarative UI.",
+          body: "Across 839 Kotlin files in ARZHIVA, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
           tags: ["KMP + Compose", "TDLib", "Gyroscope", "AudioTrack"],
         },
+        {
+          eyebrow: "03 · Bilingual Direction & Market Flavors",
+          heading: "Clean RTL/LTR Typography and Store Pipelines",
+          body: "For example, rendering mixed English code blocks inside a Persian note breaks default alignment in generic editors, and shipping simultaneously on Bazaar and Myket requires isolated SDKs. Dedicated per-paragraph BiDi rules and Gradle flavor configurations keep builds predictable across stores.",
+          tags: ["Dual-Script BiDi", "Multi-Flavor Gradle", "Offline First"],
+        },
+      ],
+      deliverablesHeading: "Client & multi-platform engineering standards",
+      deliverables: [
+        "Offline-first local persistence via Hive boxes or Room SQLite indexes",
+        "Predictable BLoC or Kotlin Coroutines + Flow state machines verified by unit tests",
+        "Pixel-clean RTL/LTR typography paired with Jalali and Gregorian date systems",
+        "Signed multi-store release flavors and native desktop installers (.msi, .AppImage, .deb, .dmg)",
       ],
       relatedEyebrow: "Open Source",
-      relatedTitle: "Inspect ARZHIVA on 4 Operating Systems",
-      relatedBody: "Audit the 839-file Kotlin Multiplatform repository and architecture decision records.",
-      relatedPrimary: { label: "Open ARZHIVA Page →", href: "/projects/arzhiva/" },
+      relatedTitle: "Explore ARZHIVA on 4 Operating Systems",
+      relatedBody: "Audit the 839-file Kotlin Multiplatform repository, 4 ADRs, and v1.0.0 desktop/mobile installers on the ARZHIVA page.",
+      relatedPrimary: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
+      relatedLinks: [
+        { label: "Modular Architecture & Encryption →", href: "/developer/architecture-backend-ai/" },
+        { label: "ARZHIVA Case Study →", href: "/case-studies/" },
+      ],
       backLabel: "Back to Developer Pillar",
+      faq: [
+        {
+          q: "Do your cross-platform apps work cleanly without an active internet connection?",
+          a: "Yes, RATA Note runs completely offline using Hive boxes and Babri Khan stores all 70+ game decks locally, while ARZHIVA maintains its local Room file index offline and syncs encrypted chunks when connected.",
+        },
+        {
+          q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
+          a: "Yes, ARZHIVA compiles Windows (.msi), Linux (.AppImage and .deb), macOS (.dmg), and Android (.apk) builds from one 839-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
+        },
+        {
+          q: "How do you manage separate Iranian app stores like Cafe Bazaar and Myket?",
+          a: "Gradle product flavors separate billing APIs, deep links, and update checks cleanly per marketplace so core game or app screens never fill up with store-specific conditionals.",
+        },
+      ],
     },
     "architecture-backend-ai": {
       key: "architecture-backend-ai",
@@ -1326,28 +1691,60 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "Architecture & Backend",
       eyebrow: "Architecture · Core Systems",
       h1: "Clear module boundaries and verifiable state.",
-      lead: "Good architecture lets you swap transport layers, storage engines, or UI frameworks without breaking core logic. I document key boundaries explicitly and prove behavior with fast unit tests.",
-      primaryCta: { label: "Inspect ARZHIVA Architecture →", href: "/projects/arzhiva/" },
-      secondaryCta: { label: "Inspect SerpTect System →", href: "/projects/serptect/" },
+      lead: "Good software architecture allows transport layers, storage engines, or UI toolkits to evolve without fracturing core logic. Key architectural tradeoffs live inside written ADRs and prove their contracts through deterministic unit and integration suites.",
+      primaryCta: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
+      secondaryCta: { label: "Inspect SerpTect Engine →", href: "/projects/serptect/" },
       blocks: [
         {
           eyebrow: "01 · Data & Crypto",
           heading: "Client-Side Encryption & Deterministic Local Indexes",
-          body: "ARZHIVA separates chunk encryption, TDLib remote transport, Room indexing, and desktop WebDAV exposure behind strict interfaces covered by 100 unit tests.",
+          body: "ARZHIVA isolates chunk splitting, key derivation, TDLib transport, local Room queries, and desktop WebDAV mounting (`127.0.0.1:8551`) behind strict Kotlin Multiplatform boundaries covered by 100 unit tests. For example, changing the remote storage provider touches only the transport adapter while AES-256-GCM encryption and UI indexing stay untouched.",
           tags: ["AES-256-GCM", "4 ADRs", "Room DB", "WebDAV"],
         },
         {
           eyebrow: "02 · Python Control Planes",
           heading: "FastAPI Backends & Automated Verification",
-          body: "SerpTect organizes 226 Python modules and 95 API routes with clean SQLite repositories and a 315-test pytest suite.",
-          tags: ["FastAPI", "SQLite", "315 Tests", "CI/CD Gates"],
+          body: "SerpTect organizes 226 Python modules and 95 FastAPI routes around repository-level SQLite WAL connections per tenant, verified by 316 passing pytest checks. Isolating each client tenant inside its own database eliminates lock contention and prevents cross-project contamination.",
+          tags: ["FastAPI", "SQLite", "316 Tests", "CI/CD Gates"],
         },
+        {
+          eyebrow: "03 · Reliable Deployment & AI Tooling",
+          heading: "MCP Integrations, Static Edge Pipelines & Observability",
+          body: "Automated tools only hold value when inputs and failures remain transparent. Both SerpTect's MCP/GSC integrations and this static Astro deployment pipeline rely on explicit validation checks before artifacts ship to production.",
+          tags: ["MCP Protocol", "Static CI/CD", "Zero-Leak Boundaries"],
+        },
+      ],
+      deliverablesHeading: "Architectural safeguards baked into shipped systems",
+      deliverables: [
+        "Written Architecture Decision Records (ADRs) documenting tradeoffs and invariants",
+        "Client-side AES-256-GCM chunk encryption before data ever leaves the device",
+        "Strict SQLite WAL per-tenant isolation and repository layer separation",
+        "Automated pytest (316) and Gradle unit test suites (100) guarding regressions",
       ],
       relatedEyebrow: "Collaboration",
       relatedTitle: "Need clear technical architecture?",
-      relatedBody: "Reach out directly to discuss an app build, audit tooling, or multi-platform system.",
+      relatedBody: "Reach out directly to discuss an app build, audit tooling, or multi-platform engineering collaboration.",
       relatedPrimary: { label: "Get in Touch →", href: "/contact/" },
+      relatedLinks: [
+        { label: "Flutter & KMP Engineering →", href: "/developer/flutter-cross-platform/" },
+        { label: "Python SEO Automation →", href: "/seo/automation/" },
+        { label: "Inspect All Case Studies →", href: "/case-studies/" },
+      ],
       backLabel: "Back to Developer Pillar",
+      faq: [
+        {
+          q: "Why do you write Architecture Decision Records (ADRs) in projects like ARZHIVA?",
+          a: "ADRs preserve the exact reasoning behind chunk sizes, concurrency limits, and database choices so future contributors understand constraints before refactoring critical code.",
+        },
+        {
+          q: "Why does SerpTect use SQLite WAL per tenant instead of a single shared database?",
+          a: "Giving each website its own isolated tenant SQLite file prevents write-lock bottlenecks during async Scrapy crawls and makes backup, deletion, and portability clean.",
+        },
+        {
+          q: "What verifies behavior before releases are published?",
+          a: "ARZHIVA validates its core modules with 100 unit tests across 4 suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
+        },
+      ],
     },
   },
   fa: {
@@ -1364,35 +1761,67 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "سئو تکنیکال",
       eyebrow: "سئو تکنیکال · کرال و ایندکس",
       h1: "کشف دقیق موانع بین پاسخ سرور و صفحه رندرشده.",
-      lead: "یک سایت زیبا ممکن است در کد اولیه دچار خطاهای کنونیکال، لینک‌های نامرئی در HTML و حلقه‌های ریدایرکت باشد. ممیزی من هر دو لایه سرور و مرورگر را هم‌زمان می‌سنجد.",
-      primaryCta: { label: "مشاهده پنل ممیزی سرپتکت ←", href: "/fa/projects/serptect/" },
+      lead: "یک سایت زیبا ممکن است در کد اولیه دچار خطاهای کنونیکال، لینک‌های نامرئی در HTML و حلقه‌های ریدایرکت باشد. ممیزی فنی هر دو لایه سرور و مرورگر را هم‌زمان می‌سنجد تا مسیر خزش گوگل بدون خطا باقی بماند.",
+      primaryCta: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "درخواست ممیزی سایت", href: "/fa/contact/" },
       blocks: [
         {
           eyebrow: "۰۱ · شکاف رندرینگ",
           heading: "مقایسه سورس خام HTML با خروجی Playwright",
-          body: "کد وضعیت، تگ‌های کنونیکال، متا ربات‌ها و لینک‌های داخلی پیش و پس از اجرای جاوااسکریپت بررسی می‌شوند.",
+          body: "کد وضعیت، تگ‌های کنونیکال، متا ربات‌ها و لینک‌های داخلی پیش و پس از اجرای جاوااسکریپت بررسی می‌شوند. برای نمونه، اگر تیتر H1 یا لینک صفحات داخلی سایت فقط پس از اجرای جاوااسکریپت ساخته شود، در موج اول کرال گوگل عملاً نامرئی است و نیازمند رندر سمت سرور یا استاتیک خواهد بود.",
           tags: ["سورس خام و DOM", "کنونیکال", "Playwright"],
         },
         {
           eyebrow: "۰۲ · مسیر خزنده",
           heading: "اصلاح زنجیره ریدایرکت و هدررفت بودجه کرال",
-          body: "شناسایی هاپ‌های اضافه ریدایرکت، پارامترهای تکراری و صفحات کم‌ارزش با یک راهکار مشخص برای هر خطا.",
+          body: "شناسایی هاپ‌های اضافه ریدایرکت ۳۰۱/۳۰۲، پارامترهای تکراری فیلترها و صفحات کم‌ارزش با یک راهکار مشخص برای هر مشکل انجام می‌شود. حذف زنجیره‌های سه‌مرحله‌ای ریدایرکت و کنترل URLهای پارامتری باعث می‌شود خزنده‌ها مستقیم به صفحات کلیدی محصول و خدمت برسند.",
           tags: ["زنجیره ریدایرکت", "بودجه کرال", "Sitemap و Robots"],
         },
+        {
+          eyebrow: "۰۳ · اسکیما و دیده‌شدن در هوش مصنوعی",
+          heading: "بررسی JSON-LD، متای دوزبانه و دسترسی ربات‌ها",
+          body: "درستی داده‌های ساختاریافته @graph، هم‌ارزی جفت تگ‌های hreflang فارسی و انگلیسی، پوشش XML سایت‌مپ و دسترسی ربات‌های جستجو و هوش مصنوعی مستقیماً کنترل می‌شود تا هر اصلاح با آدرس دقیق فایل قالب یا سرور همراه باشد.",
+          tags: ["اسکیما JSON-LD", "هم‌ارزی Hreflang", "ارزیابی GEO"],
+        },
+      ],
+      deliverablesHeading: "خروجی دقیق هر ممیزی سئو تکنیکال",
+      deliverables: [
+        "گزارش تفاوت View Source و DOM رندرشده Playwright در قالب‌های کلیدی سایت",
+        "فهرست اصلاح زنجیره ریدایرکت‌ها با آدرس مبدأ و مقصد دقیق",
+        "ممیزی عرض پیکسلی تایتل (حداکثر ۵۸۰px) و متا دیسکریپشن (حداکثر ۹۲۰px)",
+        "کنترل نقشه سایت، کنونیکال، hreflang دوزبانه و اسکیمای JSON-LD",
       ],
       relatedEyebrow: "ابزار اختصاصی",
-      relatedTitle: "تکرارپذیر درون سرپتکت",
-      relatedBody: "تمامی چک‌لیست‌های ممیزی فنی درون محیط کنترل‌شده سرپتکت ذخیره و پایش می‌شوند.",
+      relatedTitle: "اجرای مداوم چک‌لیست ممیزی درون سرپتکت",
+      relatedBody: "تمامی چک‌لیست‌های ممیزی فنی درون محیط کنترل‌شده سرپتکت به همراه ۳۱۶ تست خودکار و گزارش تغییرات ذخیره و پایش می‌شوند.",
       relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
+      relatedLinks: [
+        { label: "معماری ۲۱ ستونی سایت ←", href: "/fa/seo/website-architecture/" },
+        { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
+        { label: "مشاهده مطالعات موردی ←", href: "/fa/case-studies/" },
+      ],
       backLabel: "بازگشت به صفحه سئو",
+      faq: [
+        {
+          q: "چرا در ممیزی فنی مقایسه View Source با خروجی Playwright اهمیت دارد؟",
+          a: "گوگل در موج اول ابتدا HTML خام پاسخ سرور را می‌خواند و اجرای جاوااسکریپت هزینه و تاخیر جداگانه دارد؛ بنابراین عنوان، متن اصلی، کنونیکال و لینک‌های مهم باید از ابتدا در سورس خام حضور داشته باشند.",
+        },
+        {
+          q: "بررسی فنی یک سایت با سرپتکت چقدر زمان می‌برد؟",
+          a: "کرال سایت‌های سبک مثل همین وب‌سایت ۳۴ صفحه‌ای در کمتر از ۳ ثانیه با موتور async Scrapy انجام می‌شود و برای سایت‌های چند هزار صفحه‌ای نیز بدون قفل شدن دیتابیس اجرا می‌گردد.",
+        },
+        {
+          q: "آیا اصلاح ریدایرکت‌ها به رتبه صفحات فعلی آسیب می‌زند؟",
+          a: "خیر، تمام صفحات دارای ورودی و بک‌لینک معتبر دست‌نخورده می‌مانند و فقط زنجیره‌های چندهاپی به یک ریدایرکت ۳۰۱ مستقیم به آدرس canonical تبدیل می‌شوند.",
+        },
+      ],
     },
     "website-architecture": {
       key: "website-architecture",
       pillar: "seo",
       metaTitle: "تحقیق کلمات کلیدی و معماری سایت | کیورد ریسرچ — عرفان هیتا",
       metaDescription:
-        "تحقیق کلمات کلیدی و کیورد ریسرچ داده‌محور، طراحی ساختار درختی چندسطحی، جلوگیری از کنیبالیزیشن، حفظ اعتبار URLهای قدیمی و معماری دوزبانه hreflang.",
+        "تحقیق کلمات کلیدی و طراحی معماری چندسطحی سایت، جلوگیری از کنیبالیزیشن و حفظ اعتبار URLهای قدیمی اثر عرفان هیتا.",
       path: "/fa/seo/website-architecture/",
       altPath: "/seo/website-architecture/",
       parentHref: "/fa/seo/",
@@ -1401,27 +1830,59 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "معماری سایت · استاندارد ۲۱ ستونی",
       h1: "ساختار چندسطحی URL بر اساس شواهد واقعی گوگل.",
       lead: "معماری درست دو نتیجه هم‌زمان دارد: کاربر مسیر خود را سریع پیدا می‌کند و موتور جستجو بین دو صفحه مشابه دچار سردرگمی نمی‌شود.",
-      primaryCta: { label: "مشاهده نقشه ۲۱ ستونی در سرپتکت ←", href: "/fa/projects/serptect/" },
+      primaryCta: { label: "بررسی نقشه ۲۱ ستونی در سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "طراحی معماری سایت", href: "/fa/contact/" },
       blocks: [
         {
           eyebrow: "۰۱ · محورهای تفکیک",
           heading: "جداسازی دسته‌بندی، برند، موقعیت و ویژگی‌ها",
-          body: "تصمیم برای ساخت صفحه مستقل یا ادغام در صفحه مادر بر اساس شواهد زنده SERP گرفته می‌شود، نه حدس و گمان.",
+          body: "تصمیم برای ساخت صفحه مستقل یا ادغام در صفحه مادر بر اساس شواهد زنده SERP گرفته می‌شود، نه حدس و گمان یا حجم عددی صرف. اگر جستجو در گوگل نشان دهد حتی یک رقیب معتبر صفحه مستقلی با تمرکز بر همان کلمه یا صفت دارد، آن موضوع صفحه مجزا دریافت می‌کند.",
           tags: ["شواهد SERP", "درخت والد و فرزند", "کنترل کنیبالیزیشن"],
         },
         {
           eyebrow: "۰۲ · حفظ اعتبار قبلی",
           heading: "تصمیم دقیق برای نگهداشت، ادغام یا انتقال",
-          body: "هیچ آدرس قدیمی بدون بررسی ترافیک سرچ کنسول و بک‌لینک‌ها حذف یا ادغام نمی‌شود.",
+          body: "هیچ آدرس قدیمی بدون بررسی ایمپرشن و کلیک سرچ کنسول، داده‌های فروش و پروفایل بک‌لینک حذف یا ادغام نمی‌شود. هر آدرس قدیمی یکی از وضعیت‌های مشخص KEEP، OPTIMIZE، SPLIT، MERGE یا ریدایرکت ۳۰۱ را می‌گیرد.",
           tags: ["حفظ ارزش سئو", "ریدایرکت ۳۰۱", "ساختار دوزبانه"],
         },
+        {
+          eyebrow: "۰۳ · جداسازی بومی فارسی و انگلیسی",
+          heading: "هدف‌گذاری مستقل برای ایران و مخاطب جهانی",
+          body: "ترجمه لفظی کیوردهای انگلیسی به فارسی نتیجه نمی‌دهد. برای نمونه، در همین وب‌سایت تمام ۱۷ صفحه فارسی بر پایه حجم جستجوی واقعی SEO Signal و ۱۷ صفحه انگلیسی بر پایه عبارات بومی فنی چیده شده‌اند تا دو زبان بدون رقابت داخلی مکمل هم باشند.",
+          tags: ["نقشه ۳۴ صفحه‌ای", "کیورد بومی", "بدون ریدایرکت IP"],
+        },
+      ],
+      deliverablesHeading: "خروجی استاندارد معماری ۲۱ ستونی سایت",
+      deliverables: [
+        "فایل کامل ۲۱ ستونی صفحات در قالب CSV، JSON و اکسل تا سطوح عمیق Parent/Child",
+        "مستندسازی URL و عنوان رقبای گوگل (SERP Evidence) برای هر تصمیم",
+        "تعیین تکلیف قطعی آدرس‌های قدیمی (حفظ، بهبود، ادغام یا ۳۰۱ هدفمند)",
+        "عنوان‌های دو بخشی سئو زیر سقف پیکسلی همراه با بریف صفحه هدف",
       ],
       relatedEyebrow: "نمونه زنده",
       relatedTitle: "همین وب‌سایت با نقشه ۳۴ صفحه‌ای",
-      relatedBody: "ساختار همین سایت نیز طبق همین نقشه ۳۴ صفحه‌ای دوزبانه و بدون تداخل کلمات کلیدی پیاده شده است.",
-      relatedPrimary: { label: "معرفی سرپتکت ←", href: "/fa/projects/serptect/" },
+      relatedBody: "ساختار ۳۴ صفحه‌ای این وب‌سایت نیز دقیقاً طبق جدول ۲۱ ستونی، کنترل کنیبالیزیشن و بررسی‌های کرال سرپتکت پیاده‌سازی شده است.",
+      relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
+      relatedLinks: [
+        { label: "ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
+        { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
+        { label: "مطالعه موردی معماری برند ←", href: "/fa/case-studies/" },
+      ],
       backLabel: "بازگشت به صفحه سئو",
+      faq: [
+        {
+          q: "چه زمانی یک زیرموضوع یا ویژگی باید صفحه جداگانه بگیرد؟",
+          a: "هر زمان بررسی نتایج گوگل نشان دهد حداقل یک سایت معتبر برای همان عبارت صفحه مستقلی با آن موضوع در تایتل دارد، یا قصد جستجوگر پاسخ تخصصی جداگانه می‌طلبد.",
+        },
+        {
+          q: "آیا صفحات فارسی دقیقاً ترجمه صفحات انگلیسی طراحی می‌شوند؟",
+          a: "خیر، رفتار جستجوی کاربران فارسی و انگلیسی متفاوت است؛ صفحات /fa/ بر اساس داده‌های SEO Signal بهینه‌سازی می‌شوند و نسخه انگلیسی ساختار بومی خود را دنبال می‌کند.",
+        },
+        {
+          q: "نقشه ۲۱ ستونی چطور از کنیبالیزیشن جلوگیری می‌کند؟",
+          a: "برای هر صفحه فقط یک کلمه کلیدی اصلی، یک قصد جستجو و مرز مشخص نسبت به صفحه والد و صفحات هم‌رده تعریف می‌شود و پیش از اجرا تداخل آن‌ها بررسی می‌گردد.",
+        },
+      ],
     },
     automation: {
       key: "automation",
@@ -1436,28 +1897,60 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "ابزار سئو",
       eyebrow: "اتوماسیون سئو · مهندسی",
       h1: "تبدیل بررسی‌های تکراری سئو به ابزار قابل‌اعتماد.",
-      lead: "کارهایی مثل کنترل لینک‌های hreflang، پیدا کردن تگ noindex اتفاقی یا بررسی سلامت کنونیکال بعد از هر دیپلوی را به جای کنترل چشمی، با اسکریپت‌های پایتون انجام می‌دهم.",
-      primaryCta: { label: "آشنایی با سرپتکت ←", href: "/fa/projects/serptect/" },
+      lead: "کارهایی مثل کنترل جفت لینک‌های hreflang، پیدا کردن تگ noindex اتفاقی یا بررسی سلامت کنونیکال بعد از هر دیپلوی را به جای کنترل چشمی، با اسکریپت‌های قطعی پایتون انجام می‌دهم.",
+      primaryCta: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "سفارش ابزار سئو", href: "/fa/contact/" },
       blocks: [
         {
           eyebrow: "۰۱ · پایپ‌لاین داده",
           heading: "کرال و تحلیل دقیق سرچ کنسول",
-          body: "یکپارچه‌سازی خروجی‌های سرچ کنسول، تمیزسازی آدرس‌های با و بدون اسلش و کشف سریع افت صفحات.",
+          body: "یکپارچه‌سازی خروجی‌های سرچ کنسول، تمیزسازی آدرس‌های با و بدون اسلش، سنجش کیفیت اسکیما و کشف سریع افت صفحات با دقت بالا. برای نمونه، اجرای ممیزی سرپتکت روی ۳۴ صفحه زنده این سایت در کمتر از ۳ ثانیه تمام عنوان‌های طولانی و خطاهای رندر را بیرون می‌کشد.",
           tags: ["Python", "Playwright", "SQLite", "FastAPI"],
         },
         {
           eyebrow: "۰۲ · میز کار وب",
           heading: "۹۵ مسیر عملیاتی در یک پنل محلی",
-          body: "سرپتکت اسکریپت‌های پراکنده را در قالب یک رابط کاربری تمیز و ایزوله به هم متصل می‌کند.",
-          tags: ["۳۱۵ تست", "تفکیک پروژه", "MCP"],
+          body: "سرپتکت اسکریپت‌های پراکنده را در قالب ۲۲۶ ماژول پایتون، رابط وب دوزبانه و ۳۱۶ تست خودکار با دیتابیس‌های کاملاً مجزای SQLite به هم متصل می‌کند.",
+          tags: ["۳۱۶ تست", "تفکیک پروژه", "MCP"],
         },
+        {
+          eyebrow: "۰۳ · دروازه کیفیت و اصالت داده",
+          heading: "جلوگیری از نشت خطا و داده‌های ساختگی",
+          body: "اتوماسیون سئو زمانی ارزش دارد که هیچ عدد جعلی یا خطای خاموش وارد بریف و بیلد نهایی نشود؛ بنابراین هر خروجی با تگ اصالت داده و چک‌های خودکار پیش از انتشار قفل می‌شود.",
+          tags: ["اصالت داده", "کنترل خودکار", "گزارش GSC"],
+        },
+      ],
+      deliverablesHeading: "ماژول‌های پیاده‌سازی‌شده اتوماسیون",
+      deliverables: [
+        "خزنده ترکیبی Scrapy + Playwright با ذخیره نتایج در SQLite ایزوله‌شده",
+        "ماژول ادغام واریانت‌های سرچ کنسول و کشف خودکار کنیبالیزیشن",
+        "چک‌های پیش از انتشار برای اطمینان از سلامت noindex، کنونیکال و hreflang",
+        "خروجی ساختاریافته بریف‌های اکسل و Word (.docx) راست‌به‌چپ",
       ],
       relatedEyebrow: "سیستم اصلی",
       relatedTitle: "درون سرپتکت چه خبر است؟",
-      relatedBody: "تصاویر واقعی محیط کار و آمار ماژول‌های سرپتکت را ببینید.",
-      relatedPrimary: { label: "صفحه محصول سرپتکت ←", href: "/fa/projects/serptect/" },
+      relatedBody: "تصاویر واقعی محیط کار فارسی و انگلیسی و جزئیات ۲۲۶ ماژول سرپتکت را در صفحه محصول ببینید.",
+      relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
+      relatedLinks: [
+        { label: "ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
+        { label: "معماری نرم‌افزار و FastAPI ←", href: "/fa/developer/architecture-backend-ai/" },
+        { label: "یادداشت‌های فنی و مقالات ←", href: "/fa/blog/" },
+      ],
       backLabel: "بازگشت به صفحه سئو",
+      faq: [
+        {
+          q: "کدام بخش‌های سئو واقعاً به اتوماسیون اختصاصی نیاز دارند؟",
+          a: "ادغام کوئری‌های سرچ کنسول در مقیاس بالا، تست سلامت متا و لینک‌ها پس از هر آپدیت سایت، کشف ریدایرکت‌های چندمرحله‌ای و بررسی ۲۱ ستونی معماری بیشترین سود را از اسکریپت‌های پایتونی می‌برند.",
+        },
+        {
+          q: "آیا سرپتکت جایگزین سرچ کنسول گوگل می‌شود؟",
+          a: "خیر، سرپتکت داده‌های واقعی Google Search Console را می‌خواند و کنار نتایج کرال زنده سایت می‌گذارد تا تحلیل دقیق‌تری شکل بگیرد.",
+        },
+        {
+          q: "آیا تست‌های خودکار به داده‌های واقعی پروژه‌ها آسیب می‌زنند؟",
+          a: "خیر، مکانیزم ایزولاسیون دیتابیس اجازه نمی‌دهد اسکریپت‌های تست روی فایل‌های اصلی تننت‌ها اجرا شوند و همیشه روی داده‌های آزمایشی ایزوله تست می‌شوند.",
+        },
+      ],
     },
     "flutter-cross-platform": {
       key: "flutter-cross-platform",
@@ -1473,32 +1966,63 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "موبایل و دسکتاپ · محصولات واقعی",
       h1: "اپلیکیشن‌هایی برای کار روان، آفلاین و تجربه دقیق فارسی.",
       lead: "کد مشترک زمانی ارزش دارد که کاربر روی گوشی و دسکتاپ هیچ افت سرعتی حس نکند. از فلاتر و Jetpack Compose تا Kotlin Multiplatform، تمرکز من روی حس تایپ، ذخیره‌سازی سریع و طراحی بومی دوزبانه است.",
-      primaryCta: { label: "تصاویر واقعی رتا نوت ←", href: "/fa/projects/rata-note/" },
-      secondaryCta: { label: "صفحه بازی ببری خان", href: "/fa/projects/babri-khan/" },
+      primaryCta: { label: "مشاهده امکانات رتا نوت ←", href: "/fa/projects/rata-note/" },
+      secondaryCta: { label: "بررسی بازی ببری خان ←", href: "/fa/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "۰۱ · محصول منتشرشده",
           heading: "فلاتر، BLoC و سرعت آفلاین Hive",
-          body: "رتا نوت بدون نیاز به اینترنت و ثبت‌نام باز می‌شود و ویرایشگر پیشرفته متن را با تقویم شمسی و میلادی ترکیب می‌کند.",
-          tags: ["Flutter v1.5.0", "BLoC", "Hive", "تقویم شمسی"],
+          body: "رتا نوت (نسخه v1.5.0+10 در کافه‌بازار و مایکت) بدون نیاز به اینترنت و ثبت‌نام باز می‌شود و ویرایشگر پیشرفته متن را با تقویم شمسی و میلادی ترکیب می‌کند. پیمایش و جستجو میان بیش از ۵۰۰ یادداشت با ذخیره‌سازی محلی Hive و جریان‌های BLoC روی گوشی‌های میان‌رده کاملاً روان اجرا می‌شود.",
+          tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "تقویم شمسی"],
         },
         {
           eyebrow: "۰۲ · نیتیو و چندسکویی",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "از آرژیوا روی اندروید و دسکتاپ تا استفاده از سنسور ژیروسکوپ و موتور صدا در ببری خان، کد کاتلین هسته پایدار هر دو سیستم است.",
+          body: "در آرژیوا ۸۳۹ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی کم‌تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
+        {
+          eyebrow: "۰۳ · ظرافت متن دوزبانه و بیلد مارکت‌ها",
+          heading: "پشتیبانی واقعی فارسی و فلورهای کافه‌بازار و مایکت",
+          body: "در بسیاری از اپلیکیشن‌های آماده، آوردن یک واژه انگلیسی داخل متن فارسی باعث به‌هم‌ریختگی خط می‌شود و انتشار هم‌زمان در چند مارکت کد پرداخت را پیچیده می‌کند. اعمال قوانین تراز دوجهته در سطح پاراگراف و تفکیک بیلدهای Gradle برای کافه‌بازار و مایکت، نگهداری محصول را پایدار نگه می‌دارد.",
+          tags: ["متن دوجهته BiDi", "Gradle Multi-Flavor", "آفلاین‌محور"],
+        },
+      ],
+      deliverablesHeading: "استانداردهای اجرایی در محصولات موبایل و دسکتاپ",
+      deliverables: [
+        "ذخیره‌سازی آفلاین و سریع با دیتابیس‌های محلی Hive و SQLite Room",
+        "مدیریت وضعیت شفاف با BLoC و Kotlin Coroutines همراه با تست واحد",
+        "چیدمان دقیق RTL/LTR و تقویم هم‌زمان جلالی و میلادی",
+        "تولید خروجی امضاشده برای کافه‌بازار، مایکت و نصاب‌های دسکتاپ (.msi/.AppImage/.deb)",
       ],
       relatedEyebrow: "منبع‌باز",
       relatedTitle: "آرژیوا روی چهار سیستم‌عامل",
-      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم و چهار سند تصمیم معماری را در صفحه آرژیوا ببینید.",
-      relatedPrimary: { label: "مشاهده صفحه آرژیوا ←", href: "/fa/projects/arzhiva/" },
+      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم، ۴ سند تصمیم معماری و فایل‌های نصب مستقیم نسخه ۱.۰.۰ را در صفحه آرژیوا ببینید.",
+      relatedPrimary: { label: "بررسی مخزن و دانلود آرژیوا ←", href: "/fa/projects/arzhiva/" },
+      relatedLinks: [
+        { label: "معماری نرم‌افزار و رمزنگاری ←", href: "/fa/developer/architecture-backend-ai/" },
+        { label: "مطالعه موردی آرژیوا ←", href: "/fa/case-studies/" },
+      ],
       backLabel: "بازگشت به بخش برنامه‌نویسی",
+      faq: [
+        {
+          q: "آیا اپلیکیشن‌های فلاتر و کاتلین شما بدون اینترنت کار می‌کنند؟",
+          a: "بله، رتا نوت و ببری خان کاملاً آفلاین هستند و آرژیوا نیز جستجو و فهرست محلی خود را با Room بدون نیاز به اتصال دائم نگهداری می‌کند.",
+        },
+        {
+          q: "آیا یک پروژه Kotlin Multiplatform می‌تواند خروجی دسکتاپ استاندارد هم بدهد؟",
+          a: "بله، پروژه آرژیوا از یک کدبیس ۸۳۹ فایلی خروجی مستقیم ویندوز (.msi)، لینوکس (.AppImage و .deb)، مک (.dmg) و اندروید (.apk) تولید می‌کند.",
+        },
+        {
+          q: "انتشار هم‌زمان روی کافه‌بازار و مایکت چطور مدیریت می‌شود؟",
+          a: "با تعریف Product Flavorهای مجزا در Gradle، کتابخانه‌های پرداخت و بررسی نسخه هر مارکت بدون تداخل از هم جدا می‌شوند.",
+        },
+      ],
     },
     "architecture-backend-ai": {
       key: "architecture-backend-ai",
       pillar: "dev",
-      metaTitle: "معماری نرم‌افزار و مهندسی نرم‌افزار | دیتابیس و سرور — عرفان هیتا",
+      metaTitle: "معماری نرم‌افزار | بک‌اند، رمزنگاری و تست — عرفان هیتا",
       metaDescription:
         "اصول مهندسی و معماری نرم‌افزار، طراحی دیتابیس، رمزنگاری AES-256-GCM، سرویس‌های FastAPI، مدیریت سرور لینوکس و تست خودکار اثر عرفان هیتا.",
       path: "/fa/developer/architecture-backend-ai/",
@@ -1509,27 +2033,59 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "معماری · هسته سیستم",
       h1: "مرزبندی شفاف ماژول‌ها و پایداری قابل‌آزمون.",
       lead: "معماری خوب اجازه می‌دهد لایه شبکه یا ذخیره‌سازی تغییر کند بی‌آنکه هسته برنامه آسیب ببیند. تصمیم‌های کلیدی را مستند می‌کنم و رفتار کد را با تست واحد تایید می‌کنم.",
-      primaryCta: { label: "بررسی معماری آرژیوا ←", href: "/fa/projects/arzhiva/" },
+      primaryCta: { label: "بررسی مخزن و دانلود آرژیوا ←", href: "/fa/projects/arzhiva/" },
       secondaryCta: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       blocks: [
         {
           eyebrow: "۰۱ · داده و امنیت",
           heading: "رمزنگاری سمت کاربر و ایندکس محلی",
-          body: "آرژیوا بخش رمزنگاری قطعات فایل، ارتباط TDLib، دیتابیس Room و سرویس WebDAV را با مرزهای مشخص و ۱۰۰ تست خودکار جدا کرده است.",
+          body: "آرژیوا بخش رمزنگاری قطعات فایل، ارتباط TDLib، دیتابیس Room و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۱۰۰ تست خودکار جدا کرده است. اگر در آینده بستر انتقال تغییر کند، لایه رمزنگاری AES-256-GCM و ساختار ایندکس محلی هیچ نیازی به بازنویسی ندارند.",
           tags: ["AES-256-GCM", "۴ سند ADR", "Room DB", "WebDAV"],
         },
         {
           eyebrow: "۰۲ · بک‌اند پایتون",
           heading: "پلتفرم FastAPI و پایپ‌لاین تست",
-          body: "سرپتکت با ۲۲۶ ماژول پایتون، ۹۵ مسیر وب و ۳۱۵ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد.",
-          tags: ["FastAPI", "SQLite", "۳۱۵ تست", "تست خودکار"],
+          body: "سرپتکت با ۲۲۶ ماژول پایتون، ۹۵ مسیر وب و ۳۱۶ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد و داده‌های هر وب‌سایت را در دیتابیس SQLite WAL اختصاصی خود ایزوله می‌کند.",
+          tags: ["FastAPI", "SQLite WAL", "۳۱۶ تست", "تست خودکار"],
         },
+        {
+          eyebrow: "۰۳ · زیرساخت استقرار و ابزارسازی",
+          heading: "پایپ‌لاین‌های استاتیک و یکپارچه‌سازی MCP",
+          body: "از اتصال MCP در ابزارهای سئو گرفته تا استقرار خودکار همین سایت روی GitHub Pages پشت CDN آروان، قوانین بررسی سلامت لینک‌ها و قفل پیش‌لانچ به‌شکل اتوماتیک قبل از انتشار اجرا می‌شوند.",
+          tags: ["MCP Protocol", "CI/CD استاتیک", "ایزولاسیون امن"],
+        },
+      ],
+      deliverablesHeading: "اصول مهندسی تکرارشونده در پروژه‌ها",
+      deliverables: [
+        "ثبت تصمیم‌های کلیدی سیستم در قالب اسناد ADR داخل مخزن کد",
+        "رمزنگاری سمت کلاینت با AES-256-GCM پیش از ارسال داده به فضای ابری",
+        "تفکیک لایه Repository و ایزولاسیون دیتابیس هر پروژه در حالت WAL",
+        "پشتوانه ۳۱۶ تست پایتون و ۱۰۰ تست کاتلین پیش از ارائه هر نسخه",
       ],
       relatedEyebrow: "همکاری",
       relatedTitle: "نیاز به طراحی معماری یا ابزار اختصاصی دارید؟",
       relatedBody: "برای ساخت اپلیکیشن یا طراحی سیستم سئو تکنیکال مستقیماً پیام بدهید.",
       relatedPrimary: { label: "تماس مستقیم ←", href: "/fa/contact/" },
+      relatedLinks: [
+        { label: "برنامه‌نویسی فلاتر و چندسکویی ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
+        { label: "مطالعات موردی مهندسی ←", href: "/fa/case-studies/" },
+      ],
       backLabel: "بازگشت به بخش برنامه‌نویسی",
+      faq: [
+        {
+          q: "چرا در پروژه‌هایی مثل آرژیوا اسناد ADR می‌نویسید؟",
+          a: "سندهای تصمیم معماری (ADR) دلیل فنی پشت اندازه تکه‌ها، ساختار کش و همزمانی را ثبت می‌کنند تا هنگام توسعه بعدی، تغییرات باعث شکست فرضیات پایه نشوند.",
+        },
+        {
+          q: "چرا در سرپتکت از دیتابیس SQLite مجزا برای هر پروژه استفاده شده است؟",
+          a: "ایزوله کردن هر تننت در فایل SQLite WAL اختصاصی مانع تداخل نوشتن هنگام کرال‌های هم‌زمان می‌شود و پشتیبان‌گیری یا جابه‌جایی پروژه را ساده می‌کند.",
+        },
+        {
+          q: "صحت عملکرد سیستم‌ها پیش از انتشار چطور تست می‌شود؟",
+          a: "در آرژیوا ۱۰۰ تست کاتلین در ۴ مجموعه و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
+        },
+      ],
     },
   },
 };
@@ -1538,44 +2094,64 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
   en: {
     metaTitle: "Technical SEO & Software Case Studies — Erfan Hita",
     metaDescription:
-      "Real engineering case studies from erfanhita.com: SERP collision identity audit, 34-page bilingual architecture, SerpTect & ARZHIVA system builds.",
+      "Real engineering case studies from erfanhita.com: SERP collision identity audit, 34-page bilingual architecture, SerpTect & ARZHIVA builds.",
     h1: "Verified Engineering & SEO Case Studies",
-    lead: "Every case study here documents actual technical decisions executed on live products—never fabricated client percentages.",
+    lead: "Every case study here documents actual technical decisions executed on live systems—backed by real test counts and crawl evidence.",
     items: [
       {
         eyebrow: "Identity & Brand SERP · Live Project",
         title: "Resolving a Name Collision Before Writing Code on erfanhita.com",
         summary:
-          "Phase 1 SERP inspection showed that Erfan's legal name collided with heavily indexed medical/personal entities on Google. Locking the domain, GitHub handle, and bilingual brand entity to 'Erfan Hita' ('عرفان هیتا') created a clean zero-collision SERP target across English and Persian.",
+          "Phase 1 SERP inspection showed that Erfan's legal name collided with heavily indexed medical and academic entities on Google. Locking the domain, GitHub handle, and bilingual Person schema to 'Erfan Hita' ('عرفان هیتا') established an isolated namespace before building the 34-page architecture.",
         findings: [
           "Exact 1:1 alignment between brand entity, erfanhita.com, and github.com/erfanhita",
-          "34-page reciprocal EN + /fa/ architecture verified with zero cannibalization",
-          "Strict pre-launch noindex + ArvanCloud CDN setup for dual Iran and global reliability",
+          "34-page reciprocal EN + /fa/ architecture verified with zero keyword cannibalization",
+          "Static Astro output deployed to GitHub Pages behind ArvanCloud CDN under a strict pre-launch noindex lock",
         ],
-        linkLabel: "Read Full SerpTect Architecture →",
-        linkHref: "/projects/serptect/",
+        linkLabel: "Read 21-Field Website Architecture →",
+        linkHref: "/seo/website-architecture/",
+        secondaryLinkLabel: "Inspect SerpTect Engine →",
+        secondaryLinkHref: "/projects/serptect/",
         pillar: "seo",
       },
       {
         eyebrow: "Multi-Platform Crypto Architecture · Open Source",
         title: "Scaling ARZHIVA to 839 Kotlin Files & 4 OS Targets Without Duplicating Core Logic",
         summary:
-          "By isolating chunk encryption (AES-256-GCM), TDLib orchestration, and Room indexing inside shared Kotlin Multiplatform source sets—and recording four key tradeoffs as ADRs—the app ships cleanly on Android, Windows, Linux, and macOS.",
+          "By isolating chunk encryption (AES-256-GCM), TDLib orchestration, and Room indexing inside shared Kotlin Multiplatform source sets—and recording four key tradeoffs as ADRs—ARZHIVA ships prebuilt v1.0.0 binaries across Android, Windows, Linux, and macOS.",
         findings: [
-          "100 passing unit tests covering core crypto and storage pipelines",
-          "Zero-knowledge transport guarantees files never touch servers unencrypted",
-          "Desktop WebDAV bridge built over shared mobile core",
+          "100 passing unit tests across 4 Gradle suites covering core crypto and storage pipelines",
+          "AES-256-GCM chunk encryption guarantees plaintext names and files stay on device",
+          "Desktop WebDAV bridge (127.0.0.1:8551) built directly on the shared mobile core",
         ],
-        linkLabel: "Inspect ARZHIVA Breakdown →",
-        linkHref: "/projects/arzhiva/",
+        linkLabel: "Explore Software Architecture →",
+        linkHref: "/developer/architecture-backend-ai/",
+        secondaryLinkLabel: "Explore ARZHIVA Releases →",
+        secondaryLinkHref: "/projects/arzhiva/",
         pillar: "dev",
+      },
+      {
+        eyebrow: "SEO Engineering & QA · Python Automation",
+        title: "Auditing View Source vs Rendered DOM & Pixel Widths Across 34 Routes in Under 3 Seconds",
+        summary:
+          "Manual spot-checks miss subtle metadata regressions such as 585px Persian titles or 939px meta descriptions after rapid UI edits. Wiring SerpTect's Scrapy + Playwright pipeline directly into local tenant SQLite databases turned full-site technical QA into an automated verification gate.",
+        findings: [
+          "226 Python modules and 95 FastAPI routes verified by 316 passing pytest checks",
+          "Scrapy crawler extracts status codes, pixel widths, hreflang pairs, and @graph JSON-LD in 2.8 seconds",
+          "Schema/GEO analyzer verifies AI crawler rules, /llms.txt, and structured entities automatically",
+        ],
+        linkLabel: "Explore Technical SEO Audit →",
+        linkHref: "/seo/technical-audit/",
+        secondaryLinkLabel: "Inspect SEO Automation →",
+        secondaryLinkHref: "/seo/automation/",
+        pillar: "seo",
       },
     ],
   },
   fa: {
     metaTitle: "نمونه کار سئو و مطالعات موردی مهندسی نرم‌افزار — عرفان هیتا",
     metaDescription:
-      "گزارش واقعی از پروژه‌های اجراشده توسط عرفان هیتا: حل تداخل هویت برندی در SERP گوگل، معماری ۳۴ صفحه‌ای دوزبانه و ساختار فنی آرژیوا و سرپتکت.",
+      "گزارش واقعی از پروژه‌های اجراشده توسط عرفان هیتا: حل تداخل هویت برندی در گوگل، معماری ۳۴ صفحه‌ای دوزبانه و ساختار فنی آرژیوا و سرپتکت.",
     h1: "مطالعات موردی واقعی در سئو و نرم‌افزار",
     lead: "این گزارش‌ها بر اساس تصمیم‌های فنی واقعی در پروژه‌های خود من نوشته شده‌اند؛ بدون اعداد ساختگی یا درصدهای تبلیغاتی.",
     items: [
@@ -1587,25 +2163,45 @@ export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: st
         findings: [
           "انطباق ۱ به ۱ نام برند، دامنه erfanhita.com و پروفایل گیت‌هاب",
           "طراحی ۳۴ صفحه هم‌ارز فارسی و انگلیسی با تگ‌های دقیق hreflang",
-          "استقرار روی GitHub Pages و CDN ابرآروان برای دسترسی پایدار از ایران و جهان",
+          "استقرار روی GitHub Pages و CDN ابرآروان برای دسترسی پایدار از ایران و جهان با قفل پیش‌لانچ noindex",
         ],
-        linkLabel: "مشاهده سیستم سرپتکت ←",
-        linkHref: "/fa/projects/serptect/",
+        linkLabel: "مشاهده معماری ۲۱ ستونی سایت ←",
+        linkHref: "/fa/seo/website-architecture/",
+        secondaryLinkLabel: "بررسی سیستم سرپتکت ←",
+        secondaryLinkHref: "/fa/projects/serptect/",
         pillar: "seo",
       },
       {
         eyebrow: "معماری چندسکویی · منبع‌باز",
         title: "نگهداشت ۸۳۹ فایل کاتلین و اجرای آرژیوا روی ۴ سیستم‌عامل با یک هسته مشترک",
         summary:
-          "با جدا کردن لایه رمزنگاری AES-256-GCM، ارتباط TDLib و ایندکس Room در سورس مشترک Kotlin Multiplatform، یک کدبیس واحد هم اندروید و هم نسخه‌های دسکتاپ ویندوز، لینوکس و مک را پشتیبانی می‌کند.",
+          "با جدا کردن لایه رمزنگاری AES-256-GCM، ارتباط TDLib و ایندکس Room در سورس مشترک Kotlin Multiplatform، یک کدبیس واحد هم اندروید و هم نسخه‌های دسکتاپ ویندوز، لینوکس و مک را در نسخه ۱.۰.۰ پشتیبانی می‌کند.",
         findings: [
-          "۱۰۰ تست خودکار موفق برای تایید منطق رمزنگاری و ذخیره‌سازی",
+          "۱۰۰ تست خودکار موفق در ۴ مجموعه برای تایید منطق رمزنگاری و ذخیره‌سازی",
           "ثبت ۴ تصمیم معماری (ADR) درون مخزن منبع‌باز",
-          "پشتیبانی از دسترسی WebDAV در دسکتاپ روی هسته مشترک",
+          "پشتیبانی از دسترسی WebDAV در دسکتاپ روی آدرس 127.0.0.1:8551",
         ],
-        linkLabel: "بررسی صفحه آرژیوا ←",
-        linkHref: "/fa/projects/arzhiva/",
+        linkLabel: "بررسی اصول معماری نرم‌افزار ←",
+        linkHref: "/fa/developer/architecture-backend-ai/",
+        secondaryLinkLabel: "بررسی مخزن و دانلود آرژیوا ←",
+        secondaryLinkHref: "/fa/projects/arzhiva/",
         pillar: "dev",
+      },
+      {
+        eyebrow: "مهندسی سئو و اتوماسیون · سرپتکت",
+        title: "ممیزی ۳۴ صفحه زنده و تشخیص خطاهای پیکسلی تایتل در کمتر از ۳ ثانیه",
+        summary:
+          "بررسی چشمی پس از هر تغییر رابط کاربری معمولاً جزئیاتی مثل سرریز شدن عرض پیکسلی تایتل فارسی بالای ۵۸۰ پیکسل یا نبود فیلد license در اسکیما را از قلم می‌اندازد. اجرای کرالر Scrapy سرپتکت و اتصال آن به دیتابیس اختصاصی تننت این بررسی را خودکار کرد.",
+        findings: [
+          "۲۲۶ ماژول پایتون و ۹۵ مسیر وب تحت پوشش ۳۱۶ تست خودکار pytest",
+          "بررسی هم‌زمان سورس خام HTML، عرض پیکسلی تایتل و متا، hreflang و @graph JSON-LD",
+          "اصلاح ۱۰۰٪ عنوان‌ها و متای ۳۴ صفحه پیش از باز کردن قفل ایندکس",
+        ],
+        linkLabel: "روش ممیزی سئو تکنیکال ←",
+        linkHref: "/fa/seo/technical-audit/",
+        secondaryLinkLabel: "اتوماسیون سئو با پایتون ←",
+        secondaryLinkHref: "/fa/seo/automation/",
+        pillar: "seo",
       },
     ],
   },
@@ -1617,27 +2213,43 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     metaDescription:
       "Upcoming engineering notes and deep technical articles on crawling, 21-field URL architecture, Kotlin Multiplatform, and Flutter by Erfan Hita.",
     h1: "Engineering & SEO Notes",
-    lead: "I publish one deep technical write-up every 4–6 weeks once foundation product releases ship—each grounded in actual code, real crawls, and honest benchmarks.",
+    lead: "I publish one deep technical write-up every 4–6 weeks once foundation systems are live—each grounded in crawl telemetry, source files, and measurable engineering tradeoffs.",
     slots: [
       {
         pillar: "seo",
-        eyebrow: "Planned Essay · Technical SEO",
+        eyebrow: "Anchor Brief Ready · Technical SEO",
+        title: "View Source vs Rendered DOM in Technical SEO Audits",
+        summary:
+          "How Playwright rendering checks and raw HTML diffs expose missing canonical tags, hydration-gated links, and crawl budget waste before search bots drop pages.",
+        status: "Brief Approved",
+        href: "/seo/technical-audit/",
+        linkLabel: "Read Technical SEO Audit Guide →",
+        secondaryHref: "/projects/serptect/",
+        secondaryLabel: "Inspect SerpTect Engine →",
+      },
+      {
+        pillar: "seo",
+        eyebrow: "Planned Essay · Architecture",
         title: "Designing a 21-Field Bilingual Site Blueprint Without Cannibalization",
         summary:
-          "Why flat keyword sheets fail on dual-language sites, and how SerpTect models parent-child ownership before touching templates.",
+          "Why flat keyword sheets break on dual-language sites, and how SerpTect enforces SERP-backed parent-child ownership across 34 EN/FA pages.",
         status: "In Preparation",
-        href: "/projects/serptect/",
-        linkLabel: "Inspect SerpTect While Waiting →",
+        href: "/seo/website-architecture/",
+        linkLabel: "Explore 21-Field Architecture →",
+        secondaryHref: "/case-studies/",
+        secondaryLabel: "View Identity SERP Case Study →",
       },
       {
         pillar: "dev",
         eyebrow: "Planned Essay · Multi-Platform",
         title: "Practical TDLib Chunk Encryption Inside Kotlin Multiplatform",
         summary:
-          "Notes from writing 839 Kotlin files and 4 ADRs for ARZHIVA across Android, Windows, Linux, and macOS.",
+          "Lessons from structuring 839 Kotlin files, 100 unit tests, and 4 ADRs for ARZHIVA across Android, Windows, Linux, and macOS.",
         status: "In Preparation",
         href: "/projects/arzhiva/",
-        linkLabel: "Inspect ARZHIVA Breakdown →",
+        linkLabel: "Explore ARZHIVA Vault →",
+        secondaryHref: "/developer/architecture-backend-ai/",
+        secondaryLabel: "Software Architecture Breakdown →",
       },
     ],
   },
@@ -1649,14 +2261,28 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     lead: "هر ۴ تا ۶ هفته یک مقاله عمیق بر پایه تجربه‌های واقعی کدنویسی و بررسی فنی سایت‌ها اینجا منتشر می‌شود؛ بدون بازنویسی مطالب تکراری.",
     slots: [
       {
+        pillar: "dev",
+        eyebrow: "بریف اول آماده انتشار · فلاتر و موبایل",
+        title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (بر پایه تجربه واقعی محصول)",
+        summary:
+          "مقایسه عملی فلاتر با کاتلین نیتیو و مالتی‌پلتفرم بر اساس پیاده‌سازی و انتشار رتا نوت و ببری خان در کافه‌بازار و مایکت.",
+        status: "بریف تاییدشده",
+        href: "/fa/developer/flutter-cross-platform/",
+        linkLabel: "مشاهده تخصص فلاتر و موبایل ←",
+        secondaryHref: "/fa/projects/rata-note/",
+        secondaryLabel: "بررسی اپلیکیشن رتا نوت ←",
+      },
+      {
         pillar: "seo",
-        eyebrow: "مقاله در دست تدوین · سئو تکنیکال",
+        eyebrow: "مقاله در دست تدوین · معماری سئو",
         title: "چطور یک نقشه سایت دوزبانه را بدون تداخل کلمات کلیدی معماری کنیم",
         summary:
-          "بررسی دقیق خطاهای رایج در سایت‌های دوزبانه فارسی و انگلیسی و شیوه چیدمان ۲۱ ستونی صفحات در سرپتکت.",
+          "بررسی دقیق خطاهای رایج در سایت‌های دوزبانه فارسی و انگلیسی و شیوه چیدمان ۲۱ ستونی ۳۴ صفحه در سرپتکت.",
         status: "در حال آماده‌سازی",
-        href: "/fa/projects/serptect/",
-        linkLabel: "مشاهده سیستم سرپتکت ←",
+        href: "/fa/seo/website-architecture/",
+        linkLabel: "معماری ۲۱ ستونی وب‌سایت ←",
+        secondaryHref: "/fa/projects/serptect/",
+        secondaryLabel: "بررسی سیستم سرپتکت ←",
       },
       {
         pillar: "dev",
@@ -1667,37 +2293,59 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         status: "در حال آماده‌سازی",
         href: "/fa/projects/arzhiva/",
         linkLabel: "بررسی پروژه آرژیوا ←",
+        secondaryHref: "/fa/developer/architecture-backend-ai/",
+        secondaryLabel: "اصول معماری نرم‌افزار ←",
       },
     ],
   },
 };
 
-export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; lead: string; bioHeading: string; bioBody1: string; bioBody2: string; principlesHeading: string; principles: Array<{ title: string; text: string }> }> = {
+export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; lead: string; bioHeading: string; bioBody1: string; bioBody2: string; principlesHeading: string; principles: Array<{ title: string; text: string }>; crossLinks: NavCta[]; faq: FaqEntry[] }> = {
   en: {
     metaTitle: "About Erfan Hita — Technical SEO Specialist & Software Engineer",
     metaDescription:
-      "About Erfan Hita (عرفان هیتا): 50% technical SEO architecture and 50% multi-platform software engineering, based on verifiable shipped tools and products.",
+      "About Erfan Hita: 50% technical SEO architecture and 50% Kotlin Multiplatform & Flutter software engineering with real shipped products.",
     eyebrow: "About · Erfan Hita",
     h1: "Two halves of the same technical craft.",
-    lead: "I work right at the intersection where search architecture meets application engineering—building software that runs reliably on users' devices and websites structured clearly for search engines.",
+    lead: "I work right at the intersection where search architecture meets application engineering—building reliable software for users and clean, crawlable structures for search engines.",
     bioHeading: "How both sides reinforce each other",
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect in Python/FastAPI to ARZHIVA in Kotlin Multiplatform, RATA Note in Flutter, and Babri Khan in native Jetpack Compose.",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA (839 Kotlin files across 4 OSes), RATA Note in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {
         title: "Honest Status Labels",
-        text: "Every project clearly shows whether it is Open Source (ARZHIVA), Public Repo (SerpTect), or Released Closed-Source (RATA Note & Babri Khan).",
+        text: "Every project explicitly states whether it is Open Source under Apache 2.0 (ARZHIVA and SerpTect) or Released Closed Source on app stores (RATA Note and Babri Khan).",
       },
       {
         title: "Verifiable Code & Real UI",
-        text: "I publish real interface screenshots and accurate line/test counts—never inflated resume buzzwords or mockup dashboards.",
+        text: "Pages present real interface screenshots and verified module/test counts directly matching repository and store releases rather than inflated marketing slides.",
       },
       {
         title: "Zero Cannibalization",
-        text: "This site practices the same 34-page bilingual architecture and pre-launch noindex discipline that SerpTect enforces on client projects.",
+        text: "This website follows the same 34-page bilingual 21-field blueprint and pre-launch noindex verification gates built inside SerpTect.",
+      },
+    ],
+    crossLinks: [
+      { label: "Explore Technical SEO Pillar →", href: "/seo/" },
+      { label: "Explore Software Engineering Pillar →", href: "/developer/" },
+      { label: "Read Verified Case Studies →", href: "/case-studies/" },
+      { label: "Browse All 4 Products →", href: "/projects/" },
+    ],
+    faq: [
+      {
+        q: "Who is Erfan Hita?",
+        a: "Erfan Hita is an independent Technical SEO Architect and Multi-Platform Software Engineer dividing work equally between search systems and shipped desktop/mobile applications.",
+      },
+      {
+        q: "How do I verify the projects showcased on erfanhita.com?",
+        a: "ARZHIVA and SerpTect expose full Apache 2.0 source trees on github.com/erfanhita, while RATA Note and Babri Khan link directly to live official pages on Cafe Bazaar and Myket.",
+      },
+      {
+        q: "Can we collaborate specifically on either SEO architecture or software engineering?",
+        a: "Yes, each discipline runs as an independent capability—you can collaborate strictly on a technical SEO audit and 21-field site map or on Kotlin Multiplatform, Android, and Flutter development.",
       },
     ],
   },
@@ -1712,12 +2360,12 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
     bioBody2:
-      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت در پایتون، آرژیوا در کاتلین مالتی‌پلتفرم، رتا نوت در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
+      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا با ۸۳۹ فایل کاتلین مالتی‌پلتفرم، رتا نوت در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
     principlesHeading: "اصول کاری من",
     principles: [
       {
         title: "شفافیت کامل در وضعیت پروژه‌ها",
-        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود: منبع‌باز با مجوز Apache 2.0 برای آرژیوا، کد عمومی برای سرپتکت و نسخه منتشرشده با سورس خصوصی برای رتا نوت و ببری خان.",
+        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود: منبع‌باز با مجوز Apache 2.0 برای آرژیوا و سرپتکت و نسخه منتشرشده با سورس خصوصی برای رتا نوت و ببری خان.",
       },
       {
         title: "اسکرین‌شات واقعی و آمار مستند",
@@ -1726,6 +2374,26 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       {
         title: "تست‌شده روی سایت خودم",
         text: "ساختار ۳۴ صفحه‌ای همین وب‌سایت با قوانین ۲۱ ستونی سرپتکت چیده شده و تا لحظه تایید نهایی با noindex محافظت می‌شود.",
+      },
+    ],
+    crossLinks: [
+      { label: "ورود به بخش سئو و معماری ←", href: "/fa/seo/" },
+      { label: "ورود به بخش برنامه‌نویسی ←", href: "/fa/developer/" },
+      { label: "مطالعات موردی پروژه‌ها ←", href: "/fa/case-studies/" },
+      { label: "فهرست کامل ۴ محصول ←", href: "/fa/projects/" },
+    ],
+    faq: [
+      {
+        q: "عرفان هیتا در چه حوزه‌هایی فعالیت می‌کند؟",
+        a: "عرفان هیتا متخصص مستقل سئو تکنیکال (۵۰٪) و مهندس نرم‌افزار چندسکویی (۵۰٪) است و در هر دو بخش ابزارها و اپلیکیشن‌های واقعی منتشر کرده است.",
+      },
+      {
+        q: "چطور می‌توانم از واقعی بودن پروژه‌های معرفی‌شده مطمئن شوم؟",
+        a: "کد کامل پروژه‌های منبع‌باز آرژیوا و سرپتکت زیر مجوز Apache 2.0 در گیت‌هاب قابل مشاهده است و اپلیکیشن‌های رتا نوت و ببری خان مستقیماً به کافه‌بازار و مایکت لینک دارند.",
+      },
+      {
+        q: "آیا می‌توان فقط برای سئو یا فقط برای ساخت نرم‌افزار همکاری کرد؟",
+        a: "بله، هر دو شاخه به‌صورت مستقل ارائه می‌شوند و همکاری می‌تواند صرفاً روی ممیزی و معماری ۲۱ ستونی سئو یا طراحی اپلیکیشن کاتلین و فلاتر متمرکز باشد.",
       },
     ],
   },

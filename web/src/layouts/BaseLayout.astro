@@ -5,6 +5,11 @@ import { SOCIAL_PROFILES } from "../data/siteContent";
 import "../styles/tokens.css";
 import "../styles/site.css";
 
+interface FaqSchemaEntry {
+  q: string;
+  a: string;
+}
+
 interface Props {
   lang: "en" | "fa";
   title: string;
@@ -14,6 +19,7 @@ interface Props {
   pillar?: "" | "seo" | "dev";
   navActive?: string;
   ogImage?: string;
+  faq?: FaqSchemaEntry[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -26,6 +32,7 @@ const {
   pillar = "",
   navActive = "",
   ogImage,
+  faq = [],
   jsonLd,
 } = Astro.props;
 
@@ -104,9 +111,19 @@ const routeGraph: Array<Record<string, unknown>> = [
     name: "Erfan Hita",
     alternateName: "عرفان هیتا",
     url: `${siteOrigin}/`,
+    image: `${siteOrigin}/assets/erfan-thinker-seo-suit.webp`,
+    email: `mailto:${SOCIAL_PROFILES.email}`,
     jobTitle: isFa
       ? "متخصص سئو تکنیکال و مهندس نرم‌افزار"
       : "Technical SEO Specialist & Software Engineer",
+    knowsAbout: [
+      "Technical SEO",
+      "Website Architecture",
+      "Python SEO Automation",
+      "Kotlin Multiplatform",
+      "Jetpack Compose",
+      "Flutter",
+    ],
     sameAs: [
       SOCIAL_PROFILES.github,
       SOCIAL_PROFILES.linkedin,
@@ -157,6 +174,7 @@ routeGraph.push({
   inLanguage: lang,
   isPartOf: { "@id": websiteEntityId },
   about: { "@id": personEntityId },
+  ...(isHome || isAbout ? { mainEntity: { "@id": personEntityId } } : {}),
   breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
 });
 
@@ -181,6 +199,7 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     programmingLanguage: ["Python", "JavaScript", "HTML/CSS"],
     runtimePlatform: "FastAPI / SQLite / Playwright",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@id": personEntityId },
   });
 } else if (canonicalPath.includes("/projects/arzhiva/")) {
@@ -193,6 +212,8 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     programmingLanguage: "Kotlin",
     operatingSystem: "Android, Windows, Linux, macOS",
+    softwareVersion: "1.0.0",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@id": personEntityId },
   });
 } else if (canonicalPath.includes("/projects/rata-note/")) {
@@ -204,6 +225,7 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     applicationCategory: "ProductivityApplication",
     operatingSystem: "Android",
     softwareVersion: "1.5.0+10",
+    installUrl: ["https://cafebazaar.ir/app/ir.hita.rata", "https://myket.ir/app/ir.hita.rata"],
     author: { "@id": personEntityId },
   });
 } else if (canonicalPath.includes("/projects/babri-khan/")) {
@@ -215,7 +237,23 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     applicationCategory: "GameApplication",
     operatingSystem: "Android",
     softwareVersion: "1.2.0",
+    installUrl: ["https://cafebazaar.ir/app/com.babrikhan.app.bazaar", "https://myket.ir/app/com.babrikhan.app.myket"],
     author: { "@id": personEntityId },
+  });
+}
+
+if (faq && faq.length > 0) {
+  routeGraph.push({
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
   });
 }
 

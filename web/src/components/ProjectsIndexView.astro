@@ -16,7 +16,6 @@ const h1 = isFa
 const lead = isFa
   ? "هر پروژه صفحه اختصاصی خود را دارد که تصاویر واقعی رابط کاربری، ساختار فنی و وضعیت دقیق منبع‌باز یا خصوصی بودن آن را نشان می‌دهد."
   : "Each project has a dedicated breakdown page with real interface screenshots, architectural notes, and an honest statement of its license and store status.";
-const ctaLabel = isFa ? "ورود به صفحه محصول و تصاویر ←" : "Open Showcase & Screenshots →";
 ---
 
 <section class="product-hero">
@@ -63,11 +62,33 @@ const ctaLabel = isFa ? "ورود به صفحه محصول و تصاویر ←" 
               ))}
             </div>
             <div style="margin-top:auto;padding-top:8px;">
-              <a class="ed-link" href={proj.path}>{ctaLabel}</a>
+              <a class="ed-link" href={proj.path}>{proj.inspectLabel}</a>
             </div>
           </div>
         </article>
       ))}
+    </div>
+
+    <div class="editorial-split" style="margin-top:36px;border-bottom:0;padding-bottom:0;">
+      <div>
+        <div class="eyebrow eyebrow--seo">{isFa ? "معماری و ممیزی" : "Specializations & Proof"}</div>
+        <h2 class="display-type section-title">
+          {isFa ? "مسیرهای تخصصی پشت این محصولات" : "The engineering & SEO disciplines behind these builds"}
+        </h2>
+      </div>
+      <div>
+        <p class="spec-body">
+          {isFa
+            ? "هر محصول بر پایه مهارت‌های مشخص در سئو تکنیکال، معماری ۲۱ ستونی سایت یا مهندسی نرم‌افزار چندسکویی پیاده‌سازی شده است."
+            : "Each shipped system connects directly to core specialties across technical SEO audits, 21-field architecture, cross-platform builds, and modular backend design."}
+        </p>
+        <div class="inline-crosslinks">
+          <a href={isFa ? "/fa/seo/technical-audit/" : "/seo/technical-audit/"}>{isFa ? "ممیزی سئو تکنیکال ←" : "Technical SEO Audit →"}</a>
+          <a href={isFa ? "/fa/seo/website-architecture/" : "/seo/website-architecture/"}>{isFa ? "معماری ۲۱ ستونی سایت ←" : "21-Field Architecture →"}</a>
+          <a href={isFa ? "/fa/developer/flutter-cross-platform/" : "/developer/flutter-cross-platform/"}>{isFa ? "فلاتر و چندسکویی ←" : "Flutter & KMP →"}</a>
+          <a href={isFa ? "/fa/case-studies/" : "/case-studies/"}>{isFa ? "مطالعات موردی ←" : "Verified Case Studies →"}</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

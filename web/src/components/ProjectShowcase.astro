@@ -1,4 +1,5 @@
 ---
+import FaqBand from "./FaqBand.astro";
 import type { ProjectItem } from "../data/siteContent";
 
 interface Props {
@@ -15,10 +16,9 @@ const projectsHref = isFa ? "/fa/projects/" : "/projects/";
 const homeLabel = isFa ? "خانه" : "Home";
 const projectsLabel = isFa ? "پروژه‌ها" : "Projects";
 const galleryHeading = isFa ? "تصاویر واقعی از رابط کاربری" : "Real Interface & Screens";
-const archHeading = isFa ? "معماری و جزئیات فنی" : "Architecture & Engineering Breakdown";
+const archHeading = project.archHeading;
 const linksHeading = isFa ? "دسترسی و لینک‌های رسمی" : "Official Access & Repositories";
 const moreHeading = isFa ? "دیگر پروژه‌ها" : "More Products";
-const inspectLabel = isFa ? "مشاهده صفحه محصول ←" : "Inspect Product →";
 const downloadBtnLabel = isFa ? "دانلود مستقیم ↓" : "Direct Download ↓";
 const downloadsHeading = isFa ? "دانلود مستقیم آخرین نسخه (v1.0.0)" : "Download Latest Release Directly (v1.0.0)";
 const downloadsSub = isFa
@@ -326,6 +326,19 @@ const downloadsSub = isFa
         </article>
       ))}
     </div>
+
+    {project.relatedLinks && project.relatedLinks.length > 0 && (
+      <div style="padding-top:26px;">
+        <div class={`eyebrow eyebrow--${project.pillar}`}>
+          {isFa ? "تخصص‌ها و مدارک مرتبط" : "Related Capabilities & Case Studies"}
+        </div>
+        <div class="inline-crosslinks">
+          {project.relatedLinks.map((lnk) => (
+            <a href={lnk.href}>{lnk.label}</a>
+          ))}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 
@@ -374,10 +387,12 @@ const downloadsSub = isFa
             <span class={`badge badge--${rel.statusTone}`}>{rel.statusLabel}</span>
           </div>
           <div class="row-actions">
-            <a class="row-btn" href={rel.path}>{inspectLabel}</a>
+            <a class="row-btn" href={rel.path}>{rel.inspectLabel}</a>
           </div>
         </article>
       ))}
     </div>
   </div>
 </section>
+
+<FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={false} />

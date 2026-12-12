@@ -10,7 +10,6 @@ interface Props {
 
 const { lang, heading, subtitle, projects } = Astro.props;
 const isFa = lang === "fa";
-const viewLabel = isFa ? "مشاهده صفحه محصول ←" : "Inspect Product →";
 ---
 
 <section class="section-band">
@@ -37,7 +36,7 @@ const viewLabel = isFa ? "مشاهده صفحه محصول ←" : "Inspect Produ
 
           <div class="row-actions">
             <a class="row-btn" href={proj.path}>
-              {viewLabel}
+              {proj.inspectLabel}
             </a>
           </div>
         </article>

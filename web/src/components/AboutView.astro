@@ -1,4 +1,5 @@
 ---
+import FaqBand from "./FaqBand.astro";
 import SocialIcon from "./SocialIcon.astro";
 import { ABOUT_COPY, SOCIAL_PROFILES, type Lang } from "../data/siteContent";
 
@@ -103,6 +104,13 @@ const data = ABOUT_COPY[lang];
           </article>
         ))}
       </div>
+      <div class="inline-crosslinks" style="margin-top:24px;">
+        {data.crossLinks.map((lnk) => (
+          <a href={lnk.href}>{lnk.label}</a>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<FaqBand lang={lang} pillar="seo" items={data.faq} altBand={true} />

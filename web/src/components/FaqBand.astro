@@ -1,0 +1,42 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  lang: "en" | "fa";
+  pillar?: "seo" | "dev";
+  eyebrow?: string;
+  heading?: string;
+  items: FaqItem[];
+  altBand?: boolean;
+}
+
+const { lang, pillar = "seo", eyebrow, heading, items, altBand = false } = Astro.props;
+const isFa = lang === "fa";
+const resolvedEyebrow = eyebrow || (isFa ? "سوالات متداول" : "Common Questions");
+const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صریح" : "Direct Technical Answers");
+---
+
+{items && items.length > 0 && (
+  <section class={`section-band ${altBand ? "section-band--alt" : ""}`} aria-labelledby="faq-band-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class={`eyebrow eyebrow--${pillar}`}>{resolvedEyebrow}</div>
+          <h2 id="faq-band-heading" class="display-type section-title">{resolvedHeading}</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        {items.map((item) => (
+          <article class="faq-item">
+            <h3 class="display-type faq-q">{item.q}</h3>
+            <p class="faq-a">{item.a}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -33,7 +33,10 @@ const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
         </div>
         <div>
           <p class="spec-body" style="margin-bottom:16px;">{slot.summary}</p>
-          <a class="ed-link" href={slot.href}>{slot.linkLabel}</a>
+          <div class="cta-group">
+            <a class="ed-link" href={slot.href}>{slot.linkLabel}</a>
+            <a class="ed-link" href={slot.secondaryHref} style="color:var(--ink-secondary);">{slot.secondaryLabel}</a>
+          </div>
         </div>
       </article>
     ))}
