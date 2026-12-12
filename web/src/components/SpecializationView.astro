@@ -49,11 +49,11 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
         <div>
           <p class="spec-body">{blk.body}</p>
           {blk.tags && blk.tags.length > 0 && (
-            <div class="tag-list">
+            <ul class="tag-list" style="list-style:none;padding:0;margin:14px 0 0;">
               {blk.tags.map((t) => (
-                <span class="tag">{t}</span>
+                <li class="tag">{t}</li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       </article>
@@ -95,6 +95,24 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
             ))}
           </div>
         )}
+        <div class="editorial-byline">
+          <span>
+            {isFa ? "مستندسازی و اجرا توسط " : "Author & architect: "}
+            <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+          </span>
+          <div class="editorial-byline-links">
+            <a href={isFa ? (data.pillar === "dev" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (data.pillar === "seo" ? "/blog/view-source-vs-rendered-dom-audit/" : "/blog/")}>
+              {isFa
+                ? data.pillar === "dev"
+                  ? "مقاله فلاتر چیست و کجا بهتر است ←"
+                  : "مقالات و یادداشت‌های فنی ←"
+                : data.pillar === "seo"
+                  ? "View Source vs Rendered DOM Guide →"
+                  : "Technical Notes →"}
+            </a>
+            <a href={isFa ? "/fa/projects/" : "/projects/"}>{isFa ? "همه پروژه‌ها ←" : "All Products →"}</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

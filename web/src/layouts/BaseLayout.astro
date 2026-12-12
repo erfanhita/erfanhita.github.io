@@ -19,6 +19,7 @@ interface Props {
   pillar?: "" | "seo" | "dev";
   navActive?: string;
   ogImage?: string;
+  disableHreflang?: boolean;
   faq?: FaqSchemaEntry[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -32,6 +33,7 @@ const {
   pillar = "",
   navActive = "",
   ogImage,
+  disableHreflang = false,
   faq = [],
   jsonLd,
 } = Astro.props;
@@ -351,16 +353,22 @@ const footerSocialLinks: Array<{
     </>
   )}
   <link rel="canonical" href={canonicalUrl} />
-  <link rel="alternate" hreflang="en" href={enUrl} />
-  <link rel="alternate" hreflang="fa" href={faUrl} />
-  <link rel="alternate" hreflang="x-default" href={enUrl} />
+  {!disableHreflang && (
+    <>
+      <link rel="alternate" hreflang="en" href={enUrl} />
+      <link rel="alternate" hreflang="fa" href={faUrl} />
+      <link rel="alternate" hreflang="x-default" href={enUrl} />
+    </>
+  )}
   <meta property="og:type" content={isHome || isAbout ? "profile" : "website"} />
   <meta property="og:site_name" content={brand} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:locale" content={isFa ? "fa_IR" : "en_US"} />
-  <meta property="og:locale:alternate" content={isFa ? "en_US" : "fa_IR"} />
+  {!disableHreflang && (
+    <meta property="og:locale:alternate" content={isFa ? "en_US" : "fa_IR"} />
+  )}
   <meta property="og:image" content={ogImageUrl} />
   <meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" />

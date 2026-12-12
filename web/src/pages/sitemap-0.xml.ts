@@ -22,6 +22,11 @@ const EN_PATHS = [
   "/contact/",
 ];
 
+const STANDALONE_PATHS = [
+  "/blog/view-source-vs-rendered-dom-audit/",
+  "/fa/blog/what-is-flutter-and-when-to-use-it/",
+];
+
 export const GET: APIRoute = () => {
   const urls: string[] = [];
 
@@ -38,6 +43,12 @@ export const GET: APIRoute = () => {
     <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />
   </url>`);
     }
+  }
+
+  for (const path of STANDALONE_PATHS) {
+    urls.push(`  <url>
+    <loc>${ORIGIN}${path}</loc>
+  </url>`);
   }
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

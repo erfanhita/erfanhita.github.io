@@ -94,6 +94,7 @@ export interface SpecCard {
   tag: string;
   title: string;
   href: string;
+  ctaLabel: string;
   summary: string;
   tags: string[];
 }
@@ -1186,6 +1187,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "01 · Crawl & Rendering",
           title: "Technical SEO Audit",
           href: "/seo/technical-audit/",
+          ctaLabel: "Read Technical SEO Audit Guide →",
           summary:
             "Compare initial View Source responses against rendered DOM, trace redirect chains, fix index bloat, and verify structured data and loading performance.",
           tags: ["View Source vs DOM", "Redirect Chains", "Indexability", "Schema & GEO"],
@@ -1194,6 +1196,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "02 · Intent & Hierarchy",
           title: "21-Field Website Architecture",
           href: "/seo/website-architecture/",
+          ctaLabel: "Explore 21-Field Blueprint →",
           summary:
             "Design multi-level parent/child hierarchies backed by real SERP evidence and search intent separation—protecting historical link equity on existing URLs.",
           tags: ["21-Field Mapping", "Cannibalization Check", "KEEP / MERGE / SPLIT", "Hreflang"],
@@ -1202,6 +1205,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "03 · Python & Pipelines",
           title: "SEO Automation & SerpTect",
           href: "/seo/automation/",
+          ctaLabel: "Review SEO Automation Workflows →",
           summary:
             "Build custom Python crawlers, Search Console delta reporters, internal link validators, and FastAPI workspaces when off-the-shelf SaaS tools run out of precision.",
           tags: ["Python", "FastAPI", "Playwright", "GSC Diagnostics"],
@@ -1248,6 +1252,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "01 · Mobile & Desktop UI",
           title: "Flutter & Cross-Platform Engineering",
           href: "/developer/flutter-cross-platform/",
+          ctaLabel: "Explore Flutter & KMP Engineering →",
           summary:
             "Ship responsive RTL/LTR applications backed by BLoC state discipline, local Hive/Room persistence, Kotlin Multiplatform sharing, and smooth native frame rates.",
           tags: ["Kotlin Multiplatform", "Flutter + BLoC", "Jetpack Compose", "Bilingual RTL/LTR"],
@@ -1256,6 +1261,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "02 · Core Systems & AI",
           title: "Software Architecture, Encryption & Tooling",
           href: "/developer/architecture-backend-ai/",
+          ctaLabel: "Review System Architecture Craft →",
           summary:
             "Build clear module boundaries, client-side encryption workflows, local Python/FastAPI control planes, and automated test suites verifying every change.",
           tags: ["AES-256-GCM", "FastAPI", "Modular Architecture", "Automated Testing"],
@@ -1304,6 +1310,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "۰۱ · کرال و رندرینگ",
           title: "ممیزی سئو تکنیکال",
           href: "/fa/seo/technical-audit/",
+          ctaLabel: "بررسی روش ممیزی تکنیکال ←",
           summary:
             "بررسی دقیق سورس خام HTML در برابر DOM رندرشده، پاک‌سازی زنجیره ریدایرکت‌ها، کنترل صفحات ایندکس‌نشده و پیاده‌سازی داده‌های ساختاریافته.",
           tags: ["سورس خام و DOM", "زنجیره ریدایرکت", "بودجه کرال", "اسکیما و GEO"],
@@ -1312,6 +1319,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "۰۲ · قصد جستجو و ساختار",
           title: "معماری ۲۱ ستونی وب‌سایت",
           href: "/fa/seo/website-architecture/",
+          ctaLabel: "بررسی معماری ۲۱ ستونی سایت ←",
           summary:
             "چیدمان چندلایه صفحات بر اساس شواهد واقعی SERP و تفکیک قصد کاربر، همراه با حفظ اعتبار لینک‌ها و ترافیک صفحات قدیمی.",
           tags: ["معماری ۲۱ ستونی", "کنترل کنیبالیزیشن", "حفظ یا ادغام URL", "Hreflang"],
@@ -1320,6 +1328,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "۰۳ · پایتون و پایپ‌لاین",
           title: "اتوماسیون سئو و سرپتکت",
           href: "/fa/seo/automation/",
+          ctaLabel: "مشاهده ساختار اتوماسیون سرپتکت ←",
           summary:
             "توسعه کرالرهای پایتونی، تحلیل‌گرهای سرچ کنسول و پنل‌های سریع FastAPI در مواقعی که ابزارهای آماده دقت کافی ندارند.",
           tags: ["Python", "FastAPI", "Playwright", "تحلیل سرچ کنسول"],
@@ -1366,6 +1375,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "۰۱ · موبایل و دسکتاپ",
           title: "برنامه‌نویسی فلاتر و چندسکویی",
           href: "/fa/developer/flutter-cross-platform/",
+          ctaLabel: "بررسی تجربه فلاتر و کاتلین ←",
           summary:
             "پیاده‌سازی اپلیکیشن‌های روان فارسی و انگلیسی با معماری BLoC، دیتابیس‌های محلی Hive و Room، کاتلین مالتی‌پلتفرم و رابط کاربری Jetpack Compose.",
           tags: ["Kotlin Multiplatform", "Flutter + BLoC", "Jetpack Compose", "طراحی دوزبانه RTL"],
@@ -1374,6 +1384,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           tag: "۰۲ · هسته سیستم و اتوماسیون",
           title: "معماری نرم‌افزار، رمزنگاری و بک‌اند",
           href: "/fa/developer/architecture-backend-ai/",
+          ctaLabel: "مشاهده معماری و رمزنگاری ←",
           summary:
             "طراحی مرز ماژول‌های پایدار، رمزنگاری سمت کلاینت، سرویس‌های پایتون و FastAPI و ابزارهای مبتنی بر تست خودکار.",
           tags: ["AES-256-GCM", "FastAPI", "معماری ماژولار", "تست خودکار"],
@@ -1456,6 +1467,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedLinks: [
         { label: "21-Field Website Architecture →", href: "/seo/website-architecture/" },
         { label: "Python SEO Automation →", href: "/seo/automation/" },
+        { label: "View Source vs Rendered DOM Guide →", href: "/blog/view-source-vs-rendered-dom-audit/" },
         { label: "Read Technical Case Studies →", href: "/case-studies/" },
       ],
       backLabel: "Back to SEO Pillar",
@@ -2001,6 +2013,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedPrimary: { label: "بررسی مخزن و دانلود آرژیوا ←", href: "/fa/projects/arzhiva/" },
       relatedLinks: [
         { label: "معماری نرم‌افزار و رمزنگاری ←", href: "/fa/developer/architecture-backend-ai/" },
+        { label: "فلاتر چیست و کجا بهتر است؟ ←", href: "/fa/blog/what-is-flutter-and-when-to-use-it/" },
         { label: "مطالعه موردی آرژیوا ←", href: "/fa/case-studies/" },
       ],
       backLabel: "بازگشت به بخش برنامه‌نویسی",
@@ -2217,15 +2230,15 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     slots: [
       {
         pillar: "seo",
-        eyebrow: "Anchor Brief Ready · Technical SEO",
+        eyebrow: "Published Guide · Technical SEO",
         title: "View Source vs Rendered DOM in Technical SEO Audits",
         summary:
           "How Playwright rendering checks and raw HTML diffs expose missing canonical tags, hydration-gated links, and crawl budget waste before search bots drop pages.",
-        status: "Brief Approved",
-        href: "/seo/technical-audit/",
-        linkLabel: "Read Technical SEO Audit Guide →",
-        secondaryHref: "/projects/serptect/",
-        secondaryLabel: "Inspect SerpTect Engine →",
+        status: "Published",
+        href: "/blog/view-source-vs-rendered-dom-audit/",
+        linkLabel: "Read Full Article →",
+        secondaryHref: "/seo/technical-audit/",
+        secondaryLabel: "Technical SEO Audit Methodology →",
       },
       {
         pillar: "seo",
@@ -2247,7 +2260,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
           "Lessons from structuring 839 Kotlin files, 100 unit tests, and 4 ADRs for ARZHIVA across Android, Windows, Linux, and macOS.",
         status: "In Preparation",
         href: "/projects/arzhiva/",
-        linkLabel: "Explore ARZHIVA Vault →",
+        linkLabel: "ARZHIVA Code & Releases →",
         secondaryHref: "/developer/architecture-backend-ai/",
         secondaryLabel: "Software Architecture Breakdown →",
       },
@@ -2262,15 +2275,15 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     slots: [
       {
         pillar: "dev",
-        eyebrow: "بریف اول آماده انتشار · فلاتر و موبایل",
-        title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (بر پایه تجربه واقعی محصول)",
+        eyebrow: "مقاله منتشرشده · فلاتر و موبایل",
+        title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (تجربه واقعی محصول)",
         summary:
-          "مقایسه عملی فلاتر با کاتلین نیتیو و مالتی‌پلتفرم بر اساس پیاده‌سازی و انتشار رتا نوت و ببری خان در کافه‌بازار و مایکت.",
-        status: "بریف تاییدشده",
-        href: "/fa/developer/flutter-cross-platform/",
-        linkLabel: "مشاهده تخصص فلاتر و موبایل ←",
-        secondaryHref: "/fa/projects/rata-note/",
-        secondaryLabel: "بررسی اپلیکیشن رتا نوت ←",
+          "مقایسه عملی فلاتر با کاتلین نیتیو و مالتی‌پلتفرم بر اساس پیاده‌سازی و انتشار رتا نوت، آرژیوا و ببری خان همراه جدول مقایسه فنی.",
+        status: "منتشرشده",
+        href: "/fa/blog/what-is-flutter-and-when-to-use-it/",
+        linkLabel: "مطالعه مقاله کامل ←",
+        secondaryHref: "/fa/developer/flutter-cross-platform/",
+        secondaryLabel: "برنامه‌نویسی فلاتر و کراس‌پلتفرم ←",
       },
       {
         pillar: "seo",
@@ -2282,7 +2295,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         href: "/fa/seo/website-architecture/",
         linkLabel: "معماری ۲۱ ستونی وب‌سایت ←",
         secondaryHref: "/fa/projects/serptect/",
-        secondaryLabel: "بررسی سیستم سرپتکت ←",
+        secondaryLabel: "معرفی کامل سرپتکت ←",
       },
       {
         pillar: "dev",
@@ -2292,7 +2305,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
           "مرور تصمیم‌های معماری و تست‌های پروژه ۸۳۹ فایلی آرژیوا روی موبایل و سه سیستم‌عامل دسکتاپ.",
         status: "در حال آماده‌سازی",
         href: "/fa/projects/arzhiva/",
-        linkLabel: "بررسی پروژه آرژیوا ←",
+        linkLabel: "کد و دانلود آرژیوا ←",
         secondaryHref: "/fa/developer/architecture-backend-ai/",
         secondaryLabel: "اصول معماری نرم‌افزار ←",
       },

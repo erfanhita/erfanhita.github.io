@@ -61,11 +61,11 @@ const downloadsSub = isFa
         <h1 class="display-type pillar-h1">{project.heroTitle}</h1>
         <p class="pillar-lead">{project.heroLead}</p>
 
-        <div class="tag-list" style="margin-bottom:24px;">
+        <ul class="tag-list" style="list-style:none;padding:0;margin:0 0 24px;">
           {project.stack.map((tech) => (
-            <span class="tag">{tech}</span>
+            <li class="tag">{tech}</li>
           ))}
-        </div>
+        </ul>
 
         <div class="cta-group">
           {project.downloads && project.downloads.length > 0 && (
@@ -336,6 +336,24 @@ const downloadsSub = isFa
           {project.relatedLinks.map((lnk) => (
             <a href={lnk.href}>{lnk.label}</a>
           ))}
+        </div>
+        <div class="editorial-byline">
+          <span>
+            {isFa ? "ساخته و نگهداری‌شده توسط " : "Author & creator: "}
+            <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+          </span>
+          <div class="editorial-byline-links">
+            <a href={isFa ? (project.slug === "rata-note" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (project.slug === "serptect" ? "/blog/view-source-vs-rendered-dom-audit/" : "/blog/")}>
+              {isFa
+                ? project.slug === "rata-note"
+                  ? "مقاله مقایسه فلاتر و کاتلین ←"
+                  : "یادداشت‌های فنی و مقالات ←"
+                : project.slug === "serptect"
+                  ? "View Source vs Rendered DOM Guide →"
+                  : "Technical Notes →"}
+            </a>
+            <a href={projectsHref}>{isFa ? "فهرست کامل پروژه‌ها ←" : "All 4 Projects →"}</a>
+          </div>
         </div>
       </div>
     )}

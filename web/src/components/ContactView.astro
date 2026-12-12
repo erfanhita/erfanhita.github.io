@@ -66,7 +66,12 @@ const data = CONTACT_COPY[lang];
       <div class="vault-showcase">
         <div>
           <div class="eyebrow eyebrow--dev">{data.directHeading}</div>
-          <p style="margin:0;color:var(--ink-secondary);font-size:14.5px;">{data.directDesc}</p>
+          <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14.5px;">{data.directDesc}</p>
+          <ul class="spec-checklist" style="font-size:13.5px;">
+            <li>{isFa ? "آدرس وب‌سایت یا محدوده پروژه نرم‌افزاری" : "Target website URL or application scope"}</li>
+            <li>{isFa ? "اولویت‌های فنی، پلتفرم‌ها و زمان‌بندی مدنظر" : "Target platforms, constraints, and desired timeline"}</li>
+            <li>{isFa ? "هماهنگی و پاسخ مستقیم توسط عرفان هیتا" : "Direct reply from author Erfan Hita via About / Email"}</li>
+          </ul>
         </div>
 
         <div class="channel-list">

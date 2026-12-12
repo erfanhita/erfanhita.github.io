@@ -56,11 +56,11 @@ const lead = isFa
               </h2>
             </div>
             <p>{proj.oneLiner}</p>
-            <div class="tag-list" style="margin-top:4px;">
+            <ul class="tag-list" style="list-style:none;padding:0;margin:4px 0 0;">
               {proj.stack.slice(0, 4).map((t) => (
-                <span class="tag">{t}</span>
+                <li class="tag">{t}</li>
               ))}
-            </div>
+            </ul>
             <div style="margin-top:auto;padding-top:8px;">
               <a class="ed-link" href={proj.path}>{proj.inspectLabel}</a>
             </div>
@@ -87,6 +87,14 @@ const lead = isFa
           <a href={isFa ? "/fa/seo/website-architecture/" : "/seo/website-architecture/"}>{isFa ? "معماری ۲۱ ستونی سایت ←" : "21-Field Architecture →"}</a>
           <a href={isFa ? "/fa/developer/flutter-cross-platform/" : "/developer/flutter-cross-platform/"}>{isFa ? "فلاتر و چندسکویی ←" : "Flutter & KMP →"}</a>
           <a href={isFa ? "/fa/case-studies/" : "/case-studies/"}>{isFa ? "مطالعات موردی ←" : "Verified Case Studies →"}</a>
+          <a href={isFa ? "/fa/blog/" : "/blog/"}>{isFa ? "مقالات فنی ←" : "Technical Notes →"}</a>
+        </div>
+        <div class="editorial-byline">
+          <span>
+            {isFa ? "طراحی و مهندسی: " : "Author & builder: "}
+            <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "درباره عرفان هیتا" : "Erfan Hita"}</a>
+          </span>
+          <a href={isFa ? "/fa/contact/" : "/contact/"}>{isFa ? "درخواست همکاری ←" : "Get in Touch →"}</a>
         </div>
       </div>
     </div>

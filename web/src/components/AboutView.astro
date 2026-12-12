@@ -98,18 +98,24 @@ const data = ABOUT_COPY[lang];
 
     <div style="padding-top:32px;">
       <h2 class="display-type section-title" style="margin-bottom:20px;">{data.principlesHeading}</h2>
-      <div class="showcase-grid" style="margin-top:0;">
+      <ul class="showcase-grid" style="list-style:none;margin:0;padding:0;">
         {data.principles.map((p) => (
-          <article class="showcase-card" style="padding:22px;">
+          <li class="showcase-card" style="padding:22px;">
             <h3 class="display-type" style="font-size:20px;margin:0 0 10px;">{p.title}</h3>
             <p style="margin:0;color:var(--ink-secondary);font-size:14.5px;">{p.text}</p>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
       <div class="inline-crosslinks" style="margin-top:24px;">
         {data.crossLinks.map((lnk) => (
           <a href={lnk.href}>{lnk.label}</a>
         ))}
+        <a href={isFa ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/blog/view-source-vs-rendered-dom-audit/"}>
+          {isFa ? "مقاله فلاتر و کاتلین مالتی‌پلتفرم ←" : "View Source vs Rendered DOM Guide →"}
+        </a>
+        <a href={isFa ? "/fa/blog/" : "/blog/"}>
+          {isFa ? "آرشیو مقالات فنی ←" : "Engineering Blog →"}
+        </a>
       </div>
     </div>
   </div>

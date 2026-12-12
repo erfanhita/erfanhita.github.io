@@ -44,5 +44,19 @@ const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
         </div>
       </article>
     ))}
+
+    <div class="editorial-byline">
+      <span>
+        {isFa ? "مستندسازی فنی توسط " : "Author & investigator: "}
+        <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+      </span>
+      <div class="editorial-byline-links">
+        <a href={isFa ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/blog/view-source-vs-rendered-dom-audit/"}>
+          {isFa ? "مقاله مقایسه فلاتر ←" : "View Source vs DOM Article →"}
+        </a>
+        <a href={isFa ? "/fa/blog/" : "/blog/"}>{isFa ? "فهرست مقالات ←" : "All Articles →"}</a>
+        <a href={isFa ? "/fa/contact/" : "/contact/"}>{isFa ? "تماس و همکاری ←" : "Contact →"}</a>
+      </div>
+    </div>
   </div>
 </section>

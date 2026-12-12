@@ -26,7 +26,45 @@ const portraitWebp = isSeo
   : "/assets/erfan-thinker-dev-hoodie.webp";
 
 const primaryBtnClass = isSeo ? "btn btn-solid" : "btn btn-dev";
-const specCta = isFa ? "مطالعه جزئیات ←" : "Read Breakdown →";
+const aboutHref = isFa ? "/fa/about/" : "/about/";
+const projectsHref = isFa ? "/fa/projects/" : "/projects/";
+const articleHref = isFa
+  ? isSeo
+    ? "/fa/blog/"
+    : "/fa/blog/what-is-flutter-and-when-to-use-it/"
+  : isSeo
+    ? "/blog/view-source-vs-rendered-dom-audit/"
+    : "/blog/";
+const articleLabel = isFa
+  ? isSeo
+    ? "مقالات و یادداشت‌های فنی ←"
+    : "مقاله فلاتر چیست و کجا بهتر است ←"
+  : isSeo
+    ? "View Source vs Rendered DOM Guide →"
+    : "Read Engineering Notes →";
+const checklistItems = isFa
+  ? isSeo
+    ? [
+        "تحلیل سورس خام HTML در برابر خروجی رندرشده مرورگر",
+        "طراحی ساختار ۲۱ ستونی بدون تداخل کلمات کلیدی میان صفحات",
+        "بررسی پیاده‌سازی Schema.org، hreflang دوزبانه و فایل llms.txt",
+      ]
+    : [
+        "کدبیس تمیز با جداسازی کامل لایه‌های نمایش، منطق و ذخیره داده",
+        "پشتیبانی بومی از چیدمان RTL فارسی، تقویم جلالی و فونت یکپارچه",
+        "انتشار قابل‌راستی‌آزمایی روی گیت‌هاب Apache 2.0 و کافه‌بازار و مایکت",
+      ]
+  : isSeo
+    ? [
+        "Verify initial View Source HTML alongside headless Playwright DOM renders",
+        "Map each URL inside a deterministic 21-field parent-child tree before content",
+        "Validate JSON-LD @graph entities, reciprocal hreflang, and /llms.txt readiness",
+      ]
+    : [
+        "Strict clean architecture isolating domain rules from UI and local storage",
+        "Native bilingual RTL/LTR rendering, Jalali dates, and offline responsiveness",
+        "Auditable Apache 2.0 GitHub source alongside verified Cafe Bazaar & Myket builds",
+      ];
 ---
 
 <section class="pillar-hero">
@@ -135,7 +173,7 @@ const specCta = isFa ? "مطالعه جزئیات ←" : "Read Breakdown →";
               ))}
             </div>
             <div style="margin-top:14px;">
-              <a class="ed-link" href={spec.href}>{specCta}</a>
+              <a class="ed-link" href={spec.href}>{spec.ctaLabel}</a>
             </div>
           </div>
         </article>
@@ -153,10 +191,25 @@ const specCta = isFa ? "مطالعه جزئیات ←" : "Read Breakdown →";
         <h2 class="display-type section-title">{data.noteTitle}</h2>
       </div>
       <div>
-        <p class="spec-body" style="margin-bottom:20px;">{data.noteBody}</p>
+        <p class="spec-body" style="margin-bottom:16px;">{data.noteBody}</p>
+        <ul class="spec-checklist" style="margin-bottom:20px;">
+          {checklistItems.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
         <div class="cta-group">
           <a class={primaryBtnClass} href={data.bottomCta.href}>{data.bottomCta.label}</a>
           <a class="btn btn-outline" href={data.otherPillarCta.href}>{data.otherPillarCta.label}</a>
+        </div>
+        <div class="editorial-byline">
+          <span>
+            {isFa ? "نویسنده و مهندس سیستم: " : "Author & Systems Architect: "}
+            <a href={aboutHref}>{isFa ? "درباره عرفان هیتا" : "Erfan Hita Profile"}</a>
+          </span>
+          <div class="editorial-byline-links">
+            <a href={articleHref}>{articleLabel}</a>
+            <a href={projectsHref}>{isFa ? "همه محصولات ←" : "All 4 Projects →"}</a>
+          </div>
         </div>
       </div>
     </div>

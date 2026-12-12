@@ -1,0 +1,167 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqBand from "./FaqBand.astro";
+import type { FullArticleData } from "../data/articlesContent";
+
+interface Props {
+  article: FullArticleData;
+}
+
+const { article } = Astro.props;
+const isFa = article.lang === "fa";
+const homeHref = isFa ? "/fa/" : "/";
+const blogHref = isFa ? "/fa/blog/" : "/blog/";
+const aboutHref = isFa ? "/fa/about/" : "/about/";
+const contactHref = isFa ? "/fa/contact/" : "/contact/";
+
+const siteOrigin = "https://erfanhita.com";
+const articleUrl = `${siteOrigin}${article.path}`;
+
+const articleSchema: Record<string, unknown> = {
+  "@type": "TechArticle",
+  "@id": `${articleUrl}#article`,
+  headline: article.h1,
+  description: article.metaDescription,
+  url: articleUrl,
+  datePublished: article.publishedDate,
+  dateModified: article.updatedDate,
+  inLanguage: article.lang,
+  mainEntityOfPage: { "@id": `${articleUrl}#webpage` },
+  author: { "@id": `${siteOrigin}/#person` },
+  publisher: { "@id": `${siteOrigin}/#person` },
+};
+---
+
+<BaseLayout
+  lang={article.lang}
+  title={article.metaTitle}
+  description={article.metaDescription}
+  canonicalPath={article.path}
+  altPath={article.altPath}
+  disableHreflang={true}
+  pillar={article.pillar}
+  navActive=""
+  faq={article.faq}
+  jsonLd={articleSchema}
+>
+  <section class="product-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label={isFa ? "مسیر صفحه" : "Breadcrumb"}>
+        <a href={homeHref}>{isFa ? "خانه" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <a href={blogHref}>{isFa ? "مقالات" : "Blog"}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" style="color:var(--ink-primary);">
+          {isFa ? "فلاتر چیست" : "View Source vs DOM"}
+        </span>
+      </nav>
+
+      <div class={`eyebrow eyebrow--${article.pillar}`}>
+        <span class="eyebrow-rule" aria-hidden="true"></span>
+        <span>{article.eyebrow}</span>
+      </div>
+
+      <h1 class="display-type pillar-h1" style="max-width:26ch;">{article.h1}</h1>
+      <p class="pillar-lead">{article.lead}</p>
+
+      <div class="article-meta-bar">
+        <span>
+          {isFa ? "نویسنده: " : "Author: "}
+          <a href={aboutHref}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
+        </span>
+        <span aria-hidden="true">·</span>
+        <time datetime={article.updatedDate}>
+          {isFa ? `به‌روزرسانی: ${article.updatedDate}` : `Updated: ${article.updatedDate}`}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span>{article.readingTime}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="container article-layout article-prose">
+      <div class="article-tldr">
+        <h2 class="article-tldr-title">{article.tldrHeading}</h2>
+        <ul>
+          {article.tldrPoints.map((pt) => (
+            <li>{pt}</li>
+          ))}
+        </ul>
+      </div>
+
+      {article.sections.map((sec) => (
+        <article class="article-section" id={sec.id}>
+          <h2 class="display-type article-h2">{sec.heading}</h2>
+
+          {sec.paragraphs.map((para) => (
+            <p class="article-p">
+              {para.map((chunk) =>
+                typeof chunk === "string" ? (
+                  chunk
+                ) : (
+                  <a class="article-inline-link" href={chunk.href}>
+                    {chunk.label}
+                  </a>
+                )
+              )}
+            </p>
+          ))}
+
+          {sec.codeBlock && (
+            <pre class="article-code" aria-label={sec.codeBlock.caption}><code>{sec.codeBlock.code}</code></pre>
+          )}
+
+          {sec.table && (
+            <div class="spec-table-wrap">
+              <table class="spec-table">
+                <caption>{sec.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {sec.table.headers.map((h) => (
+                      <th scope="col">{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sec.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell) => (
+                        <td>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {sec.bullets && sec.bullets.length > 0 && (
+            <ul>
+              {sec.bullets.map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+          )}
+        </article>
+      ))}
+
+      <div class="editorial-byline">
+        <span>
+          {isFa
+            ? "نگارش و بررسی فنی توسط عرفان هیتا بر پایه تجربه کدنویسی محصولات منتشرشده."
+            : "Written and verified by Erfan Hita from direct crawl logs and repository source."}{" "}
+          <a href={aboutHref}>{isFa ? "درباره نویسنده ←" : "About Erfan Hita →"}</a>
+        </span>
+        <div class="editorial-byline-links">
+          {article.nextLinks.map((lnk) => (
+            <a href={lnk.href}>{lnk.label}</a>
+          ))}
+          <a href={contactHref}>{isFa ? "همکاری و تماس" : "Collaborate"}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqBand lang={article.lang} pillar={article.pillar} items={article.faq} altBand={true} />
+</BaseLayout>

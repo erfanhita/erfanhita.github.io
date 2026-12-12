@@ -1,31 +1,33 @@
 # Erfan Hita (عرفان هیتا)
 
-> Official bilingual portfolio & technical profile of Erfan Hita: 50% Technical SEO Architect and 50% Multi-Platform Software Engineer.
-> Root website: https://erfanhita.com/ (English default) | https://erfanhita.com/fa/ (Persian RTL)
+> Official bilingual portfolio, technical SEO architecture workspace, and software engineering index of Erfan Hita (50% Technical SEO & Architecture, 50% Multi-Platform Software Engineering).
+
+Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.com/fa/ (Persian RTL)
 
 ## Core Capabilities
 
-- **Technical SEO & Search Architecture (`/seo/`, `/fa/seo/`)**:
-  - [Technical SEO Audit](https://erfanhita.com/seo/technical-audit/): View-Source vs Playwright DOM rendering diffs, redirect chain resolution, indexability & canonical governance.
-  - [21-Field Website Architecture](https://erfanhita.com/seo/website-architecture/): SERP-evidence-first parent/child hierarchies, cannibalization prevention, URL migration, and bilingual hreflang design.
-  - [SEO Automation](https://erfanhita.com/seo/automation/): Custom Python, FastAPI, SQLite, and Playwright crawlers & GSC diagnostics.
-- **Software Engineering (`/developer/`, `/fa/developer/`)**:
-  - [Flutter & Cross-Platform Engineering](https://erfanhita.com/developer/flutter-cross-platform/): Flutter + BLoC + Hive, Kotlin Multiplatform (Compose Multiplatform), and native Android (Jetpack Compose).
-  - [Software Architecture, Encryption & Tooling](https://erfanhita.com/developer/architecture-backend-ai/): Modular KMP/Python system boundaries, client-side AES-256-GCM encryption, Room DB, FastAPI APIs, and automated testing.
+- [Technical SEO Pillar](https://erfanhita.com/seo/): Bilingual overview of crawl diagnostics, site architecture, and Python automation systems.
+- [Technical SEO Audit](https://erfanhita.com/seo/technical-audit/): View-Source vs Playwright DOM rendering diffs, redirect chain resolution, indexability, and canonical governance.
+- [21-Field Website Architecture](https://erfanhita.com/seo/website-architecture/): SERP-evidence-first parent-child hierarchies, cannibalization prevention, URL migration, and bilingual hreflang design.
+- [SEO Automation](https://erfanhita.com/seo/automation/): Custom Python, FastAPI, SQLite, and Playwright crawlers & Google Search Console diagnostics.
+- [Software Engineering Pillar](https://erfanhita.com/developer/): Cross-platform Kotlin Multiplatform, native Android, and offline-first Flutter engineering overview.
+- [Flutter & Cross-Platform Engineering](https://erfanhita.com/developer/flutter-cross-platform/): Flutter with BLoC and Hive, Kotlin Multiplatform (Compose Multiplatform), and Jetpack Compose applications.
+- [Software Architecture & Tooling](https://erfanhita.com/developer/architecture-backend-ai/): Modular KMP and Python system boundaries, client-side AES-256-GCM encryption, Room DB, FastAPI APIs, and automated testing.
 
-## Flagship Products & Open Source (`/projects/`, `/fa/projects/`)
+## Flagship Products & Open Source
 
-- [SerpTect](https://erfanhita.com/projects/serptect/) — Open-source (Apache 2.0, In Development) multi-tenant Python SEO automation (226 modules, 95 FastAPI routes, 316 automated tests) & 21-field URL architecture workspace (https://github.com/erfanhita/serptect).
-- [ARZHIVA](https://erfanhita.com/projects/arzhiva/) — Open-source (Apache 2.0, v1.0.0) Kotlin Multiplatform + Compose Multiplatform encrypted Telegram cloud vault (839 Kotlin files, 100 unit tests, 4 ADRs) with direct installers for Android, Windows, Linux, and macOS (https://github.com/erfanhita/arzhiva).
-- [RATA Note](https://erfanhita.com/projects/rata-note/) — Released (Cafe Bazaar & Myket, Closed Source) bilingual EN/FA offline-first Flutter notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus app.
-- [Babri Khan](https://erfanhita.com/projects/babri-khan/) — Released (Cafe Bazaar & Myket, Closed Source) native Android (Kotlin + Jetpack Compose) Persian party & word-guessing game with gyroscope controls and low-latency AudioTrack SFX.
+- [SerpTect](https://erfanhita.com/projects/serptect/): Open-source (Apache 2.0, In Development) multi-tenant Python SEO automation engine (226 modules, FastAPI bilingual Web UI, 326 pytest tests) and 21-field URL architecture workspace on https://github.com/erfanhita/serptect.
+- [ARZHIVA](https://erfanhita.com/projects/arzhiva/): Open-source (Apache 2.0, v1.0.0) Kotlin Multiplatform and Compose Multiplatform encrypted Telegram cloud vault (839 Kotlin files, 100 unit tests, 4 ADRs) with direct installers for Android, Windows, Linux, and macOS on https://github.com/erfanhita/arzhiva.
+- [RATA Note](https://erfanhita.com/projects/rata-note/): Released (Cafe Bazaar and Myket, Closed Source, v1.5.0+10) bilingual EN/FA offline-first Flutter notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus app.
+- [Babri Khan](https://erfanhita.com/projects/babri-khan/): Released (Cafe Bazaar and Myket, Closed Source, v1.2.0) native Android (Kotlin + Jetpack Compose) Persian party word-guessing game with gyroscope controls and low-latency AudioTrack SFX.
 
-## Verification, About & Contact
+## Articles & Case Studies
 
-- [Case Studies](https://erfanhita.com/case-studies/) | [مطالعات موردی](https://erfanhita.com/fa/case-studies/)
-- [About Erfan Hita](https://erfanhita.com/about/) | [درباره عرفان هیتا](https://erfanhita.com/fa/about/)
-- [Contact](https://erfanhita.com/contact/) | [تماس با عرفان هیتا](https://erfanhita.com/fa/contact/)
-- LinkedIn: https://www.linkedin.com/in/erfan-hita/
-- Telegram: https://t.me/Erfan_Hita (@Erfan_Hita)
-- GitHub: https://github.com/erfanhita
-- Email: erfan.hita@gmail.com
+- [View Source vs. Rendered DOM in Technical SEO Audits](https://erfanhita.com/blog/view-source-vs-rendered-dom-audit/): Engineering guide comparing HTTP raw HTML against Playwright rendered DOM, canonical traps, and static Astro builds.
+- [فلاتر چیست و چه زمانی انتخاب درستی است؟](https://erfanhita.com/fa/blog/what-is-flutter-and-when-to-use-it/): Persian engineering breakdown comparing Flutter (RATA Note) against Kotlin Multiplatform (ARZHIVA) and Jetpack Compose (Babri Khan).
+- [Case Studies](https://erfanhita.com/case-studies/): Real engineering and SERP architecture case studies with reproducible crawl metrics.
+
+## Author, About & Contact
+
+- [About Erfan Hita](https://erfanhita.com/about/): Background, operating standards, and author entity profile (https://erfanhita.com/fa/about/).
+- [Contact Erfan Hita](https://erfanhita.com/contact/): Collaboration inquiries, GitHub (https://github.com/erfanhita), LinkedIn (https://www.linkedin.com/in/erfan-hita/), Telegram (https://t.me/Erfan_Hita), and email (erfan.hita@gmail.com).
