@@ -18,6 +18,9 @@ const portraitAvifSm = isSeo
 const portraitAvif = isSeo
   ? "/assets/erfan-thinker-seo-suit.avif"
   : "/assets/erfan-thinker-dev-hoodie.avif";
+const portraitWebpSm = isSeo
+  ? "/assets/erfan-thinker-seo-suit-sm.webp"
+  : "/assets/erfan-thinker-dev-hoodie-sm.webp";
 const portraitWebp = isSeo
   ? "/assets/erfan-thinker-seo-suit.webp"
   : "/assets/erfan-thinker-dev-hoodie.webp";
@@ -45,15 +48,17 @@ const specCta = isFa ? "مطالعه جزئیات ←" : "Read Breakdown →";
     <div class="thinker-frame" transition:name="erfan-portrait">
       <picture>
         <source
-          srcset={`${portraitAvifSm} 480w, ${portraitAvif} 960w`}
+          srcset={`${portraitAvifSm} 800w, ${portraitAvif} 1600w`}
           sizes="(max-width:860px) 290px, 440px"
           type="image/avif"
         />
         <img
-          src={portraitWebp}
+          src={portraitWebpSm}
+          srcset={`${portraitWebpSm} 800w, ${portraitWebp} 1600w`}
+          sizes="(max-width:860px) 290px, 440px"
           alt={data.portraitAlt}
-          width="960"
-          height="1200"
+          width="800"
+          height="1000"
           fetchpriority="high"
         />
       </picture>

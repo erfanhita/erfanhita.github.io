@@ -90,8 +90,8 @@ const copy = isFa
         class="world-photo"
         src="/assets/world-seo-editorial.webp"
         alt=""
-        width="1600"
-        height="900"
+        width="1344"
+        height="756"
         fetchpriority="high"
       />
     </picture>
@@ -106,9 +106,9 @@ const copy = isFa
         class="world-photo"
         src="/assets/world-dev-engineering.webp"
         alt=""
-        width="1600"
-        height="900"
-        fetchpriority="high"
+        width="1344"
+        height="756"
+        decoding="async"
       />
     </picture>
     <div class="world-scrim world-scrim--dev"></div>
@@ -130,57 +130,49 @@ const copy = isFa
 
   <!-- Centered Split Portrait (Shared View Transition Name with Pillar Hubs) -->
   <div class="portrait-stage">
-    <div id="portrait-box" class="portrait-box" transition:name="erfan-portrait">
+    <div
+      id="portrait-box"
+      class="portrait-box"
+      transition:name="erfan-portrait"
+      data-thinker-seo-alt={copy.thinkerSeoAlt}
+      data-thinker-dev-alt={copy.thinkerDevAlt}
+    >
       <picture>
         <source
-          srcset="/assets/erfan-diptych-seo-suit-sm.avif 480w, /assets/erfan-diptych-seo-suit.avif 960w"
-          sizes="(max-width:767px) 84vw, 520px"
+          srcset="/assets/erfan-diptych-seo-suit-sm.avif 800w, /assets/erfan-diptych-seo-suit.avif 1600w"
+          sizes="(max-width:767px) 320px, 560px"
           type="image/avif"
         />
         <img
           id="p-suit"
           class="portrait-img portrait-img--suit"
-          src="/assets/erfan-diptych-seo-suit.webp"
+          src="/assets/erfan-diptych-seo-suit-sm.webp"
+          srcset="/assets/erfan-diptych-seo-suit-sm.webp 800w, /assets/erfan-diptych-seo-suit.webp 1600w"
+          sizes="(max-width:767px) 320px, 560px"
           alt={copy.seoAlt}
-          width="960"
-          height="1200"
+          width="800"
+          height="1000"
           fetchpriority="high"
         />
       </picture>
       <picture>
         <source
-          srcset="/assets/erfan-diptych-dev-hoodie-sm.avif 480w, /assets/erfan-diptych-dev-hoodie.avif 960w"
-          sizes="(max-width:767px) 84vw, 520px"
+          srcset="/assets/erfan-diptych-dev-hoodie-sm.avif 800w, /assets/erfan-diptych-dev-hoodie.avif 1600w"
+          sizes="(max-width:767px) 320px, 560px"
           type="image/avif"
         />
         <img
           id="p-hoodie"
           class="portrait-img portrait-img--hoodie"
-          src="/assets/erfan-diptych-dev-hoodie.webp"
+          src="/assets/erfan-diptych-dev-hoodie-sm.webp"
+          srcset="/assets/erfan-diptych-dev-hoodie-sm.webp 800w, /assets/erfan-diptych-dev-hoodie.webp 1600w"
+          sizes="(max-width:767px) 320px, 560px"
           alt={copy.devAlt}
-          width="960"
-          height="1200"
+          width="800"
+          height="1000"
           fetchpriority="high"
         />
       </picture>
-      <img
-        id="p-thinker-seo"
-        class="portrait-img portrait-img--thinker"
-        src="/assets/erfan-thinker-seo-suit.webp"
-        alt={copy.thinkerSeoAlt}
-        width="960"
-        height="1200"
-        loading="lazy"
-      />
-      <img
-        id="p-thinker-dev"
-        class="portrait-img portrait-img--thinker"
-        src="/assets/erfan-thinker-dev-hoodie.webp"
-        alt={copy.thinkerDevAlt}
-        width="960"
-        height="1200"
-        loading="lazy"
-      />
     </div>
   </div>
 
@@ -282,8 +274,6 @@ const copy = isFa
     const portraitBox = document.getElementById("portrait-box");
     const pSuit = document.getElementById("p-suit");
     const pHoodie = document.getElementById("p-hoodie");
-    const pThinkerSeo = document.getElementById("p-thinker-seo");
-    const pThinkerDev = document.getElementById("p-thinker-dev");
     const seamRail = document.getElementById("seam-rail");
     const grip = document.getElementById("matte-grip");
     const gripReadout = document.getElementById("grip-readout");
@@ -294,6 +284,52 @@ const copy = isFa
     const mTypeDev = document.getElementById("m-type-dev");
 
     if (!worldDev || !portraitBox || !pSuit || !pHoodie || !seamRail) return;
+
+    const thinkerCache: Partial<Record<"seo" | "dev", HTMLImageElement>> = {};
+
+    function ensureThinker(pillar: "seo" | "dev"): HTMLImageElement {
+      const cached = thinkerCache[pillar];
+      if (cached) return cached;
+
+      const isSeoSide = pillar === "seo";
+      const avifSm = isSeoSide
+        ? "/assets/erfan-thinker-seo-suit-sm.avif"
+        : "/assets/erfan-thinker-dev-hoodie-sm.avif";
+      const avifFull = isSeoSide
+        ? "/assets/erfan-thinker-seo-suit.avif"
+        : "/assets/erfan-thinker-dev-hoodie.avif";
+      const webpSm = isSeoSide
+        ? "/assets/erfan-thinker-seo-suit-sm.webp"
+        : "/assets/erfan-thinker-dev-hoodie-sm.webp";
+      const webpFull = isSeoSide
+        ? "/assets/erfan-thinker-seo-suit.webp"
+        : "/assets/erfan-thinker-dev-hoodie.webp";
+
+      const pic = document.createElement("picture");
+      const srcAvif = document.createElement("source");
+      srcAvif.srcset = `${avifSm} 800w, ${avifFull} 1600w`;
+      srcAvif.sizes = "(max-width:767px) 320px, 560px";
+      srcAvif.type = "image/avif";
+
+      const img = document.createElement("img");
+      img.id = isSeoSide ? "p-thinker-seo" : "p-thinker-dev";
+      img.className = "portrait-img portrait-img--thinker";
+      img.src = webpSm;
+      img.srcset = `${webpSm} 800w, ${webpFull} 1600w`;
+      img.sizes = "(max-width:767px) 320px, 560px";
+      img.width = 800;
+      img.height = 1000;
+      img.alt =
+        portraitBox.getAttribute(
+          isSeoSide ? "data-thinker-seo-alt" : "data-thinker-dev-alt"
+        ) || "";
+      img.decoding = "async";
+
+      pic.append(srcAvif, img);
+      portraitBox.append(pic);
+      thinkerCache[pillar] = img;
+      return img;
+    }
 
     const isRtl = document.documentElement.getAttribute("dir") === "rtl";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -384,22 +420,40 @@ const copy = isFa
       state.committed = true;
       if (activeTween) activeTween.kill();
 
+      const thinkerImg = ensureThinker(pillar);
+      const readyPromise = (
+        thinkerImg.complete
+          ? Promise.resolve()
+          : new Promise<void>((res) => {
+              thinkerImg.addEventListener("load", () => res(), { once: true });
+              thinkerImg.addEventListener("error", () => res(), { once: true });
+            })
+      ).then(() => thinkerImg.decode?.().catch(() => {}));
+
       const targetPct = pillar === "seo" ? (isRtl ? 0 : 100) : isRtl ? 100 : 0;
       if (overlay) overlay.style.opacity = "0";
       seamRail.style.opacity = "0";
 
-      activeTween = gsap.to(state, {
-        pct: targetPct,
-        duration: 0.24,
-        ease: "power3.inOut",
-        onUpdate: () => renderSplit(state.pct),
-        onComplete: () => {
-          pSuit.style.opacity = "0";
-          pHoodie.style.opacity = "0";
-          if (pillar === "seo" && pThinkerSeo) pThinkerSeo.style.opacity = "1";
-          if (pillar === "dev" && pThinkerDev) pThinkerDev.style.opacity = "1";
-          window.setTimeout(() => navigate(targetHref), 130);
-        },
+      const wipePromise = new Promise<void>((resolve) => {
+        activeTween = gsap.to(state, {
+          pct: targetPct,
+          duration: 0.24,
+          ease: "power3.inOut",
+          onUpdate: () => renderSplit(state.pct),
+          onComplete: () => resolve(),
+        });
+      });
+
+      const decodeGuard = Promise.race([
+        readyPromise,
+        new Promise<void>((res) => window.setTimeout(res, 120)),
+      ]);
+
+      Promise.all([wipePromise, decodeGuard]).then(() => {
+        pSuit.style.opacity = "0";
+        pHoodie.style.opacity = "0";
+        thinkerImg.style.opacity = "1";
+        window.setTimeout(() => navigate(targetHref), 130);
       });
     }
 
@@ -415,7 +469,7 @@ const copy = isFa
       activeTween = introTl;
     }
 
-    // Desktop Hover Parallax
+    // Desktop Hover Parallax + Lazy Thinker Intent Warmup
     stage.addEventListener(
       "pointermove",
       (e) => {
@@ -424,6 +478,9 @@ const copy = isFa
         const x = ((e.clientX - r.left) / r.width) * 100;
         const target = Math.max(24, Math.min(76, 50 + (50 - x) * 0.68));
         animateTo(target, 0.26);
+        const targetSeoShare = isRtl ? 100 - target : target;
+        if (targetSeoShare > 58) ensureThinker("seo");
+        else if (targetSeoShare < 42) ensureThinker("dev");
       },
       { signal }
     );
@@ -535,11 +592,15 @@ const copy = isFa
 
     // Clicking Desktop Pillar Pane or Any Enter Link triggers smooth Wipe + Thinker transition
     document.querySelectorAll<HTMLElement>("[data-enter-pillar]").forEach((pane) => {
+      const p = pane.getAttribute("data-enter-pillar") as "seo" | "dev" | null;
+      if (p) {
+        pane.addEventListener("pointerenter", () => ensureThinker(p), { signal });
+        pane.addEventListener("focusin", () => ensureThinker(p), { signal });
+      }
       pane.addEventListener(
         "click",
         (e) => {
           if ((e.target as HTMLElement)?.closest("a, button")) return;
-          const p = pane.getAttribute("data-enter-pillar") as "seo" | "dev";
           if (p) commitPillar(p);
         },
         { signal }
@@ -547,11 +608,16 @@ const copy = isFa
     });
 
     document.querySelectorAll<HTMLAnchorElement>("[data-enter-link]").forEach((link) => {
+      const p = link.getAttribute("data-enter-link") as "seo" | "dev" | null;
+      if (p) {
+        link.addEventListener("pointerenter", () => ensureThinker(p), { signal });
+        link.addEventListener("focusin", () => ensureThinker(p), { signal });
+        link.addEventListener("touchstart", () => ensureThinker(p), { passive: true, signal });
+      }
       link.addEventListener(
         "click",
         (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          const p = link.getAttribute("data-enter-link") as "seo" | "dev";
           if (!p) return;
           e.preventDefault();
           commitPillar(p);

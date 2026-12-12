@@ -343,7 +343,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "Explore ARZHIVA Vault →",
       archHeading: "Inside ARZHIVA's Shared Kotlin Core and Encrypted Storage",
       logo: {
-        src: "/images/projects/arzhiva-icon.png",
+        src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "ARZHIVA official icon",
       },
       pillar: "dev",
@@ -495,7 +495,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "See RATA Note Features →",
       archHeading: "How RATA Note Pairs Offline Hive Boxes with Dual Calendars",
       logo: {
-        src: "/images/projects/rata-logo.png",
+        src: "/images/projects/rata-logo-sm.webp",
         alt: "RATA Note official icon",
       },
       pillar: "dev",
@@ -592,7 +592,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "View Babri Khan Gameplay →",
       archHeading: "Sensor Tuning, AudioTrack Latency, and Store Builds in Babri Khan",
       logo: {
-        src: "/images/projects/babrikhan-logo.png",
+        src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "Babri Khan official game emblem",
       },
       pillar: "dev",
@@ -806,7 +806,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "بررسی مخزن و دانلود آرژیوا ←",
       archHeading: "جزئیات هسته مشترک کاتلین و رمزنگاری فایل در آرژیوا",
       logo: {
-        src: "/images/projects/arzhiva-icon.png",
+        src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "لوگوی آرژیوا",
       },
       pillar: "dev",
@@ -958,7 +958,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "مشاهده امکانات رتا نوت ←",
       archHeading: "ساختار آفلاین Hive و تقویم هوشمند در اپلیکیشن رتا نوت",
       logo: {
-        src: "/images/projects/rata-logo.png",
+        src: "/images/projects/rata-logo-sm.webp",
         alt: "لوگوی اپلیکیشن رتا نوت",
       },
       pillar: "dev",
@@ -1055,7 +1055,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       inspectLabel: "بررسی بازی ببری خان ←",
       archHeading: "تنظیم سنسور ژیروسکوپ، صدای کم‌تاخیر و بیلدهای مارکت در ببری خان",
       logo: {
-        src: "/images/projects/babrikhan-logo.png",
+        src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "لوگوی بازی ببری خان",
       },
       pillar: "dev",

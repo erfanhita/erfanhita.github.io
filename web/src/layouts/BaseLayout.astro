@@ -46,7 +46,9 @@ const faUrl = isFa ? canonicalUrl : `${siteOrigin}${altPath}`;
 const resolvedOgImagePath =
   ogImage ||
   (canonicalPath.includes("/serptect")
-    ? "/images/projects/serptect-overview.webp"
+    ? isFa
+      ? "/images/projects/serptect-fa-overview.webp"
+      : "/images/projects/serptect-en-overview.webp"
     : canonicalPath.includes("/arzhiva")
       ? "/images/projects/arzhiva-ui-1.webp"
       : canonicalPath.includes("/rata-note")
@@ -329,6 +331,17 @@ const footerSocialLinks: Array<{
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {isFa ? (
+    <>
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/estedad-arabic-wght-normal.woff2" crossorigin />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin />
+    </>
+  ) : (
+    <>
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
+    </>
+  )}
   <title>{title}</title>
   <meta name="description" content={description} />
   {!allowIndexing && (
