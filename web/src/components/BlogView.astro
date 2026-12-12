@@ -9,6 +9,8 @@ const { lang } = Astro.props;
 const isFa = lang === "fa";
 const data = BLOG_COPY[lang];
 const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
+const publishedSlots = data.slots.filter((s) => s.href.includes("/blog/"));
+const plannedSlots = data.slots.filter((s) => !s.href.includes("/blog/"));
 ---
 
 <section class="product-hero">
@@ -41,28 +43,72 @@ const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
   </div>
 </section>
 
+<!-- Band 1: Ready-to-Read Published Blog Articles -->
 <section class="section-band">
   <div class="container">
-    {data.slots.map((slot) => (
-      <article class="editorial-split">
+    <div class="section-head">
+      <h2 class="display-type section-title">
+        {isFa ? "مقالات منتشرشده و آماده مطالعه" : "Published Articles"}
+      </h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">
+        {isFa ? "مقالات کامل و مستقل برای مطالعه مستقیم" : "Complete native technical articles ready to read"}
+      </span>
+    </div>
+
+    {publishedSlots.map((slot) => (
+      <article class={`article-featured-card ${slot.pillar === "dev" ? "article-featured-card--dev" : ""}`}>
         <div>
-          <div class={`eyebrow eyebrow--${slot.pillar}`}>{slot.eyebrow}</div>
-          <span class={slot.href.includes("/blog/") ? "badge badge--rel" : "badge badge--dev"} style="margin-bottom:10px;">
-            {slot.status}
-          </span>
-          <h2 class="display-type spec-title">
-            <a href={slot.href}>{slot.title}</a>
-          </h2>
-        </div>
-        <div>
-          <p class="spec-body" style="margin-bottom:16px;">{slot.summary}</p>
-          <div class="cta-group">
-            <a class="ed-link" href={slot.href}>{slot.linkLabel}</a>
-            <a class="ed-link" href={slot.secondaryHref} style="color:var(--ink-secondary);">{slot.secondaryLabel}</a>
+          <div class="article-featured-meta">
+            <span class="badge badge--rel">{slot.status}</span>
+            <span class={`eyebrow eyebrow--${slot.pillar}`} style="margin:0;">{slot.eyebrow}</span>
           </div>
+          <h3 class="display-type article-card-title">
+            <a href={slot.href}>{slot.title}</a>
+          </h3>
+          <p class="spec-body">{slot.summary}</p>
+        </div>
+
+        <div class="article-card-rail">
+          <a class={slot.pillar === "dev" ? "btn btn-dev" : "btn btn-solid"} href={slot.href}>
+            {slot.linkLabel}
+          </a>
+          <a class="ed-link--secondary" href={slot.secondaryHref}>
+            {slot.secondaryLabel}
+          </a>
         </div>
       </article>
     ))}
+  </div>
+</section>
+
+<!-- Band 2: Planned Essays & Live Reference Pages -->
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">
+        {isFa ? "مقالات در دست تدوین و منابع مرتبط" : "Upcoming Notes & Related Architecture Pages"}
+      </h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">
+        {isFa ? "پیش از انتشار مقاله کامل، صفحات مرجع زیر در دسترس هستند" : "Full essays in preparation — live specialization & product pages available meanwhile"}
+      </span>
+    </div>
+
+    <div class="upcoming-grid">
+      {plannedSlots.map((slot) => (
+        <article class="upcoming-card">
+          <div class="article-featured-meta">
+            <span class="badge badge--dev">{slot.status}</span>
+            <span class={`eyebrow eyebrow--${slot.pillar}`} style="margin:0;">{slot.eyebrow}</span>
+          </div>
+          <h3 class="display-type">{slot.title}</h3>
+          <p>{slot.summary}</p>
+          <div class="upcoming-card-actions">
+            <a class="ed-link" href={slot.href}>{slot.linkLabel}</a>
+            <a class="ed-link--secondary" href={slot.secondaryHref}>{slot.secondaryLabel}</a>
+          </div>
+        </article>
+      ))}
+    </div>
 
     <div class="editorial-byline">
       <span>

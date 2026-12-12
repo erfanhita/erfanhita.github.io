@@ -48,9 +48,9 @@ const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
               <li style="margin-bottom:6px;">{f}</li>
             ))}
           </ul>
-          <div class="cta-group">
+          <div class="cta-group" style="align-items:center;">
             <a class="ed-link" href={item.linkHref}>{item.linkLabel}</a>
-            <a class="ed-link" href={item.secondaryLinkHref} style="color:var(--ink-secondary);">{item.secondaryLinkLabel}</a>
+            <a class="ed-link--secondary" href={item.secondaryLinkHref}>{item.secondaryLinkLabel}</a>
           </div>
         </div>
       </article>
