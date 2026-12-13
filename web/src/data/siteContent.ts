@@ -162,12 +162,18 @@ export interface SpecializationPageData {
 export interface CaseStudyEntry {
   eyebrow: string;
   title: string;
-  summary: string;
+  dateAndSource: string;
+  problem: string;
+  method: string;
   findings: string[];
+  limitation: string;
   linkLabel: string;
   linkHref: string;
   secondaryLinkLabel: string;
   secondaryLinkHref: string;
+  artifactLabel?: string;
+  artifactHref?: string;
+  artifactExternal?: boolean;
   pillar: Pillar;
 }
 
@@ -230,7 +236,7 @@ export const HOME_COPY = {
   fa: {
     metaTitle: "عرفان هیتا — متخصص سئو تکنیکال و برنامه‌نویس نرم‌افزار",
     metaDescription:
-      "وب‌سایت رسمی عرفان هیتا؛ معماری سئو تکنیکال، سیستم خودکارسازی سرپتکت و توسعه نرم‌افزارهای کاتلین و فلاتر.",
+      "وب‌سایت رسمی عرفان هیتا؛ متخصص سئو تکنیکال، معماری سایت، سیستم اتوماسیون سئو سرپتکت و برنامه‌نویسی اپلیکیشن‌های کاتلین و فلاتر.",
     ledgerHeading: "سیستم‌ها و محصولات منتشرشده",
     ledgerSub: "صفحات اختصاصی هر محصول · وضعیت شفاف انتشار و سورس",
   },
@@ -451,12 +457,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Shared Core",
           heading: "One Kotlin codebase across 839 files and 4 platforms",
-          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA keeps file chunking, key derivation, TDLib transport coordination, and local Room indexing inside shared Kotlin Multiplatform source sets across 839 `.kt` files. Desktop targets then expose a local WebDAV bridge on `127.0.0.1:8551` so media players and file managers mount encrypted folders directly.",
+          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA keeps file chunking, key derivation, TDLib transport coordination, and local Room indexing inside shared Kotlin Multiplatform source sets across 839 Kotlin (.kt) files. Desktop targets then expose a local WebDAV bridge on 127.0.0.1:8551 so media players and file managers mount encrypted folders directly.",
         },
         {
           eyebrow: "Privacy Model",
           heading: "Client-Side AES-256-GCM Before Upload",
-          body: "Plaintext bytes and original filenames never leave your device unencrypted. For example, a 1.5 GB video splits into verified `3x512M` encrypted blocks with AES-256-GCM authentication tags before TDLib sends anything to your private Telegram storage channel.",
+          body: "Plaintext bytes and original filenames never leave your device unencrypted. For example, a 1.5 GB video splits into three verified 512 MB encrypted blocks (3x512M) with AES-256-GCM authentication tags before TDLib sends anything to your private Telegram storage channel.",
         },
         {
           eyebrow: "Documentation & Tests",
@@ -485,7 +491,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "Which operating systems have prebuilt installers in v1.0.0?",
-          a: "Release v1.0.0 provides signed downloads for Windows (.msi), Linux (.AppImage and .deb), macOS (.dmg on GitHub Releases), and Android (.apk).",
+          a: "Release v1.0.0 ships a release-signed Android APK plus prebuilt desktop installers for Windows (.msi) and Linux (.AppImage and .deb). An experimental unsigned Apple Silicon macOS (.dmg) CI package is also published on GitHub Releases without hardware Mac verification yet.",
         },
       ],
     },
@@ -718,12 +724,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/serptect/",
       metaTitle: "سرپتکت (SerpTect) | اتوماسیون و ابزار سئو پایتونی — عرفان هیتا",
       metaDescription:
-        "آشنایی با سرپتکت ساخته عرفان هیتا: ۲۲۶ ماژول پایتون، پنل وب دوزبانه FastAPI، ممیزی رندر و کرال، نقشه ۲۱ ستونی صفحات و ۳۱۶ تست خودکار.",
+        "آشنایی با سرپتکت ساخته عرفان هیتا شامل ۲۲۶ ماژول پایتون، پنل وب دوزبانه FastAPI، ممیزی رندر و کرال، نقشه ۲۱ ستونی صفحات و ۳۱۶ تست خودکار.",
       heroTitle: "سرپتکت (SerpTect) — موتور معماری و اتوماسیون سئو",
       heroLead:
         "برای پایان دادن به فایل‌های پراکنده اکسل و تداخل کلمات کلیدی، سرپتکت را نوشتم. این سیستم یک هسته پایتونی با پنل محلی FastAPI است که کرال سایت، درخت ۲۱ ستونی صفحات و نقشه ریدایرکت را یکجا و با ایزولاسیون کامل مدیریت می‌کند.",
       oneLiner:
-        "سیستم پایتونی خودکارسازی سئو با ۲۲۶ ماژول، ۹۱ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
+        "سیستم پایتونی اتوماسیون سئو با ۲۲۶ ماژول، ۹۱ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
       statusLabel: "در حال توسعه",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
@@ -752,8 +758,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           src: "/images/projects/serptect-fa-overview.webp",
-          alt: "داشبورد فارسی نمای کلی پروژه و مدیریت تننت‌ها در سرپتکت",
-          caption: "نمای کلی پروژه و تفکیک تننت‌ها (فارسی)",
+          alt: "داشبورد فارسی نمای کلی و جداسازی پروژه‌ها در سرپتکت",
+          caption: "نمای کلی و تفکیک پروژه‌ها (فارسی)",
           detail:
             "جداسازی دقیق پروژه‌ها و دیتابیس‌های SQLite باعث می‌شود اطلاعات فنی هیچ سایتی با دیگری قاطی نشود.",
         },
@@ -803,7 +809,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "arzhiva",
       name: "آرژیوا (ARZHIVA)",
-      brandSubtitle: "فضای ابری رمزنگاری‌شده چندسکویی",
+      brandSubtitle: "فضای ابری رمزنگاری‌شده کراس‌پلتفرم",
       inspectLabel: "بررسی مخزن و دانلود آرژیوا ←",
       archHeading: "جزئیات هسته مشترک کاتلین و رمزنگاری فایل در آرژیوا",
       logo: {
@@ -817,8 +823,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/arzhiva/",
       metaTitle: "آرژیوا (ARZHIVA) | فضای ابری و مدیر فایل تلگرام — عرفان هیتا",
       metaDescription:
-        "آرژیوا (ARZHIVA): ابزار منبع‌باز Kotlin Multiplatform برای رمزنگاری AES-256-GCM و نگهداری فایل در کانال شخصی تلگرام روی موبایل و دسکتاپ.",
-      heroTitle: "آرژیوا — مخزن رمزنگاری‌شده چندسکویی",
+        "آرژیوا (ARZHIVA)، ابزار منبع‌باز Kotlin Multiplatform برای رمزنگاری AES-256-GCM و نگهداری فایل در کانال شخصی تلگرام روی موبایل و دسکتاپ.",
+      heroTitle: "آرژیوا — مخزن رمزنگاری‌شده کراس‌پلتفرم",
       heroLead:
         "یک نرم‌افزار منبع‌باز با Kotlin Multiplatform که فایل‌ها را روی دستگاه شما تکه‌تکه و رمزنگاری می‌کند و از طریق TDLib در کانال شخصی تلگرام نگه می‌دارد؛ با یک هسته مشترک برای اندروید، ویندوز، لینوکس و مک.",
       oneLiner:
@@ -913,7 +919,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "هسته مشترک",
-          heading: "یک کدبیس کاتلین در ۸۳۹ فایل برای موبایل و دسکتاپ",
+          heading: "یک کد مشترک کاتلین در ۸۳۹ فایل برای موبایل و دسکتاپ",
           body: "دوباره‌کاری منطق رمزنگاری و ایندکس برای هر سیستم‌عامل به‌سرعت باعث ناهماهنگی می‌شود. در آرژیوا تمام بخش‌های تقسیم فایل، تولید کلید، ارتباط TDLib و جستجوی محلی Room در قالب ۸۳۹ فایل کاتلین در لایه مشترک قرار گرفته‌اند و در دسکتاپ سرویس WebDAV روی 127.0.0.1:8551 درایو رمزنگاری‌شده را مستقیماً به سیستم‌عامل متصل می‌کند.",
         },
         {
@@ -924,13 +930,13 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "تست و مستندسازی",
           heading: "مستندات تصمیم معماری و تست‌های خودکار",
-          body: "تمامی تصمیم‌های فنی درباره مرز تکه‌های فایل، مدیریت همزمانی و کش محلی در چهار سند ADR ثبت شده‌اند و ۱۰۰ تست خودکار در هر دو تارگت اندروید و دسکتاپ صحت عملکرد را بررسی می‌کنند.",
+          body: "تمامی تصمیم‌های فنی درباره مرز تکه‌های فایل، مدیریت همزمانی و کش محلی در چهار سند ADR ثبت شده‌اند و ۱۰۰ تست خودکار در هر دو بستر اندروید و دسکتاپ صحت عملکرد را بررسی می‌کنند.",
         },
       ],
       relatedLinks: [
-        { label: "تجربه توسعه چندسکویی با کاتلین و فلاتر ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "تجربه توسعه کراس‌پلتفرم با کاتلین و فلاتر ←", href: "/fa/developer/flutter-cross-platform/" },
         { label: "معماری نرم‌افزار، رمزنگاری و تست ←", href: "/fa/developer/architecture-backend-ai/" },
-        { label: "مطالعه موردی کامل آرژیوا ←", href: "/fa/case-studies/" },
+        { label: "گزارش فنی کامل آرژیوا ←", href: "/fa/case-studies/" },
       ],
       licensingNote:
         "آرژیوا به‌صورت کامل تحت مجوز Apache 2.0 منتشر شده است. ساختار ۸۳۹ فایلی کد، ۱۰۰ تست و مستندات معماری به‌صورت آزاد در گیت‌هاب قابل بررسی هستند و نصاب‌های نسخه ۱.۰.۰ بالا در دسترس شما قرار دارند.",
@@ -948,7 +954,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
-          a: "نسخه ۱.۰.۰ دارای فایل نصب مستقیم برای ویندوز (.msi)، لینوکس (.AppImage و .deb)، مک (.dmg در صفحه گیت‌هاب) و اندروید (.apk) است.",
+          a: "در نسخه ۱.۰.۰ فایل اندروید (.apk) با امضای انتشار ارائه شده است و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) در صفحه قرار دارند. یک بیلد آزمایشی و امضانشده برای مک اپل سیلیکون (.dmg) نیز در بخش ریلیزهای گیت‌هاب هست که هنوز روی دستگاه واقعی مک تست نشده است.",
         },
       ],
     },
@@ -969,7 +975,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/rata-note/",
       metaTitle: "رتا نوت (RATA Note) | اپلیکیشن یادداشت و پومودورو — عرفان هیتا",
       metaDescription:
-        "رتا نوت نسخه ۱.۵.۰ با فلاتر، BLoC و Hive: یادداشت‌های دوزبانه فارسی و انگلیسی، تقویم شمسی و میلادی، خروجی PDF و پومودورو.",
+        "رتا نوت نسخه ۱.۵.۰ با فلاتر، BLoC و Hive شامل یادداشت‌های دوزبانه فارسی و انگلیسی، تقویم شمسی و میلادی، خروجی PDF و پومودورو.",
       heroTitle: "رتا نوت — یادداشت و برنامه‌ریزی دوزبانه",
       heroLead:
         "یک اپلیکیشن سریع و آفلاین با فلاتر برای کاربرانی که هم‌زمان با متن فارسی و انگلیسی کار می‌کنند؛ شامل تقویم هوشمند شمسی و میلادی، ویرایشگر پیشرفته متن، خروجی PDF و تایمر تمرکز پومودورو.",
@@ -1054,7 +1060,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       name: "ببری خان",
       brandSubtitle: "بازی دورهمی و حدس کلمه اندروید",
       inspectLabel: "بررسی بازی ببری خان ←",
-      archHeading: "تنظیم سنسور ژیروسکوپ، صدای کم‌تاخیر و بیلدهای مارکت در ببری خان",
+      archHeading: "تنظیم سنسور ژیروسکوپ، صدای بدون تاخیر و بیلدهای مارکت در ببری خان",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "لوگوی بازی ببری خان",
@@ -1066,12 +1072,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/babri-khan/",
       metaTitle: "بازی دورهمی و حدس کلمه ببری خان | بازی اندروید — عرفان هیتا",
       metaDescription:
-        "ببری خان نسخه ۱.۲.۰ با کاتلین نیتیو و Jetpack Compose: بازی دورهمی و حدس کلمه گروهی با سنسور ژیروسکوپ و صدای بدون تاخیر روی بازار و مایکت.",
+        "ببری خان نسخه ۱.۲.۰ با کاتلین نیتیو و Jetpack Compose؛ بازی فکری گروهی و دورهمی با سنسور ژیروسکوپ و صدای سریع روی بازار و مایکت.",
       heroTitle: "ببری خان — بازی دورهمی و حدس کلمه اندروید",
       heroLead:
         "یک بازی گروهی و پرهیجان با کاتلین نیتیو و Jetpack Compose. گوشی روی پیشانی قرار می‌گیرد و سنسور حرکتی ژیروسکوپ به همراه افکت‌های صوتی بدون تاخیر AudioTrack، پاسخ درست و رد کردن کارت را در لحظه ثبت می‌کنند.",
       oneLiner:
-        "بازی اندرویدی منتشرشده با کاتلین و Jetpack Compose (v1.2.0) با بیش از ۷۰ بسته موضوعی، کنترل ژیروسکوپی و صدای کم‌تاخیر.",
+        "بازی اندرویدی منتشرشده با کاتلین و Jetpack Compose (v1.2.0) با بیش از ۷۰ بسته موضوعی، کنترل ژیروسکوپی و صدای بدون تاخیر.",
       statusLabel: "منتشرشده",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
@@ -1110,7 +1116,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           src: "/images/projects/babrikhan-gameplay-new.webp",
           alt: "گیم‌پلی افقی بازی ببری خان و تشخیص حرکت گوشی با ژیروسکوپ",
           caption: "امتیازگیری سریع با چرخش گوشی",
-          detail: "تشخیص فوری زاویه پیشانی با سنسور ژیروسکوپ همراه با افکت صوتی کم‌تاخیر AudioTrack.",
+          detail: "تشخیص فوری زاویه پیشانی با سنسور ژیروسکوپ همراه با افکت صوتی بدون تاخیر AudioTrack.",
         },
         {
           src: "/images/projects/babrikhan-custom.webp",
@@ -1128,12 +1134,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "سنسور و صدا",
-          heading: "پاسخ‌دهی بی‌درنگ با ژیروسکوپ و بافرهای AudioTrack",
-          body: "پخش‌کننده‌های صوتی استاندارد در ریتم تند بازی‌های جمعی دچار تاخیر می‌شوند. در ببری خان جریان صوتی مستقیم از مسیر کم‌تاخیر AudioTrack عبور داده شده و آستانه‌های حرکتی ژیروسکوپ طوری کالیبره شده‌اند که تکان‌های اتفاقی دست خطای امتیاز ایجاد نکنند.",
+          heading: "واکنش آنی با ژیروسکوپ و موتور صوتی AudioTrack",
+          body: "پخش‌کننده‌های صوتی استاندارد در ریتم تند بازی‌های جمعی دچار تاخیر می‌شوند. در ببری خان جریان صوتی مستقیم از مسیر بدون تاخیر AudioTrack عبور داده شده و آستانه‌های حرکتی ژیروسکوپ طوری کالیبره شده‌اند که تکان‌های اتفاقی دست خطای امتیاز ایجاد نکنند.",
         },
         {
           eyebrow: "مدیریت انتشار",
-          heading: "ساختار چندفلوره (Multi-Flavor) برای کافه‌بازار و مایکت",
+          heading: "تفکیک نسخه (Multi-Flavor) برای کافه‌بازار و مایکت",
           body: "پیکربندی بیلدهای جداگانه در Gradle باعث شده اتصال پرداخت و بررسی نسخه هر مارکت بدون شلوغ شدن کدهای اصلی بازی مدیریت شود.",
         },
       ],
@@ -1142,7 +1148,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اصول معماری نرم‌افزار ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت عرضه می‌شود. سورس آن در گیت‌هاب عمومی نمی‌شود و نسخه اصلی مستقیماً از استورهای ایرانی قابل نصب است.",
+        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت عرضه می‌شود. سورس آن در گیت‌هاب عمومی نمی‌شود و نسخه اصلی مستقیماً از کافه‌بازار و مایکت قابل نصب است.",
       externalLinks: [
         { label: "نصب از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "نصب از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
@@ -1150,7 +1156,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       faq: [
         {
           q: "آیا بازی ببری خان بدون اینترنت و در جمع اجرا می‌شود؟",
-          a: "بله، تمام بیش از ۷۰ دسته‌بندی موضوعی، تایمر دورها، تشخیص ژیروسکوپ و جدول امتیاز ببری خان به‌صورت کاملاً آفلاین روی یک گوشی اندرویدی اجرا می‌شوند.",
+          a: "بله، این بازی فکری گروهی و دورهمی با بیش از ۷۰ دسته‌بندی موضوعی، تایمر دورها، تشخیص ژیروسکوپ و جدول امتیاز به‌صورت کاملاً آفلاین روی یک گوشی اندرویدی اجرا می‌شود.",
         },
         {
           q: "چرا ببری خان به‌جای موتور بازی‌سازی سنگین با Jetpack Compose نوشته شده است؟",
@@ -1294,7 +1300,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       pillar: "seo",
       metaTitle: "متخصص سئو و مشاور سئو | سئو داخلی و معماری سایت — عرفان هیتا",
       metaDescription:
-        "مشاوره و ممیزی فنی سئو، معماری ۲۱ ستونی سایت، رفع تداخل کلمات کلیدی و سیستم خودکارسازی سرپتکت اثر عرفان هیتا.",
+        "مشاوره و ممیزی فنی سئو، سئو داخلی (On-Page)، معماری ۲۱ ستونی سایت و سیستم اتوماسیون سئو سرپتکت اثر عرفان هیتا.",
       eyebrow: "جستجو و معماری رشد",
       h1: "سئو تکنیکال بر پایه داده کرال و مهندسی وب.",
       lead: "سئو برای من با کد و ساختار شروع می‌شود، نه با شعارهای تکراری. پیش از تولید محتوا، درخت والد و فرزند آدرس‌ها را طراحی می‌کنم، خروجی سورس خام را با DOM رندرشده مقایسه می‌کنم و تداخل صفحات را در سیستم سرپتکت از بین می‌برم.",
@@ -1338,7 +1344,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteTitle: "داده واقعی سرچ کنسول، نه عددسازی تخیلی.",
       noteBody:
         "در تمام گزارش‌ها، میان داده‌های واقعی Google Search Console و فرضیه‌های تحلیلی مرز روشن می‌گذارم و پیش از حذف، ادغام یا ریدایرکت هر صفحه قدیمی، تمام ارزش بک‌لینک و ترافیک آن را بررسی می‌کنم.",
-      bottomCta: { label: "مشاهده مطالعات موردی ←", href: "/fa/case-studies/" },
+      bottomCta: { label: "گزارش کار و نمونه‌کار ←", href: "/fa/case-studies/" },
       otherPillarCta: { label: "ورود به بخش برنامه‌نویسی", href: "/fa/developer/" },
       faq: [
         {
@@ -1347,7 +1353,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "چرا در معماری سایت به جای جدول ساده کلمات کلیدی از استاندارد ۲۱ ستونی استفاده می‌کنید؟",
-          a: "یک جدول ساده مشخص نمی‌کند کدام صفحه مالک اصلی یک عبارت است و چه صفحه‌هایی نباید ساخته شوند؛ مدل ۲۱ ستونی شواهد SERP، والد و فرزند، قصد کاربر و اعتبار URLهای قبلی را پیش از اجرا قفل می‌کند.",
+          a: "یک جدول ساده مشخص نمی‌کند کدام صفحه مالک اصلی یک عبارت است و چه صفحه‌هایی نباید ساخته شوند؛ مدل ۲۱ ستونی شواهد SERP، والد و فرزند، قصد کاربر و اعتبار آدرس‌های قبلی را پیش از اجرا قفل می‌کند.",
         },
         {
           q: "آیا هنگام طراحی معماری جدید، آدرس‌های قدیمی سایت حذف می‌شوند؟",
@@ -1373,7 +1379,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       specializations: [
         {
           tag: "۰۱ · موبایل و دسکتاپ",
-          title: "برنامه‌نویسی فلاتر و چندسکویی",
+          title: "برنامه‌نویسی فلاتر و کراس‌پلتفرم",
           href: "/fa/developer/flutter-cross-platform/",
           ctaLabel: "بررسی تجربه فلاتر و کاتلین ←",
           summary:
@@ -1643,7 +1649,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "01 · Shipped Product",
           heading: "Flutter + BLoC + Hive Offline Precision",
-          body: "RATA Note (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into encrypted local Hive boxes with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro timers, rich Quill editing, and instant PDF generation responsive on mid-tier Android phones.",
+          body: "RATA Note (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into local Hive storage with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro timers, rich Quill editing, and instant PDF generation responsive on mid-tier Android phones.",
           tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "Jalali / Gregorian"],
         },
         {
@@ -1664,7 +1670,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         "Offline-first local persistence via Hive boxes or Room SQLite indexes",
         "Predictable BLoC or Kotlin Coroutines + Flow state machines verified by unit tests",
         "Pixel-clean RTL/LTR typography paired with Jalali and Gregorian date systems",
-        "Signed multi-store release flavors and native desktop installers (.msi, .AppImage, .deb, .dmg)",
+        "Signed multi-store release flavors and native desktop installers (.msi, .AppImage, .deb)",
       ],
       relatedEyebrow: "Open Source",
       relatedTitle: "Explore ARZHIVA on 4 Operating Systems",
@@ -1682,7 +1688,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
-          a: "Yes, ARZHIVA compiles Windows (.msi), Linux (.AppImage and .deb), macOS (.dmg), and Android (.apk) builds from one 839-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
+          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and a CI-built Apple Silicon macOS (.dmg) package from one 839-file Kotlin codebase sharing Compose Multiplatform UI and business logic (macOS remains untested on real Mac hardware).",
         },
         {
           q: "How do you manage separate Iranian app stores like Cafe Bazaar and Myket?",
@@ -1710,7 +1716,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "01 · Data & Crypto",
           heading: "Client-Side Encryption & Deterministic Local Indexes",
-          body: "ARZHIVA isolates chunk splitting, key derivation, TDLib transport, local Room queries, and desktop WebDAV mounting (`127.0.0.1:8551`) behind strict Kotlin Multiplatform boundaries covered by 100 unit tests. For example, changing the remote storage provider touches only the transport adapter while AES-256-GCM encryption and UI indexing stay untouched.",
+          body: "ARZHIVA isolates chunk splitting, key derivation, TDLib transport, local Room queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 100 unit tests. For example, changing the remote storage provider touches only the transport adapter while AES-256-GCM encryption and UI indexing stay untouched.",
           tags: ["AES-256-GCM", "4 ADRs", "Room DB", "WebDAV"],
         },
         {
@@ -1786,14 +1792,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۲ · مسیر خزنده",
           heading: "اصلاح زنجیره ریدایرکت و هدررفت بودجه کرال",
-          body: "شناسایی هاپ‌های اضافه ریدایرکت ۳۰۱/۳۰۲، پارامترهای تکراری فیلترها و صفحات کم‌ارزش با یک راهکار مشخص برای هر مشکل انجام می‌شود. حذف زنجیره‌های سه‌مرحله‌ای ریدایرکت و کنترل URLهای پارامتری باعث می‌شود خزنده‌ها مستقیم به صفحات کلیدی محصول و خدمت برسند.",
+          body: "شناسایی زنجیره‌های اضافه ریدایرکت ۳۰۱/۳۰۲ (Redirect Chains)، پارامترهای تکراری فیلترها و صفحات کم‌ارزش با یک راهکار مشخص برای هر مشکل انجام می‌شود. حذف زنجیره‌های سه‌مرحله‌ای ریدایرکت و کنترل آدرس‌های پارامتری باعث می‌شود خزنده‌ها مستقیم به صفحات کلیدی محصول و خدمت برسند.",
           tags: ["زنجیره ریدایرکت", "بودجه کرال", "Sitemap و Robots"],
         },
         {
           eyebrow: "۰۳ · اسکیما و دیده‌شدن در هوش مصنوعی",
           heading: "بررسی JSON-LD، متای دوزبانه و دسترسی ربات‌ها",
-          body: "درستی داده‌های ساختاریافته @graph، هم‌ارزی جفت تگ‌های hreflang فارسی و انگلیسی، پوشش XML سایت‌مپ و دسترسی ربات‌های جستجو و هوش مصنوعی مستقیماً کنترل می‌شود تا هر اصلاح با آدرس دقیق فایل قالب یا سرور همراه باشد.",
-          tags: ["اسکیما JSON-LD", "هم‌ارزی Hreflang", "ارزیابی GEO"],
+          body: "درستی داده‌های ساختاریافته @graph، تطابق دوطرفه تگ‌های hreflang فارسی و انگلیسی، پوشش XML سایت‌مپ و دسترسی ربات‌های جستجو و پاسخ‌های هوش مصنوعی (GEO) مستقیماً کنترل می‌شود تا هر اصلاح با آدرس دقیق فایل قالب یا سرور همراه باشد.",
+          tags: ["اسکیما JSON-LD", "تطابق Hreflang", "آمادگی هوش مصنوعی (GEO)"],
         },
       ],
       deliverablesHeading: "خروجی دقیق هر ممیزی سئو تکنیکال",
@@ -1810,7 +1816,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedLinks: [
         { label: "معماری ۲۱ ستونی سایت ←", href: "/fa/seo/website-architecture/" },
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
-        { label: "مشاهده مطالعات موردی ←", href: "/fa/case-studies/" },
+        { label: "گزارش کار و نمونه‌کار ←", href: "/fa/case-studies/" },
       ],
       backLabel: "بازگشت به صفحه سئو",
       faq: [
@@ -1824,7 +1830,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا اصلاح ریدایرکت‌ها به رتبه صفحات فعلی آسیب می‌زند؟",
-          a: "خیر، تمام صفحات دارای ورودی و بک‌لینک معتبر دست‌نخورده می‌مانند و فقط زنجیره‌های چندهاپی به یک ریدایرکت ۳۰۱ مستقیم به آدرس canonical تبدیل می‌شوند.",
+          a: "خیر، تمام صفحات دارای ورودی و بک‌لینک معتبر دست‌نخورده می‌مانند و فقط زنجیره‌های چندمرحله‌ای به یک ریدایرکت ۳۰۱ مستقیم به آدرس canonical تبدیل می‌شوند.",
         },
       ],
     },
@@ -1833,7 +1839,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       pillar: "seo",
       metaTitle: "تحقیق کلمات کلیدی و معماری سایت | کیورد ریسرچ — عرفان هیتا",
       metaDescription:
-        "تحقیق کلمات کلیدی و طراحی معماری چندسطحی سایت، جلوگیری از کنیبالیزیشن و حفظ اعتبار URLهای قدیمی اثر عرفان هیتا.",
+        "تحقیق کلمات کلیدی و طراحی معماری چندسطحی سایت، جلوگیری از کنیبالیزیشن و حفظ اعتبار آدرس‌های قدیمی اثر عرفان هیتا.",
       path: "/fa/seo/website-architecture/",
       altPath: "/seo/website-architecture/",
       parentHref: "/fa/seo/",
@@ -1841,7 +1847,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "معماری سایت",
       eyebrow: "معماری سایت · استاندارد ۲۱ ستونی",
       h1: "ساختار چندسطحی URL بر اساس شواهد واقعی گوگل.",
-      lead: "معماری درست دو نتیجه هم‌زمان دارد: کاربر مسیر خود را سریع پیدا می‌کند و موتور جستجو بین دو صفحه مشابه دچار سردرگمی نمی‌شود.",
+      lead: "معماری درست هم مسیر کاربر را کوتاه و روشن می‌کند و هم مانع سردرگمی موتور جستجو بین دو صفحه مشابه می‌شود.",
       primaryCta: { label: "بررسی نقشه ۲۱ ستونی در سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "طراحی معماری سایت", href: "/fa/contact/" },
       blocks: [
@@ -1849,7 +1855,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           eyebrow: "۰۱ · محورهای تفکیک",
           heading: "جداسازی دسته‌بندی، برند، موقعیت و ویژگی‌ها",
           body: "تصمیم برای ساخت صفحه مستقل یا ادغام در صفحه مادر بر اساس شواهد زنده SERP گرفته می‌شود، نه حدس و گمان یا حجم عددی صرف. اگر جستجو در گوگل نشان دهد حتی یک رقیب معتبر صفحه مستقلی با تمرکز بر همان کلمه یا صفت دارد، آن موضوع صفحه مجزا دریافت می‌کند.",
-          tags: ["شواهد SERP", "درخت والد و فرزند", "کنترل کنیبالیزیشن"],
+          tags: ["شواهد SERP", "درخت والد و فرزند", "تداخل صفحات (کنیبالیزیشن)"],
         },
         {
           eyebrow: "۰۲ · حفظ اعتبار قبلی",
@@ -1878,7 +1884,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedLinks: [
         { label: "ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
-        { label: "مطالعه موردی معماری برند ←", href: "/fa/case-studies/" },
+        { label: "گزارش واقعی معماری برند ←", href: "/fa/case-studies/" },
       ],
       backLabel: "بازگشت به صفحه سئو",
       faq: [
@@ -1901,7 +1907,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       pillar: "seo",
       metaTitle: "ابزار سئو و اتوماسیون سئو | سیستم‌های پایتونی — عرفان هیتا",
       metaDescription:
-        "طراحی ابزارهای سئو و اتوماسیون سئو با پایتون، کرالرهای اختصاصی، گزارش‌های سرچ کنسول، تست‌های رندر و پنل FastAPI سرپتکت اثر عرفان هیتا.",
+        "طراحی ابزارهای سئو و برنامه‌نویسی سئو با پایتون، کرالرهای اختصاصی، گزارش‌های سرچ کنسول، تست‌های رندر و پنل FastAPI سرپتکت اثر عرفان هیتا.",
       path: "/fa/seo/automation/",
       altPath: "/seo/automation/",
       parentHref: "/fa/seo/",
@@ -1909,7 +1915,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       crumb: "ابزار سئو",
       eyebrow: "اتوماسیون سئو · مهندسی",
       h1: "تبدیل بررسی‌های تکراری سئو به ابزار قابل‌اعتماد.",
-      lead: "کارهایی مثل کنترل جفت لینک‌های hreflang، پیدا کردن تگ noindex اتفاقی یا بررسی سلامت کنونیکال بعد از هر دیپلوی را به جای کنترل چشمی، با اسکریپت‌های قطعی پایتون انجام می‌دهم.",
+      lead: "کارهایی مثل کنترل جفت لینک‌های hreflang، پیدا کردن تگ noindex اتفاقی یا بررسی سلامت کنونیکال بعد از هر انتشار را به جای کنترل چشمی، با اسکریپت‌های قطعی پایتون انجام می‌دهم.",
       primaryCta: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "سفارش ابزار سئو", href: "/fa/contact/" },
       blocks: [
@@ -1935,7 +1941,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       deliverablesHeading: "ماژول‌های پیاده‌سازی‌شده اتوماسیون",
       deliverables: [
         "خزنده ترکیبی Scrapy + Playwright با ذخیره نتایج در SQLite ایزوله‌شده",
-        "ماژول ادغام واریانت‌های سرچ کنسول و کشف خودکار کنیبالیزیشن",
+        "ماژول ادغام نسخه‌های تکراری URL در سرچ کنسول و کشف خودکار تداخل صفحات (کنیبالیزیشن)",
         "چک‌های پیش از انتشار برای اطمینان از سلامت noindex، کنونیکال و hreflang",
         "خروجی ساختاریافته بریف‌های اکسل و Word (.docx) راست‌به‌چپ",
       ],
@@ -1960,14 +1966,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا تست‌های خودکار به داده‌های واقعی پروژه‌ها آسیب می‌زنند؟",
-          a: "خیر، مکانیزم ایزولاسیون دیتابیس اجازه نمی‌دهد اسکریپت‌های تست روی فایل‌های اصلی تننت‌ها اجرا شوند و همیشه روی داده‌های آزمایشی ایزوله تست می‌شوند.",
+          a: "خیر، مکانیزم ایزولاسیون دیتابیس اجازه نمی‌دهد اسکریپت‌های تست روی فایل‌های اصلی پروژه‌ها اجرا شوند و همیشه روی داده‌های آزمایشی ایزوله تست می‌شوند.",
         },
       ],
     },
     "flutter-cross-platform": {
       key: "flutter-cross-platform",
       pillar: "dev",
-      metaTitle: "برنامه‌نویسی فلاتر و اپلیکیشن موبایل | چندسکویی — عرفان هیتا",
+      metaTitle: "برنامه‌نویسی فلاتر و اندروید | اپلیکیشن موبایل — عرفان هیتا",
       metaDescription:
         "توسعه اپلیکیشن‌های فلاتر با BLoC و Hive، نرم‌افزارهای کاتلین مالتی‌پلتفرم و بازی‌های اندرویدی با Jetpack Compose.",
       path: "/fa/developer/flutter-cross-platform/",
@@ -1988,14 +1994,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "تقویم شمسی"],
         },
         {
-          eyebrow: "۰۲ · نیتیو و چندسکویی",
+          eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "در آرژیوا ۸۳۹ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی کم‌تاخیر AudioTrack ترکیب شده است.",
+          body: "در آرژیوا ۸۳۹ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
         {
           eyebrow: "۰۳ · ظرافت متن دوزبانه و بیلد مارکت‌ها",
-          heading: "پشتیبانی واقعی فارسی و فلورهای کافه‌بازار و مایکت",
+          heading: "پشتیبانی واقعی فارسی و بیلدهای مجزای کافه‌بازار و مایکت",
           body: "در بسیاری از اپلیکیشن‌های آماده، آوردن یک واژه انگلیسی داخل متن فارسی باعث به‌هم‌ریختگی خط می‌شود و انتشار هم‌زمان در چند مارکت کد پرداخت را پیچیده می‌کند. اعمال قوانین تراز دوجهته در سطح پاراگراف و تفکیک بیلدهای Gradle برای کافه‌بازار و مایکت، نگهداری محصول را پایدار نگه می‌دارد.",
           tags: ["متن دوجهته BiDi", "Gradle Multi-Flavor", "آفلاین‌محور"],
         },
@@ -2014,7 +2020,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedLinks: [
         { label: "معماری نرم‌افزار و رمزنگاری ←", href: "/fa/developer/architecture-backend-ai/" },
         { label: "فلاتر چیست و کجا بهتر است؟ ←", href: "/fa/blog/what-is-flutter-and-when-to-use-it/" },
-        { label: "مطالعه موردی آرژیوا ←", href: "/fa/case-studies/" },
+        { label: "گزارش فنی آرژیوا ←", href: "/fa/case-studies/" },
       ],
       backLabel: "بازگشت به بخش برنامه‌نویسی",
       faq: [
@@ -2024,11 +2030,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا یک پروژه Kotlin Multiplatform می‌تواند خروجی دسکتاپ استاندارد هم بدهد؟",
-          a: "بله، پروژه آرژیوا از یک کدبیس ۸۳۹ فایلی خروجی مستقیم ویندوز (.msi)، لینوکس (.AppImage و .deb)، مک (.dmg) و اندروید (.apk) تولید می‌کند.",
+          a: "بله، پروژه آرژیوا از یک کد مشترک ۸۳۹ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
         },
         {
           q: "انتشار هم‌زمان روی کافه‌بازار و مایکت چطور مدیریت می‌شود؟",
-          a: "با تعریف Product Flavorهای مجزا در Gradle، کتابخانه‌های پرداخت و بررسی نسخه هر مارکت بدون تداخل از هم جدا می‌شوند.",
+          a: "با تعریف Product Flavor های مجزا در Gradle، کتابخانه‌های پرداخت و بررسی نسخه هر مارکت بدون تداخل از هم جدا می‌شوند.",
         },
       ],
     },
@@ -2080,9 +2086,9 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedBody: "برای ساخت اپلیکیشن یا طراحی سیستم سئو تکنیکال مستقیماً پیام بدهید.",
       relatedPrimary: { label: "تماس مستقیم ←", href: "/fa/contact/" },
       relatedLinks: [
-        { label: "برنامه‌نویسی فلاتر و چندسکویی ←", href: "/fa/developer/flutter-cross-platform/" },
+        { label: "برنامه‌نویسی فلاتر و کراس‌پلتفرم ←", href: "/fa/developer/flutter-cross-platform/" },
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
-        { label: "مطالعات موردی مهندسی ←", href: "/fa/case-studies/" },
+        { label: "گزارش کار و نمونه‌کار فنی ←", href: "/fa/case-studies/" },
       ],
       backLabel: "بازگشت به بخش برنامه‌نویسی",
       faq: [
@@ -2092,7 +2098,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "چرا در سرپتکت از دیتابیس SQLite مجزا برای هر پروژه استفاده شده است؟",
-          a: "ایزوله کردن هر تننت در فایل SQLite WAL اختصاصی مانع تداخل نوشتن هنگام کرال‌های هم‌زمان می‌شود و پشتیبان‌گیری یا جابه‌جایی پروژه را ساده می‌کند.",
+          a: "ایزوله کردن هر پروژه در فایل SQLite WAL اختصاصی مانع تداخل نوشتن هنگام کرال‌های هم‌زمان می‌شود و پشتیبان‌گیری یا جابه‌جایی آن را ساده می‌کند.",
         },
         {
           q: "صحت عملکرد سیستم‌ها پیش از انتشار چطور تست می‌شود؟",
@@ -2103,119 +2109,199 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
   },
 };
 
-export const CASE_STUDIES: Record<Lang, { metaTitle: string; metaDescription: string; h1: string; lead: string; items: CaseStudyEntry[] }> = {
+export const CASE_STUDIES: Record<
+  Lang,
+  {
+    metaTitle: string;
+    metaDescription: string;
+    h1: string;
+    lead: string;
+    items: CaseStudyEntry[];
+    evidenceTableHeading: string;
+    evidenceTableNote: string;
+    evidenceTableCaption: string;
+    evidenceTableHeaders: string[];
+    evidenceTableRows: string[][];
+  }
+> = {
   en: {
     metaTitle: "Technical SEO & Software Case Studies — Erfan Hita",
     metaDescription:
-      "Real engineering case studies from erfanhita.com: SERP collision identity audit, 34-page bilingual architecture, SerpTect & ARZHIVA builds.",
-    h1: "Verified Engineering & SEO Case Studies",
-    lead: "Every case study here documents actual technical decisions executed on live systems—backed by real test counts and crawl evidence.",
+      "Documented engineering and SEO case studies from erfanhita.com: brand SERP audit, 34-page bilingual crawl diff logs, SerpTect & ARZHIVA builds.",
+    h1: "Documented Engineering & SEO Case Studies",
+    lead: "Each case study records the starting problem, exact tooling, observed before-and-after outputs, and what remains unproven so engineering claims stay verifiable.",
     items: [
       {
-        eyebrow: "Identity & Brand SERP · Live Project",
-        title: "Resolving a Name Collision Before Writing Code on erfanhita.com",
-        summary:
-          "Phase 1 SERP inspection showed that Erfan's legal name collided with heavily indexed medical and academic entities on Google. Locking the domain, GitHub handle, and bilingual Person schema to 'Erfan Hita' ('عرفان هیتا') established an isolated namespace before building the 34-page architecture.",
+        eyebrow: "Identity & Brand SERP · Live Site",
+        title: "Resolving a Name Collision Before Building erfanhita.com",
+        dateAndSource: "2026-12-11 to 2026-12-12 · FIELD_OBSERVED (SERP, SEO Signal, Build)",
+        problem:
+          "Phase 1 Google SERP inspection showed that Erfan's legal name collided with established medical and academic entities. Publishing a flat portfolio risked brand ambiguity and overlapping service URLs.",
+        method:
+          "Executed a 21-field URL map across 17 English root routes and 17 Persian /fa/ routes, plus 2 standalone guides. Persian volumes came from SEO Signal (THIRD_PARTY_ESTIMATE). English routes followed live SERP intent, for example splitting technical audits from Python automation.",
         findings: [
-          "Exact 1:1 alignment between brand entity, erfanhita.com, and github.com/erfanhita",
-          "34-page reciprocal EN + /fa/ architecture verified with zero keyword cannibalization",
-          "Static Astro output deployed to GitHub Pages behind ArvanCloud CDN with verified canonicals, hreflang links, and open crawl readiness",
+          "Aligned entity name, erfanhita.com, github.com/erfanhita, and Person @graph schema 1:1 to 'Erfan Hita' (with Persian alternateName in JSON-LD).",
+          "Built 36 static Astro routes (34 paired EN/FA URLs with reciprocal hreflang plus 2 standalone posts omitting cross-topic alternates) and submitted sitemap-index.xml in Search Console.",
+          "Playwright Seeing Loop across 375x812, 768x1024, and 1440x900 viewports recorded 0 px horizontal overflow and 0 console errors.",
         ],
+        limitation:
+          "The domain went live on 2026-12-12 with 0 baseline Search Console clicks; real organic ranking and traffic gains take 3 to 6 months to measure.",
         linkLabel: "Read 21-Field Website Architecture →",
         linkHref: "/seo/website-architecture/",
         secondaryLinkLabel: "Inspect SerpTect Engine →",
         secondaryLinkHref: "/projects/serptect/",
+        artifactLabel: "Inspect Live sitemap-0.xml ↗",
+        artifactHref: "/sitemap-0.xml",
         pillar: "seo",
       },
       {
         eyebrow: "Multi-Platform Crypto Architecture · Open Source",
-        title: "Scaling ARZHIVA to 839 Kotlin Files & 4 OS Targets Without Duplicating Core Logic",
-        summary:
-          "By isolating chunk encryption (AES-256-GCM), TDLib orchestration, and Room indexing inside shared Kotlin Multiplatform source sets—and recording four key tradeoffs as ADRs—ARZHIVA ships prebuilt v1.0.0 binaries across Android, Windows, Linux, and macOS.",
+        title: "Sharing 839 Kotlin Files Across Android and Desktop Targets in ARZHIVA",
+        dateAndSource: "2026-12-12 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
+        problem:
+          "Duplicating AES-256-GCM chunk encryption, 512 MiB split state, and Room search logic across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
+        method:
+          "Isolated chunking, key derivation, TDLib/TDLight adapters, and Room indexing inside shared Kotlin Multiplatform source sets, documented 4 tradeoffs in ADRs, and verified targets via Gradle unit suites and GitHub Actions packaging.",
         findings: [
-          "100 passing unit tests across 4 Gradle suites covering core crypto and storage pipelines",
-          "AES-256-GCM chunk encryption guarantees plaintext names and files stay on device",
-          "Desktop WebDAV bridge (127.0.0.1:8551) built directly on the shared mobile core",
+          "839 tracked .kt files share core cryptography and Compose Multiplatform screens across 4 Gradle test suites (100 unit tests).",
+          "Release v1.0.0 ships a keystore-signed Android .apk plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
+          "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
+        limitation:
+          "The v1.0.0 macOS Apple Silicon (.dmg) build compiles on GitHub Actions, but it is unsigned, skips TDLight native runtime tests in that job, and has not been tested on physical Mac hardware.",
         linkLabel: "Explore Software Architecture →",
         linkHref: "/developer/architecture-backend-ai/",
         secondaryLinkLabel: "Explore ARZHIVA Releases →",
         secondaryLinkHref: "/projects/arzhiva/",
+        artifactLabel: "Read 4 Architecture ADRs on GitHub ↗",
+        artifactHref: "https://github.com/erfanhita/arzhiva/tree/main/docs/adr",
+        artifactExternal: true,
         pillar: "dev",
       },
       {
-        eyebrow: "SEO Engineering & QA · Python Automation",
-        title: "Auditing View Source vs Rendered DOM & Pixel Widths Across 34 Routes in Under 3 Seconds",
-        summary:
-          "Manual spot-checks miss subtle metadata regressions such as 585px Persian titles or 939px meta descriptions after rapid UI edits. Wiring SerpTect's Scrapy + Playwright pipeline directly into local tenant SQLite databases turned full-site technical QA into an automated verification gate.",
+        eyebrow: "SEO Engineering & Pre-Launch QA · Python Automation",
+        title: "Pre-Launch Pixel-Width and Schema Audit Across 34 Live Routes",
+        dateAndSource: "2026-12-12 · FIRST_PARTY_MEASURED (Scrapy Crawl Logs)",
+        problem:
+          "Visual checks missed Persian title pixel overflows above 580 px, descriptions above 920 px, and an llms.txt blockquote parsing failure. For example, a two-line summary header in llms.txt broke strict markdown parsing right before launch.",
+        method:
+          "Ran SerpTect's async Scrapy crawler and SchemaGeoAnalyzer twice on 2026-12-12, first at 12:12:21Z before fixes and again at 12:48:25Z after template edits. Both runs measured pixel widths and JSON-LD @graph entities across all 34 paired routes.",
         findings: [
-          "226 Python modules and 91 FastAPI routes verified by 316 passing pytest checks",
-          "Scrapy crawler extracts status codes, pixel widths, hreflang pairs, and @graph JSON-LD in 2.8 seconds",
-          "Schema/GEO analyzer verifies AI crawler rules, /llms.txt, and structured entities automatically",
+          "Initial run (run_1797077540) crawled 34 URLs in 1.73 s and flagged 2 over-length Persian titles (585 px on /fa/projects/arzhiva/, 596 px on /fa/developer/architecture-backend-ai/) plus 4 descriptions up to 939 px.",
+          "Post-fix re-crawl (run_1797079704) completed in 1.83 s with max title width reduced to 563 px (0 > 580 px) and max description width reduced to 895 px (0 > 920 px).",
+          "SchemaGeoAnalyzer scored 100/100 across 36 built routes (27/27 AI crawlers allowed in Go-Live robots.txt and llms.txt valid across 4 sections); SerpTect's engine spans 226 Python modules, 91 FastAPI routes, and 316 passing pytest checks.",
         ],
+        limitation:
+          "The 1.7–1.8 s crawl timing covers 34 lightweight static pages, not a multi-thousand-URL store. This audit records internal pre-launch QA, not a third-party client engagement.",
         linkLabel: "Explore Technical SEO Audit →",
         linkHref: "/seo/technical-audit/",
         secondaryLinkLabel: "Inspect SEO Automation →",
         secondaryLinkHref: "/seo/automation/",
+        artifactLabel: "Inspect SerpTect Repository ↗",
+        artifactHref: "https://github.com/erfanhita/serptect",
+        artifactExternal: true,
         pillar: "seo",
       },
     ],
+    evidenceTableHeading: "Recorded Pre-Launch Audit Diff (2026-12-12)",
+    evidenceTableNote: "FIRST_PARTY_MEASURED · Extracted from tenant crawl logs",
+    evidenceTableCaption: "Comparison of pre-fix (12:12 UTC) and post-fix (12:48 UTC) crawl runs on erfanhita.com",
+    evidenceTableHeaders: ["Audit Check", "Before Fix (run_1797077540)", "After Fix (run_1797079704)", "Verified Scope"],
+    evidenceTableRows: [
+      ["Crawled Paired URLs & Duration", "34 URLs in 1.73 s", "34 URLs in 1.83 s", "Scrapy HTTP 200 pass"],
+      ["Max Title Pixel Width (<= 580 px)", "596 px (2 FA pages > 580 px)", "563 px (0 pages > 580 px)", "/fa/projects/arzhiva/ & architecture"],
+      ["Max Description Width (<= 920 px)", "939 px (4 pages > 920 px)", "895 px (0 pages > 920 px)", "/about/, /projects/, /fa/seo/..."],
+      ["AI & GEO Readiness (/llms.txt)", "Blockquote syntax error", "Valid (4 sections, 27/27 bots)", "SchemaGeoAnalyzer across 36 routes"],
+    ],
   },
   fa: {
-    metaTitle: "نمونه کار سئو و مطالعات موردی مهندسی نرم‌افزار — عرفان هیتا",
+    metaTitle: "نمونه کار سئو و گزارش کار مهندسی نرم‌افزار — عرفان هیتا",
     metaDescription:
-      "گزارش واقعی از پروژه‌های اجراشده توسط عرفان هیتا: حل تداخل هویت برندی در گوگل، معماری ۳۴ صفحه‌ای دوزبانه و ساختار فنی آرژیوا و سرپتکت.",
-    h1: "مطالعات موردی واقعی در سئو و نرم‌افزار",
-    lead: "این گزارش‌ها بر اساس تصمیم‌های فنی واقعی در پروژه‌های خود من نوشته شده‌اند؛ بدون اعداد ساختگی یا درصدهای تبلیغاتی.",
+      "گزارش کار مستند و نمونه کار سئو و مهندسی نرم‌افزار عرفان هیتا؛ حل تداخل نام در گوگل، لاگ کرال ۳۴ صفحه، سرپتکت و آرژیوا.",
+    h1: "گزارش کار و نمونه‌کارهای واقعی سئو و نرم‌افزار",
+    lead: "در هر گزارش، مسئله اولیه، ابزار بررسی، خروجی قبل و بعد از اصلاح و محدودیت‌های اثبات‌نشده به‌صورت شفاف ثبت شده‌اند.",
     items: [
       {
-        eyebrow: "سئو هویت برند · پروژه زنده",
+        eyebrow: "سئو هویت برند · سایت زنده",
         title: "رفع تداخل نام در گوگل و طراحی معماری ۳۴ صفحه‌ای erfanhita.com",
-        summary:
-          "در بررسی اولیه صفحه نتایج گوگل مشخص شد نام شناسنامه‌ای من با نتایج غیرمرتبط تداخل سنگین دارد. با قفل کردن نام یکپارچه «عرفان هیتا» روی دامنه، گیت‌هاب و ساختار ۳۴ صفحه‌ای دوزبانه، مسیر برندسازی و سئو از پایه بدون کنیبالیزیشن بسته شد.",
+        dateAndSource: "۲۱ و ۲۲ آذر ۱۴۰۵ · مشاهده میدانی در SERP و بیلد",
+        problem:
+          "در بررسی اولیه صفحه نتایج گوگل مشخص شد نام شناسنامه‌ای من با صفحات پزشکی و دانشگاهی تداخل سنگین دارد و ساخت یک سایت تک‌صفحه‌ای بدون تفکیک موضوعی باعث هم‌پوشانی خدمات می‌شود.",
+        method:
+          "معماری ۲۱ ستونی برای ۱۷ مسیر انگلیسی در ریشه و ۱۷ مسیر فارسی در شاخه /fa/ (همراه با ۲ مقاله مستقل) تدوین شد. حجم جستجوی عبارات فارسی از ابزار SEO Signal استخراج شد و صفحات انگلیسی بر پایه نیت واقعی نتایج گوگل چیده شدند.",
         findings: [
-          "انطباق ۱ به ۱ نام برند، دامنه erfanhita.com و پروفایل گیت‌هاب",
-          "طراحی ۳۴ صفحه هم‌ارز فارسی و انگلیسی با تگ‌های دقیق hreflang",
-          "استقرار روی GitHub Pages و CDN ابرآروان برای دسترسی پایدار از ایران و جهان با نقشه سایت، کنونیکال و رندر تأییدشده",
+          "هم‌راستاسازی یکپارچه نام برند، دامنه erfanhita.com، حساب گیت‌هاب و اسکیما روی «عرفان هیتا» («Erfan Hita»).",
+          "تولید ۳۶ صفحه استاتیک در Astro (۳۴ مسیر جفت با hreflang متناظر و ۲ مقاله تک‌زبانه بدون hreflang اشتباه) و ثبت در سرچ کنسول گوگل.",
+          "تست Playwright روی ابعاد ۳۷۵، ۷۶۸ و ۱۴۴۰ پیکسل با صفر سرریز افقی و صفر خطای کنسول عبور کرد.",
         ],
+        limitation:
+          "سایت در تاریخ ۲۲ آذر ۱۴۰۵ منتشر شده است و در زمان راه‌اندازی کلیک سرچ کنسول برابر صفر بوده است. سنجش رشد رتبه و ترافیک ارگانیک به ۳ تا ۶ ماه داده پس از انتشار نیاز دارد.",
         linkLabel: "مشاهده معماری ۲۱ ستونی سایت ←",
         linkHref: "/fa/seo/website-architecture/",
         secondaryLinkLabel: "بررسی سیستم سرپتکت ←",
         secondaryLinkHref: "/fa/projects/serptect/",
+        artifactLabel: "مشاهده فایل sitemap-0.xml ↗",
+        artifactHref: "/sitemap-0.xml",
         pillar: "seo",
       },
       {
-        eyebrow: "معماری چندسکویی · منبع‌باز",
-        title: "نگهداشت ۸۳۹ فایل کاتلین و اجرای آرژیوا روی ۴ سیستم‌عامل با یک هسته مشترک",
-        summary:
-          "با جدا کردن لایه رمزنگاری AES-256-GCM، ارتباط TDLib و ایندکس Room در سورس مشترک Kotlin Multiplatform، یک کدبیس واحد هم اندروید و هم نسخه‌های دسکتاپ ویندوز، لینوکس و مک را در نسخه ۱.۰.۰ پشتیبانی می‌کند.",
+        eyebrow: "معماری کراس‌پلتفرم · منبع‌باز",
+        title: "نگهداشت ۸۳۹ فایل کاتلین و اجرای آرژیوا با یک هسته مشترک",
+        dateAndSource: "۲۲ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
+        problem:
+          "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، تکه‌تکه‌کردن فایل‌های ۵۱۲ مگابایتی و جستجوی محلی Room برای هر سیستم‌عامل، باعث ناهماهنگی وضعیت همگام‌سازی و خطاهای امنیتی می‌شود.",
+        method:
+          "لایه رمزنگاری، مدیریت تکه‌ها، آداپتورهای TDLib و ایندکس Room در ماژول مشترک Kotlin Multiplatform جدا شدند، ۴ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۴ مجموعه تست واحد و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
-          "۱۰۰ تست خودکار موفق در ۴ مجموعه برای تایید منطق رمزنگاری و ذخیره‌سازی",
-          "ثبت ۴ تصمیم معماری (ADR) درون مخزن منبع‌باز",
-          "پشتیبانی از دسترسی WebDAV در دسکتاپ روی آدرس 127.0.0.1:8551",
+          "۸۳۹ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۱۰۰ تست واحد موفق در ۴ مجموعه Gradle قرار دارند.",
+          "نسخه ۱.۰.۰ شامل فایل اندروید امضاشده (.apk) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
+          "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
+        limitation:
+          "فایل مک اپل سیلیکون (.dmg) در گیت‌هاب اکشنز ساخته می‌شود، اما امضای اپل ندارد، تست بومی TDLight در آن جاب اجرا نشده است و هنوز روی سخت‌افزار واقعی مک آزمایش نشده است.",
         linkLabel: "بررسی اصول معماری نرم‌افزار ←",
         linkHref: "/fa/developer/architecture-backend-ai/",
         secondaryLinkLabel: "بررسی مخزن و دانلود آرژیوا ←",
         secondaryLinkHref: "/fa/projects/arzhiva/",
+        artifactLabel: "مشاهده ۴ سند ADR در گیت‌هاب ↗",
+        artifactHref: "https://github.com/erfanhita/arzhiva/tree/main/docs/adr",
+        artifactExternal: true,
         pillar: "dev",
       },
       {
-        eyebrow: "مهندسی سئو و اتوماسیون · سرپتکت",
-        title: "ممیزی ۳۴ صفحه زنده و تشخیص خطاهای پیکسلی تایتل در کمتر از ۳ ثانیه",
-        summary:
-          "بررسی چشمی پس از هر تغییر رابط کاربری معمولاً جزئیاتی مثل سرریز شدن عرض پیکسلی تایتل فارسی بالای ۵۸۰ پیکسل یا نبود فیلد license در اسکیما را از قلم می‌اندازد. اجرای کرالر Scrapy سرپتکت و اتصال آن به دیتابیس اختصاصی تننت این بررسی را خودکار کرد.",
+        eyebrow: "مهندسی سئو و QA پیش از انتشار · سرپتکت",
+        title: "ممیزی ۳۴ صفحه زنده و اصلاح سرریز پیکسلی تایتل و متا پیش از انتشار",
+        dateAndSource: "۲۲ آذر ۱۴۰۵ · لاگ واقعی کرال Scrapy",
+        problem:
+          "بررسی چشمی پس از ویرایش متن‌ها، سرریز عرض پیکسلی تایتل‌های فارسی بالای ۵۸۰ پیکسل، متادیسکریپشن‌های بالای ۹۲۰ پیکسل و خطای ساختار فایل llms.txt را تشخیص نداده بود.",
+        method:
+          "کرالر Scrapy و تحلیلگر SchemaGeoAnalyzer در سرپتکت دو بار در تاریخ ۲۲ آذر ۱۴۰۵ (یک بار پیش از اصلاح در ساعت ۱۲:۱۲ UTC و بار دوم پس از اصلاح قالب‌ها در ساعت ۱۲:۴۸ UTC) روی تمام ۳۴ مسیر جفت اجرا شدند.",
         findings: [
-          "۲۲۶ ماژول پایتون و ۹۱ مسیر وب تحت پوشش ۳۱۶ تست خودکار pytest",
-          "بررسی هم‌زمان سورس خام HTML، عرض پیکسلی تایتل و متا، hreflang و @graph JSON-LD",
-          "اصلاح ۱۰۰٪ عنوان‌ها و متای ۳۴ صفحه پیش از انتشار نهایی",
+          "اجرای اول (run_1797077540) ۳۴ مسیر را در ۱.۷۳ ثانیه بررسی کرد و ۲ تایتل فارسی بالای سقف (۵۸۵ پیکسل در /fa/projects/arzhiva/ و ۵۹۶ پیکسل در /fa/developer/architecture-backend-ai/) به همراه ۴ متای بالای ۹۲۰ تا ۹۳۹ پیکسل را ثبت کرد.",
+          "اجرای دوم پس از اصلاح (run_1797079704) در ۱.۸۳ ثانیه با حداکثر عرض تایتل ۵۶۳ پیکسل و حداکثر عرض متای ۸۹۵ پیکسل (صفر خطای سرریز) ثبت شد.",
+          "تحلیلگر SchemaGeoAnalyzer امتیاز ۱۰۰ از ۱۰۰ را روی ۳۶ صفحه نهایی ثبت کرد و هسته سرپتکت با ۲۲۶ ماژول پایتون، ۹۱ مسیر FastAPI و ۳۱۶ تست موفق پشتیبانی می‌شود.",
         ],
+        limitation:
+          "زمان کرال ۱.۷ تا ۱.۸ ثانیه روی ۳۴ صفحه استاتیک و سبک اندازه‌گیری شده است (نه یک فروشگاه چند هزار صفحه‌ای) و نتیجه کنترل کیفیت داخلی پیش از انتشار همین سایت است.",
         linkLabel: "روش ممیزی سئو تکنیکال ←",
         linkHref: "/fa/seo/technical-audit/",
         secondaryLinkLabel: "اتوماسیون سئو با پایتون ←",
         secondaryLinkHref: "/fa/seo/automation/",
+        artifactLabel: "بررسی مخزن سرپتکت در گیت‌هاب ↗",
+        artifactHref: "https://github.com/erfanhita/serptect",
+        artifactExternal: true,
         pillar: "seo",
       },
+    ],
+    evidenceTableHeading: "مقایسه لاگ کرال قبل و بعد از اصلاح (۲۲ آذر ۱۴۰۵)",
+    evidenceTableNote: "اندازه‌گیری مستقیم از خروجی لاگ کرال پیش از انتشار",
+    evidenceTableCaption: "تفاوت متریک‌های کرال ۳۴ مسیر جفت سایت erfanhita.com پیش از اصلاح و پس از اصلاح",
+    evidenceTableHeaders: ["معیار ممیزی", "پیش از اصلاح (۱۲:۱۲ UTC)", "پس از اصلاح (۱۲:۴۸ UTC)", "محدوده بررسی"],
+    evidenceTableRows: [
+      ["تعداد صفحه و زمان کرال", "۳۴ آدرس در ۱.۷۳ ثانیه", "۳۴ آدرس در ۱.۸۳ ثانیه", "پاسخ ۲۰۰ Scrapy"],
+      ["بیشینه عرض تایتل (سقف ۵۸۰px)", "۵۹۶px (۲ صفحه فارسی بالاتر از سقف)", "۵۶۳px (۰ صفحه بالاتر از سقف)", "صفحات آرژیوا و معماری فارسی"],
+      ["بیشینه عرض متادیسکریپشن (سقف ۹۲۰px)", "۹۳۹px (۴ صفحه بالاتر از سقف)", "۸۹۵px (۰ صفحه بالاتر از سقف)", "درباره من، پروژه‌ها و سئو"],
+      ["فایل راهنمای هوش مصنوعی (/llms.txt)", "خطای ساختار نقل‌قول دوخطی", "معتبر در ۴ بخش و اجازه ۲۷ از ۲۷ ربات", "ممیزی SchemaGeoAnalyzer در ۳۶ مسیر"],
     ],
   },
 };
@@ -2334,7 +2420,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         title: "Verifiable Code & Real UI",
-        text: "Pages present real interface screenshots and verified module/test counts directly matching repository and store releases rather than inflated marketing slides.",
+        text: "Pages present real interface screenshots and verified module/test counts directly matching repository and store releases with no inflated marketing slides.",
       },
       {
         title: "Zero Cannibalization",
@@ -2344,7 +2430,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     crossLinks: [
       { label: "Explore Technical SEO Pillar →", href: "/seo/" },
       { label: "Explore Software Engineering Pillar →", href: "/developer/" },
-      { label: "Read Verified Case Studies →", href: "/case-studies/" },
+      { label: "Read Engineering Case Studies →", href: "/case-studies/" },
       { label: "Browse All 4 Products →", href: "/projects/" },
     ],
     faq: [
@@ -2353,7 +2439,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
         a: "Erfan Hita is an independent Technical SEO Architect and Multi-Platform Software Engineer dividing work equally between search systems and shipped desktop/mobile applications.",
       },
       {
-        q: "How do I verify the projects showcased on erfanhita.com?",
+        q: "Where can I verify the projects showcased on erfanhita.com?",
         a: "ARZHIVA and SerpTect expose full Apache 2.0 source trees on github.com/erfanhita, while RATA Note and Babri Khan link directly to live official pages on Cafe Bazaar and Myket.",
       },
       {
@@ -2365,9 +2451,9 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
   fa: {
     metaTitle: "درباره عرفان هیتا — متخصص سئو تکنیکال و برنامه‌نویس",
     metaDescription:
-      "آشنایی با عرفان هیتا: ترکیب سئو تکنیکال و معماری وب با توسعه اپلیکیشن‌های موبایل و دسکتاپ؛ بر پایه محصولات منتشرشده و کدهای واقعی.",
+      "آشنایی با عرفان هیتا؛ ترکیب سئو تکنیکال و معماری وب با توسعه اپلیکیشن‌های موبایل و دسکتاپ بر پایه محصولات منتشرشده و کدهای واقعی.",
     eyebrow: "درباره من · عرفان هیتا",
-    h1: "دو نیمه از یک نگاه مهندسی واحد.",
+    h1: "مهندسی سئو و توسعه نرم‌افزار در یک مسیر واحد.",
     lead: "کار من دقیقاً در نقطه اتصال معماری جستجو و مهندسی نرم‌افزار قرار دارد؛ یعنی هم نرم‌افزارهای سریع برای کاربر می‌سازم و هم ساختار وب‌سایت را برای موتورهای جستجو شفاف نگه می‌دارم.",
     bioHeading: "چطور این دو مسیر همدیگر را کامل می‌کنند",
     bioBody1:
@@ -2378,7 +2464,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     principles: [
       {
         title: "شفافیت کامل در وضعیت پروژه‌ها",
-        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود: منبع‌باز با مجوز Apache 2.0 برای آرژیوا و سرپتکت و نسخه منتشرشده با سورس خصوصی برای رتا نوت و ببری خان.",
+        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود؛ پروژه‌های آرژیوا و سرپتکت منبع‌باز با مجوز Apache 2.0 هستند و رتا نوت و ببری خان با سورس خصوصی منتشر شده‌اند.",
       },
       {
         title: "اسکرین‌شات واقعی و آمار مستند",
@@ -2392,13 +2478,13 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     crossLinks: [
       { label: "ورود به بخش سئو و معماری ←", href: "/fa/seo/" },
       { label: "ورود به بخش برنامه‌نویسی ←", href: "/fa/developer/" },
-      { label: "مطالعات موردی پروژه‌ها ←", href: "/fa/case-studies/" },
+      { label: "گزارش کار و نمونه‌کار پروژه‌ها ←", href: "/fa/case-studies/" },
       { label: "فهرست کامل ۴ محصول ←", href: "/fa/projects/" },
     ],
     faq: [
       {
         q: "عرفان هیتا در چه حوزه‌هایی فعالیت می‌کند؟",
-        a: "عرفان هیتا متخصص مستقل سئو تکنیکال (۵۰٪) و مهندس نرم‌افزار چندسکویی (۵۰٪) است و در هر دو بخش ابزارها و اپلیکیشن‌های واقعی منتشر کرده است.",
+        a: "عرفان هیتا متخصص مستقل سئو تکنیکال (۵۰٪) و مهندس نرم‌افزار کراس‌پلتفرم (۵۰٪) است و در هر دو بخش ابزارها و اپلیکیشن‌های واقعی منتشر کرده است.",
       },
       {
         q: "چطور می‌توانم از واقعی بودن پروژه‌های معرفی‌شده مطمئن شوم؟",

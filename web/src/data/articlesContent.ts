@@ -29,6 +29,7 @@ export interface FullArticleData {
   altPath: string;
   metaTitle: string;
   metaDescription: string;
+  breadcrumbLabel: string;
   eyebrow: string;
   h1: string;
   lead: string;
@@ -55,9 +56,10 @@ export const FULL_ARTICLES: Record<
     metaTitle: "View Source vs Rendered DOM in Technical SEO Audits",
     metaDescription:
       "How inspecting raw HTML against Playwright-rendered DOM exposes missing canonicals, delayed hydration links, and silent indexability traps.",
+    breadcrumbLabel: "View Source vs DOM",
     eyebrow: "Technical SEO · Rendering & Auditing",
-    h1: "View Source vs. Rendered DOM: Why Chrome DevTools Lies to SEO Audits",
-    lead: "Inspecting live Elements inside Chrome DevTools hides hydration bugs because you are viewing mutated JavaScript output instead of raw server HTML. Comparing View Source against headless Playwright snapshots inside a technical SEO audit exposes broken canonicals, hidden anchors, and clipped metadata before crawlers drop pages.",
+    h1: "What View Source and Rendered DOM Reveal in Technical SEO Audits",
+    lead: "Inspecting live Elements inside Chrome DevTools shows JavaScript-mutated DOM after scripts run, which hides missing markup from the raw server response. Comparing View Source against headless Playwright snapshots inside a technical SEO audit exposes broken canonicals, hidden anchors, and clipped metadata before crawlers drop pages.",
     publishedDate: "2026-12-12",
     updatedDate: "2026-12-12",
     readingTime: "6 min read",
@@ -80,7 +82,7 @@ export const FULL_ARTICLES: Record<
             "For example, suppose an e-commerce template requests category links through an async JavaScript call that resolves after 400 ms on fast fiber connections yet times out on congested mobile networks. Your laptop renders every anchor cleanly inside DevTools Elements because desktop Chromium finishes that second call.",
           ],
           [
-            "Wait budgets tighten during real indexing runs. In plain words, that means a crawler parsing initial HTML stops right after status 200 headers, turning async pagination hubs into isolated pages with 0 outlinks.",
+            "Wait budgets tighten during real indexing runs. A plain HTTP crawler parses only the raw HTML returned in the initial status 200 response body, and even render-capable bots queue JavaScript execution separately—leaving delayed pagination links undiscovered at byte zero with 0 outlinks.",
           ],
         ],
         codeBlock: {
@@ -134,7 +136,7 @@ export const FULL_ARTICLES: Record<
           [
             "Before deploying erfanhita.com, that exact check audited all 34 paired routes defined in our ",
             { label: "21-field website architecture", href: "/seo/website-architecture/" },
-            ". Run reports caught 585 px Persian titles exceeding the 580 px ceiling and detected an llms.txt parser rejection caused by a two-line blockquote header. Verified metrics from that audit appear directly inside our ",
+            ". Run reports caught 585 px Persian titles exceeding the 580 px ceiling and detected an llms.txt parser rejection caused by a two-line blockquote header. Recorded metrics from that audit appear directly inside our ",
             { label: "engineering case studies", href: "/case-studies/" },
             ".",
           ],
@@ -191,9 +193,10 @@ export const FULL_ARTICLES: Record<
     metaTitle: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (تجربه واقعی)",
     metaDescription:
       "فلاتر چیست؟ بررسی معماری BLoC و Hive در ساخت اپلیکیشن‌های آفلاین، مقایسه صادقانه با Kotlin Multiplatform و نکات اجرایی.",
+    breadcrumbLabel: "فلاتر چیست",
     eyebrow: "توسعه نرم‌افزار · فلاتر و کراس‌پلتفرم",
     h1: "فلاتر چیست و کجا واقعاً از کاتلین مالتی‌پلتفرم بهتر عمل می‌کند؟",
-    lead: "فلاتر (Flutter) یک چارچوب متن‌باز از گوگل است که با زبان دارت (Dart) کار می‌کند و به توسعه‌دهنده اجازه می‌دهد از یک کد مشترک برای ساخت رابط کاربری اندروید، آی‌اواس، وب و دسکتاپ خروجی بگیرد. برای پاسخ دقیق به اینکه فلاتر کجا انتخاب درستی است، معماری آن را مستقیم کنار سه پروژه واقعی خود یعنی رتا نوت، آرژیوا و ببری خان مقایسه می‌کنم.",
+    lead: "فلاتر (Flutter) یک فریم‌ورک متن‌باز از گوگل است که با زبان دارت (Dart) کار می‌کند و به توسعه‌دهنده اجازه می‌دهد از یک کد مشترک برای ساخت رابط کاربری اندروید، آی‌اواس، وب و دسکتاپ خروجی بگیرد. برای پاسخ دقیق به اینکه فلاتر کجا انتخاب درستی است، معماری آن را مستقیم کنار سه پروژه واقعی خود یعنی رتا نوت، آرژیوا و ببری خان مقایسه می‌کنم.",
     publishedDate: "2026-12-12",
     updatedDate: "2026-12-12",
     readingTime: "۷ دقیقه مطالعه",
@@ -206,10 +209,10 @@ export const FULL_ARTICLES: Record<
     sections: [
       {
         id: "flutter-rendering",
-        heading: "هسته رندر فلاتر و تفاوت آن با قطعات رابط کاربری سیستم عامل",
+        heading: "هسته رندر فلاتر و تفاوت آن با ویجت‌های نیتیو سیستم‌عامل",
         paragraphs: [
           [
-            "فلاتر (Flutter) یک چارچوب متن‌باز از گوگل برای ساخت اپلیکیشن‌های چندسکویی با زبان دارت (Dart) است. تفاوت اصلی فلاتر با چارچوب‌های قدیمی در روش نمایش صفحه دیده می‌شود. بسیاری از ابزارهای چندسکویی قدیمی، دستورات را از طریق یک پل جاوااسکریپت به قطعات بومی سیستم‌عامل (Native Widgets) می‌فرستادند، اما موتور گرافیکی Impeller و Skia در فلاتر تمام دکمه‌ها، فهرست‌ها و متن‌ها را مستقیم روی بوم اختصاصی صفحه ترسیم می‌کند.",
+            "فلاتر (Flutter) یک فریم‌ورک متن‌باز از گوگل برای ساخت اپلیکیشن‌های کراس‌پلتفرم با زبان دارت (Dart) است. تفاوت اصلی فلاتر با فریم‌ورک‌های قدیمی در روش نمایش صفحه دیده می‌شود. بسیاری از ابزارهای کراس‌پلتفرم قدیمی، دستورات را از طریق یک پل جاوااسکریپت به ویجت‌های نیتیو سیستم‌عامل (Native Widgets) می‌فرستادند، اما موتور گرافیکی Impeller و Skia در فلاتر تمام دکمه‌ها، فهرست‌ها و متن‌ها را مستقیم روی Canvas اختصاصی ترسیم می‌کند.",
           ],
           [
             "نتیجه این معماری در اپلیکیشن‌های فارسی و دوزبانه کاملاً ملموس است. وقتی کاربر زبان برنامه را میان چیدمان راست‌به‌چپ (RTL) فارسی و چپ‌به‌راست (LTR) انگلیسی تغییر می‌دهد، چیدمان دکمه‌ها و تراز متون میان گوشی‌های مختلف اندروید یکسان می‌ماند و از ظاهر پیش‌فرض سیستم‌عامل آسیب نمی‌بیند.",
@@ -237,7 +240,7 @@ export const FULL_ARTICLES: Record<
             ["زبان و رابط کاربری", "Dart و رندر اختصاصی Flutter", "Kotlin و Compose Multiplatform", "Kotlin و Jetpack Compose"],
             ["هدف انتشار", "اندروید دوزبانه در کافه‌بازار و مایکت", "اندروید، ویندوز، لینوکس و مک", "گوشی و تبلت اندروید"],
             ["ذخیره‌سازی داده", "دیتابیس کم‌حجم و سریع Hive", "Room DB و رمزنگاری AES-256-GCM", "منبع داده محلی و بسته‌های موضوعی"],
-            ["ارتباط با سیستم‌عامل", "کانال‌های ارتباطی پلتفرم", "دسترسی مستقیم به JNI و سرویس محلی WebDAV", "کنترل مستقیم ژیروسکوپ و بافر AudioTrack"],
+            ["ارتباط با سیستم‌عامل", "Platform Channels", "دسترسی مستقیم به JNI و سرویس محلی WebDAV", "کنترل مستقیم ژیروسکوپ و موتور صوتی AudioTrack"],
             ["مزیت اصلی", "سرعت ساخت رابط کاربری و یکپارچگی RTL", "اشتراک‌گذاری منطق سنگین بین موبایل و دسکتاپ", "تأخیر پایین صدا، کنترل حسگر و حجم نصبی کمتر"],
           ],
         },
@@ -249,10 +252,10 @@ export const FULL_ARTICLES: Record<
           [
             "در صفحه تخصصی ",
             { label: "برنامه‌نویسی فلاتر و کراس‌پلتفرم", href: "/fa/developer/flutter-cross-platform/" },
-            " توضیح داده‌ام که مشکل بیشتر پروژه‌های موبایلی پس از بزرگ شدن کد، درهم‌تنیدگی رابط کاربری و منطق ذخیره داده است. برای جلوگیری از این مشکل در رتا نوت، از الگوی مدیریت وضعیت BLoC (Business Logic Component) همراه با دیتابیس کلید-مقدار Hive استفاده کردم.",
+            " توضیح داده‌ام که مشکل بیشتر پروژه‌های موبایلی پس از بزرگ شدن کد، درهم‌تنیدگی رابط کاربری و منطق ذخیره داده است. برای جلوگیری از این مشکل در رتا نوت، از الگوی مدیریت وضعیت BLoC (Business Logic Component) همراه با دیتابیس محلی Hive (Key-Value) استفاده کردم.",
           ],
           [
-            "الگوی BLoC رویدادهای کاربر مانند ویرایش متن در ویرایشگر Quill، تغییر وضعیت یادداشت به انجام‌شده یا شروع زمان‌سنج تمرکز (Pomodoro) را در جریان‌های جداگانه پردازش می‌کند و فقط وضعیت نهایی را به لایه نمایش می‌فرستد. دیتابیس Hive نیز داده‌ها را به‌صورت باینری روی حافظه داخلی گوشی ذخیره می‌کند و خواندن یادداشت‌ها بدون وابستگی به اینترنت انجام می‌شود. کاربر حتی پس از تغییر زبان برنامه از انگلیسی به فارسی، تبدیل تقویم میلادی به شمسی را در فهرست یادداشت‌ها به‌صورت فوری می‌بیند.",
+            "الگوی BLoC رویدادهای کاربر مانند ویرایش متن در ویرایشگر Quill، تغییر وضعیت یادداشت به انجام‌شده یا شروع تایمر پومودورو (Pomodoro) را در جریان‌های جداگانه پردازش می‌کند و فقط وضعیت نهایی را به لایه نمایش می‌فرستد. دیتابیس Hive نیز داده‌ها را به‌صورت باینری روی حافظه داخلی گوشی ذخیره می‌کند و خواندن یادداشت‌ها بدون وابستگی به اینترنت انجام می‌شود. کاربر حتی پس از تغییر زبان برنامه از انگلیسی به فارسی، تبدیل تقویم میلادی به شمسی را در فهرست یادداشت‌ها به‌صورت فوری می‌بیند.",
           ],
         ],
         bullets: [
@@ -267,7 +270,7 @@ export const FULL_ARTICLES: Record<
         heading: "چه پروژه‌ای را با فلاتر بسازیم و چه زمانی سراغ گزینه دیگر برویم؟",
         paragraphs: [
           [
-            "وقتی پروژه در کنار اندروید روی ویندوز، لینوکس و مک اجرا می‌شود و باید کد رمزنگاری یا ارتباط مستقیم با سرویس‌های محلی را به اشتراک بگذارد، کاتلین مالتی‌پلتفرم گزینه دقیق‌تری است. همچنین برای بازی‌ها و برنامه‌هایی که به کنترل لحظه‌ای حسگر ژیروسکوپ، بافر صوتی کم‌تاخیر و حجم نصبی کم نیاز دارند، توسعه بومی با Jetpack Compose نتیجه بهتری می‌دهد.",
+            "وقتی پروژه در کنار اندروید روی ویندوز، لینوکس و مک اجرا می‌شود و باید کد رمزنگاری یا ارتباط مستقیم با سرویس‌های محلی را به اشتراک بگذارد، کاتلین مالتی‌پلتفرم گزینه دقیق‌تری است. همچنین برای بازی‌ها و برنامه‌هایی که به کنترل لحظه‌ای حسگر ژیروسکوپ، صدای بدون تاخیر و حجم نصبی کم نیاز دارند، توسعه نیتیو با Jetpack Compose نتیجه بهتری می‌دهد.",
           ],
           [
             "پیش از تصمیم‌گیری در بخش ",

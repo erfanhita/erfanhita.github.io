@@ -38,6 +38,10 @@ jobs:
         env:
           PUBLIC_ALLOW_INDEXING: "true"
         run: npm run build
+      - name: Verify sitemap, canonicals, hreflang, and schema
+        env:
+          PUBLIC_ALLOW_INDEXING: "true"
+        run: npm run verify
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

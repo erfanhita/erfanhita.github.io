@@ -8,7 +8,20 @@ interface Props {
 const { lang } = Astro.props;
 const isFa = lang === "fa";
 const data = CASE_STUDIES[lang];
-const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
+const eyebrow = isFa ? "گزارش کار و نمونه‌کار" : "Case Studies";
+const labels = isFa
+  ? {
+      problem: "مسئله و وضعیت اولیه",
+      method: "ابزار و روش بررسی",
+      evidence: "یافته‌ها و تغییرات ثبت‌شده",
+      limitation: "محدودیت و مرز اثبات",
+    }
+  : {
+      problem: "Problem & Baseline",
+      method: "Method & Tooling",
+      evidence: "Measured Findings & Changes",
+      limitation: "Scope & Limitations",
+    };
 ---
 
 <section class="product-hero">
@@ -23,11 +36,11 @@ const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
     </div>
     <div class="hero-aside-card">
       <strong style="color:var(--ink-primary);font-weight:600;display:block;">
-        {isFa ? "شاخص‌های مستندشده" : "Verified Benchmarks"}
+        {isFa ? "محدوده مستندسازی و اصالت داده" : "Audit Scope & Provenance"}
       </strong>
       <ul>
-        <li>{isFa ? "معماری ۳۴+ صفحه‌ای دوزبانه" : "34-route bilingual blueprint"}</li>
-        <li>{isFa ? "۸۳۹ فایل کاتلین و ۳۱۶ تست سرپتکت" : "839 Kotlin files & 316 pytest passes"}</li>
+        <li>{isFa ? "ممیزی ۳۴ مسیر کرال‌شده و ۳۶ آدرس سایت‌مپ (۲۰۲۶-۱۲-۱۲)" : "34 crawled routes & 36 sitemap URLs audited (2026-12-12)"}</li>
+        <li>{isFa ? "لاگ واقعی کرال، تست‌های واحد و محدودیت‌های باز" : "First-party crawl logs, repo tests, and explicit limits"}</li>
       </ul>
     </div>
   </div>
@@ -40,21 +53,77 @@ const eyebrow = isFa ? "مطالعات موردی" : "Case Studies";
         <div>
           <div class={`eyebrow eyebrow--${item.pillar}`}>{item.eyebrow}</div>
           <h2 class="display-type spec-title">{item.title}</h2>
+          <div class="mono case-meta-stamp">{item.dateAndSource}</div>
         </div>
-        <div>
-          <p class="spec-body" style="margin-bottom:16px;">{item.summary}</p>
-          <ul style="margin:0 0 18px;padding-inline-start:20px;color:var(--ink-secondary);">
-            {item.findings.map((f) => (
-              <li style="margin-bottom:6px;">{f}</li>
-            ))}
-          </ul>
+        <div class="case-detail-stack">
+          <div class="case-block">
+            <h3 class="case-subhead">{labels.problem}</h3>
+            <p class="spec-body">{item.problem}</p>
+          </div>
+          <div class="case-block">
+            <h3 class="case-subhead">{labels.method}</h3>
+            <p class="spec-body">{item.method}</p>
+          </div>
+          <div class="case-block">
+            <h3 class="case-subhead">{labels.evidence}</h3>
+            <ul class="case-findings-list">
+              {item.findings.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="case-limit-note">
+            <strong>{labels.limitation}</strong>
+            <span>{item.limitation}</span>
+          </div>
           <div class="cta-group" style="align-items:center;">
             <a class="ed-link" href={item.linkHref}>{item.linkLabel}</a>
             <a class="ed-link--secondary" href={item.secondaryLinkHref}>{item.secondaryLinkLabel}</a>
+            {item.artifactHref && item.artifactLabel && (
+              <a
+                class="ed-link--secondary"
+                href={item.artifactHref}
+                target={item.artifactExternal ? "_blank" : undefined}
+                rel={item.artifactExternal ? "noopener noreferrer" : undefined}
+              >
+                {item.artifactLabel}
+              </a>
+            )}
           </div>
         </div>
       </article>
     ))}
+  </div>
+</section>
+
+<section class="section-band section-band--alt">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="display-type section-title">{data.evidenceTableHeading}</h2>
+      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{data.evidenceTableNote}</span>
+    </div>
+
+    <div class="spec-table-wrap" style="margin-top:20px;">
+      <table class="spec-table">
+        <caption>{data.evidenceTableCaption}</caption>
+        <thead>
+          <tr>
+            {data.evidenceTableHeaders.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.evidenceTableRows.map((row) => (
+            <tr>
+              {row.map((cell) => (
+                <td>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
 
     <div class="editorial-byline">
       <span>

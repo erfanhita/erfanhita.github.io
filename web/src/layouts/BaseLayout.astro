@@ -73,14 +73,14 @@ const SEGMENT_LABELS: Record<string, { en: string; fa: string }> = {
   "website-architecture": { en: "Website Architecture", fa: "معماری سایت" },
   automation: { en: "SEO Automation", fa: "اتوماسیون سئو" },
   developer: { en: "Software Engineering", fa: "برنامه‌نویسی" },
-  "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "فلاتر و چندسکویی" },
+  "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "فلاتر و کراس‌پلتفرم" },
   "architecture-backend-ai": { en: "Software Architecture", fa: "معماری نرم‌افزار" },
   projects: { en: "Projects", fa: "پروژه‌ها" },
   serptect: { en: "SerpTect", fa: "سرپتکت" },
   arzhiva: { en: "ARZHIVA", fa: "آرژیوا" },
   "rata-note": { en: "RATA Note", fa: "رتا نوت" },
   "babri-khan": { en: "Babri Khan", fa: "ببری خان" },
-  "case-studies": { en: "Case Studies", fa: "مطالعات موردی" },
+  "case-studies": { en: "Case Studies", fa: "گزارش کار و نمونه‌کار" },
   blog: { en: "Blog", fa: "مقالات" },
   about: { en: "About", fa: "درباره من" },
   contact: { en: "Contact", fa: "تماس" },
@@ -196,14 +196,21 @@ routeGraph.push({
 });
 
 if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
+  const isSeoPath = canonicalPath.includes("/seo/");
   routeGraph.push({
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": `${canonicalUrl}#service`,
     name: title,
+    serviceType: isSeoPath
+      ? isFa
+        ? "سئو تکنیکال و معماری وب‌سایت"
+        : "Technical SEO & Website Architecture"
+      : isFa
+        ? "مهندسی نرم‌افزار کراس‌پلتفرم و اندروید"
+        : "Cross-Platform & Android Software Engineering",
     description,
     url: canonicalUrl,
     provider: { "@id": personEntityId },
-    areaServed: isFa ? "IR" : "Worldwide",
     availableLanguage: ["en", "fa"],
   });
 } else if (canonicalPath.includes("/projects/serptect/")) {
@@ -228,8 +235,7 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     codeRepository: "https://github.com/erfanhita/arzhiva",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     programmingLanguage: "Kotlin",
-    operatingSystem: "Android, Windows, Linux, macOS",
-    softwareVersion: "1.0.0",
+    runtimePlatform: "Android & Desktop JVM (Kotlin Multiplatform)",
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@id": personEntityId },
   });
@@ -314,7 +320,7 @@ const navItems = isFa
 
 const footerInternalLinks = isFa
   ? [
-      { label: "مطالعات موردی", href: "/fa/case-studies/" },
+      { label: "گزارش کار و نمونه‌کار", href: "/fa/case-studies/" },
       { label: "مقالات", href: "/fa/blog/" },
       { label: "تماس", href: "/fa/contact/" },
     ]
@@ -434,7 +440,14 @@ const footerSocialLinks: Array<{
   </header>
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label={isFa ? "منوی موبایل" : "Mobile Navigation"}>
+  <aside
+    id="mobile-drawer"
+    class="mobile-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label={isFa ? "منوی موبایل" : "Mobile Navigation"}
+  >
     <div class="drawer-header">
       <span class="brand-wordmark">{brand}</span>
       <button type="button" class="drawer-close" data-drawer-close aria-label={closeLabel}>✕</button>
@@ -454,7 +467,7 @@ const footerSocialLinks: Array<{
     <div class="container footer-grid">
       <div style="font-size:13.5px;color:var(--ink-secondary);">
         {isFa
-          ? "عرفان هیتا — مهندسی نرم‌افزار چندسکویی و معماری سئو تکنیکال."
+          ? "عرفان هیتا — مهندسی نرم‌افزار کراس‌پلتفرم و معماری سئو تکنیکال."
           : "Erfan Hita — Technical SEO Architecture & Multi-Platform Software Engineering."}
       </div>
       <div class="footer-links">
@@ -482,30 +495,101 @@ const footerSocialLinks: Array<{
   </footer>
 
   <script>
+    let cleanupDrawer: (() => void) | null = null;
+
     function bindDrawer() {
-      const openBtn = document.querySelector("[data-drawer-open]");
-      const closeBtn = document.querySelector("[data-drawer-close]");
+      if (cleanupDrawer) {
+        cleanupDrawer();
+        cleanupDrawer = null;
+      }
+
+      const openBtn = document.querySelector<HTMLElement>("[data-drawer-open]");
+      const closeBtn = document.querySelector<HTMLElement>("[data-drawer-close]");
       const drawer = document.getElementById("mobile-drawer");
       const backdrop = document.getElementById("drawer-backdrop");
+      const siteHeader = document.querySelector<HTMLElement>(".site-header");
+      const siteMain = document.querySelector<HTMLElement>("main");
+      const siteFooter = document.querySelector<HTMLElement>(".site-footer");
       if (!openBtn || !drawer || !backdrop) return;
 
-      const setOpen = (isOpen: boolean) => {
+      const outsideRegions = [siteHeader, siteMain, siteFooter].filter(
+        (el): el is HTMLElement => el !== null
+      );
+      const ac = new AbortController();
+      const { signal } = ac;
+
+      const setOpen = (isOpen: boolean, restoreFocus = false) => {
+        const wasOpen = drawer.classList.contains("open");
         drawer.classList.toggle("open", isOpen);
         backdrop.classList.toggle("open", isOpen);
         drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
         openBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        if (isOpen && closeBtn instanceof HTMLElement) closeBtn.focus();
+        outsideRegions.forEach((el) => {
+          el.inert = isOpen;
+        });
+
+        if (isOpen && closeBtn) {
+          closeBtn.focus();
+        } else if (!isOpen && wasOpen && restoreFocus) {
+          openBtn.focus();
+        }
       };
 
-      openBtn.addEventListener("click", () => setOpen(true));
-      closeBtn?.addEventListener("click", () => setOpen(false));
-      backdrop.addEventListener("click", () => setOpen(false));
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && drawer.classList.contains("open")) setOpen(false);
+      const getFocusables = () =>
+        Array.from(
+          drawer.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+
+      openBtn.addEventListener("click", () => setOpen(true), { signal });
+      closeBtn?.addEventListener("click", () => setOpen(false, true), { signal });
+      backdrop.addEventListener("click", () => setOpen(false, true), { signal });
+      drawer.querySelectorAll("a[href]").forEach((lnk) => {
+        lnk.addEventListener("click", () => setOpen(false, false), { signal });
       });
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (!drawer.classList.contains("open")) return;
+          if (e.key === "Escape") {
+            e.preventDefault();
+            setOpen(false, true);
+            return;
+          }
+          if (e.key === "Tab") {
+            const focusables = getFocusables();
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        },
+        { signal }
+      );
+
+      cleanupDrawer = () => {
+        ac.abort();
+        outsideRegions.forEach((el) => {
+          el.inert = false;
+        });
+      };
     }
 
     document.addEventListener("astro:page-load", bindDrawer);
+    document.addEventListener("astro:before-swap", () => {
+      if (cleanupDrawer) {
+        cleanupDrawer();
+        cleanupDrawer = null;
+      }
+    });
   </script>
 </body>
 </html>

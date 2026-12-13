@@ -14,7 +14,7 @@ const copy = isFa
       seoTag: "جستجو و معماری رشد",
       seoTitle: "سئو و معماری سایت",
       seoDesc:
-        "ممیزی فنی، معماری ۲۱ ستونی سایت و ساخت سیستم خودکارسازی سئو.",
+        "ممیزی فنی، معماری ۲۱ ستونی سایت و ساخت سیستم اتوماسیون سئو.",
       seoMobileTitle: "سئو و معماری",
       seoMobileDesc: "ممیزی فنی، ساختار سایت و ابزارهای سئو.",
       seoCtaText: "ورود به سئو",
@@ -24,9 +24,9 @@ const copy = isFa
       devTag: "مهندسی و محصولات",
       devTitle: "توسعه نرم‌افزار",
       devDesc:
-        "ساخت اپلیکیشن چندسکویی با کاتلین و فلاتر، معماری نرم‌افزار و ابزارهای کاربردی.",
+        "ساخت اپلیکیشن کراس‌پلتفرم با کاتلین و فلاتر، معماری نرم‌افزار و ابزارهای کاربردی.",
       devMobileTitle: "برنامه‌نویسی",
-      devMobileDesc: "اپلیکیشن چندسکویی، معماری کد و محصولات.",
+      devMobileDesc: "اپلیکیشن کراس‌پلتفرم، معماری کد و محصولات.",
       devCtaText: "ورود به برنامه‌نویسی",
       devArrowPos: "before",
       devArrow: "←",
@@ -114,16 +114,16 @@ const copy = isFa
     <div class="world-scrim world-scrim--dev"></div>
   </div>
 
-  <!-- Mobile Reactive Copy Over Left & Right Halves (No 01/02) -->
-  <div class="mobile-hero-copy" aria-hidden="true">
+  <!-- Mobile Reactive Copy Over Left & Right Halves (accessible when desktop overlay is hidden) -->
+  <div class="mobile-hero-copy">
     <div id="m-type-seo" class="mobile-half-text origin-start">
       <span class="mobile-corner-tag mobile-corner-tag--seo">{copy.seoTag}</span>
-      <p class="mobile-half-title">{copy.seoMobileTitle}</p>
+      <h2 class="mobile-half-title">{copy.seoMobileTitle}</h2>
       <p class="mobile-half-desc">{copy.seoMobileDesc}</p>
     </div>
     <div id="m-type-dev" class="mobile-half-text mobile-half-text--end origin-end">
       <span class="mobile-corner-tag mobile-corner-tag--dev">{copy.devTag}</span>
-      <p class="mobile-half-title">{copy.devMobileTitle}</p>
+      <h2 class="mobile-half-title">{copy.devMobileTitle}</h2>
       <p class="mobile-half-desc">{copy.devMobileDesc}</p>
     </div>
   </div>

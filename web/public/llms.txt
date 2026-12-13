@@ -17,7 +17,7 @@ Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.
 ## Flagship Products & Open Source
 
 - [SerpTect](https://erfanhita.com/projects/serptect/): Open-source (Apache 2.0, In Development) multi-tenant Python SEO automation engine (226 modules, 91 FastAPI routes, EN/FA Web UI, 316 passing pytest checks) and 21-field URL architecture workspace on https://github.com/erfanhita/serptect.
-- [ARZHIVA](https://erfanhita.com/projects/arzhiva/): Open-source (Apache 2.0, v1.0.0) Kotlin Multiplatform and Compose Multiplatform encrypted Telegram cloud vault (839 Kotlin files, 100 unit tests, 4 ADRs) with direct installers for Android, Windows, Linux, and macOS on https://github.com/erfanhita/arzhiva.
+- [ARZHIVA](https://erfanhita.com/projects/arzhiva/): Open-source (Apache 2.0, v1.0.0) Kotlin Multiplatform and Compose Multiplatform encrypted Telegram cloud vault (839 Kotlin files, 100 unit tests, 4 ADRs) with direct installers for Android, Windows, and Linux (plus an experimental unsigned CI macOS package) on https://github.com/erfanhita/arzhiva.
 - [RATA Note](https://erfanhita.com/projects/rata-note/): Released (Cafe Bazaar and Myket, Closed Source, v1.5.0+10) bilingual EN/FA offline-first Flutter notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus app.
 - [Babri Khan](https://erfanhita.com/projects/babri-khan/): Released (Cafe Bazaar and Myket, Closed Source, v1.2.0) native Android (Kotlin + Jetpack Compose) Persian party word-guessing game with gyroscope controls and low-latency AudioTrack SFX.
 

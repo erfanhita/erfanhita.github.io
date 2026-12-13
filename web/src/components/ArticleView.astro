@@ -17,11 +17,18 @@ const contactHref = isFa ? "/fa/contact/" : "/contact/";
 const siteOrigin = "https://erfanhita.com";
 const articleUrl = `${siteOrigin}${article.path}`;
 
+const articleImage = `${siteOrigin}${
+  article.pillar === "dev"
+    ? "/assets/erfan-diptych-dev-hoodie.webp"
+    : "/assets/erfan-diptych-seo-suit.webp"
+}`;
+
 const articleSchema: Record<string, unknown> = {
   "@type": "TechArticle",
   "@id": `${articleUrl}#article`,
   headline: article.h1,
   description: article.metaDescription,
+  image: articleImage,
   url: articleUrl,
   datePublished: article.publishedDate,
   dateModified: article.updatedDate,
@@ -52,7 +59,7 @@ const articleSchema: Record<string, unknown> = {
         <a href={blogHref}>{isFa ? "مقالات" : "Blog"}</a>
         <span aria-hidden="true">/</span>
         <span aria-current="page" style="color:var(--ink-primary);">
-          {isFa ? "فلاتر چیست" : "View Source vs DOM"}
+          {article.breadcrumbLabel}
         </span>
       </nav>
 

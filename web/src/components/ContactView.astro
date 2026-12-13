@@ -122,24 +122,63 @@ const data = CONTACT_COPY[lang];
     form.dataset.bound = "1";
 
     const status = document.getElementById("c-status");
+    const nameInput = document.getElementById("c-name") as HTMLInputElement | null;
+    const emailInput = document.getElementById("c-email") as HTMLInputElement | null;
+    const topicInput = document.getElementById("c-topic") as HTMLSelectElement | null;
+    const messageInput = document.getElementById("c-message") as HTMLTextAreaElement | null;
     const targetEmail = form.getAttribute("data-email") || "erfan.hita@gmail.com";
     const isFa = form.getAttribute("data-fa") === "1";
 
+    const setError = (msg: string, focusEl: HTMLElement | null) => {
+      if (status) {
+        status.style.display = "block";
+        status.style.color = "#8A2B24";
+        status.textContent = msg;
+      }
+      if (focusEl) {
+        focusEl.setAttribute("aria-invalid", "true");
+        focusEl.focus();
+      }
+    };
+
+    [nameInput, emailInput, messageInput].forEach((field) => {
+      field?.addEventListener("input", () => {
+        field.removeAttribute("aria-invalid");
+      });
+    });
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = (document.getElementById("c-name") as HTMLInputElement)?.value.trim();
-      const email = (document.getElementById("c-email") as HTMLInputElement)?.value.trim();
-      const topic = (document.getElementById("c-topic") as HTMLSelectElement)?.value.trim();
-      const message = (document.getElementById("c-message") as HTMLTextAreaElement)?.value.trim();
+      [nameInput, emailInput, messageInput].forEach((field) => {
+        field?.removeAttribute("aria-invalid");
+      });
+
+      const name = nameInput?.value.trim() || "";
+      const email = emailInput?.value.trim() || "";
+      const topic = topicInput?.value.trim() || "";
+      const message = messageInput?.value.trim() || "";
 
       if (!name || !email || !message) {
-        if (status) {
-          status.style.display = "block";
-          status.style.color = "#8A2B24";
-          status.textContent = isFa
+        const firstMissing = !name ? nameInput : !email ? emailInput : messageInput;
+        setError(
+          isFa
             ? "لطفاً نام، ایمیل و متن پیام را کامل کنید."
-            : "Please enter your name, email address, and message.";
-        }
+            : "Please enter your name, email address, and message.",
+          firstMissing
+        );
+        return;
+      }
+
+      const emailValid =
+        Boolean(emailInput?.checkValidity()) &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (!emailValid) {
+        setError(
+          isFa
+            ? "لطفاً یک نشانی ایمیل معتبر (مانند name@domain.com) وارد کنید."
+            : "Please enter a valid email address (for example, name@domain.com).",
+          emailInput
+        );
         return;
       }
 
