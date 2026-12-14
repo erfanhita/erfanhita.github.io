@@ -2554,6 +2554,277 @@ html[lang="fa"] .security-table thead th {
   }
 }
 
+/* ================================================================
+   CRYPTO SUPPORT COMPONENT (USDT · BNB SMART CHAIN · BEP20)
+   ================================================================ */
+.crypto-support-band--compact {
+  padding-block: clamp(24px, 3vw, 40px);
+}
+
+.crypto-support-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(220px, 276px);
+  gap: clamp(24px, 3.6vw, 44px);
+  align-items: start;
+  background-color: var(--surface-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  padding: clamp(22px, 3.2vw, 36px);
+}
+
+.section-band--alt .crypto-support-card {
+  background-color: var(--surface-primary);
+}
+
+.crypto-support-main {
+  min-width: 0;
+}
+
+.crypto-support-heading {
+  font-size: clamp(1.38rem, 2.2vw, 1.95rem);
+  margin: 8px 0 10px;
+  color: var(--ink-primary);
+}
+
+.crypto-support-lead {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  max-width: 60ch;
+}
+
+.crypto-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.crypto-meta-item {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.crypto-meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+
+html[lang="fa"] .crypto-meta-item dt {
+  font-family: var(--font-sans-fa);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0 !important;
+}
+
+.crypto-meta-item dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  unicode-bidi: isolate;
+}
+
+html[lang="fa"] .crypto-meta-item dd {
+  text-align: right;
+}
+
+.crypto-address-group {
+  margin-bottom: 18px;
+}
+
+.crypto-address-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.crypto-address-row {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.crypto-address-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+  user-select: all;
+  letter-spacing: 0 !important;
+}
+
+.crypto-address-code:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.crypto-copy-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 16px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.crypto-copy-icon--check {
+  display: none;
+}
+
+.crypto-copy-btn[data-copied="true"] {
+  color: var(--badge-rel-ink);
+  background-color: var(--badge-rel-bg);
+  border-color: var(--badge-rel-border);
+}
+
+.crypto-copy-btn[data-copied="true"] .crypto-copy-icon--copy {
+  display: none;
+}
+
+.crypto-copy-btn[data-copied="true"] .crypto-copy-icon--check {
+  display: inline-block;
+}
+
+.crypto-warning {
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  background-color: var(--badge-beta-bg);
+  border: 1px solid var(--badge-beta-border);
+  border-inline-start: 3px solid var(--badge-beta-ink);
+  border-radius: var(--radius-xs);
+}
+
+.crypto-warning-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--badge-beta-ink);
+}
+
+.crypto-warning-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-primary);
+}
+
+.crypto-manual-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.crypto-qr-panel {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+}
+
+.crypto-qr-frame {
+  width: 100%;
+  max-width: 224px;
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crypto-qr-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+  filter: none;
+}
+
+.crypto-qr-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.crypto-qr-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 860px) {
+  .crypto-support-card {
+    grid-template-columns: 1fr;
+  }
+  .crypto-qr-panel {
+    max-width: 280px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .crypto-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .crypto-address-row {
+    flex-direction: column;
+  }
+  .crypto-copy-btn {
+    width: 100%;
+  }
+  .crypto-qr-frame {
+    max-width: 220px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

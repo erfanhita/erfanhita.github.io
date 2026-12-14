@@ -1,0 +1,256 @@
+---
+import {
+  CRYPTO_DONATION_WALLET,
+  CRYPTO_SUPPORT_COPY,
+} from "../data/cryptoSupport";
+import type { Lang, Pillar } from "../data/siteContent";
+
+/**
+ * Reusable bilingual Crypto Support (USDT · BNB Smart Chain · BEP20) component.
+ *
+ * Integration hook (drop into any page once placement is chosen):
+ *   import CryptoSupport from "../components/CryptoSupport.astro";
+ *   <CryptoSupport lang="en" />
+ *   <CryptoSupport lang="fa" altBand={true} />
+ */
+interface Props {
+  lang: Lang;
+  id?: string;
+  altBand?: boolean;
+  compact?: boolean;
+  pillar?: Pillar;
+}
+
+const {
+  lang,
+  id = "support",
+  altBand = false,
+  compact = false,
+  pillar = "dev",
+} = Astro.props;
+
+const copy = CRYPTO_SUPPORT_COPY[lang];
+const wallet = CRYPTO_DONATION_WALLET;
+const headingId = `${id}-heading`;
+const addressId = `${id}-wallet-address`;
+const addressLabelId = `${id}-wallet-address-label`;
+---
+
+<section
+  id={id}
+  class:list={[
+    "section-band",
+    "crypto-support-band",
+    altBand && "section-band--alt",
+    compact && "crypto-support-band--compact",
+  ]}
+  aria-labelledby={headingId}
+  data-crypto-support
+>
+  <div class="container">
+    <div class="crypto-support-card">
+      <div class="crypto-support-main">
+        <div class={`eyebrow eyebrow--${pillar}`}>
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span>{copy.eyebrow}</span>
+        </div>
+
+        <h2 id={headingId} class="display-type crypto-support-heading">
+          {copy.heading}
+        </h2>
+        <p class="crypto-support-lead">{copy.lead}</p>
+
+        <dl class="crypto-meta-grid">
+          <div class="crypto-meta-item">
+            <dt>{copy.currencyLabel}</dt>
+            <dd dir="ltr">{wallet.currencyFull}</dd>
+          </div>
+          <div class="crypto-meta-item">
+            <dt>{copy.networkLabel}</dt>
+            <dd dir="ltr">{wallet.network}</dd>
+          </div>
+          <div class="crypto-meta-item">
+            <dt>{copy.standardLabel}</dt>
+            <dd dir="ltr">
+              <span class="badge badge--dev">{wallet.standard}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="crypto-address-group">
+          <div id={addressLabelId} class="crypto-address-label">
+            {copy.addressLabel}
+          </div>
+          <div class="crypto-address-row">
+            <code
+              id={addressId}
+              class="crypto-address-code"
+              dir="ltr"
+              tabindex="0"
+              aria-labelledby={addressLabelId}
+              data-crypto-address
+            >{wallet.address}</code>
+            <button
+              type="button"
+              class="btn btn-outline crypto-copy-btn"
+              data-crypto-copy-btn
+              data-address={wallet.address}
+              data-label-default={copy.copyLabel}
+              data-label-copied={copy.copiedLabel}
+              data-label-failed={copy.copyFailedLabel}
+              data-announcement={copy.copiedAnnouncement}
+              aria-describedby={addressId}
+            >
+              <svg
+                class="crypto-copy-icon crypto-copy-icon--copy"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg
+                class="crypto-copy-icon crypto-copy-icon--check"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-crypto-copy-label>{copy.copyLabel}</span>
+            </button>
+          </div>
+          <span class="sr-only" role="status" aria-live="polite" data-crypto-live></span>
+        </div>
+
+        <div class="crypto-warning" role="note">
+          <strong class="crypto-warning-title">{copy.warningTitle}</strong>
+          <p class="crypto-warning-body">{copy.warningBody}</p>
+        </div>
+
+        <p class="crypto-manual-note">{copy.manualNote}</p>
+      </div>
+
+      <figure class="crypto-qr-panel">
+        <div class="crypto-qr-frame">
+          <img
+            src={wallet.qrImage.src}
+            alt={copy.qrAlt}
+            width={wallet.qrImage.width}
+            height={wallet.qrImage.height}
+            decoding="async"
+            class="crypto-qr-img"
+          />
+        </div>
+        <figcaption class="crypto-qr-caption">
+          <span class="mono crypto-qr-tag" dir="ltr">
+            {wallet.currency} · {wallet.standard}
+          </span>
+          <span>{copy.qrCaption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  function fallbackCopyText(text: string): boolean {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(textarea);
+    return ok;
+  }
+
+  function bindCryptoSupportWidgets(): void {
+    const roots = document.querySelectorAll<HTMLElement>("[data-crypto-support]");
+    roots.forEach((root) => {
+      if (root.dataset.bound === "true") return;
+      root.dataset.bound = "true";
+
+      const btn = root.querySelector<HTMLButtonElement>("[data-crypto-copy-btn]");
+      const labelEl = root.querySelector<HTMLElement>("[data-crypto-copy-label]");
+      const liveEl = root.querySelector<HTMLElement>("[data-crypto-live]");
+      const codeEl = root.querySelector<HTMLElement>("[data-crypto-address]");
+      if (!btn || !labelEl) return;
+
+      let resetTimer: number | undefined;
+
+      btn.addEventListener("click", async () => {
+        const address = btn.dataset.address || codeEl?.textContent?.trim() || "";
+        if (!address) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          try {
+            await navigator.clipboard.writeText(address);
+            copied = true;
+          } catch {
+            copied = fallbackCopyText(address);
+          }
+        } else {
+          copied = fallbackCopyText(address);
+        }
+
+        if (resetTimer) window.clearTimeout(resetTimer);
+
+        if (copied) {
+          btn.dataset.copied = "true";
+          labelEl.textContent = btn.dataset.labelCopied || "Copied";
+          if (liveEl) {
+            liveEl.textContent = "";
+            window.requestAnimationFrame(() => {
+              liveEl.textContent = btn.dataset.announcement || "Copied";
+            });
+          }
+          resetTimer = window.setTimeout(() => {
+            delete btn.dataset.copied;
+            labelEl.textContent = btn.dataset.labelDefault || "Copy Address";
+          }, 2200);
+        } else {
+          if (codeEl) {
+            const range = document.createRange();
+            range.selectNodeContents(codeEl);
+            const sel = window.getSelection();
+            sel?.removeAllRanges();
+            sel?.addRange(range);
+          }
+          labelEl.textContent = btn.dataset.labelFailed || "Select & Copy";
+          resetTimer = window.setTimeout(() => {
+            labelEl.textContent = btn.dataset.labelDefault || "Copy Address";
+          }, 2600);
+        }
+      });
+    });
+  }
+
+  bindCryptoSupportWidgets();
+  document.addEventListener("astro:page-load", bindCryptoSupportWidgets);
+</script>

@@ -1,4 +1,5 @@
 ---
+import CryptoSupport from "./CryptoSupport.astro";
 import FaqBand from "./FaqBand.astro";
 import SocialIcon from "./SocialIcon.astro";
 import { ABOUT_COPY, SOCIAL_PROFILES, type Lang } from "../data/siteContent";
@@ -121,4 +122,6 @@ const data = ABOUT_COPY[lang];
   </div>
 </section>
 
-<FaqBand lang={lang} pillar="seo" items={data.faq} altBand={true} />
+<CryptoSupport lang={lang} id="support" altBand={true} pillar="seo" />
+
+<FaqBand lang={lang} pillar="seo" items={data.faq} altBand={false} />

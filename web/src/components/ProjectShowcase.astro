@@ -1,4 +1,5 @@
 ---
+import CryptoSupport from "./CryptoSupport.astro";
 import FaqBand from "./FaqBand.astro";
 import type { ProjectItem } from "../data/siteContent";
 
@@ -37,6 +38,10 @@ const quickStartHeading =
 const layerTwoEyebrow = isFa
   ? "لایه دوم · پشت صحنه فنی و معماری"
   : "LAYER 2 · ENGINEERING & ARCHITECTURE";
+const hasSecurity = Boolean(project.securityTable && project.securityTable.rows.length > 0);
+const showSupport = project.sourceTone === "os";
+const relatedAltBand = showSupport ? hasSecurity : !hasSecurity;
+const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
 ---
 
 <section class="product-hero">
@@ -507,8 +512,19 @@ const layerTwoEyebrow = isFa
   </div>
 </section>
 
+<!-- Optional Open-Source Support (ARZHIVA & SerpTect only) -->
+{showSupport && (
+  <CryptoSupport
+    lang={lang}
+    id="support"
+    altBand={!hasSecurity}
+    compact={true}
+    pillar={project.pillar}
+  />
+)}
+
 <!-- Related Products Cross-Link -->
-<section class={project.securityTable ? "section-band" : "section-band section-band--alt"}>
+<section class={relatedAltBand ? "section-band section-band--alt" : "section-band"}>
   <div class="container">
     <div class="section-head">
       <h2 class="display-type section-title">{moreHeading}</h2>
@@ -533,4 +549,4 @@ const layerTwoEyebrow = isFa
   </div>
 </section>
 
-<FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={Boolean(project.securityTable)} />
+<FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={faqAltBand} />
