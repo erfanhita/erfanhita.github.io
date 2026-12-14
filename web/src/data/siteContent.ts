@@ -42,6 +42,21 @@ export interface ProductDownload {
   buttonLabel?: string;
 }
 
+export interface ProductFeature {
+  title: string;
+  detail: string;
+}
+
+export interface ProductQuickStep {
+  title: string;
+  detail: string;
+}
+
+export interface ProductSecurityTable {
+  headers: [string, string];
+  rows: Array<[string, string]>;
+}
+
 export interface ProjectItem {
   slug: "serptect" | "arzhiva" | "rata-note" | "babri-khan";
   name: string;
@@ -79,6 +94,15 @@ export interface ProjectItem {
     contain?: boolean;
   };
   metrics: ProductMetric[];
+  downloadsHeading?: string;
+  downloadsSub?: string;
+  featuresHeading?: string;
+  featuresSub?: string;
+  features?: ProductFeature[];
+  quickStartHeading?: string;
+  quickStartSteps?: ProductQuickStep[];
+  securityHeading?: string;
+  securityTable?: ProductSecurityTable;
   galleryNote: string;
   desktopScreenshots?: ProductShot[];
   screenshots: ProductShot[];
@@ -247,9 +271,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "SerpTect",
-      brandSubtitle: "SEO Automation Workspace",
+      brandSubtitle: "Open-Source Technical SEO & 21-Field Engine",
       inspectLabel: "Inspect SerpTect Engine →",
-      archHeading: "How SerpTect Runs Multi-Tenant Audits and 21-Field Trees",
+      archHeading: "Behind the Engine: Python Modules, PathGuard Isolation & Tests",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "SerpTect official emblem",
@@ -259,19 +283,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to SEO Architecture",
       path: "/projects/serptect/",
       altPath: "/fa/projects/serptect/",
-      metaTitle: "SerpTect — Python SEO Automation & 21-Field Engine — Erfan Hita",
+      metaTitle: "SerpTect — Open-Source Technical SEO & Crawl Tool — Erfan Hita",
       metaDescription:
-        "SerpTect by Erfan Hita: 226 Python modules, EN/FA FastAPI Web UI, multi-engine crawl audits, 21-field mapping, and 316 passing pytest checks.",
-      heroTitle: "SerpTect — SEO Automation & Architecture Engine",
+        "Open-source Python technical SEO crawler and 21-field URL architecture tool with Scrapy vs Playwright DOM diffs, GEO scoring, and FastAPI UI.",
+      heroTitle: "SerpTect — Open-Source Technical SEO & 21-Field Engine",
       heroLead:
-        "Managing site migrations and cannibalization checks across dozens of scattered spreadsheets breaks down quickly. SerpTect brings multi-engine crawls, 21-field URL trees, and bilingual FastAPI dashboards together inside one isolated Python workspace.",
+        "Replace scattered spreadsheets and recurring cloud crawler fees. SerpTect runs locally on your machine, compares raw server HTML against Playwright-rendered DOM, eliminates cannibalization through a 21-field URL matrix, and surfaces every check in an English/Persian web dashboard.",
       oneLiner:
-        "Python technical SEO engine with 226 modules, 91 FastAPI routes, and 316 automated tests for audits and URL architecture.",
+        "Open-source local technical SEO crawler and 21-field URL architecture workspace with raw vs Playwright DOM diffs, GEO scoring, and bilingual FastAPI UI.",
       statusLabel: "In Development",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (91 Routes)", "SQLite", "Playwright", "pytest (316 Tests)", "MCP"],
+      stack: ["Python 3.12", "FastAPI (91 Routes)", "SQLite WAL", "Scrapy + Playwright", "pytest (316 Tests)", "MCP"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
@@ -283,6 +307,53 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { value: "91", label: "FastAPI Web Routes" },
         { value: "316", label: "Automated Tests" },
         { value: "EN / FA", label: "Bilingual Web UI" },
+      ],
+      featuresHeading: "What SerpTect Automates for You",
+      featuresSub: "Local execution · Zero recurring cloud crawl seats",
+      features: [
+        {
+          title: "Dual-Layer Crawl Audits (Raw HTML vs. Playwright DOM)",
+          detail:
+            "Catches JavaScript templates that look healthy in a browser yet omit canonical tags, H1s, or internal links at initial HTTP 200.",
+        },
+        {
+          title: "Deterministic Technical Checks in Seconds",
+          detail:
+            "Audits multi-hop 301/302 redirect chains, orphan pages, desktop title pixel limits (<= 580 px), and meta descriptions (<= 920 px) reproducibly.",
+        },
+        {
+          title: "21-Field URL Architecture Without Cannibalization",
+          detail:
+            "Tracks parent-child depth, live SERP proof, legacy link equity, and explicit KEEP, MERGE, or 301 actions per route instead of flat CSV keyword lists.",
+        },
+        {
+          title: "AI Visibility & GEO Scoring (SchemaGeoAnalyzer)",
+          detail:
+            "Validates JSON-LD @graph entities, /llms.txt formatting, and robots.txt directives across 27 AI crawlers automatically.",
+        },
+        {
+          title: "Isolated Per-Site Workspaces & Bilingual Exports",
+          detail:
+            "Stores each website in its own SQLite WAL database and exports .xlsx maps, RTL/LTR .docx briefs, and Nginx/.htaccess redirect rules directly.",
+        },
+      ],
+      quickStartHeading: "Quick Start in 3 Steps",
+      quickStartSteps: [
+        {
+          title: "Clone & Install Locally",
+          detail:
+            "Clone the Apache 2.0 repository from GitHub and install Python dependencies via pip install -r requirements.txt.",
+        },
+        {
+          title: "Run the Isolated Demo Pipeline",
+          detail:
+            "Execute python run_project.py --demo to run a full starter crawl and mapping check inside an isolated workspace.",
+        },
+        {
+          title: "Open the Bilingual Web UI",
+          detail:
+            "Start python run_web.py on localhost:8000 (with live EN/FA toggle) to inspect crawls, 21-field maps, and GEO scores.",
+        },
       ],
       galleryNote: "Live 2x Retina captures from the bilingual English Web UI running on sample erfanhita.com data",
       screenshots: [
@@ -303,19 +374,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       sections: [
         {
-          eyebrow: "Architecture Engine",
-          heading: "Why 21 fields beat a flat keyword list",
-          body: "Most keyword exports dump queries and volumes into a flat CSV, leaving teams to guess which URL owns a modifier. SerpTect passes every candidate URL through a 21-field tree tracking parent-child hierarchy, existing equity, canonical targets, and live SERP proof. For example, during an architecture review on erfanhita.com, the matrix separated 34 English and Persian routes across 3 depth levels so zero commercial terms collide across sibling pages.",
+          eyebrow: "Script-First Core",
+          heading: "226 Python Modules & 91 FastAPI Routes",
+          body: "Instead of fragile prompt chains, SerpTect separates deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity validation (SchemaGeoAnalyzer), and Model Context Protocol (MCP) hooks across 226 typed Python modules exposed through 91 FastAPI routes.",
         },
         {
-          eyebrow: "Technical Auditing",
-          heading: "View-Source vs Rendered DOM & Redirect Chains",
-          body: "Modern JavaScript frontends frequently look complete in a browser while omitting links, headings, or canonical tags in raw server responses. SerpTect pairs Scrapy extraction with Playwright DOM rendering, flags multi-hop 301/302 loops, measures desktop title and description pixel widths against 580px and 920px limits, and runs Schema/GEO checks against 27 AI crawler directives.",
+          eyebrow: "Provenance & Isolation",
+          heading: "Fail-Closed PathGuard & Verified Data Tags",
+          body: "Every numeric metric carries an explicit provenance tag (FIRST_PARTY_MEASURED, FIELD_OBSERVED, THIRD_PARTY_ESTIMATE, or MODEL_HYPOTHESIS), while fail-closed PathGuard rules guarantee each site's SQLite WAL workspace stays strictly isolated.",
         },
         {
           eyebrow: "Public Code Boundary",
-          heading: "Open Engine, Clean Tenant Separation",
-          body: "The Apache 2.0 release on GitHub publishes 226 Python modules, the 91-route EN/FA FastAPI interface, and 316 passing pytest checks while excluding private client tenant SQLite files and agency SOP notes cleanly at the repository boundary.",
+          heading: "316 Automated pytest Checks Under Apache 2.0",
+          body: "The public Apache 2.0 release publishes the complete 226-module engine, bilingual FastAPI Web UI, and 316 passing pytest checks on isolated fixtures while excluding private client databases and personal SEO SOP skills cleanly at the repository boundary.",
         },
       ],
       relatedLinks: [
@@ -330,25 +401,29 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "How does SerpTect differ from standard cloud SEO crawlers?",
-          a: "SerpTect runs locally in Python and stores each website inside an isolated SQLite database alongside 21-field keyword architecture rules, Search Console deltas, and Playwright DOM comparisons.",
+          q: "Do I need a paid subscription or cloud server to run SerpTect?",
+          a: "No, SerpTect is open source under Apache 2.0 and runs directly on your own computer or server with Python.",
         },
         {
-          q: "Does the public SerpTect repository expose client SEO data?",
-          a: "No, the public Apache 2.0 repository only ships the 226 engine modules, FastAPI dashboard, and 316 test suites while excluding private client tenants and Search Console exports.",
+          q: "How does SerpTect differ from standard desktop or cloud SEO crawlers?",
+          a: "Alongside raw HTML vs. Playwright DOM comparisons, SerpTect keeps each website in an isolated SQLite database paired with a 21-field URL architecture tree, Search Console deltas, GEO scoring, and a bilingual EN/FA dashboard.",
         },
         {
           q: "Can SerpTect audit both English LTR and Persian RTL sites?",
-          a: "Yes, both the FastAPI interface and technical extractors support English and Persian pages, measuring title pixel width, hreflang reciprocity, and Schema/GEO readiness on each language variant.",
+          a: "Yes, both the FastAPI interface and technical extractors support English and Persian pages, measuring title pixel width, hreflang reciprocity, RTL brief exports, and Schema/GEO readiness on each language variant.",
+        },
+        {
+          q: "Does the public SerpTect repository expose private client SEO data?",
+          a: "No, the public Apache 2.0 repository only ships the 226 engine modules, FastAPI dashboard, and 316 test suites while excluding private client tenants and Search Console exports.",
         },
       ],
     },
     {
       slug: "arzhiva",
       name: "ARZHIVA",
-      brandSubtitle: "Kotlin Multiplatform Vault",
-      inspectLabel: "Explore ARZHIVA Vault →",
-      archHeading: "Inside ARZHIVA's Shared Kotlin Core and Encrypted Storage",
+      brandSubtitle: "File Manager & Unlimited Encrypted Telegram Cloud",
+      inspectLabel: "Explore ARZHIVA & Download →",
+      archHeading: "Behind the App: 928 Kotlin Multiplatform Files, 5 ADRs & 387 Tests",
       logo: {
         src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "ARZHIVA official icon",
@@ -358,72 +433,155 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/arzhiva/",
       altPath: "/fa/projects/arzhiva/",
-      metaTitle: "ARZHIVA — Encrypted Telegram Cloud Vault (KMP) — Erfan Hita",
+      metaTitle: "ARZHIVA — File Manager & Unlimited Telegram Cloud — Erfan Hita",
       metaDescription:
-        "Open-source Kotlin Multiplatform & Compose encrypted Telegram cloud file manager with AES-256-GCM across Android, Windows, Linux, and macOS.",
-      heroTitle: "ARZHIVA — Kotlin Multiplatform Encrypted Vault",
+        "Running out of phone or PC storage? Back up files to unlimited encrypted Telegram cloud with ARZHIVA, free up space, and send files over Wi-Fi.",
+      heroTitle: "ARZHIVA — File Manager & Encrypted Unlimited Telegram Cloud",
       heroLead:
-        "An open-source Kotlin Multiplatform application that splits, encrypts, and indexes your files locally before storing chunks inside private Telegram channels via TDLib, running natively on Android, Windows, Linux, and macOS.",
+        "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is a free, open-source file manager for Android, Windows, and Linux that lets you encrypt and upload photos, videos, and large files to unlimited Telegram cloud storage (or your own S3, WebDAV, NAS, and SFTP drives) so you can safely free up device space. It works locally from first launch with zero sign-up walls and includes fast Wi-Fi transfers between phone and PC.",
       oneLiner:
-        "Open-source KMP + Compose Multiplatform vault backed by AES-256-GCM chunk encryption, TDLib transport, and Room indexing.",
-      statusLabel: "Open Source",
+        "Free open-source file manager for Android, Windows, and Linux. Encrypt and upload phone or PC files to unlimited Telegram cloud, free up device storage, and transfer over Wi-Fi.",
+      statusLabel: "Open Source · v2.0 Pre-Release",
       statusTone: "os",
-      sourceLabel: "Apache 2.0",
+      sourceLabel: "GNU AGPLv3",
       sourceTone: "os",
-      stack: ["Kotlin Multiplatform", "Compose Multiplatform", "TDLib", "AES-256-GCM", "Room DB", "WebDAV"],
+      stack: ["Kotlin Multiplatform", "Compose Multiplatform", "AES-256-GCM", "LocalSend v2", "S3 / WebDAV / SMB / SFTP", "Room FTS4"],
       visualKind: "vault",
       cardPreview: {
         src: "/images/projects/arzhiva-desktop-vault.webp",
-        alt: "ARZHIVA Desktop vault file explorer and file inspector UI",
+        alt: "ARZHIVA Desktop file manager and encrypted cloud hub interface",
       },
       metrics: [
-        { value: "839", label: "Kotlin Source Files" },
-        { value: "100", label: "Unit Tests (4 Suites)" },
-        { value: "4 ADRs", label: "Architecture Decisions" },
-        { value: "4 OS", label: "Android, Win, Linux, macOS" },
+        { value: "928", label: "Kotlin Source Files" },
+        { value: "387", label: "Passing Tests (116 Suites)" },
+        { value: "6 Sources", label: "Local, TG, S3, WebDAV, SMB, SFTP" },
+        { value: "5 ADRs", label: "Architecture Decisions" },
       ],
-      galleryNote: "Inside-the-app Compose Multiplatform Desktop windows & Android screens from ARZHIVA v1.0.0",
+      downloadsHeading: "Download Latest Stable Release (v1.0.0)",
+      downloadsSub: "Live v1.0.0 installers for Android, Windows, and Linux (v2.0.0 binaries coming next on GitHub Releases)",
+      featuresHeading: "What ARZHIVA Does for You",
+      featuresSub: "Free · Zero intermediary server · GNU AGPLv3",
+      features: [
+        {
+          title: "Unlimited Encrypted Telegram Cloud Storage (Past the 2 GiB Limit)",
+          detail:
+            "Turn a private Telegram channel into free unlimited cloud storage. Client-side AES-256-GCM locks both file contents and filenames before upload, automatically splitting large files (20+ GiB) into resumable 512 MiB chunks verified with SHA-256.",
+        },
+        {
+          title: "Safe \"Move to Cloud & Free Space\"",
+          detail:
+            "Review exact file counts and sizes before uploading, then let ARZHIVA verify SHA-256-matched cloud copies so you can free up phone or laptop storage safely in one tap.",
+        },
+        {
+          title: "Instant Local-First File Manager (No Telegram Required)",
+          detail:
+            "Opens straight to your device folders on first launch with one-tap category views (Photos, Videos, PDFs, Documents, Audio, Archives), inline thumbnails, and hidden system dotfiles filtered out by default.",
+        },
+        {
+          title: "Phone-to-PC Wi-Fi Sharing That Works With VPNs On (LocalSend v2)",
+          detail:
+            "Send files directly between phones and computers over local Wi-Fi with zero cloud uploads. It binds directly to physical Wi-Fi interfaces so nearby devices still connect even while v2ray, Clash, Hiddify, or WireGuard tunnels are running.",
+        },
+        {
+          title: "All Clouds and Network Drives in One App",
+          detail:
+            "Pair local folders and Telegram channels with AWS S3, Cloudflare R2, Backblaze B2, ArvanCloud, MinIO, WebDAV, home SMB/NAS shares, and SFTP servers inside one workspace.",
+        },
+        {
+          title: "Universal Built-In Previews & Offline FTS4 Search",
+          detail:
+            "Search across every connected source offline with tags and version history; preview camera RAW photos, SVG, PSD, multi-page PDFs, Office documents, spreadsheets, archives (ZIP, 7z, TAR), SQLite databases, and 70+ code formats.",
+        },
+      ],
+      quickStartHeading: "Quick Start in 3 Steps",
+      quickStartSteps: [
+        {
+          title: "Install and Browse Immediately",
+          detail:
+            "Download the Android (.apk), Windows (.msi), or Linux (.AppImage / .deb) package and browse local device files right away with zero account setup.",
+        },
+        {
+          title: "Connect Telegram Cloud or Any Drive (Optional)",
+          detail:
+            "Open Clouds & Drives to connect a private Telegram channel (using your own free api_id and api_hash from my.telegram.org) or any S3, WebDAV, NAS, or SFTP server.",
+        },
+        {
+          title: "Upload, Free Up Space, or Transfer Over Wi-Fi",
+          detail:
+            "Back up files with Move to Cloud to reclaim storage, send files directly through Send Nearby, or enable the Desktop Local WebDAV Server (127.0.0.1:8551) and Android Files integration.",
+        },
+      ],
+      securityHeading: "Security & Privacy Model",
+      securityTable: {
+        headers: ["Layer", "How ARZHIVA Protects Your Data"],
+        rows: [
+          [
+            "Zero Intermediary Servers",
+            "Your device connects directly to Telegram or your chosen cloud/NAS server. No central ARZHIVA backend or user account exists.",
+          ],
+          [
+            "On-Device Credentials",
+            "Cloud keys and sign-in tokens are protected inside the operating system's secure vault (Android Keystore or local desktop encryption).",
+          ],
+          [
+            "Inside Your Telegram Channel",
+            "With encryption enabled, both file contents and filenames are locked on your device with AES-256-GCM before upload, so Telegram only sees encrypted blocks.",
+          ],
+          [
+            "Recovery & Deletion Control",
+            "Only you hold your recovery passphrase, and deleting a file gives an explicit choice between Trash or permanent deletion from both the app and Telegram.",
+          ],
+        ],
+      },
+      galleryNote: "Inside-the-app Compose Multiplatform Desktop windows & Android screens from ARZHIVA",
       desktopScreenshots: [
         {
           src: "/images/projects/arzhiva-desktop-vault.webp",
-          alt: "ARZHIVA Desktop MyData workspace showing multi-part encrypted vault grid and file inspector panel",
-          caption: "Desktop Vault & File Inspector (1280x800)",
-          detail: "Manage folders, inspect encrypted 3x512M chunks, download, rename, or preview files directly from desktop.",
+          alt: "ARZHIVA Desktop file manager showing encrypted cloud grid and file inspector panel",
+          caption: "Desktop File Explorer & Cloud Inspector (1280x800)",
+          detail: "Browse folders, inspect multi-part encrypted chunks, download, rename, or preview files directly from desktop.",
         },
         {
           src: "/images/projects/arzhiva-desktop-webdav.webp",
-          alt: "ARZHIVA Desktop Storage Channels view showing active private vaults, insights, and local WebDAV bridge",
-          caption: "Storage Channels & Local WebDAV Bridge",
-          detail: "Inspect verified SHA-256 hashes and mount your active encrypted vault locally via tokenized 127.0.0.1:8551 WebDAV.",
+          alt: "ARZHIVA Desktop Clouds and Drives view showing active vaults and local WebDAV server",
+          caption: "Clouds, Drives & Local WebDAV Server",
+          detail: "Inspect verified SHA-256 hashes and mount your active encrypted cloud natively via 127.0.0.1:8551 WebDAV.",
         },
         {
           src: "/images/projects/arzhiva-desktop-files.webp",
-          alt: "ARZHIVA Desktop full-width MyData file grid filtered by Photos, Videos, Documents, Audio, and Archives",
-          caption: "Full-Width Vault Browser",
-          detail: "Responsive desktop layout with category filters, offline badges, and instant local Room index search.",
+          alt: "ARZHIVA Desktop full-width file grid filtered by Photos, Videos, Documents, Audio, and Archives",
+          caption: "One-Tap Category File Browser",
+          detail: "Responsive desktop layout with category filters, offline badges, and instant FTS4 local search across sources.",
         },
       ],
       screenshots: [
         {
           src: "/images/projects/arzhiva-mobile-vault.webp",
-          alt: "ARZHIVA mobile file vault displaying encrypted folders, documents, and quick add controls",
-          caption: "Android In-Vault Browser",
-          detail: "Identical shared Compose Multiplatform grid experience tuned cleanly for one-handed mobile browsing.",
+          alt: "ARZHIVA Android file manager displaying folders, documents, and quick upload actions",
+          caption: "Android File Manager & Cloud Hub",
+          detail: "Shared Compose Multiplatform browser tuned cleanly for one-handed local and cloud file management.",
         },
         {
           src: "/images/projects/arzhiva-ui-1.webp",
-          alt: "ARZHIVA welcome onboarding screen showing private Telegram channel storage overview",
+          alt: "ARZHIVA personal cloud setup screen showing direct Telegram channel storage",
           caption: "Direct Personal Cloud Setup",
-          detail: "Zero middleware servers—files chunk and encrypt locally before entering your own Telegram channel.",
+          detail: "Zero middleware servers; files split and encrypt locally before entering your private Telegram channel.",
         },
         {
           src: "/images/projects/arzhiva-ui-3.webp",
-          alt: "ARZHIVA cross-device pairing dialog supporting QR scan, local Wi-Fi, and ARZ1 pairing token",
-          caption: "Cross-Device Phone & PC Pairing",
-          detail: "Pair desktop and Android clients via QR scan, local Wi-Fi, or ARZ1 pairing tokens.",
+          alt: "ARZHIVA cross-device pairing dialog supporting QR scan and local Wi-Fi transfer",
+          caption: "Phone-to-PC Wi-Fi & QR Pairing",
+          detail: "Pair phone and desktop over local Wi-Fi or QR tokens without uploading through the internet.",
         },
       ],
       downloads: [
+        {
+          os: "Android (ARM64)",
+          title: "Android APK — Modern Phones",
+          meta: "v1.0.0 · Signed arm64-v8a (~13.6 MiB) · Recommended for Android 8+",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-arm64-v8a-release.apk",
+          buttonLabel: "Download Android ARM64 .apk ↓",
+        },
         {
           os: "Windows x64",
           title: "Windows Installer (.msi)",
@@ -445,29 +603,22 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/arzhiva_1.0.0_amd64.deb",
           buttonLabel: "Download .deb ↓",
         },
-        {
-          os: "Android",
-          title: "Android APK (Signed Release)",
-          meta: "v1.0.0 · Universal APK (arm64 + x86_64) · Android 8+",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-universal-release.apk",
-          buttonLabel: "Download Android .apk ↓",
-        },
       ],
       sections: [
         {
           eyebrow: "Shared Core",
-          heading: "One Kotlin codebase across 839 files and 4 platforms",
-          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA keeps file chunking, key derivation, TDLib transport coordination, and local Room indexing inside shared Kotlin Multiplatform source sets across 839 Kotlin (.kt) files. Desktop targets then expose a local WebDAV bridge on 127.0.0.1:8551 so media players and file managers mount encrypted folders directly.",
+          heading: "928 Kotlin Multiplatform Files & Strict Clean Architecture",
+          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA isolates Presentation -> Domain <- Data across 928 Kotlin files with zero Clean Architecture violations, running all 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP) behind a single StreamingStorageProvider contract.",
         },
         {
-          eyebrow: "Privacy Model",
-          heading: "Client-Side AES-256-GCM Before Upload",
-          body: "Plaintext bytes and original filenames never leave your device unencrypted. For example, a 1.5 GB video splits into three verified 512 MB encrypted blocks (3x512M) with AES-256-GCM authentication tags before TDLib sends anything to your private Telegram storage channel.",
+          eyebrow: "Resilience & Size",
+          heading: "Built for Unstable Networks & Low Device Overhead",
+          body: "Transfers pipeline 256 KiB buffers with up to 3 concurrent small-file uploads, detect dropped VPN tunnels within 12 seconds, and resume without re-encrypting chunks. Split ABI packaging keeps the arm64-v8a Android APK lean at 18.58 MiB while desktop playback bounds libVLC memory cleanly.",
         },
         {
           eyebrow: "Documentation & Tests",
-          heading: "Four Architecture Decision Records & Automated Verification",
-          body: "Core tradeoffs covering chunk boundaries, concurrency limits, and local cache eviction are documented in four ADRs inside the repository and verified by 100 unit tests spanning shared, Android, and desktop Gradle modules.",
+          heading: "5 Architecture Decision Records & 387 Passing Tests",
+          body: "Key engineering decisions covering KMP boundaries, 20+ GiB chunking, BYOK credentials, and the ARZHIVA 2.0 local-first multi-source model live in 5 ADRs (0001–0005), backed by 387 passing tests across 116 Gradle suites covering Room v21 migrations, FTS4 search, LocalSend v2, and VPN bypass.",
         },
       ],
       relatedLinks: [
@@ -476,95 +627,156 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "ARZHIVA Case Study →", href: "/case-studies/" },
       ],
       licensingNote:
-        "ARZHIVA is open-source software licensed under Apache 2.0. You can audit all 839 Kotlin source files, architecture decision records, and test suites directly on GitHub or install v1.0.0 binaries above.",
+        "ARZHIVA v2.0.0+ is open-source copyleft software licensed under GNU AGPLv3 (with upstream TeleDrive Apache 2.0 attribution preserved in NOTICE and THIRD_PARTY_LICENSES). The ARZHIVA brand name, logo, and application ID remain reserved for official releases.",
       externalLinks: [
-        { label: "Browse ARZHIVA on GitHub (Apache 2.0) ↗", href: "https://github.com/erfanhita/arzhiva" },
+        { label: "Browse ARZHIVA on GitHub (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/arzhiva" },
+        { label: "All GitHub Releases (incl. Universal APK) ↗", href: "https://github.com/erfanhita/arzhiva/releases/latest" },
       ],
       faq: [
         {
-          q: "Can Telegram read the files or filenames stored through ARZHIVA?",
-          a: "No, ARZHIVA encrypts every file chunk and metadata payload on your device using AES-256-GCM before TDLib uploads the opaque blocks to your private Telegram channel.",
+          q: "How much Telegram cloud storage does ARZHIVA support, and is it really unlimited?",
+          a: "Telegram sets no total storage quota on a private channel, only a 2 GiB single-message limit. ARZHIVA automatically splits and encrypts larger files (20+ GiB) into 512 MiB chunks verified with SHA-256 so they upload cleanly without total-volume caps.",
         },
         {
-          q: "Do I need an external server or subscription to run ARZHIVA?",
-          a: "No external backend is involved. ARZHIVA connects directly from your device to your Telegram account through TDLib and stores the local search index in SQLite Room.",
+          q: "Can Telegram read my photos, files, or filenames stored with ARZHIVA?",
+          a: "No, with encryption enabled ARZHIVA locks both file contents and filenames on your device using AES-256-GCM before uploading opaque blocks to your private Telegram channel. No intermediary server exists.",
         },
         {
-          q: "Which operating systems have prebuilt installers in v1.0.0?",
-          a: "Release v1.0.0 ships a release-signed Android APK plus prebuilt desktop installers for Windows (.msi) and Linux (.AppImage and .deb). An experimental unsigned Apple Silicon macOS (.dmg) CI package is also published on GitHub Releases without hardware Mac verification yet.",
+          q: "How do I recover my Telegram cloud files if I switch phones or laptops?",
+          a: "Install ARZHIVA on your new device, sign in with the same Telegram account, and enter your recovery passphrase to resynchronize your entire folder structure and file index.",
+        },
+        {
+          q: "Do I have to connect Telegram, and why do I enter my own api_id?",
+          a: "Connecting Telegram is completely optional because ARZHIVA works locally on device folders from first launch. When you connect Telegram, using your own free api_id and api_hash from my.telegram.org keeps your device talking straight to Telegram with zero shared middleware.",
+        },
+        {
+          q: "Which operating systems have prebuilt installers?",
+          a: "Stable v1.0.0 installers (Android arm64/universal APKs, Windows .msi, Linux .AppImage and .deb) are live for direct download, while v2.0.0 source is already on GitHub main with final release packages publishing next. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached on GitHub Releases without physical Mac verification yet.",
         },
       ],
     },
     {
       slug: "rata-note",
-      name: "RATA Note",
-      brandSubtitle: "Bilingual Notes & Daily Focus",
-      inspectLabel: "See RATA Note Features →",
-      archHeading: "How RATA Note Pairs Offline Hive Boxes with Dual Calendars",
+      name: "Rata",
+      brandSubtitle: "Offline Notes, Daily Planner & Pomodoro App",
+      inspectLabel: "See Rata Features →",
+      archHeading: "Behind the App: Flutter BLoC, Local Hive Storage & Document Engines",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
-        alt: "RATA Note official icon",
+        alt: "Rata official icon",
       },
       pillar: "dev",
       pillarHref: "/developer/",
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/rata-note/",
       altPath: "/fa/projects/rata-note/",
-      metaTitle: "RATA Note — Bilingual EN/FA Flutter Notes & Focus — Erfan Hita",
+      metaTitle: "Rata — Offline Notes, Daily Planner & Pomodoro — Erfan Hita",
       metaDescription:
-        "RATA Note v1.5.0+10 built with Flutter, BLoC, and Hive: bilingual EN/FA notes, Jalali/Gregorian planner, PDF export, and Pomodoro focus timer.",
-      heroTitle: "RATA Note — Bilingual Notes & Daily Focus",
+        "Offline-first bilingual notes, daily planner, and Pomodoro app for Android with Jalali/Gregorian calendars, Writer Mode, PDF/DOCX/HTML, and voice.",
+      heroTitle: "Rata — Offline Notes, Daily Planner & Pomodoro App",
       heroLead:
-        "An offline-first Flutter workspace built for bilingual readers who switch between English and Persian throughout the day, pairing automatic Jalali/Gregorian scheduling with rich notes, checklists, PDF export, and a 25:00 Pomodoro timer.",
+        "Keep your notes, daily tasks, schedules, documents, and focus sessions organized in one fast, private workspace. Rata is an offline-first Android app that combines rich bilingual writing, Jalali and Gregorian planning, Pomodoro productivity analytics, and PDF/DOCX/HTML tools with zero external servers.",
       oneLiner:
-        "Published Flutter app (v1.5.0+10) combining offline Hive storage, rich Quill editing, Jalali/Gregorian dates, and Pomodoro.",
-      statusLabel: "Released",
+        "Offline-first Android app for notes, daily planning, to-do lists, Writer Mode, Pomodoro analytics, PDF/DOCX/HTML documents, sketches, and voice memos.",
+      statusLabel: "Released · v1.5.0",
       statusTone: "rel",
       sourceLabel: "Closed Source",
       sourceTone: "priv",
-      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "PDF Export", "Auto EN / FA"],
+      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "PDF / DOCX / HTML", "Auto EN / FA"],
       visualKind: "phones",
       cardPreview: {
         src: "/images/projects/rata-live-1.webp",
-        alt: "RATA Note English home workspace displaying quick note summary and daily overview",
+        alt: "Rata English home workspace displaying quick note summary and daily overview",
       },
       metrics: [
         { value: "v1.5.0", label: "Store Release (+10)" },
-        { value: "EN / FA", label: "Bilingual + Dual Calendar" },
-        { value: "Hive", label: "Offline Local Storage" },
-        { value: "PDF", label: "Document Export" },
+        { value: "100%", label: "Offline On-Device Privacy" },
+        { value: "EN / FA", label: "Jalali & Gregorian Dates" },
+        { value: "PDF / DOCX", label: "Import, Read & Export" },
       ],
-      galleryNote: "Live 2x Retina English UI screens captured directly from RATA Note",
+      featuresHeading: "What Rata Helps You Organize",
+      featuresSub: "No sign-up · Stored strictly on your device",
+      features: [
+        {
+          title: "Multimedia Notes & Chapter Writer Mode",
+          detail:
+            "Rich-text editing with folders, fast search, inline images, built-in drawing and sketching, inline voice note recording, and chapter navigation for long-form writing.",
+        },
+        {
+          title: "To-Do Lists & Automatic Jalali/Gregorian Calendar",
+          detail:
+            "Plan daily schedules, checklists, personal events, and local reminder notifications with automatic Jalali/Gregorian calendar switching by language (or manual override).",
+        },
+        {
+          title: "Pomodoro Focus Timer & Productivity Analytics",
+          detail:
+            "Run focused study and work intervals with ambient background tracks and review productivity analytics to track daily and weekly progress.",
+        },
+        {
+          title: "Built-In PDF Reader & PDF/DOCX/HTML Export",
+          detail:
+            "Open and read PDFs directly inside Rata, read and edit DOCX documents, and export your notes to clean PDF, DOCX, or HTML files.",
+        },
+        {
+          title: "100% Local Privacy + 7-Day Trash & Offline Backups",
+          detail:
+            "Every note, recording, and document stays strictly on your device and is never sent to external servers, paired with a 7-day trash bin and offline JSON backup/restore (Merge or Replace All).",
+        },
+        {
+          title: "Clean Mixed-Direction RTL/LTR Typography",
+          detail:
+            "Keeps English terms and code snippets aligned cleanly inside Persian paragraphs across a modern light and dark interface.",
+        },
+      ],
+      quickStartHeading: "Quick Start in 3 Steps",
+      quickStartSteps: [
+        {
+          title: "Install With Zero Sign-Up",
+          detail:
+            "Download Rata from Cafe Bazaar or Myket and open straight into your local workspace without creating an account.",
+        },
+        {
+          title: "Set Your Calendar & Start Writing",
+          detail:
+            "Pick English or Persian (Jalali or Gregorian calendar) and create notes, drawings, voice memos, long-form chapters, or daily to-do checklists.",
+        },
+        {
+          title: "Focus, Review Analytics & Export",
+          detail:
+            "Launch a Pomodoro session, review productivity insights, and export PDF, DOCX, or HTML files or save an offline JSON backup anytime.",
+        },
+      ],
+      galleryNote: "Live 2x Retina English UI screens captured directly from Rata",
       screenshots: [
         {
           src: "/images/projects/rata-live-1.webp",
-          alt: "RATA Note English home screen with quick overview and action controls",
+          alt: "Rata English home screen with quick overview and action controls",
           caption: "Home & Daily Workspace (EN)",
-          detail: "Warm editorial color system, instant search, and zero-network launch backed by Hive boxes.",
+          detail: "Clean editorial interface, instant local search, and zero-network launch backed by Hive storage.",
         },
         {
           src: "/images/projects/rata-live-editor.webp",
-          alt: "RATA Note rich text editor mode with formatting toolbar in English",
-          caption: "Distraction-Free Quill Editor (EN)",
-          detail: "Structured headings, checklists, highlights, and single-tap PDF generation on device.",
+          alt: "Rata rich text editor and Writer Mode with formatting toolbar in English",
+          caption: "Writer Mode & Rich Document Editor (EN)",
+          detail: "Chapters, images, sketches, inline voice memos, and single-tap PDF, DOCX, or HTML export on device.",
         },
         {
           src: "/images/projects/rata-live-pomodoro.webp",
-          alt: "RATA Note English 25:00 Pomodoro focus timer with Ambient Study & Calm Piano audio controls",
-          caption: "Focus & Pomodoro Mode (EN)",
-          detail: "Integrated 25:00 focus, short/long break intervals, and ambient audio linked cleanly to your active targets.",
+          alt: "Rata English 25:00 Pomodoro focus timer with Ambient Study audio controls",
+          caption: "Pomodoro Focus & Productivity Analytics (EN)",
+          detail: "Structured 25:00 work intervals, ambient audio tracks, and session analytics linked to your daily targets.",
         },
       ],
       sections: [
         {
           eyebrow: "State & Speed",
-          heading: "Clean BLoC Architecture Over Local Hive Storage",
-          body: "RATA Note launches directly into your notes without mandatory sign-up walls or network waits. Notes, daily tasks, and Pomodoro logs write to local Hive boxes managed by predictable BLoC state streams so searching across 500+ saved entries stays responsive on mid-range phones.",
+          heading: "Flutter BLoC Isolation Over Local Hive Boxes",
+          body: "Rata launches directly into your notes without sign-up screens or cloud latency. Notes, tasks, calendar schedules, and Pomodoro analytics persist inside local Hive boxes governed by predictable BLoC streams, keeping search responsive across 500+ entries on mid-range Android devices.",
         },
         {
-          eyebrow: "Bilingual Ergonomics",
-          heading: "Built-In Gregorian & Jalali Precision",
-          body: "Most productivity apps bolt RTL support on late, scrambling mixed English snippets inside Persian lines. For example, writing an English variable name inside a Persian note often flips punctuation order; RATA sets direction per block and adapts calendar headers automatically between Jalali and Gregorian dates.",
+          eyebrow: "On-Device Media & Store Builds",
+          heading: "Custom Quill Embeds, Document I/O & Store Separation",
+          body: "Built on Flutter v1.5.0+10 using flutter_quill extended with a native drawing board, image cropper, and voice embeds (record + just_audio), paired with pdfrx PDF rendering, PDF/DOCX/HTML converters, local reminder notifications, and compile-time --dart-define separation for Cafe Bazaar and Myket (ir.hita.rata).",
         },
       ],
       relatedLinks: [
@@ -572,22 +784,26 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Software Architecture Principles →", href: "/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "RATA Note is a commercial closed-source mobile application published on Cafe Bazaar and Myket. Source code remains private to protect in-app product infrastructure; install v1.5.0+10 via the stores below.",
+        "Rata is a commercial closed-source Android application published on Cafe Bazaar and Myket under package ID ir.hita.rata. Source code remains private to protect in-app product infrastructure; install v1.5.0+10 via the stores below.",
       externalLinks: [
-        { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
-        { label: "Get on Myket ↗", href: "https://myket.ir/app/ir.hita.rata" },
+        { label: "Get Rata on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
+        { label: "Get Rata on Myket ↗", href: "https://myket.ir/app/ir.hita.rata" },
       ],
       faq: [
         {
-          q: "Does RATA Note require an internet connection or cloud account?",
-          a: "No, RATA Note runs offline-first on local Hive storage so notes, checklists, PDF exports, and Pomodoro focus sessions open immediately without an account.",
+          q: "Are my notes or files ever uploaded to an external server?",
+          a: "No, all notes, voice memos, tasks, and documents stay 100% offline on your device and are never sent to external servers.",
         },
         {
-          q: "How does the bilingual calendar work in RATA Note?",
-          a: "Switching between English and Persian automatically switches date formatting between Gregorian and Jalali calendars while keeping paragraph alignment clean for mixed-direction writing.",
+          q: "How do I move my Rata notes when changing Android phones?",
+          a: "Export an offline JSON backup file inside Rata and import it on your new phone using either Merge or Replace All.",
         },
         {
-          q: "Where can I install the official RATA Note Android release?",
+          q: "Can Rata open and export PDF, Word (DOCX), and HTML files?",
+          a: "Yes, Rata includes a built-in PDF reader, reads and edits DOCX files, and exports your notes directly to PDF, DOCX, and HTML.",
+        },
+        {
+          q: "Where can I install the official Rata Android release?",
           a: "Version 1.5.0+10 is officially distributed on Cafe Bazaar and Myket under package ID ir.hita.rata; source code remains private.",
         },
       ],
@@ -595,9 +811,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "babri-khan",
       name: "Babri Khan",
-      brandSubtitle: "Native Android Party Game",
+      brandSubtitle: "The First Iranian Heads Up & Party Game",
       inspectLabel: "View Babri Khan Gameplay →",
-      archHeading: "Sensor Tuning, AudioTrack Latency, and Store Builds in Babri Khan",
+      archHeading: "Behind the Game: Native Jetpack Compose, Gyroscope Calibration & AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "Babri Khan official game emblem",
@@ -607,19 +823,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/babri-khan/",
       altPath: "/fa/projects/babri-khan/",
-      metaTitle: "Babri Khan — Persian Word Guessing Party Game — Erfan Hita",
+      metaTitle: "Babri Khan — Persian Heads Up & Word Party Game — Erfan Hita",
       metaDescription:
-        "Babri Khan v1.2.0: native Kotlin + Jetpack Compose Android Persian party game with gyroscope tilt detection, AudioTrack SFX, and store builds.",
-      heroTitle: "Babri Khan — Native Android Party Game",
+        "First Iranian Heads Up and forehead word-guessing party game for Android. Play offline with 114+ Persian decks, charades, and 2–4 team rounds.",
+      heroTitle: "Babri Khan — The First Iranian Heads Up & Party Game",
       heroLead:
-        "A fast-paced Persian group word-guessing game built purely with native Kotlin and Jetpack Compose. Players hold the phone to their forehead while calibrated gyroscope tilt detection and AudioTrack sound cues turn every pass or guess into immediate table feedback.",
+        "Put your phone on your forehead while your friends try to get you to guess the word before time runs out. Only your group can see the screen, giving clues through explanations, examples, charades, or sound effects (just never saying the word itself). Babri Khan is the first Iranian Heads Up and forehead word-guessing game for Persian-speaking gatherings, running completely offline with no cards, paper, or setup.",
       oneLiner:
-        "Published native Kotlin + Jetpack Compose party game (v1.2.0) across 70+ topic decks with gyroscope tilt and AudioTrack SFX.",
-      statusLabel: "Released",
+        "The first Iranian Heads Up and forehead word-guessing game for Android; 100% offline with 114+ Persian decks, charades, and 2–4 team rounds.",
+      statusLabel: "Released · v1.2.0",
       statusTone: "rel",
       sourceLabel: "Closed Source",
       sourceTone: "priv",
-      stack: ["Kotlin", "Jetpack Compose v1.2.0", "Gyroscope Sensors", "AudioTrack", "Multi-Flavor Builds"],
+      stack: ["Kotlin", "Jetpack Compose v1.2.0", "114+ Decks", "2–4 Team Mode", "Gyroscope + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
         src: "/images/projects/babrikhan-hero-banner.webp",
@@ -627,21 +843,68 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       cardPreview: {
         src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "Babri Khan Persian party game market showcase banner",
+        alt: "Babri Khan Persian Heads Up party game market showcase banner",
       },
       metrics: [
-        { value: "v1.2.0", label: "Production Version" },
-        { value: "70+", label: "Topic Word Decks" },
-        { value: "IMU", label: "Gyroscope Tilt Controls" },
-        { value: "2 Stores", label: "Bazaar & Myket" },
+        { value: "v1.2.0", label: "Production Release" },
+        { value: "114+", label: "Persian Topic Decks" },
+        { value: "1,500+", label: "Curated Words" },
+        { value: "2–4 Teams", label: "Offline Tournament Mode" },
+      ],
+      featuresHeading: "Why Babri Khan Works for Every Gathering",
+      featuresSub: "100% offline · No cards, paper, or setup needed",
+      features: [
+        {
+          title: "114+ Persian Decks & 1,500+ Words Across 14 Groups",
+          detail:
+            "Moves from familiar everyday topics to creative clue categories covering movies, Persian food, music, proverbs, trivia, and charades.",
+        },
+        {
+          title: "2–4 Team Tournament Mode",
+          detail:
+            "Set custom team names and 1 to 5 rounds; the game tracks live scores, hand-off screens, and final winner trophies automatically.",
+        },
+        {
+          title: "Hands-Free Forehead Tilt Controls",
+          detail:
+            "Tilt down to score every correct guess and tilt up to skip difficult words without touching the screen, backed by instant zero-stutter audio feedback.",
+        },
+        {
+          title: "10-Second Interactive Onboarding",
+          detail:
+            "First-time players practice tilting up and down inside a quick interactive guide so nobody stalls a party reading rules.",
+        },
+        {
+          title: "100% Offline, Zero Setup & Full Scorecards",
+          detail:
+            "Grab one Android phone and start immediately with no cards, paper, or internet; review every guessed and skipped word at the end of each round.",
+        },
+      ],
+      quickStartHeading: "How to Play in 3 Steps",
+      quickStartSteps: [
+        {
+          title: "Pick a Deck & Mode",
+          detail:
+            "Choose from 114+ Persian categories, set your round timer, and pick free play or a 2–4 team tournament.",
+        },
+        {
+          title: "Hold Phone to Forehead",
+          detail:
+            "Only your friends see the word on screen; they explain, act out charades, or make sounds without saying the word itself.",
+        },
+        {
+          title: "Tilt to Score & Beat Your Record",
+          detail:
+            "Tilt down for each correct guess, tilt up to skip hard words, and review the full scorecard when time runs out.",
+        },
       ],
       galleryNote: "Official Cafe Bazaar & Myket showcase screenshots from Babri Khan v1.2.0",
       screenshots: [
         {
           src: "/images/projects/babrikhan-categories.webp",
           alt: "Babri Khan categories screen displaying Persian movies, food, folklore, and curated decks",
-          caption: "Themed Category Decks",
-          detail: "Over 70 curated topic packs across cinema, idioms, local culture, and fast group rounds.",
+          caption: "114+ Persian Topic Decks",
+          detail: "14 topic groups spanning cinema, food, music, proverbs, trivia, and pantomime for every age.",
         },
         {
           src: "/images/projects/babrikhan-forehead.webp",
@@ -658,8 +921,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           src: "/images/projects/babrikhan-custom.webp",
           alt: "Babri Khan custom round settings for time limits, difficulty, and deck filtering",
-          caption: "Custom Rules & Filters",
-          detail: "Choose round duration, card difficulties, and custom category mixes before starting.",
+          caption: "Custom Rounds & Team Settings",
+          detail: "Choose round duration, 2–4 team tournaments, and custom category mixes before starting.",
         },
         {
           src: "/images/projects/babrikhan-results.webp",
@@ -672,12 +935,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Hardware & Sound",
           heading: "Zero-Lag Sensor Input & Direct AudioTrack Buffers",
-          body: "Standard MediaPlayer calls stall when rapid card flips happen several times per second. Babri Khan synthesizes PCM sound buffers directly through Android's low-latency AudioTrack API alongside calibrated accelerometer and gyroscope thresholds, so slight hand jitter never triggers accidental skips.",
+          body: "Standard MediaPlayer calls stall when rapid card flips happen several times per second. Babri Khan synthesizes PCM sound cues directly through Android's low-latency AudioTrack API alongside calibrated accelerometer and gyroscope thresholds, so slight hand jitter never triggers accidental skips.",
         },
         {
           eyebrow: "Distribution Engineering",
-          heading: "Dedicated Gradle Product Flavors per Store",
-          body: "Separate Bazaar, Myket, and Dev build flavors isolate store-specific billing SDKs, update checks, and deep links inside a unified Jetpack Compose module graph without polluting gameplay state.",
+          heading: "Native Jetpack Compose & Zero-Impact Store Flavors",
+          body: "Written purely in native Kotlin and Jetpack Compose without a heavy 3D game engine to keep APK size lean and Persian typography sharp. Dedicated Bazaar (Poolakey), Myket (AIDL), and Dev Gradle product flavors isolate store billing cleanly from gameplay state.",
         },
       ],
       relatedLinks: [
@@ -692,16 +955,20 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
+          q: "How does Persian Heads Up forehead word guessing work in Babri Khan?",
+          a: "One player holds the phone landscape on their forehead so only friends see the word. Teammates give verbal clues, charades, or sound effects without saying the word itself, while the guesser tilts down to score or tilts up to skip.",
+        },
+        {
           q: "Can groups play Babri Khan offline without internet access?",
-          a: "Yes, all 70+ Persian topic decks, round timers, gyroscope tilt controls, and post-round scoreboards run completely offline on a single Android phone.",
+          a: "Yes, all 114+ Persian topic decks, 1,500+ words, round timers, gyroscope tilt controls, and scoreboards run 100% offline on a single Android phone with no cards or setup.",
         },
         {
-          q: "Why did Babri Khan choose Jetpack Compose and AudioTrack instead of a heavy game engine?",
-          a: "Word-guessing rounds depend on crisp RTL Persian typography and instant audio/sensor feedback instead of 3D textures, so native Compose keeps APK size small and AudioTrack prevents playback stutter.",
+          q: "How many people can play Babri Khan together?",
+          a: "Anything from two friends to a full family party. Built-in Team Mode supports 2 to 4 custom teams across 1 to 5 rounds with automatic turn hand-offs.",
         },
         {
-          q: "Is Babri Khan open source?",
-          a: "No, Babri Khan is a closed-source commercial release published separately for Cafe Bazaar and Myket using Gradle product flavors.",
+          q: "Where can I download Babri Khan, and is it open source?",
+          a: "Release v1.2.0 is available free to install on Cafe Bazaar and Myket; the source repository remains commercial and closed source.",
         },
       ],
     },
@@ -710,9 +977,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "سرپتکت (SerpTect)",
-      brandSubtitle: "میز کار اتوماسیون سئو",
-      inspectLabel: "بررسی سیستم سرپتکت ←",
-      archHeading: "نحوه اجرای ممیزی چندپروژه‌ای و معماری ۲۱ ستونی در سرپتکت",
+      brandSubtitle: "ابزار بررسی سئو سایت و اتوماسیون ۲۱ ستونی",
+      inspectLabel: "بررسی ابزار سرپتکت ←",
+      archHeading: "پشت صحنه فنی: ۲۲۶ ماژول پایتون، ایزولاسیون PathGuard و ۳۱۶ تست",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "لوگوی سرپتکت",
@@ -722,19 +989,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش سئو",
       path: "/fa/projects/serptect/",
       altPath: "/projects/serptect/",
-      metaTitle: "سرپتکت (SerpTect) | اتوماسیون و ابزار سئو پایتونی — عرفان هیتا",
+      metaTitle: "سرپتکت (SerpTect) | ابزار بررسی و اتوماسیون سئو — عرفان هیتا",
       metaDescription:
-        "آشنایی با سرپتکت ساخته عرفان هیتا شامل ۲۲۶ ماژول پایتون، پنل وب دوزبانه FastAPI، ممیزی رندر و کرال، نقشه ۲۱ ستونی صفحات و ۳۱۶ تست خودکار.",
-      heroTitle: "سرپتکت (SerpTect) — موتور معماری و اتوماسیون سئو",
+        "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو با پایتون؛ کرال دوگانه Scrapy و Playwright، نقشه ۲۱ ستونی سایت، امتیاز GEO و پنل فارسی FastAPI.",
+      heroTitle: "سرپتکت (SerpTect) — ابزار بررسی سئو سایت و معماری ۲۱ ستونی",
       heroLead:
-        "برای پایان دادن به فایل‌های پراکنده اکسل و تداخل کلمات کلیدی، سرپتکت را نوشتم. این سیستم یک هسته پایتونی با پنل محلی FastAPI است که کرال سایت، درخت ۲۱ ستونی صفحات و نقشه ریدایرکت را یکجا و با ایزولاسیون کامل مدیریت می‌کند.",
+        "جایگزین فایل‌های اکسل پراکنده و کرالرهای ابری پرهزینه. سرپتکت روی سیستم خودتان اجرا می‌شود، صفحات را هم در کد خام HTML و هم خروجی رندرشده مرورگر می‌سنجد، تداخل کلمات کلیدی را با نقشه ۲۱ ستونی از بین می‌برد و همه گزارش‌ها را در یک پنل وب فارسی و انگلیسی تحویل می‌دهد.",
       oneLiner:
-        "سیستم پایتونی اتوماسیون سئو با ۲۲۶ ماژول، ۹۱ مسیر FastAPI و ۳۱۶ تست خودکار برای ممیزی فنی و معماری ۲۱ ستونی.",
+        "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو روی سیستم خودتان؛ کرال سریع، کشف خطای رندر جاوااسکریپت، نقشه ۲۱ ستونی و پنل وب فارسی و انگلیسی.",
       statusLabel: "در حال توسعه",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (۹۱ مسیر)", "SQLite", "Playwright", "pytest (۳۱۶ تست)", "MCP"],
+      stack: ["Python 3.12", "FastAPI (۹۱ مسیر)", "SQLite WAL", "Scrapy + Playwright", "pytest (۳۱۶ تست)", "MCP"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
@@ -746,6 +1013,53 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { value: "۹۱", label: "مسیر API و وب" },
         { value: "۳۱۶", label: "تست خودکار" },
         { value: "FA / EN", label: "پنل وب دوزبانه" },
+      ],
+      featuresHeading: "سرپتکت چه کارهایی را برای شما خودکار می‌کند؟",
+      featuresSub: "اجرای محلی روی سیستم خودتان · بدون هزینه اشتراک ماهانه",
+      features: [
+        {
+          title: "کشف خطاهای پنهان رندر (View Source در برابر Playwright)",
+          detail:
+            "سایت‌هایی را که در مرورگر سالم دیده می‌شوند اما در HTML اولیه کنونیکال، H1 یا لینک‌های داخلی ندارند، سریع شناسایی می‌کند.",
+        },
+        {
+          title: "ممیزی فنی کامل در چند ثانیه",
+          detail:
+            "زنجیره‌های ریدایرکت ۳۰۱ و ۳۰۲، صفحات بدون لینک داخلی (Orphan Pages)، عرض پیکسلی تایتل (سقف ۵۸۰ پیکسل) و متادیسکریپشن (سقف ۹۲۰ پیکسل) را خودکار کنترل می‌کند.",
+        },
+        {
+          title: "نقشه ۲۱ ستونی معماری سایت بدون کنیبالیزیشن",
+          detail:
+            "به‌جای لیست تخت کلمات کلیدی، برای هر صفحه والد، فرزند، شواهد SERP و وضعیت حفظ، ادغام یا ریدایرکت ۳۰۱ را ثبت می‌کند تا دو صفحه هم‌موضوع با هم رقابت نکنند.",
+        },
+        {
+          title: "سنجش آمادگی هوش مصنوعی (GEO و llms.txt)",
+          detail:
+            "ساختار JSON-LD، اعتبار فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی در robots.txt را امتیازدهی می‌کند.",
+        },
+        {
+          title: "پنل وب فارسی و انگلیسی با ایزولاسیون کامل پروژه‌ها",
+          detail:
+            "هر وب‌سایت دیتابیس SQLite مجزای خودش را دارد و خروجی اکسل، بریف راست‌به‌چپ .docx و قوانین ریدایرکت Nginx و .htaccess مستقیم آماده می‌شود.",
+        },
+      ],
+      quickStartHeading: "شروع سریع در ۳ قدم",
+      quickStartSteps: [
+        {
+          title: "دریافت مخزن و نصب پایتون",
+          detail:
+            "مخزن منبع‌باز را از گیت‌هاب کلون کنید و کتابخانه‌های پایتون (pip install -r requirements.txt) را نصب کنید.",
+        },
+        {
+          title: "اجرای پروژه نمونه ایزوله",
+          detail:
+            "با دستور python run_project.py --demo یک پروژه نمونه ایزوله را در چند ثانیه اجرا و بررسی کنید.",
+        },
+        {
+          title: "باز کردن پنل وب فارسی",
+          detail:
+            "پنل فارسی را با python run_web.py --lang fa روی localhost:8000 بالا بیاورید و نتایج کرال، نقشه ۲۱ ستونی و امتیاز GEO را ببینید.",
+        },
       ],
       galleryNote: "اسکرین‌شات‌های واقعی ۲ برابر رتینا از نسخه فارسی پنل FastAPI سرپتکت روی ساختار erfanhita.com",
       screenshots: [
@@ -766,19 +1080,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       sections: [
         {
-          eyebrow: "موتور معماری",
-          heading: "چرا یک فایل کلمات کلیدی جای ساختار درختی را نمی‌گیرد",
-          body: "ابزارهای معمول فقط یک فهرست خام از حجم جستجو خروجی می‌دهند و تصمیم‌گیری درباره نگهداری یا ادغام صفحات را رها می‌کنند. در سرپتکت، هر آدرس از جدول ۲۱ ستونی شامل عمق والد و فرزند، اعتبار لینک‌های قبلی و شواهد واقعی صفحه نتایج گوگل عبور می‌کند تا تداخل موضوعی پیش از پیاده‌سازی حذف شود. برای نمونه، ساختار ۳۴ صفحه‌ای همین وب‌سایت دقیقاً با همین ماتریس بدون تداخل کلمه کلیدی چیده شده است.",
+          eyebrow: "هسته پایتونی",
+          heading: "۲۲۶ ماژول پایتون و ۹۱ مسیر FastAPI",
+          body: "ساختار اسکریپت‌محور و قطعی با خزنده هم‌زمان Scrapy، رندر Playwright، تحلیلگر SchemaGeoAnalyzer و اتصال MCP باعث می‌شود تمام بررسی‌ها تکرارپذیر و بدون خطای دستی اجرا شوند.",
         },
         {
-          eyebrow: "ممیزی فنی",
-          heading: "مقایسه سورس خام با خروجی رندرشده و زنجیره ریدایرکت",
-          body: "بسیاری از سایت‌های جاوااسکریپتی در ظاهر مرورگر سالم دیده می‌شوند اما در HTML اولیه تگ‌های کنونیکال یا لینک‌های مهم را ندارند. سرپتکت پاسخ خام Scrapy را با خروجی رندرشده Playwright می‌سنجد، ریدایرکت‌های چندمرحله‌ای را پیدا می‌کند، عرض پیکسلی عنوان و متادیسکریپشن را تا سقف ۵۸۰ و ۹۲۰ پیکسل کنترل می‌کند و وضعیت اسکیما و دسترسی ۲۷ ربات هوش مصنوعی را می‌سنجد.",
+          eyebrow: "اصالت داده و امنیت",
+          heading: "برچسب اصالت داده و ایزولاسیون PathGuard",
+          body: "برای تمام اعداد، برچسب اجباری اصالت داده (از FIRST_PARTY_MEASURED تا MODEL_HYPOTHESIS) ثبت می‌شود و هر وب‌سایت دیتابیس SQLite WAL کاملاً ایزوله دارد.",
         },
         {
           eyebrow: "مرزبندی انتشار عمومی",
-          heading: "انتشار کد موتور اصلی بدون داده‌های شخصی",
-          body: "نسخه عمومی گیت‌هاب تحت مجوز Apache 2.0 شامل ۲۲۶ ماژول پایتونی، رابط کاربری وب دوزبانه و ۳۱۶ تست خودکار است و تمام کلیدها، دیتابیس پروژه‌های شخصی و اسکیل‌های اختصاصی کاملاً جدا نگه‌داشته شده‌اند.",
+          heading: "پشتوانه ۳۱۶ تست خودکار pytest با مجوز Apache 2.0",
+          body: "در نسخه عمومی گیت‌هاب فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً جدا نگه‌داشته شده‌اند.",
         },
       ],
       relatedLinks: [
@@ -793,25 +1107,29 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "تفاوت سرپتکت با خزنده‌های ابری آماده چیست؟",
-          a: "سرپتکت روی سیستم شما اجرا می‌شود و اطلاعات هر وب‌سایت را در دیتابیس ایزوله‌ی SQLite کنار درخت ۲۱ ستونی، داده‌های سرچ کنسول و مقایسه رندر Playwright نگهداری می‌کند.",
+          q: "آیا برای اجرای سرپتکت نیاز به اشتراک ماهانه یا سرور ابری هست؟",
+          a: "خیر، سرپتکت منبع‌باز با مجوز Apache 2.0 است و مستقیم روی کامپیوتر یا سرور خودتان با پایتون اجرا می‌شود.",
         },
         {
-          q: "آیا در مخزن عمومی گیت‌هاب سرپتکت داده‌های شخصی مشتریان قرار دارد؟",
-          a: "خیر، در نسخه عمومی فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده است و تمام دیتابیس‌ها و اطلاعات پروژه‌های واقعی در فضای محلی باقی می‌مانند.",
+          q: "تفاوت سرپتکت با کرالرهای آماده مثل Screaming Frog چیست؟",
+          a: "علاوه بر کرال خام و مقایسه رندر Playwright، داده‌های هر سایت را در دیتابیس SQLite جداگانه کنار نقشه ۲۱ ستونی معماری صفحات، داده‌های سرچ کنسول و امتیاز GEO نگه می‌دارد و پنل وب فارسی و انگلیسی دارد.",
         },
         {
-          q: "آیا سرپتکت برای سایت‌های دوزبانه فارسی و انگلیسی کاربرد دارد؟",
-          a: "بله، هر دو زبان در پنل FastAPI و خزنده پشتیبانی می‌شوند و عرض پیکسلی تایتل، تگ‌های hreflang، کنونیکال و اسکیما برای هر دو زبان بررسی می‌شود.",
+          q: "آیا برای سایت‌های فارسی و دوزبانه کاربرد دارد؟",
+          a: "بله، عرض پیکسلی تایتل و متای فارسی و انگلیسی، تطابق دوطرفه hreflang، اسکیما و خروجی بریف‌های راست‌به‌چپ در هر دو زبان پشتیبانی می‌شود.",
+        },
+        {
+          q: "آیا در مخزن عمومی گیت‌هاب اطلاعات پروژه‌های شخصی مشتریان وجود دارد؟",
+          a: "خیر، فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی کاملاً جدا و محلی هستند.",
         },
       ],
     },
     {
       slug: "arzhiva",
       name: "آرژیوا (ARZHIVA)",
-      brandSubtitle: "فضای ابری رمزنگاری‌شده کراس‌پلتفرم",
-      inspectLabel: "بررسی مخزن و دانلود آرژیوا ←",
-      archHeading: "جزئیات هسته مشترک کاتلین و رمزنگاری فایل در آرژیوا",
+      brandSubtitle: "فایل منیجر و فضای ابری نامحدود تلگرام",
+      inspectLabel: "بررسی و دانلود آرژیوا ←",
+      archHeading: "پشت صحنه فنی: ۹۲۸ فایل کاتلین مالتی‌پلتفرم، ۵ سند ADR و ۳۸۷ تست",
       logo: {
         src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "لوگوی آرژیوا",
@@ -821,76 +1139,159 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/arzhiva/",
       altPath: "/projects/arzhiva/",
-      metaTitle: "آرژیوا (ARZHIVA) | فضای ابری و مدیر فایل تلگرام — عرفان هیتا",
+      metaTitle: "آرژیوا | فایل منیجر و فضای ابری نامحدود تلگرام — عرفان هیتا",
       metaDescription:
-        "آرژیوا (ARZHIVA)، ابزار منبع‌باز Kotlin Multiplatform برای رمزنگاری AES-256-GCM و نگهداری فایل در کانال شخصی تلگرام روی موبایل و دسکتاپ.",
-      heroTitle: "آرژیوا — مخزن رمزنگاری‌شده کراس‌پلتفرم",
+        "حافظه گوشی پر شده؟ با فایل منیجر آرژیوا، فایل‌های گوشی و کامپیوتر را با رمزگذاری در فضای ابری نامحدود تلگرام آپلود کنید و فضا خالی کنید.",
+      heroTitle: "آرژیوا — فایل منیجر و فضای ابری نامحدود تلگرام برای گوشی و کامپیوتر",
       heroLead:
-        "یک نرم‌افزار منبع‌باز با Kotlin Multiplatform که فایل‌ها را روی دستگاه شما تکه‌تکه و رمزنگاری می‌کند و از طریق TDLib در کانال شخصی تلگرام نگه می‌دارد؛ با یک هسته مشترک برای اندروید، ویندوز، لینوکس و مک.",
+        "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس است که اجازه می‌دهد عکس‌ها، ویدیوها و فایل‌هایتان را با رمزگذاری کامل در فضای ابری نامحدود تلگرام (یا سرویس‌های ابری دلخواه خودتان) آپلود کنید و با خیال راحت حافظه گوشی و لپ‌تاپ را خالی کنید. از همان لحظه نصب، بدون ثبت‌نام روی فایل‌های دستگاه کار می‌کند و حتی برای انتقال سریع فایل از گوشی به کامپیوتر با وای‌فای هم کنارتان است.",
       oneLiner:
-        "مدیر فایل رمزنگاری‌شده و منبع‌باز با KMP و Compose Multiplatform، مبتنی بر رمزنگاری AES-256-GCM و TDLib.",
-      statusLabel: "منبع‌باز",
+        "فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس؛ فایل‌های گوشی و کامپیوترتان را با رمزگذاری کامل در فضای ابری نامحدود تلگرام آپلود کنید و حافظه دستگاهتان را خالی کنید.",
+      statusLabel: "منبع‌باز · در آستانه v2.0",
       statusTone: "os",
-      sourceLabel: "لایسنس Apache 2.0",
+      sourceLabel: "لایسنس GNU AGPLv3",
       sourceTone: "os",
-      stack: ["Kotlin Multiplatform", "Compose Multiplatform", "TDLib", "AES-256-GCM", "Room DB", "WebDAV"],
+      stack: ["Kotlin Multiplatform", "Compose Multiplatform", "AES-256-GCM", "LocalSend v2", "S3 / WebDAV / SMB / SFTP", "Room FTS4"],
       visualKind: "vault",
       cardPreview: {
         src: "/images/projects/arzhiva-desktop-vault.webp",
-        alt: "نمای محیط دسکتاپ مدیر فایل و رمزنگاری آرژیوا",
+        alt: "نمای محیط دسکتاپ فایل منیجر و فضای ابری رمزگذاری‌شده آرژیوا",
       },
       metrics: [
-        { value: "۸۳۹", label: "فایل کد کاتلین" },
-        { value: "۱۰۰", label: "تست واحد (۴ مجموعه)" },
-        { value: "۴ سند", label: "تصمیم معماری (ADR)" },
-        { value: "۴ سیستم‌عامل", label: "اندروید و دسکتاپ" },
+        { value: "۹۲۸", label: "فایل کد کاتلین" },
+        { value: "۳۸۷", label: "تست موفق (۱۱۶ مجموعه)" },
+        { value: "۶ منبع", label: "دستگاه، تلگرام، S3، NAS و..." },
+        { value: "۵ سند", label: "تصمیم معماری (ADR)" },
       ],
+      downloadsHeading: "دانلود مستقیم آخرین نسخه پایدار (v1.0.0)",
+      downloadsSub: "فایل‌های آماده v1.0.0 برای اندروید، ویندوز و لینوکس (نصاب‌های نسخه ۲.۰.۰ به‌زودی منتشر می‌شوند)",
+      featuresHeading: "آرژیوا چه کاری برای شما انجام می‌دهد؟",
+      featuresSub: "رایگان · بدون سرور میانی · لایسنس منبع‌باز GNU AGPLv3",
+      features: [
+        {
+          title: "آپلود فایل‌های گوشی و کامپیوتر در فضای ابری نامحدود تلگرام (بدون سقف ۲ گیگابایت)",
+          detail:
+            "کانال شخصی تلگرامتان را به یک فضای ابری رایگان و نامحدود تبدیل کنید. پیش از آپلود، هم محتوا و هم نام فایل روی دستگاه شما با AES-256-GCM قفل می‌شود؛ فایل‌های حجیم‌تر از سقف ۲ گیگابایتی تلگرام (حتی بالای ۲۰ گیگابایت) خودکار تکه‌تکه می‌شوند و هنگام دانلود با کنترل سلامت (SHA-256) دوباره سالم یکپارچه می‌شوند.",
+        },
+        {
+          title: "خالی کردن مطمئن حافظه گوشی و لپ‌تاپ (Move to Cloud & Free Space)",
+          detail:
+            "به‌جای پاک کردن دستی فایل‌ها با استرس، پیش از انتقال تعداد و حجم دقیق فایل‌ها را می‌بینید؛ آرژیوا نسخه سالم فایل روی ابر را تایید می‌کند تا با یک کلیک حافظه گوشی یا کامپیوترتان خالی شود و هر زمان نیاز داشتید دوباره دانلودش کنید.",
+        },
+        {
+          title: "فایل منیجر کامل و سریع برای اندروید و دسکتاپ، بدون اجبار ورود به تلگرام",
+          detail:
+            "حتی بدون اتصال به تلگرام یا اینترنت، مثل یک فایل منیجر تمیز روی حافظه گوشی و کامپیوتر کار می‌کند؛ با دسته‌بندی یک‌کلیکه برای عکس‌ها، ویدیوها، فایل‌های PDF، اسناد، صوتی و آرشیوها، پیش‌نمایش بندانگشتی و مخفی‌ماندن پیش‌فرض فایل‌های سیستمی.",
+        },
+        {
+          title: "انتقال فایل از گوشی به کامپیوتر با وای‌فای، حتی با VPN روشن (Send Nearby)",
+          detail:
+            "سازگار با پروتکل LocalSend v2 برای ارسال مستقیم فایل بین گوشی و لپ‌تاپ بدون کابل و بدون مصرف اینترنت؛ با اتصال مستقیم به شبکه وای‌فای تا هنگام روشن بودن فیلترشکن‌ها و ابزارهای VPN (مثل v2ray، Hiddify، Clash و WireGuard) هم دستگاه‌ها همدیگر را پیدا کنند.",
+        },
+        {
+          title: "یکجا کردن همه فضاهای ابری و شبکه خانگی در یک برنامه",
+          detail:
+            "علاوه بر حافظه دستگاه و تلگرام، به فضاهای S3 (آروان‌کلود، Cloudflare R2، AWS، Backblaze B2، MinIO)، WebDAV، پوشه‌های اشتراکی شبکه خانگی (SMB / NAS) و سرورهای SFTP وصل می‌شود و فایل‌ها را مستقیم بین آن‌ها جابه‌جا می‌کند.",
+        },
+        {
+          title: "پیش‌نمایش همه‌کاره و جستجوی آفلاین در همه فایل‌ها",
+          detail:
+            "جستجوی سریع در تمام پوشه‌ها و ابرهای متصل (FTS4)، برچسب‌گذاری و تاریخچه نسخه‌ها؛ باز کردن عکس‌های RAW دوربین، SVG، PSD، PDF چندصفحه‌ای، اسناد Word و PowerPoint، جداول اکسل و CSV، آرشیوهای ZIP و 7z و TAR، دیتابیس SQLite و پخش ویدیو درون برنامه.",
+        },
+      ],
+      quickStartHeading: "شروع سریع در ۳ قدم",
+      quickStartSteps: [
+        {
+          title: "نصب و مرور فوری فایل‌ها",
+          detail:
+            "نصاب مناسب اندروید (.apk)، ویندوز (.msi) یا لینوکس (.AppImage یا .deb) را نصب کنید و بدون ساخت حساب کاربری وارد فایل‌های گوشی یا کامپیوتر شوید.",
+        },
+        {
+          title: "اتصال به فضای ابری نامحدود تلگرام یا ابر دلخواه",
+          detail:
+            "از بخش «ابرها و درایوها» کانال شخصی تلگرام (با api_id و api_hash رایگان خودتان از my.telegram.org) یا سرویس ابری و شبکه خانگی را وصل کنید.",
+        },
+        {
+          title: "آپلود، خالی کردن حافظه یا انتقال وای‌فای",
+          detail:
+            "با Move to Cloud بکاپ بگیرید و فضای گوشی را خالی کنید، با Send Nearby فایل‌ها را بین گوشی و کامپیوتر بفرستید، یا روی دسکتاپ Local WebDAV Server را روشن کنید تا درایو ابری مثل یک پوشه معمولی در سیستم باز شود.",
+        },
+      ],
+      securityHeading: "مدل امنیتی و حریم خصوصی",
+      securityTable: {
+        headers: ["لایه", "نحوه حفاظت در آرژیوا"],
+        rows: [
+          [
+            "حریم خصوصی و نبود سرور میانی",
+            "هیچ سرور واسطی میان دستگاه شما و تلگرام یا سرویس ابری وجود ندارد و هیچ حساب کاربری روی سرور ما ساخته نمی‌شود.",
+          ],
+          [
+            "روی دستگاه شما",
+            "اطلاعات ورود و کلید سرویس‌های ابری با مخزن امن سیستم‌عامل (Android Keystore یا رمزگذاری محلی دسکتاپ) محافظت می‌شوند.",
+          ],
+          [
+            "در کانال شخصی تلگرام",
+            "با فعال بودن رمزگذاری، هم محتوای فایل و هم نام فایل پیش از آپلود روی دستگاه با AES-256-GCM قفل می‌شوند و تلگرام فقط بسته‌های رمزنگاری‌شده می‌بیند.",
+          ],
+          [
+            "کلید بازیابی و کنترل حذف",
+            "عبارت عبور بازیابی فقط در اختیار شماست و هنگام حذف فایل می‌توانید بین سطل زباله یا حذف هم‌زمان از برنامه و تلگرام انتخاب کنید.",
+          ],
+        ],
+      },
       galleryNote: "اسکرین‌شات‌های داخل محیط دسکتاپ و موبایل آرژیوا (Compose Multiplatform)",
       desktopScreenshots: [
         {
           src: "/images/projects/arzhiva-desktop-vault.webp",
           alt: "نمای محیط دسکتاپ آرژیوا با فهرست فایل‌های چندتکه‌ای رمزنگاری‌شده و پنل مشخصات فایل",
-          caption: "محیط دسکتاپ و بازرس فایل (۱۲۸۰×۸۰۰)",
-          detail: "مدیریت پوشه‌ها، مشاهده وضعیت تکه‌های رمزنگاری‌شده (3x512M)، دانلود، تغییر نام و پیش‌نمایش مستقیم از دسکتاپ.",
+          caption: "فایل منیجر دسکتاپ و بازرس فایل (۱۲۸۰×۸۰۰)",
+          detail: "مدیریت پوشه‌ها، مشاهده وضعیت تکه‌های رمزنگاری‌شده، دانلود، تغییر نام و پیش‌نمایش مستقیم از دسکتاپ.",
         },
         {
           src: "/images/projects/arzhiva-desktop-webdav.webp",
-          alt: "صفحه کانال‌های ذخیره‌سازی و سرویس محلی WebDAV در نسخه دسکتاپ آرژیوا",
-          caption: "کانال‌های نگهداری و پل محلی WebDAV",
-          detail: "بررسی سلامت هش‌های رمزنگاری و اتصال مستقیم درایو رمزنگاری‌شده روی 127.0.0.1:8551 در سیستم‌عامل.",
+          alt: "صفحه ابرها و درایوها و سرویس محلی WebDAV در نسخه دسکتاپ آرژیوا",
+          caption: "ابرها، درایوها و Local WebDAV Server",
+          detail: "بررسی سلامت فایل‌ها و اتصال مستقیم درایو ابری روی 127.0.0.1:8551 در فایل منیجر سیستم‌عامل.",
         },
         {
           src: "/images/projects/arzhiva-desktop-files.webp",
           alt: "نمای تمام‌عرض مدیریت فایل دسکتاپ آرژیوا با فیلتر تصاویر، ویدیوها، اسناد و آرشیو",
-          caption: "نمای تمام‌عرض پوشه‌ها و فایل‌ها",
-          detail: "چیدمان واکنش‌گرای دسکتاپ همراه با فیلتر دسته‌بندی فایل‌ها، جستجوی سریع آفلاین در Room و دسترسی چندپلتفرمه.",
+          caption: "دسته‌بندی یک‌کلیکه پوشه‌ها و فایل‌ها",
+          detail: "چیدمان واکنش‌گرای دسکتاپ با فیلتر دسته‌بندی فایل‌ها و جستجوی سریع آفلاین در همه منابع.",
         },
       ],
       screenshots: [
         {
           src: "/images/projects/arzhiva-mobile-vault.webp",
-          alt: "محیط داخلی مدیر فایل آرژیوا در نسخه موبایل اندروید",
-          caption: "محیط داخلی برنامه در اندروید",
-          detail: "نمایش پوشه‌ها و فایل‌های رمزنگاری‌شده در قالب یک کدبیس مشترک کاتلین مالتی‌پلتفرم.",
+          alt: "محیط داخلی فایل منیجر آرژیوا در نسخه موبایل اندروید",
+          caption: "فایل منیجر و ابر اندروید",
+          detail: "مدیریت هم‌زمان فایل‌های حافظه گوشی و فضای ابری رمزگذاری‌شده در یک محیط یکدست.",
         },
         {
           src: "/images/projects/arzhiva-ui-1.webp",
-          alt: "صفحه خوش‌آمدگویی آرژیوا با معرفی فضای ابری خصوصی روی کانال شخصی تلگرام",
-          caption: "نمای معرفی و راه‌اندازی ابر شخصی",
+          alt: "صفحه راه‌اندازی فضای ابری خصوصی آرژیوا روی کانال شخصی تلگرام",
+          caption: "اتصال مستقیم به کانال شخصی تلگرام",
           detail: "نگهداری فایل‌ها در کانال شخصی تلگرام شما، بدون عبور از سرورهای واسط شخص ثالث.",
         },
         {
           src: "/images/projects/arzhiva-ui-3.webp",
-          alt: "پنجره همگام‌سازی آرژیوا بین موبایل و دسکتاپ با QR کد و شبکه محلی",
-          caption: "همگام‌سازی موبایل و دسکتاپ",
-          detail: "اتصال سریع بین گوشی و دسکتاپ از طریق اسکن QR، شبکه Wi-Fi محلی یا توکن ARZ1.",
+          alt: "پنجره ارسال فایل و جفت‌سازی آرژیوا بین موبایل و دسکتاپ با QR کد و شبکه محلی",
+          caption: "انتقال وای‌فای بین گوشی و کامپیوتر",
+          detail: "ارسال سریع فایل بین گوشی و لپ‌تاپ از طریق وای‌فای محلی و جفت‌سازی QR بدون اینترنت.",
         },
       ],
       downloads: [
         {
+          os: "اندروید (پیشنهادی ARM64)",
+          title: "فایل نصب اندروید — گوشی‌های جدید",
+          meta: "نسخه ۱.۰.۰ · APK امضاشده arm64-v8a (~۱۳.۶ مگابایت) · اندروید ۸ و بالاتر",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-arm64-v8a-release.apk",
+          buttonLabel: "دانلود اندروید ARM64 (.apk) ↓",
+        },
+        {
           os: "ویندوز (Windows x64)",
           title: "نصاب ویندوز (.msi)",
-          meta: "نسخه ۱.۰.۰ · همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰/۱۱",
+          meta: "نسخه ۱.۰.۰ · همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰ و ۱۱",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0.msi",
           buttonLabel: "دانلود نسخه ویندوز (.msi) ↓",
         },
@@ -899,7 +1300,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           title: "نسخه پورتابل لینوکس (.AppImage)",
           meta: "نسخه ۱.۰.۰ · اجرای بدون نصب روی تمامی توزیع‌های x86_64",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-x86_64.AppImage",
-          buttonLabel: "دانلود نسخه لینوکس (.AppImage) ↓",
+          buttonLabel: "دانلود لینوکس (.AppImage) ↓",
         },
         {
           os: "اوبونتو / دبیان (Linux .deb)",
@@ -908,29 +1309,22 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/arzhiva_1.0.0_amd64.deb",
           buttonLabel: "دانلود بسته دبیان (.deb) ↓",
         },
-        {
-          os: "اندروید (Android APK)",
-          title: "فایل نصب اندروید (.apk رسمی)",
-          meta: "نسخه ۱.۰.۰ · نسخه کامل (Universal) قابل نصب روی اندروید ۸ و بالاتر",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-universal-release.apk",
-          buttonLabel: "دانلود نسخه اندروید (.apk) ↓",
-        },
       ],
       sections: [
         {
           eyebrow: "هسته مشترک",
-          heading: "یک کد مشترک کاتلین در ۸۳۹ فایل برای موبایل و دسکتاپ",
-          body: "دوباره‌کاری منطق رمزنگاری و ایندکس برای هر سیستم‌عامل به‌سرعت باعث ناهماهنگی می‌شود. در آرژیوا تمام بخش‌های تقسیم فایل، تولید کلید، ارتباط TDLib و جستجوی محلی Room در قالب ۸۳۹ فایل کاتلین در لایه مشترک قرار گرفته‌اند و در دسکتاپ سرویس WebDAV روی 127.0.0.1:8551 درایو رمزنگاری‌شده را مستقیماً به سیستم‌عامل متصل می‌کند.",
+          heading: "۹۲۸ فایل کاتلین مالتی‌پلتفرم با معماری تمیز (Clean Architecture)",
+          body: "جداسازی کامل لایه‌های Presentation -> Domain <- Data با صفر نقض وابستگی انجام شده و تمام ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP) پشت قرارداد واحد StreamingStorageProvider پیاده‌سازی شده‌اند.",
         },
         {
-          eyebrow: "مدل امنیتی",
-          heading: "رمزنگاری AES-256-GCM پیش از خروج از دستگاه",
-          body: "هیچ فایل یا نام اصلی فایل بدون رمزنگاری آپلود نمی‌شود. برای نمونه، یک ویدیوی ۱.۵ گیگابایتی روی دستگاه به سه تکه ۵۱۲ مگابایتی تقسیم می‌شود و تمام قطعات قبل از ارسال از طریق TDLib با الگوریتم AES-256-GCM روی دستگاه کاربر قفل می‌شوند.",
+          eyebrow: "تاب‌آوری شبکه و حجم کم",
+          heading: "طراحی‌شده برای اینترنت ناپایدار و مصرف بهینه منابع",
+          body: "بافر انتقال ۲۵۶ کیلوبایتی، آپلود هم‌زمان تا ۳ فایل کوچک، تشخیص ۱۲ ثانیه‌ای قطعی VPN با ادامه انتقال بدون رمزگذاری مجدد، کاهش حجم APK نسخه arm64-v8a به ۱۸.۵۸ مگابایت و کنترل حافظه پخش ویدیو روی دسکتاپ.",
         },
         {
           eyebrow: "تست و مستندسازی",
-          heading: "مستندات تصمیم معماری و تست‌های خودکار",
-          body: "تمامی تصمیم‌های فنی درباره مرز تکه‌های فایل، مدیریت همزمانی و کش محلی در چهار سند ADR ثبت شده‌اند و ۱۰۰ تست خودکار در هر دو بستر اندروید و دسکتاپ صحت عملکرد را بررسی می‌کنند.",
+          heading: "۵ سند تصمیم معماری (ADR 0001–0005) و ۳۸۷ تست خودکار",
+          body: "تمام تصمیم‌های فنی نسخه ۲.۰ در ۵ سند ADR ثبت شده و ۳۸۷ تست خودکار در ۱۱۶ مجموعه Gradle شامل مهاجرت Room v21، جستجوی آفلاین FTS4، انتقال بین منابع، LocalSend v2 و بای‌پس VPN به‌صورت پیوسته اجرا می‌شوند.",
         },
       ],
       relatedLinks: [
@@ -939,95 +1333,156 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "گزارش فنی کامل آرژیوا ←", href: "/fa/case-studies/" },
       ],
       licensingNote:
-        "آرژیوا به‌صورت کامل تحت مجوز Apache 2.0 منتشر شده است. ساختار ۸۳۹ فایلی کد، ۱۰۰ تست و مستندات معماری به‌صورت آزاد در گیت‌هاب قابل بررسی هستند و نصاب‌های نسخه ۱.۰.۰ بالا در دسترس شما قرار دارند.",
+        "آرژیوا از نسخه ۲.۰.۰ تحت مجوز سخت‌گیرانه و منبع‌باز GNU AGPLv3 منتشر می‌شود (با حفظ حقوق Apache 2.0 پروژه پایه TeleDrive در فایل NOTICE). نام برند «آرژیوا / ARZHIVA»، لوگو و شناسه برنامه منحصراً برای نسخه‌های رسمی محفوظ است.",
       externalLinks: [
-        { label: "مشاهده کد در گیت‌هاب (Apache 2.0) ↗", href: "https://github.com/erfanhita/arzhiva" },
+        { label: "مشاهده کد در گیت‌هاب (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/arzhiva" },
+        { label: "همه فایل‌های ریلیز در گیت‌هاب (از جمله APK عمومی) ↗", href: "https://github.com/erfanhita/arzhiva/releases/latest" },
       ],
       faq: [
         {
-          q: "آیا تلگرام می‌تواند محتوا یا نام فایل‌های ذخیره شده با آرژیوا را ببیند؟",
-          a: "خیر، آرژیوا پیش از ارسال هر تکه توسط TDLib تمام داده‌ها و نام فایل‌ها را روی خود دستگاه با الگوریتم AES-256-GCM رمزنگاری می‌کند.",
+          q: "حجم فضای ابری تلگرام در آرژیوا چقدر است و آیا واقعاً نامحدود است؟",
+          a: "تلگرام برای تعداد فایل‌های ذخیره‌شده در یک کانال شخصی سقف حجم کل ندارد و فقط محدودیت هر پیام ۲ گیگابایت است. آرژیوا فایل‌های حجیم‌تر (حتی بالای ۲۰ گیگابایت) را خودکار تکه‌تکه و رمزگذاری می‌کند تا بدون محدودیت در کانال شخصی خودتان آپلود شوند.",
         },
         {
-          q: "آیا آرژیوا به سرور واسط یا خرید اشتراک نیاز دارد؟",
-          a: "آرژیوا بدون هیچ سرور میانجی عمل می‌کند و مستقیماً از دستگاه شما از طریق TDLib به حساب شخصی تلگرام متصل می‌شود.",
+          q: "امنیت فضای ابری تلگرام چطور تضمین می‌شود؟ آیا تلگرام می‌تواند عکس‌ها و فایل‌های من را ببیند؟",
+          a: "خیر، با فعال بودن رمزگذاری، آرژیوا پیش از ارسال هر تکه فایل، هم محتوا و هم نام فایل‌ها را روی خود دستگاه شما با AES-256-GCM قفل می‌کند. هیچ سرور واسطی وجود ندارد و کلید بازیابی فقط در اختیار خودتان است.",
+        },
+        {
+          q: "اگر گوشی یا کامپیوترم عوض شود، بازیابی فضای ابری تلگرام و فایل‌هایم چطور انجام می‌شود؟",
+          a: "کافی است آرژیوا را روی دستگاه جدید نصب کنید، با همان حساب تلگرام وارد شوید و عبارت عبور بازیابی خود را بزنید تا فهرست کامل پوشه‌ها و فایل‌ها دوباره همگام‌سازی و آماده دانلود شود.",
+        },
+        {
+          q: "آیا برای استفاده از آرژیوا حتماً باید به تلگرام وصل شوم و چرا api_id خودم را وارد می‌کنم؟",
+          a: "خیر، اتصال تلگرام کاملاً اختیاری است و آرژیوا بدون آن هم یک فایل منیجر کامل برای گوشی و کامپیوتر است. اگر تلگرام را وصل کنید، وارد کردن کلید رایگان شخصی از my.telegram.org باعث می‌شود برنامه مستقیم از دستگاه شما به تلگرام وصل شود و هیچ سرور واسطی میان شما نباشد.",
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
-          a: "در نسخه ۱.۰.۰ فایل اندروید (.apk) با امضای انتشار ارائه شده است و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) در صفحه قرار دارند. یک بیلد آزمایشی و امضانشده برای مک اپل سیلیکون (.dmg) نیز در بخش ریلیزهای گیت‌هاب هست که هنوز روی دستگاه واقعی مک تست نشده است.",
+          a: "نصاب‌های پایدار نسخه ۱.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) هم‌اکنون آماده دانلود هستند و نصاب‌های نسخه ۲.۰.۰ پس از تست نهایی منتشر می‌شوند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک آزمایش نشده است.",
         },
       ],
     },
     {
       slug: "rata-note",
-      name: "رتا نوت (RATA Note)",
-      brandSubtitle: "یادداشت، برنامه‌ریزی و تمرکز دوزبانه",
-      inspectLabel: "مشاهده امکانات رتا نوت ←",
-      archHeading: "ساختار آفلاین Hive و تقویم هوشمند در اپلیکیشن رتا نوت",
+      name: "رتا (Rata)",
+      brandSubtitle: "یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
+      inspectLabel: "مشاهده امکانات رتا ←",
+      archHeading: "پشت صحنه فنی: فلاتر BLoC، دیتابیس محلی Hive و ابزارهای سند",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
-        alt: "لوگوی اپلیکیشن رتا نوت",
+        alt: "لوگوی اپلیکیشن رتا",
       },
       pillar: "dev",
       pillarHref: "/fa/developer/",
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/rata-note/",
       altPath: "/projects/rata-note/",
-      metaTitle: "رتا نوت (RATA Note) | اپلیکیشن یادداشت و پومودورو — عرفان هیتا",
+      metaTitle: "رتا (Rata) | اپلیکیشن یادداشت و برنامه‌ریزی روزانه — عرفان هیتا",
       metaDescription:
-        "رتا نوت نسخه ۱.۵.۰ با فلاتر، BLoC و Hive شامل یادداشت‌های دوزبانه فارسی و انگلیسی، تقویم شمسی و میلادی، خروجی PDF و پومودورو.",
-      heroTitle: "رتا نوت — یادداشت و برنامه‌ریزی دوزبانه",
+        "اپلیکیشن یادداشت، برنامه‌ریزی روزانه و مدیریت کارهای رتا؛ تقویم شمسی، حالت نویسندگی، پومودورو، PDF و DOCX، نقاشی و ویس کاملاً آفلاین.",
+      heroTitle: "رتا — اپلیکیشن یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
       heroLead:
-        "یک اپلیکیشن سریع و آفلاین با فلاتر برای کاربرانی که هم‌زمان با متن فارسی و انگلیسی کار می‌کنند؛ شامل تقویم هوشمند شمسی و میلادی، ویرایشگر پیشرفته متن، خروجی PDF و تایمر تمرکز پومودورو.",
+        "یادداشت‌ها، کارهای روزانه، برنامه‌ریزی تقویم، جلسات مطالعه و اسناد خود را در یک محیط ساده، روان و کاملاً آفلاین مدیریت کنید. رتا یک اپلیکیشن یادداشت‌برداری و بهره‌وری برای اندروید است که بدون ثبت‌نام و بدون ارسال اطلاعات به هیچ سروری، نوشته‌های فارسی و انگلیسی، فایل‌های PDF و Word و تایمر پومودوروی شما را یکجا نگه می‌دارد.",
       oneLiner:
-        "اپلیکیشن منتشرشده با فلاتر (v1.5.0+10)، ذخیره‌سازی آفلاین Hive، ویرایشگر Quill و تقویم خودکار شمسی و میلادی.",
-      statusLabel: "منتشرشده",
+        "اپلیکیشن آفلاین یادداشت‌برداری، برنامه‌ریزی روزانه، مدیریت کارها و تایمر پومودورو برای اندروید؛ همراه با حالت نویسندگی، تقویم شمسی و میلادی، PDF/DOCX، نقاشی و ویس.",
+      statusLabel: "منتشرشده · v1.5.0",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
       sourceTone: "priv",
-      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "خروجی PDF", "دوزبانه EN / FA"],
+      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "PDF / DOCX / HTML", "دوزبانه EN / FA"],
       visualKind: "phones",
       cardPreview: {
         src: "/images/projects/rata-fa-home.webp",
-        alt: "صفحه اصلی فارسی اپلیکیشن رتا نوت",
+        alt: "صفحه اصلی فارسی اپلیکیشن رتا",
       },
       metrics: [
         { value: "v1.5.0", label: "نسخه کافه‌بازار و مایکت" },
-        { value: "FA / EN", label: "دوزبانه + تقویم خودکار" },
-        { value: "Hive", label: "اجرای سریع و آفلاین" },
-        { value: "PDF", label: "تبدیل مستقیم یادداشت" },
+        { value: "۱۰۰٪", label: "آفلاین روی حافظه گوشی" },
+        { value: "FA / EN", label: "تقویم شمسی و میلادی" },
+        { value: "PDF / DOCX", label: "خواندن، ویرایش و خروجی" },
       ],
-      galleryNote: "اسکرین‌شات‌های واقعی گرفته‌شده از محیط کاربری فارسی و تمرکز رتا نوت",
+      featuresHeading: "امکانات اصلی اپلیکیشن رتا",
+      featuresSub: "بدون ثبت‌نام · ذخیره‌سازی ۱۰۰٪ آفلاین روی گوشی شما",
+      features: [
+        {
+          title: "یادداشت چندرسانه‌ای و حالت نویسندگی (Writer Mode)",
+          detail:
+            "ویرایشگر پیشرفته متن با دسته‌بندی، جستجوی سریع، افزودن تصویر داخل متن، نقاشی و طراحی در یادداشت‌ها، ضبط و پیوست ویس درون متن و ناوبری فصل‌به‌فصل برای نوشته‌های طولانی و کتاب‌نویسی.",
+        },
+        {
+          title: "مدیریت کارها (Todo) و تقویم خودکار شمسی و میلادی",
+          detail:
+            "برنامه‌ریزی روزانه، چک‌لیست کارها، ثبت رویدادهای شخصی و یادآور محلی؛ با تغییر زبان برنامه بین فارسی و انگلیسی تقویم خودکار بین شمسی و میلادی جابه‌جا می‌شود (یا از تنظیمات دستی انتخاب می‌شود).",
+        },
+        {
+          title: "تایمر پومودورو و تحلیل عملکرد بهره‌وری",
+          detail:
+            "جلسات تمرکز ۲۵ دقیقه‌ای همراه با صداهای محیطی مطالعه و بخش تحلیل عملکرد و گزارش بهره‌وری برای دنبال کردن میزان تمرکز و پیشرفت روی اهداف روزانه.",
+        },
+        {
+          title: "نمایشگر PDF و ورودی و خروجی PDF، DOCX و HTML",
+          detail:
+            "مطالعه مستقیم فایل‌های PDF درون برنامه، خواندن و ویرایش اسناد Word (DOCX) و ساخت مستقیم خروجی PDF، DOCX و HTML از یادداشت‌ها و فصل‌های نوشته‌شده.",
+        },
+        {
+          title: "حریم خصوصی ۱۰۰٪ آفلاین روی دستگاه + سطل زباله و بکاپ",
+          detail:
+            "تمام یادداشت‌ها، ویس‌ها و فایل‌های شما فقط روی حافظه گوشی ذخیره می‌شوند و به هیچ سرور خارجی منتقل نمی‌شوند؛ همراه با سطل زباله ۷ روزه و بکاپ آفلاین JSON برای بازیابی روی گوشی جدید.",
+        },
+        {
+          title: "تراز دقیق متن‌های دوزبانه فارسی و انگلیسی",
+          detail:
+            "نوشتن اصطلاح انگلیسی، لینک یا کد وسط پاراگراف فارسی جهت خط و نقطه‌گذاری را به هم نمی‌ریزد و رابط کاربری مدرن آن در حالت روشن و تیره روان اجرا می‌شود.",
+        },
+      ],
+      quickStartHeading: "شروع سریع در ۳ قدم",
+      quickStartSteps: [
+        {
+          title: "نصب بدون ساخت حساب",
+          detail:
+            "اپلیکیشن رتا را از کافه‌بازار یا مایکت نصب کنید و بدون ثبت‌نام مستقیم وارد محیط کار شوید.",
+        },
+        {
+          title: "انتخاب تقویم و ساخت اولین یادداشت",
+          detail:
+            "زبان و تقویم دلخواهتان (شمسی یا میلادی) را تنظیم کنید و اولین یادداشت متنی، تصویری، نقاشی، ویس یا لیست کارها را بسازید.",
+        },
+        {
+          title: "تمرکز با پومودورو و خروجی سند",
+          detail:
+            "هنگام مطالعه تایمر پومودورو را روشن کنید، گزارش بهره‌وری خود را ببینید و هر زمان خواستید خروجی PDF، DOCX یا HTML بگیرید یا بکاپ آفلاین ذخیره کنید.",
+        },
+      ],
+      galleryNote: "اسکرین‌شات‌های واقعی گرفته‌شده از محیط کاربری فارسی و تمرکز رتا",
       screenshots: [
         {
           src: "/images/projects/rata-fa-home.webp",
-          alt: "نمای صفحه اصلی فارسی اپلیکیشن رتا نوت با لیست یادداشت‌ها و دسترسی سریع",
-          caption: "نمای اصلی و دسته‌بندی یادداشت‌ها",
-          detail: "محیط چشم‌نواز و جستجوی آنی در میان یادداشت‌ها و کارهای روزانه بدون نیاز به اینترنت.",
+          alt: "نمای صفحه اصلی فارسی اپلیکیشن رتا با لیست یادداشت‌ها و دسترسی سریع",
+          caption: "نمای اصلی، برنامه‌ریزی و دسته‌بندی",
+          detail: "محیط ساده و جستجوی آنی در میان یادداشت‌ها و کارهای روزانه بدون نیاز به اینترنت.",
         },
         {
           src: "/images/projects/rata-fa-writer.webp",
-          alt: "ویرایشگر متن پیشرفته رتا نوت با پشتیبانی کامل از چیدمان راست‌به‌چپ",
-          caption: "حالت نویسنده و ویرایشگر Quill",
-          detail: "مدیریت دقیق متن فارسی و کلمات انگلیسی داخل یک پاراگراف همراه با خروجی PDF.",
+          alt: "حالت نویسندگی و ویرایشگر پیشرفته رتا با پشتیبانی کامل از چیدمان راست‌به‌چپ",
+          caption: "حالت نویسندگی، نقاشی، ویس و خروجی سند",
+          detail: "مدیریت فصل‌ها، تصویر، طراحی، ویس و خروجی آماده PDF، DOCX و HTML بدون به‌هم‌ریختگی متن فارسی.",
         },
         {
           src: "/images/projects/rata-fa-pomodoro.webp",
-          alt: "بخش تایمر تمرکز پومودورو در اپلیکیشن رتا نوت",
-          caption: "تایمر تمرکز پومودورو",
-          detail: "اتصال مستقیم بازه‌های کار و استراحت به فهرست کارهای روزانه در یک صفحه یکپارچه.",
+          alt: "بخش تایمر تمرکز پومودورو در اپلیکیشن رتا",
+          caption: "تایمر پومودورو و تحلیل بهره‌وری",
+          detail: "جلسات تمرکز ۲۵ دقیقه‌ای، صداهای محیطی مطالعه و گزارش عملکرد روزانه و هفتگی.",
         },
       ],
       sections: [
         {
-          eyebrow: "سرعت و معماری",
-          heading: "مدیریت وضعیت BLoC روی دیتابیس آفلاین Hive",
-          body: "رتا نوت بدون صفحه‌های ثبت‌نام وقت‌گیر و معطلی سرور اجرا می‌شود. تمام یادداشت‌ها و تاریخچه تمرکز در دیتابیس پرسرعت Hive ذخیره می‌شوند تا پیمایش و فیلتر بیش از ۵۰۰ یادداشت روی گوشی‌های میان‌رده کاملاً روان باشد.",
+          eyebrow: "معماری و سرعت",
+          heading: "فلاتر (v1.5.0+10) با الگوی BLoC و دیتابیس محلی Hive",
+          body: "جداسازی شفاف منطق تجاری و تبدیل تقویم شمسی و میلادی از رابط کاربری باعث می‌شود رتا بدون معطلی شبکه اجرا شود و جستجو میان بیش از ۵۰۰ یادداشت روی گوشی‌های میان‌رده کاملاً روان بماند.",
         },
         {
-          eyebrow: "تجربه دوزبانه",
-          heading: "هماهنگی دقیق تقویم شمسی، میلادی و متن دوجهته",
-          body: "بسیاری از ابزارهای خارجی هنگام ترکیب جملات فارسی با اصطلاحات فنی انگلیسی دچار به‌هم‌ریختگی جهت متن می‌شوند. برای نمونه، نوشتن نام یک متغیر انگلیسی در پاراگراف فارسی در اپ‌های آماده معمولاً نقطه‌گذاری را جابه‌جا می‌کند؛ رتا نوت تراز متن را در هر بخش درست نگه می‌دارد و تقویم را مطابق زبان انتخابی به‌طور خودکار بین شمسی و میلادی تغییر می‌دهد.",
+          eyebrow: "ابزارهای سند، رسانه و مارکت",
+          heading: "ویرایشگر پیشرفته، PDF/DOCX/HTML و بیلد مجزای بازار و مایکت",
+          body: "ویرایشگر flutter_quill همراه با تخته نقاشی، برش تصویر و پیوست ویس (record و just_audio)، نمایشگر pdfrx، تبدیلگر PDF/DOCX/HTML و اعلان‌های محلی زمان‌بندی‌شده کاملاً روی دستگاه اجرا می‌شوند و پرداخت درون‌برنامه‌ای بازار و مایکت با --dart-define از هسته جدا شده است.",
         },
       ],
       relatedLinks: [
@@ -1035,32 +1490,36 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "معماری داده و مدیریت وضعیت ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "رتا نوت یک محصول تجاری با سورس خصوصی است و هم‌اکنون در کافه‌بازار و مایکت منتشر شده است. برای حفظ حقوق محصول و زیرساخت انتشار، مخزن گیت‌هاب آن خصوصی می‌ماند و نسخه رسمی از استورها قابل دریافت است.",
+        "رتا یک محصول تجاری با سورس خصوصی است و با شناسه ir.hita.rata در کافه‌بازار و مایکت منتشر شده است. برای حفظ حقوق محصول و زیرساخت فروش، مخزن کد خصوصی می‌ماند و نسخه رسمی از استورها قابل دریافت است.",
       externalLinks: [
-        { label: "دریافت از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
-        { label: "دریافت از مایکت ↗", href: "https://myket.ir/app/ir.hita.rata" },
+        { label: "دریافت رتا از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
+        { label: "دریافت رتا از مایکت ↗", href: "https://myket.ir/app/ir.hita.rata" },
       ],
       faq: [
         {
-          q: "آیا استفاده از رتا نوت به اینترنت یا ساخت حساب کاربری نیاز دارد؟",
-          a: "خیر، رتا نوت به‌صورت کاملاً آفلاین روی حافظه محلی Hive کار می‌کند و یادداشت‌ها، چک‌لیست‌ها، تایمر پومودورو و خروجی PDF بدون نیاز به ورود یا اینترنت اجرا می‌شوند.",
+          q: "آیا یادداشت‌ها و فایل‌های من در رتا روی سرور ذخیره می‌شوند؟",
+          a: "خیر، تمام یادداشت‌ها، کارها، ویس‌ها و فایل‌های شما به‌صورت ۱۰۰٪ آفلاین روی حافظه گوشی خودتان ذخیره می‌شوند و برای حفظ حریم خصوصی به هیچ سرور خارجی ارسال نمی‌شوند.",
         },
         {
-          q: "تغییر تقویم شمسی و میلادی در رتا نوت چگونه انجام می‌شود؟",
-          a: "با انتخاب زبان فارسی یا انگلیسی در برنامه، تقویم و تاریخ یادداشت‌ها به‌صورت خودکار بین هجری شمسی و میلادی جابه‌جا می‌شوند.",
+          q: "اگر گوشی‌ام را عوض کنم چطور یادداشت‌هایم را منتقل کنم؟",
+          a: "از بخش پشتیبان‌گیری یک فایل بکاپ آفلاین JSON ذخیره کنید و روی گوشی جدید با گزینه «ادغام» یا «جایگزینی کامل» بازیابی کنید تا تمام اطلاعاتتان برگردد.",
         },
         {
-          q: "اپلیکیشن رتا نوت را از کجا می‌توان نصب کرد؟",
-          a: "نسخه رسمی رتا نوت (v1.5.0+10) با شناسه ir.hita.rata از کافه‌بازار و مایکت قابل دریافت است و سورس کد آن خصوصی نگه داشته می‌شود.",
+          q: "آیا می‌توانم فایل Word یا PDF را در رتا باز کنم یا خروجی بگیرم؟",
+          a: "بله، رتا هم نمایشگر داخلی PDF دارد، هم فایل‌های DOCX را می‌خواند و ویرایش می‌کند، و هم از نوشته‌های شما خروجی آماده PDF، DOCX و HTML می‌سازد.",
+        },
+        {
+          q: "اپلیکیشن رتا را از کجا می‌توان نصب کرد؟",
+          a: "نسخه رسمی v1.5.0+10 با نام رتا (Rata) و شناسه ir.hita.rata روی کافه‌بازار و مایکت منتشر شده است و مخزن سورس به دلیل زیرساخت فروش خصوصی است.",
         },
       ],
     },
     {
       slug: "babri-khan",
       name: "ببری خان",
-      brandSubtitle: "بازی دورهمی و حدس کلمه اندروید",
+      brandSubtitle: "اولین بازی هدزآپ ایرانی، دورهمی و پانتومیم",
       inspectLabel: "بررسی بازی ببری خان ←",
-      archHeading: "تنظیم سنسور ژیروسکوپ، صدای بدون تاخیر و بیلدهای مارکت در ببری خان",
+      archHeading: "پشت صحنه فنی: کاتلین نیتیو، سنسور ژیروسکوپ و صدای بدون تاخیر AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "لوگوی بازی ببری خان",
@@ -1070,19 +1529,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/babri-khan/",
       altPath: "/projects/babri-khan/",
-      metaTitle: "بازی دورهمی و حدس کلمه ببری خان | بازی اندروید — عرفان هیتا",
+      metaTitle: "ببری خان | بازی دورهمی، حدس کلمه و پانتومیم — عرفان هیتا",
       metaDescription:
-        "ببری خان نسخه ۱.۲.۰ با کاتلین نیتیو و Jetpack Compose؛ بازی فکری گروهی و دورهمی با سنسور ژیروسکوپ و صدای سریع روی بازار و مایکت.",
-      heroTitle: "ببری خان — بازی دورهمی و حدس کلمه اندروید",
+        "دانلود ببری خان نسخه ۱.۲.۰ برای اندروید؛ اولین بازی هدزآپ ایرانی، اسم روی پیشانی، حدس کلمه و پانتومیم آفلاین با ۱۱۴+ دسته و مسابقه تیمی.",
+      heroTitle: "ببری خان — اولین بازی هدزآپ ایرانی، دورهمی و پانتومیم",
       heroLead:
-        "یک بازی گروهی و پرهیجان با کاتلین نیتیو و Jetpack Compose. گوشی روی پیشانی قرار می‌گیرد و سنسور حرکتی ژیروسکوپ به همراه افکت‌های صوتی بدون تاخیر AudioTrack، پاسخ درست و رد کردن کارت را در لحظه ثبت می‌کنند.",
+        "گوشی را روی پیشانی بگذارید؛ کلمه روی صفحه را فقط دوستانتان می‌بینند و باید با توضیح دادن، مثال زدن، پانتومیم یا صدا درآوردن کاری کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است! ببری خان، اولین بازی هدزآپ (Heads Up) ایرانی و اسم روی پیشانی برای دورهمی‌های فارسی‌زبان است که کاملاً آفلاین و بدون نیاز به کارت، کاغذ یا آماده‌سازی، هر جمع دوستانه و خانوادگی را در چند ثانیه گرم می‌کند.",
       oneLiner:
-        "بازی اندرویدی منتشرشده با کاتلین و Jetpack Compose (v1.2.0) با بیش از ۷۰ بسته موضوعی، کنترل ژیروسکوپی و صدای بدون تاخیر.",
-      statusLabel: "منتشرشده",
+        "اولین بازی هدزآپ (Heads Up) ایرانی و اسم روی پیشانی برای دورهمی‌های فارسی؛ حدس کلمه و پانتومیم کاملاً آفلاین با بیش از ۱۱۴ دسته‌بندی و مسابقه تیمی.",
+      statusLabel: "منتشرشده · v1.2.0",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
       sourceTone: "priv",
-      stack: ["Kotlin نیتیو", "Jetpack Compose v1.2.0", "سنسور ژیروسکوپ", "AudioTrack", "بیلدهای بازار و مایکت"],
+      stack: ["Kotlin نیتیو", "Jetpack Compose v1.2.0", "۱۱۴+ دسته کارت", "مسابقه ۲ تا ۴ تیمه", "ژیروسکوپ + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
         src: "/images/projects/babrikhan-hero-banner.webp",
@@ -1090,39 +1549,86 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       cardPreview: {
         src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "تصویر معرفی بازی ببری خان در بازار و مایکت",
+        alt: "تصویر معرفی بازی هدزآپ و دورهمی ببری خان در بازار و مایکت",
       },
       metrics: [
         { value: "v1.2.0", label: "نسخه منتشرشده" },
-        { value: "۷۰+", label: "بسته موضوعی کلمات" },
-        { value: "ژیروسکوپ", label: "تشخیص حرکت گوشی" },
-        { value: "۲ استور", label: "کافه‌بازار و مایکت" },
+        { value: "۱۱۴+", label: "دسته‌بندی فارسی" },
+        { value: "۱۵۰۰+", label: "کلمه و موضوع متنوع" },
+        { value: "۲ تا ۴ تیم", label: "مسابقه تیمی آفلاین" },
+      ],
+      featuresHeading: "امکانات بازی (چرا برای هر دورهمی جواب می‌دهد؟)",
+      featuresSub: "۱۰۰٪ آفلاین · بدون نیاز به کارت، کاغذ یا اینترنت",
+      features: [
+        {
+          title: "اولین بازی هدزآپ ایرانی با بیش از ۱۱۴ دسته و ۱۵۰۰ کلمه فارسی",
+          detail:
+            "در ۱۴ گروه موضوعی از موضوعات آشنا و ساده مثل فیلم و سریال و غذاهای ایرانی تا دسته‌هایی که برای توضیح دادنشان باید خلاقیت به خرج دهید؛ مناسب دوستان، خانواده و جمع‌های چندنفره.",
+        },
+        {
+          title: "مسابقه تیمی برای ۲ تا ۴ تیم (Team Mode)",
+          detail:
+            "نام تیم‌ها و تعداد دور بازی (۱ تا ۵ دور) را مشخص کنید؛ بازی صفحه نوبت هر تیم، امتیاز زنده و اعلام برنده نهایی را خودکار مدیریت می‌کند.",
+        },
+        {
+          title: "امتیازگیری سریع با حرکت گوشی روی پیشانی",
+          detail:
+            "بدون نیاز به لمس صفحه؛ با هر حدس درست گوشی را رو به پایین و برای رد کردن کلمه سخت رو به بالا خم کنید تا امتیاز فوری همراه با افکت صوتی ثبت شود و رکورد خود را بهتر کنید.",
+        },
+        {
+          title: "آموزش تعاملی ۱۰ ثانیه‌ای برای بازیکن‌های تازه‌کار",
+          detail:
+            "در شروع بازی یک شبیه‌ساز کوتاه نحوه خم کردن گوشی را تمرین می‌دهد تا هیچ‌کس در مهمانی معطل یاد گرفتن قوانین نشود.",
+        },
+        {
+          title: "کاملاً آفلاین، بدون کارت و کاغذ، با کارنامه پایان هر دور",
+          detail:
+            "فقط گوشی را بردارید و بازی را شروع کنید؛ بدون اینترنت و بدون ثبت‌نام، با زمان قابل تنظیم برای هر دور و نمایش فهرست کامل کلمات درست و ردشده در پایان دست.",
+        },
+      ],
+      quickStartHeading: "چطور در ۳ قدم بازی را شروع کنید؟",
+      quickStartSteps: [
+        {
+          title: "انتخاب دسته و حالت بازی",
+          detail:
+            "دسته‌بندی دلخواه، مدت هر دور و حالت بازی (آزاد یا مسابقه ۲ تا ۴ تیمه) را انتخاب کنید.",
+        },
+        {
+          title: "گوشی روی پیشانی و شروع سرنخ‌ها",
+          detail:
+            "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن سرنخ بدهند (گفتن خود کلمه ممنوع است).",
+        },
+        {
+          title: "خم کردن گوشی و ثبت رکورد",
+          detail:
+            "با هر حدس درست گوشی را به سمت پایین و برای رد کردن کلمه سخت به سمت بالا خم کنید و در پایان وقت کارنامه امتیاز و رکوردتان را ببینید.",
+        },
       ],
       galleryNote: "اسکرین‌شات‌های رسمی کافه‌بازار و مایکت از نسخه ۱.۲.۰ بازی ببری خان",
       screenshots: [
         {
           src: "/images/projects/babrikhan-categories.webp",
           alt: "صفحه دسته‌بندی موضوعات و بسته‌های کلمات ببری خان",
-          caption: "بیش از ۷۰ دسته‌بندی موضوعی",
-          detail: "بسته‌های متنوع فیلم، غذاهای ایرانی، دانستنی‌ها و کلمات اختصاصی برای هر جمع.",
+          caption: "بیش از ۱۱۴ دسته‌بندی موضوعی",
+          detail: "۱۴ گروه متنوع از فیلم، غذاهای ایرانی و ضرب‌المثل تا پانتومیم و دانستنی‌ها برای هر جمع.",
         },
         {
           src: "/images/projects/babrikhan-forehead.webp",
           alt: "حالت قرارگیری گوشی روی پیشانی در دورهمی ببری خان",
-          caption: "بازی جمعی روی پیشانی",
-          detail: "نمایش درشت و پرکنتراست کارت کلمه برای خوانایی راحت از سمت هم‌تیمی‌ها.",
+          caption: "بازی هدزآپ و اسم روی پیشانی",
+          detail: "نمایش درشت و پرکنتراست کلمه روی صفحه تا هم‌تیمی‌ها از فاصله راحت سرنخ بدهند.",
         },
         {
           src: "/images/projects/babrikhan-gameplay-new.webp",
           alt: "گیم‌پلی افقی بازی ببری خان و تشخیص حرکت گوشی با ژیروسکوپ",
-          caption: "امتیازگیری سریع با چرخش گوشی",
+          caption: "امتیازگیری سریع با خم کردن گوشی",
           detail: "تشخیص فوری زاویه پیشانی با سنسور ژیروسکوپ همراه با افکت صوتی بدون تاخیر AudioTrack.",
         },
         {
           src: "/images/projects/babrikhan-custom.webp",
-          alt: "تنظیمات شخصی‌سازی زمان دورها و سطح دشواری کلمات در ببری خان",
-          caption: "شخصی‌سازی قوانین مسابقه",
-          detail: "انتخاب زمان هر دست، درجه سختی و ترکیب موضوعات قبل از شروع رقابت.",
+          alt: "تنظیمات شخصی‌سازی زمان دورها و مسابقه تیمی در ببری خان",
+          caption: "مسابقه تیمی و شخصی‌سازی دورها",
+          detail: "انتخاب زمان هر دست، حالت ۲ تا ۴ تیمه و ترکیب موضوعات دلخواه قبل از شروع رقابت.",
         },
         {
           src: "/images/projects/babrikhan-results.webp",
@@ -1135,12 +1641,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "سنسور و صدا",
           heading: "واکنش آنی با ژیروسکوپ و موتور صوتی AudioTrack",
-          body: "پخش‌کننده‌های صوتی استاندارد در ریتم تند بازی‌های جمعی دچار تاخیر می‌شوند. در ببری خان جریان صوتی مستقیم از مسیر بدون تاخیر AudioTrack عبور داده شده و آستانه‌های حرکتی ژیروسکوپ طوری کالیبره شده‌اند که تکان‌های اتفاقی دست خطای امتیاز ایجاد نکنند.",
+          body: "به‌جای MediaPlayer معمولی که در ریتم تند بازی دچار تاخیر می‌شود، شکل‌موج‌های صوتی مستقیم و بدون تاخیر با AudioTrack پخش می‌شوند و آستانه ژیروسکوپ و شتاب‌سنج طوری تنظیم شده که لرزش دست خطای امتیاز ایجاد نکند.",
         },
         {
-          eyebrow: "مدیریت انتشار",
-          heading: "تفکیک نسخه (Multi-Flavor) برای کافه‌بازار و مایکت",
-          body: "پیکربندی بیلدهای جداگانه در Gradle باعث شده اتصال پرداخت و بررسی نسخه هر مارکت بدون شلوغ شدن کدهای اصلی بازی مدیریت شود.",
+          eyebrow: "کاتلین نیتیو و انتشار",
+          heading: "Jetpack Compose و تفکیک نسخه (Multi-Flavor) بازار و مایکت",
+          body: "ساخته‌شده با کاتلین نیتیو و Jetpack Compose بدون سنگینی موتورهای سه‌بعدی برای حجم نصبی کم، مصرف بهینه باتری و خوانایی بالا در تایپوگرافی فارسی؛ همراه با جداسازی کامل پرداخت Poolakey (بازار)، AIDL (مایکت) و محیط تست dev.",
         },
       ],
       relatedLinks: [
@@ -1150,21 +1656,25 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       licensingNote:
         "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت عرضه می‌شود. سورس آن در گیت‌هاب عمومی نمی‌شود و نسخه اصلی مستقیماً از کافه‌بازار و مایکت قابل نصب است.",
       externalLinks: [
-        { label: "نصب از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
-        { label: "نصب از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
+        { label: "نصب ببری خان از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
+        { label: "نصب ببری خان از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
       ],
       faq: [
         {
-          q: "آیا بازی ببری خان بدون اینترنت و در جمع اجرا می‌شود؟",
-          a: "بله، این بازی فکری گروهی و دورهمی با بیش از ۷۰ دسته‌بندی موضوعی، تایمر دورها، تشخیص ژیروسکوپ و جدول امتیاز به‌صورت کاملاً آفلاین روی یک گوشی اندرویدی اجرا می‌شود.",
+          q: "بازی هدزآپ و اسم روی پیشانی ببری خان چطور انجام می‌شود؟",
+          a: "یکی از بازیکنان گوشی را روی پیشانی می‌گذارد تا فقط جمع کلمه روی صفحه را ببیند؛ بقیه با توضیح، مثال، پانتومیم یا صدا درآوردن سرنخ می‌دهند (بدون گفتن خود کلمه) و بازیکن با خم کردن گوشی به پایین امتیاز می‌گیرد یا با خم کردن به بالا کلمه سخت را رد می‌کند.",
         },
         {
-          q: "چرا ببری خان به‌جای موتور بازی‌سازی سنگین با Jetpack Compose نوشته شده است؟",
-          a: "بازی‌های حدس کلمه به خوانایی بالای تایپوگرافی فارسی، حجم کم فایل نصب و واکنش سریع صوتی نیاز دارند؛ ترکیب کاتلین نیتیو و AudioTrack دقیقا همین سرعت را بدون مصرف اضافی باتری فراهم می‌کند.",
+          q: "آیا ببری خان بدون اینترنت و در سفر یا مهمانی کار می‌کند؟",
+          a: "بله، تمام ۱۱۴ دسته‌بندی، ۱۵۰۰ کلمه، تایمر، تشخیص حرکت گوشی و جدول امتیاز به‌صورت ۱۰۰٪ آفلاین و بدون نیاز به کارت یا کاغذ روی یک گوشی اندرویدی اجرا می‌شوند.",
         },
         {
-          q: "ببری خان را از کدام مارکت‌ها می‌توان دانلود کرد؟",
-          a: "نسخه رسمی ۱.۲.۰ ببری خان به‌صورت جداگانه برای کافه‌بازار و مایکت منتشر شده و مخزن سورس آن خصوصی است.",
+          q: "چند نفر می‌توانند هم‌زمان ببری خان بازی کنند؟",
+          a: "از جمع‌های ۲ نفره تا مهمانی‌های بزرگ خانوادگی و دوستانه؛ در حالت مسابقه تیمی هم می‌توانید ۲ تا ۴ تیم با نام دلخواه تعریف کنید.",
+        },
+        {
+          q: "ببری خان را از کجا دانلود کنیم و آیا رایگان است؟",
+          a: "نسخه رسمی v1.2.0 روی کافه‌بازار و مایکت در دسترس است؛ بازی رایگان نصب می‌شود و دسته‌بندی‌های متنوع برای شروع فوری باز هستند (سورس پروژه تجاری و خصوصی است).",
         },
       ],
     },
@@ -1276,17 +1786,17 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "Shipping Standard",
       noteTitle: "Real devices, real stores, transparent code status.",
       noteBody:
-        "Open-source systems like ARZHIVA publish 839 Kotlin source files, 100 unit tests, and 4 architecture decision records under Apache 2.0. Store releases like RATA Note and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
+        "Open-source systems like ARZHIVA publish 928 Kotlin source files, 387 passing tests, and 5 architecture decision records under GNU AGPLv3. Store releases like Rata and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
       bottomCta: { label: "Inspect SerpTect Web Workspace →", href: "/projects/serptect/" },
       otherPillarCta: { label: "Switch to SEO Architecture", href: "/seo/" },
       faq: [
         {
           q: "When do you choose Kotlin Multiplatform over Flutter?",
-          a: "Kotlin Multiplatform works best when an app shares complex cryptographic, file I/O, or native TDLib logic across Android and desktop OS targets (like ARZHIVA across 4 OSes), while Flutter fits mobile-first UI speed (like RATA Note).",
+          a: "Kotlin Multiplatform works best when an app shares complex cryptographic, file I/O, or native TDLib logic across Android and desktop OS targets (like ARZHIVA across 4 OSes), while Flutter fits mobile-first UI speed (like Rata).",
         },
         {
           q: "Which of your software projects are open source vs closed source?",
-          a: "ARZHIVA and the sanitized core engine of SerpTect are open source under Apache 2.0 on GitHub, whereas commercial store apps RATA Note (v1.5.0+10) and Babri Khan (v1.2.0) stay private to protect store infrastructure.",
+          a: "ARZHIVA (GNU AGPLv3) and the sanitized core engine of SerpTect (Apache 2.0) are open source on GitHub, whereas commercial store apps Rata (v1.5.0+10) and Babri Khan (v1.2.0) stay private to protect store infrastructure.",
         },
         {
           q: "How do you handle bilingual English and Persian interfaces in mobile apps?",
@@ -1399,17 +1909,17 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "استاندارد انتشار",
       noteTitle: "اجرای واقعی روی گوشی و شفافیت کامل در کد.",
       noteBody:
-        "پروژه‌های منبع‌باز مثل آرژیوا با ۸۳۹ فایل کاتلین، ۱۰۰ تست و ۴ سند معماری زیر مجوز Apache 2.0 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا نوت و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
+        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۲۸ فایل کاتلین، ۳۸۷ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
       bottomCta: { label: "بررسی رابط وب سرپتکت ←", href: "/fa/projects/serptect/" },
       otherPillarCta: { label: "ورود به بخش سئو", href: "/fa/seo/" },
       faq: [
         {
           q: "در پروژه‌های واقعی چه زمانی سراغ Kotlin Multiplatform می‌روید و چه زمانی فلاتر؟",
-          a: "وقتی محصولی مثل آرژیوا نیاز به اشتراک‌گذاری منطق رمزنگاری، کار با فایل یا TDLib هم‌زمان روی اندروید و سه سیستم‌عامل دسکتاپ دارد، KMP انتخاب دقیق‌تری است؛ برای اپلیکیشن‌های موبایلی سریع و دوزبانه مثل رتا نوت، فلاتر سرعت ساخت بالاتری می‌دهد.",
+          a: "وقتی محصولی مثل آرژیوا نیاز به اشتراک‌گذاری منطق رمزنگاری، کار با فایل یا TDLib هم‌زمان روی اندروید و سه سیستم‌عامل دسکتاپ دارد، KMP انتخاب دقیق‌تری است؛ برای اپلیکیشن‌های موبایلی سریع و دوزبانه مثل رتا، فلاتر سرعت ساخت بالاتری می‌دهد.",
         },
         {
           q: "کدام پروژه‌های شما منبع‌باز هستند و کدام‌ها سورس بسته دارند؟",
-          a: "آرژیوا و موتور پاک‌سازی‌شده سرپتکت تحت لایسنس Apache 2.0 در گیت‌هاب عمومی منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا نوت (v1.5.0+10) و ببری خان (v1.2.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
+          a: "آرژیوا (GNU AGPLv3) و موتور پاک‌سازی‌شده سرپتکت (Apache 2.0) به‌صورت منبع‌باز در گیت‌هاب منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا (v1.5.0+10) و ببری خان (v1.2.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
         },
         {
           q: "پشتیبانی واقعی از فارسی و انگلیسی در اپ‌های موبایل چطور انجام می‌شود؟",
@@ -1643,19 +2153,19 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "Mobile & Desktop · Shipped Builds",
       h1: "Apps designed for smooth gesture feel and offline trust.",
       lead: "Shared codebases only help users when they feel crisp on every device. Whether shipping Kotlin Multiplatform desktop/Android tools or native Jetpack Compose and Flutter applications, attention stays on responsive UI timing, local storage reliability, and true bilingual RTL/LTR craft.",
-      primaryCta: { label: "See RATA Note Features →", href: "/projects/rata-note/" },
+      primaryCta: { label: "See Rata Features →", href: "/projects/rata-note/" },
       secondaryCta: { label: "View Babri Khan Modes →", href: "/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "01 · Shipped Product",
           heading: "Flutter + BLoC + Hive Offline Precision",
-          body: "RATA Note (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into local Hive storage with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro timers, rich Quill editing, and instant PDF generation responsive on mid-tier Android phones.",
+          body: "Rata (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into local Hive storage with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro analytics, rich Quill editing with sketches and voice memos, and PDF/DOCX/HTML export responsive on mid-tier Android phones.",
           tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "Jalali / Gregorian"],
         },
         {
           eyebrow: "02 · Native & Multiplatform Craft",
           heading: "Kotlin Multiplatform & Jetpack Compose",
-          body: "Across 839 Kotlin files in ARZHIVA, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
+          body: "Across 928 Kotlin files in ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
           tags: ["KMP + Compose", "TDLib", "Gyroscope", "AudioTrack"],
         },
         {
@@ -1674,7 +2184,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "Open Source",
       relatedTitle: "Explore ARZHIVA on 4 Operating Systems",
-      relatedBody: "Audit the 839-file Kotlin Multiplatform repository, 4 ADRs, and v1.0.0 desktop/mobile installers on the ARZHIVA page.",
+      relatedBody: "Audit the 928-file Kotlin Multiplatform repository, 5 ADRs, and v2.0.0 desktop/mobile installers on the ARZHIVA page.",
       relatedPrimary: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
       relatedLinks: [
         { label: "Modular Architecture & Encryption →", href: "/developer/architecture-backend-ai/" },
@@ -1684,11 +2194,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "Do your cross-platform apps work cleanly without an active internet connection?",
-          a: "Yes, RATA Note runs completely offline using Hive boxes and Babri Khan stores all 70+ game decks locally, while ARZHIVA maintains its local Room file index offline and syncs encrypted chunks when connected.",
+          a: "Yes, Rata runs completely offline using Hive boxes and Babri Khan stores all 114+ game decks locally, while ARZHIVA works locally on device folders from first launch and syncs encrypted cloud files when connected.",
         },
         {
           q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
-          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and a CI-built Apple Silicon macOS (.dmg) package from one 839-file Kotlin codebase sharing Compose Multiplatform UI and business logic (macOS remains untested on real Mac hardware).",
+          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and an experimental unsigned CI Apple Silicon macOS (.dmg) package from one 928-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
         },
         {
           q: "How do you manage separate Iranian app stores like Cafe Bazaar and Myket?",
@@ -1716,8 +2226,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "01 · Data & Crypto",
           heading: "Client-Side Encryption & Deterministic Local Indexes",
-          body: "ARZHIVA isolates chunk splitting, key derivation, TDLib transport, local Room queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 100 unit tests. For example, changing the remote storage provider touches only the transport adapter while AES-256-GCM encryption and UI indexing stay untouched.",
-          tags: ["AES-256-GCM", "4 ADRs", "Room DB", "WebDAV"],
+          body: "ARZHIVA isolates chunk splitting, key derivation, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), local Room FTS4 queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 387 passing tests across 116 Gradle suites.",
+          tags: ["AES-256-GCM", "5 ADRs", "Room FTS4", "WebDAV"],
         },
         {
           eyebrow: "02 · Python Control Planes",
@@ -1760,7 +2270,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "What verifies behavior before releases are published?",
-          a: "ARZHIVA validates its core modules with 100 unit tests across 4 suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
+          a: "ARZHIVA validates its core modules with 387 passing tests across 116 Gradle suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
         },
       ],
     },
@@ -1984,19 +2494,19 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "موبایل و دسکتاپ · محصولات واقعی",
       h1: "اپلیکیشن‌هایی برای کار روان، آفلاین و تجربه دقیق فارسی.",
       lead: "کد مشترک زمانی ارزش دارد که کاربر روی گوشی و دسکتاپ هیچ افت سرعتی حس نکند. از فلاتر و Jetpack Compose تا Kotlin Multiplatform، تمرکز من روی حس تایپ، ذخیره‌سازی سریع و طراحی بومی دوزبانه است.",
-      primaryCta: { label: "مشاهده امکانات رتا نوت ←", href: "/fa/projects/rata-note/" },
+      primaryCta: { label: "مشاهده امکانات رتا ←", href: "/fa/projects/rata-note/" },
       secondaryCta: { label: "بررسی بازی ببری خان ←", href: "/fa/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "۰۱ · محصول منتشرشده",
           heading: "فلاتر، BLoC و سرعت آفلاین Hive",
-          body: "رتا نوت (نسخه v1.5.0+10 در کافه‌بازار و مایکت) بدون نیاز به اینترنت و ثبت‌نام باز می‌شود و ویرایشگر پیشرفته متن را با تقویم شمسی و میلادی ترکیب می‌کند. پیمایش و جستجو میان بیش از ۵۰۰ یادداشت با ذخیره‌سازی محلی Hive و جریان‌های BLoC روی گوشی‌های میان‌رده کاملاً روان اجرا می‌شود.",
+          body: "رتا (نسخه v1.5.0+10 در کافه‌بازار و مایکت) بدون نیاز به اینترنت و ثبت‌نام باز می‌شود و ویرایشگر پیشرفته متن، نقاشی، ویس، خروجی PDF/DOCX/HTML و تحلیل پومودورو را با تقویم شمسی و میلادی ترکیب می‌کند. پیمایش و جستجو میان بیش از ۵۰۰ یادداشت با ذخیره‌سازی محلی Hive و جریان‌های BLoC روی گوشی‌های میان‌رده کاملاً روان اجرا می‌شود.",
           tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "تقویم شمسی"],
         },
         {
           eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "در آرژیوا ۸۳۹ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
+          body: "در آرژیوا ۲.۰، ۹۲۸ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
         {
@@ -2015,7 +2525,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "منبع‌باز",
       relatedTitle: "آرژیوا روی چهار سیستم‌عامل",
-      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم، ۴ سند تصمیم معماری و فایل‌های نصب مستقیم نسخه ۱.۰.۰ را در صفحه آرژیوا ببینید.",
+      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم، ۵ سند تصمیم معماری و فایل‌های نصب مستقیم نسخه ۲.۰.۰ را در صفحه آرژیوا ببینید.",
       relatedPrimary: { label: "بررسی مخزن و دانلود آرژیوا ←", href: "/fa/projects/arzhiva/" },
       relatedLinks: [
         { label: "معماری نرم‌افزار و رمزنگاری ←", href: "/fa/developer/architecture-backend-ai/" },
@@ -2026,11 +2536,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "آیا اپلیکیشن‌های فلاتر و کاتلین شما بدون اینترنت کار می‌کنند؟",
-          a: "بله، رتا نوت و ببری خان کاملاً آفلاین هستند و آرژیوا نیز جستجو و فهرست محلی خود را با Room بدون نیاز به اتصال دائم نگهداری می‌کند.",
+          a: "بله، رتا و ببری خان کاملاً آفلاین هستند و آرژیوا نیز از همان لحظه نصب روی فایل‌های دستگاه و جستجوی محلی Room بدون نیاز به اتصال دائم کار می‌کند.",
         },
         {
           q: "آیا یک پروژه Kotlin Multiplatform می‌تواند خروجی دسکتاپ استاندارد هم بدهد؟",
-          a: "بله، پروژه آرژیوا از یک کد مشترک ۸۳۹ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
+          a: "بله، پروژه آرژیوا از یک کد مشترک ۹۲۸ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
         },
         {
           q: "انتشار هم‌زمان روی کافه‌بازار و مایکت چطور مدیریت می‌شود؟",
@@ -2058,8 +2568,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۱ · داده و امنیت",
           heading: "رمزنگاری سمت کاربر و ایندکس محلی",
-          body: "آرژیوا بخش رمزنگاری قطعات فایل، ارتباط TDLib، دیتابیس Room و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۱۰۰ تست خودکار جدا کرده است. اگر در آینده بستر انتقال تغییر کند، لایه رمزنگاری AES-256-GCM و ساختار ایندکس محلی هیچ نیازی به بازنویسی ندارند.",
-          tags: ["AES-256-GCM", "۴ سند ADR", "Room DB", "WebDAV"],
+          body: "آرژیوا بخش رمزنگاری قطعات فایل، ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، دیتابیس Room FTS4 و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۳۸۷ تست خودکار جدا کرده است.",
+          tags: ["AES-256-GCM", "۵ سند ADR", "Room FTS4", "WebDAV"],
         },
         {
           eyebrow: "۰۲ · بک‌اند پایتون",
@@ -2079,7 +2589,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         "ثبت تصمیم‌های کلیدی سیستم در قالب اسناد ADR داخل مخزن کد",
         "رمزنگاری سمت کلاینت با AES-256-GCM پیش از ارسال داده به فضای ابری",
         "تفکیک لایه Repository و ایزولاسیون دیتابیس هر پروژه در حالت WAL",
-        "پشتوانه ۳۱۶ تست پایتون و ۱۰۰ تست کاتلین پیش از ارائه هر نسخه",
+        "پشتوانه ۳۱۶ تست پایتون و ۳۸۷ تست کاتلین پیش از ارائه هر نسخه",
       ],
       relatedEyebrow: "همکاری",
       relatedTitle: "نیاز به طراحی معماری یا ابزار اختصاصی دارید؟",
@@ -2102,7 +2612,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "صحت عملکرد سیستم‌ها پیش از انتشار چطور تست می‌شود؟",
-          a: "در آرژیوا ۱۰۰ تست کاتلین در ۴ مجموعه و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
+          a: "در آرژیوا ۳۸۷ تست کاتلین در ۱۱۶ مجموعه Gradle و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
         },
       ],
     },
@@ -2156,24 +2666,24 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "Multi-Platform Crypto Architecture · Open Source",
-        title: "Sharing 839 Kotlin Files Across Android and Desktop Targets in ARZHIVA",
-        dateAndSource: "2026-12-12 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
+        title: "Sharing 928 Kotlin Files Across Android and Desktop Targets in ARZHIVA 2.0",
+        dateAndSource: "2026-12-14 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
         problem:
-          "Duplicating AES-256-GCM chunk encryption, 512 MiB split state, and Room search logic across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
+          "Duplicating AES-256-GCM chunk encryption, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), LocalSend v2 LAN sharing, and Room FTS4 search across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
         method:
-          "Isolated chunking, key derivation, TDLib/TDLight adapters, and Room indexing inside shared Kotlin Multiplatform source sets, documented 4 tradeoffs in ADRs, and verified targets via Gradle unit suites and GitHub Actions packaging.",
+          "Isolated chunking, key derivation, StreamingStorageProvider adapters, and Room v21 FTS4 indexing inside shared Kotlin Multiplatform source sets, documented 5 tradeoffs in ADRs (0001–0005), and verified targets via 116 Gradle suites and GitHub Actions packaging.",
         findings: [
-          "839 tracked .kt files share core cryptography and Compose Multiplatform screens across 4 Gradle test suites (100 unit tests).",
-          "Release v1.0.0 ships a keystore-signed Android .apk plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
+          "928 tracked .kt files share core cryptography, 6 storage backends, and Compose Multiplatform screens across 116 Gradle suites (387 passing tests, 0 Clean Architecture violations).",
+          "Release v2.0.0 ships keystore-signed split Android APKs (18.58 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
           "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
         limitation:
-          "The v1.0.0 macOS Apple Silicon (.dmg) build compiles on GitHub Actions, but it is unsigned, skips TDLight native runtime tests in that job, and has not been tested on physical Mac hardware.",
+          "The v2.0.0 macOS Apple Silicon (.dmg) build compiles on GitHub Actions, but it is unsigned, skips TDLight native runtime tests in that job, and has not been tested on physical Mac hardware.",
         linkLabel: "Explore Software Architecture →",
         linkHref: "/developer/architecture-backend-ai/",
         secondaryLinkLabel: "Explore ARZHIVA Releases →",
         secondaryLinkHref: "/projects/arzhiva/",
-        artifactLabel: "Read 4 Architecture ADRs on GitHub ↗",
+        artifactLabel: "Read 5 Architecture ADRs on GitHub ↗",
         artifactHref: "https://github.com/erfanhita/arzhiva/tree/main/docs/adr",
         artifactExternal: true,
         pillar: "dev",
@@ -2246,15 +2756,15 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "معماری کراس‌پلتفرم · منبع‌باز",
-        title: "نگهداشت ۸۳۹ فایل کاتلین و اجرای آرژیوا با یک هسته مشترک",
-        dateAndSource: "۲۲ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
+        title: "نگهداشت ۹۲۸ فایل کاتلین و اجرای آرژیوا ۲.۰ با یک هسته مشترک",
+        dateAndSource: "۲۳ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
         problem:
-          "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، تکه‌تکه‌کردن فایل‌های ۵۱۲ مگابایتی و جستجوی محلی Room برای هر سیستم‌عامل، باعث ناهماهنگی وضعیت همگام‌سازی و خطاهای امنیتی می‌شود.",
+          "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، ۶ منبع ذخیره‌سازی (دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، انتقال وای‌فای LocalSend v2 و جستجوی محلی Room FTS4 برای هر سیستم‌عامل، باعث ناهماهنگی و خطاهای امنیتی می‌شود.",
         method:
-          "لایه رمزنگاری، مدیریت تکه‌ها، آداپتورهای TDLib و ایندکس Room در ماژول مشترک Kotlin Multiplatform جدا شدند، ۴ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۴ مجموعه تست واحد و پایپ‌لاین گیت‌هاب بیلد شدند.",
+          "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس Room v21 در ماژول مشترک Kotlin Multiplatform جدا شدند، ۵ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۱۱۶ مجموعه تست Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
-          "۸۳۹ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۱۰۰ تست واحد موفق در ۴ مجموعه Gradle قرار دارند.",
-          "نسخه ۱.۰.۰ شامل فایل اندروید امضاشده (.apk) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
+          "۹۲۸ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۳۸۷ تست موفق در ۱۱۶ مجموعه Gradle با صفر نقض معماری تمیز قرار دارند.",
+          "نسخه ۲.۰.۰ شامل فایل اندروید امضاشده (arm64-v8a با حجم ۱۸.۵۸ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
           "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
         limitation:
@@ -2263,7 +2773,7 @@ export const CASE_STUDIES: Record<
         linkHref: "/fa/developer/architecture-backend-ai/",
         secondaryLinkLabel: "بررسی مخزن و دانلود آرژیوا ←",
         secondaryLinkHref: "/fa/projects/arzhiva/",
-        artifactLabel: "مشاهده ۴ سند ADR در گیت‌هاب ↗",
+        artifactLabel: "مشاهده ۵ سند ADR در گیت‌هاب ↗",
         artifactHref: "https://github.com/erfanhita/arzhiva/tree/main/docs/adr",
         artifactExternal: true,
         pillar: "dev",
@@ -2343,7 +2853,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "Planned Essay · Multi-Platform",
         title: "Practical TDLib Chunk Encryption Inside Kotlin Multiplatform",
         summary:
-          "Lessons from structuring 839 Kotlin files, 100 unit tests, and 4 ADRs for ARZHIVA across Android, Windows, Linux, and macOS.",
+          "Lessons from structuring 928 Kotlin files, 387 passing tests, and 5 ADRs for ARZHIVA 2.0 across Android, Windows, Linux, and macOS.",
         status: "In Preparation",
         href: "/projects/arzhiva/",
         linkLabel: "ARZHIVA Code & Releases →",
@@ -2364,7 +2874,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "مقاله منتشرشده · فلاتر و موبایل",
         title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (تجربه واقعی محصول)",
         summary:
-          "مقایسه عملی فلاتر با کاتلین نیتیو و مالتی‌پلتفرم بر اساس پیاده‌سازی و انتشار رتا نوت، آرژیوا و ببری خان همراه جدول مقایسه فنی.",
+          "مقایسه عملی فلاتر با کاتلین نیتیو و مالتی‌پلتفرم بر اساس پیاده‌سازی و انتشار رتا، آرژیوا و ببری خان همراه جدول مقایسه فنی.",
         status: "منتشرشده",
         href: "/fa/blog/what-is-flutter-and-when-to-use-it/",
         linkLabel: "مطالعه مقاله کامل ←",
@@ -2388,7 +2898,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "مقاله در دست تدوین · نرم‌افزار",
         title: "چالش‌های واقعی پیاده‌سازی TDLib و رمزنگاری فایل در Kotlin Multiplatform",
         summary:
-          "مرور تصمیم‌های معماری و تست‌های پروژه ۸۳۹ فایلی آرژیوا روی موبایل و سه سیستم‌عامل دسکتاپ.",
+          "مرور تصمیم‌های معماری و تست‌های پروژه ۹۲۸ فایلی آرژیوا ۲.۰ روی موبایل و سه سیستم‌عامل دسکتاپ.",
         status: "در حال آماده‌سازی",
         href: "/fa/projects/arzhiva/",
         linkLabel: "کد و دانلود آرژیوا ←",
@@ -2411,12 +2921,12 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA (839 Kotlin files across 4 OSes), RATA Note in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (928 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {
         title: "Honest Status Labels",
-        text: "Every project explicitly states whether it is Open Source under Apache 2.0 (ARZHIVA and SerpTect) or Released Closed Source on app stores (RATA Note and Babri Khan).",
+        text: "Every project explicitly states whether it is Open Source (ARZHIVA under GNU AGPLv3 and SerpTect under Apache 2.0) or Released Closed Source on app stores (Rata and Babri Khan).",
       },
       {
         title: "Verifiable Code & Real UI",
@@ -2440,7 +2950,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "Where can I verify the projects showcased on erfanhita.com?",
-        a: "ARZHIVA and SerpTect expose full Apache 2.0 source trees on github.com/erfanhita, while RATA Note and Babri Khan link directly to live official pages on Cafe Bazaar and Myket.",
+        a: "ARZHIVA (GNU AGPLv3) and SerpTect (Apache 2.0) expose full open-source repositories on github.com/erfanhita, while Rata and Babri Khan link directly to live official pages on Cafe Bazaar and Myket.",
       },
       {
         q: "Can we collaborate specifically on either SEO architecture or software engineering?",
@@ -2459,12 +2969,12 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
     bioBody2:
-      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا با ۸۳۹ فایل کاتلین مالتی‌پلتفرم، رتا نوت در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
+      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا ۲.۰ با ۹۲۸ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
     principlesHeading: "اصول کاری من",
     principles: [
       {
         title: "شفافیت کامل در وضعیت پروژه‌ها",
-        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود؛ پروژه‌های آرژیوا و سرپتکت منبع‌باز با مجوز Apache 2.0 هستند و رتا نوت و ببری خان با سورس خصوصی منتشر شده‌اند.",
+        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود؛ آرژیوا (GNU AGPLv3) و سرپتکت (Apache 2.0) منبع‌باز هستند و رتا و ببری خان با سورس خصوصی منتشر شده‌اند.",
       },
       {
         title: "اسکرین‌شات واقعی و آمار مستند",
@@ -2488,7 +2998,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "چطور می‌توانم از واقعی بودن پروژه‌های معرفی‌شده مطمئن شوم؟",
-        a: "کد کامل پروژه‌های منبع‌باز آرژیوا و سرپتکت زیر مجوز Apache 2.0 در گیت‌هاب قابل مشاهده است و اپلیکیشن‌های رتا نوت و ببری خان مستقیماً به کافه‌بازار و مایکت لینک دارند.",
+        a: "کد کامل پروژه‌های منبع‌باز آرژیوا (GNU AGPLv3) و سرپتکت (Apache 2.0) در گیت‌هاب قابل مشاهده است و اپلیکیشن‌های رتا و ببری خان مستقیماً به کافه‌بازار و مایکت لینک دارند.",
       },
       {
         q: "آیا می‌توان فقط برای سئو یا فقط برای ساخت نرم‌افزار همکاری کرد؟",

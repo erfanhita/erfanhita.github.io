@@ -20,10 +20,23 @@ const archHeading = project.archHeading;
 const linksHeading = isFa ? "دسترسی و لینک‌های رسمی" : "Official Access & Repositories";
 const moreHeading = isFa ? "دیگر پروژه‌ها" : "More Products";
 const downloadBtnLabel = isFa ? "دانلود مستقیم ↓" : "Direct Download ↓";
-const downloadsHeading = isFa ? "دانلود مستقیم آخرین نسخه (v1.0.0)" : "Download Latest Release Directly (v1.0.0)";
-const downloadsSub = isFa
-  ? "فایل‌های نصبی مستقیم برای ویندوز، لینوکس و اندروید (بیلد آزمایشی مک در گیت‌هاب)"
-  : "Direct installers for Windows, Linux, and Android (experimental macOS build on GitHub Releases)";
+const downloadsHeading =
+  project.downloadsHeading ||
+  (isFa ? "دانلود مستقیم آخرین نسخه (v2.0.0)" : "Download Latest Release Directly (v2.0.0)");
+const downloadsSub =
+  project.downloadsSub ||
+  (isFa
+    ? "فایل‌های نصبی مستقیم برای اندروید، ویندوز و لینوکس (بیلد آزمایشی مک در گیت‌هاب)"
+    : "Direct installers for Android, Windows, and Linux (experimental macOS build on GitHub Releases)");
+const featuresHeading =
+  project.featuresHeading ||
+  (isFa ? `امکانات اصلی ${project.name}` : `What ${project.name} Does for You`);
+const quickStartHeading =
+  project.quickStartHeading ||
+  (isFa ? "شروع سریع در ۳ قدم" : "Quick Start in 3 Steps");
+const layerTwoEyebrow = isFa
+  ? "لایه دوم · پشت صحنه فنی و معماری"
+  : "LAYER 2 · ENGINEERING & ARCHITECTURE";
 ---
 
 <section class="product-hero">
@@ -260,9 +273,32 @@ const downloadsSub = isFa
   </section>
 )}
 
+<!-- User-First Key Features Grid -->
+{project.features && project.features.length > 0 && (
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{featuresHeading}</h2>
+        {project.featuresSub && (
+          <span class="mono" style="font-size:12px;color:var(--ink-muted);">{project.featuresSub}</span>
+        )}
+      </div>
+      <div class="feature-grid">
+        {project.features.map((feat, idx) => (
+          <article class={`feature-card feature-card--${project.pillar}`}>
+            <div class="feature-num mono" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</div>
+            <h3 class="display-type feature-title">{feat.title}</h3>
+            <p class="feature-detail">{feat.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
 <!-- Real Interface Screenshot Gallery (Desktop Window & Mobile Phone Frames) -->
 {((project.desktopScreenshots && project.desktopScreenshots.length > 0) || project.screenshots.length > 0) && (
-  <section class="section-band">
+  <section class="section-band section-band--alt">
     <div class="container">
       <div class="section-head">
         <h2 class="display-type section-title">{galleryHeading}</h2>
@@ -329,11 +365,72 @@ const downloadsSub = isFa
   </section>
 )}
 
-<!-- Deep Engineering Sections -->
-<section class="section-band section-band--alt">
+<!-- Quick Start 3-Step Guide -->
+{project.quickStartSteps && project.quickStartSteps.length > 0 && (
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{quickStartHeading}</h2>
+      </div>
+      <ol class="quickstart-grid">
+        {project.quickStartSteps.map((step, idx) => (
+          <li class="quickstart-step">
+            <span class={`quickstart-num quickstart-num--${project.pillar}`} aria-hidden="true">
+              {idx + 1}
+            </span>
+            <div>
+              <h3 class="display-type quickstart-title">{step.title}</h3>
+              <p class="quickstart-body">{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+)}
+
+<!-- Security & Privacy Model Table (when provided, e.g. ARZHIVA) -->
+{project.securityTable && project.securityTable.rows.length > 0 && (
+  <section class="section-band section-band--alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">
+          {project.securityHeading || (isFa ? "مدل امنیتی و حریم خصوصی" : "Security & Privacy Model")}
+        </h2>
+      </div>
+      <div class="security-table-wrap">
+        <table class="security-table">
+          <thead>
+            <tr>
+              {project.securityTable.headers.map((head) => (
+                <th scope="col">{head}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {project.securityTable.rows.map((row) => (
+              <tr>
+                <th scope="row">{row[0]}</th>
+                <td>{row[1]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}
+
+<!-- Layer 2: Deep Engineering Sections -->
+<section class={project.securityTable ? "section-band" : "section-band section-band--alt"}>
   <div class="container">
-    <div class="section-head">
-      <h2 class="display-type section-title">{archHeading}</h2>
+    <div class="section-head" style="align-items:flex-end;">
+      <div>
+        <div class={`eyebrow eyebrow--${project.pillar}`} style="margin-bottom:6px;">
+          {layerTwoEyebrow}
+        </div>
+        <h2 class="display-type section-title">{archHeading}</h2>
+      </div>
     </div>
 
     <div>
@@ -384,7 +481,7 @@ const downloadsSub = isFa
 </section>
 
 <!-- Official Access & Licensing Clarity Band -->
-<section class="section-band">
+<section class={project.securityTable ? "section-band section-band--alt" : "section-band"}>
   <div class="container">
     <div class="editorial-split editorial-split--plain" style="border-bottom:0;padding-block:0;">
       <div>
@@ -411,7 +508,7 @@ const downloadsSub = isFa
 </section>
 
 <!-- Related Products Cross-Link -->
-<section class="section-band section-band--alt">
+<section class={project.securityTable ? "section-band" : "section-band section-band--alt"}>
   <div class="container">
     <div class="section-head">
       <h2 class="display-type section-title">{moreHeading}</h2>
@@ -436,4 +533,4 @@ const downloadsSub = isFa
   </div>
 </section>
 
-<FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={false} />
+<FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={Boolean(project.securityTable)} />
