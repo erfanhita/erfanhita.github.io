@@ -37,6 +37,8 @@ const copy = isFa
       devAlt: "عرفان هیتا با هودی زرشکی، بخش برنامه‌نویسی",
       thinkerSeoAlt: "عرفان هیتا در بخش سئو",
       thinkerDevAlt: "عرفان هیتا در بخش توسعه نرم‌افزار",
+      seoWorldAlt: "نمای فضای کاری سئو و معماری وب‌سایت عرفان هیتا",
+      devWorldAlt: "نمای فضای کاری مهندسی نرم‌افزار و برنامه‌نویسی عرفان هیتا",
     }
   : {
       seoTag: "SEARCH & ARCHITECTURE",
@@ -65,6 +67,8 @@ const copy = isFa
       devAlt: "Erfan Hita in burgundy hoodie representing software engineering",
       thinkerSeoAlt: "Erfan Hita SEO Strategist",
       thinkerDevAlt: "Erfan Hita Software Engineer",
+      seoWorldAlt: "Editorial SEO strategy and site architecture studio workspace",
+      devWorldAlt: "Software engineering and code workspace background",
     };
 ---
 
@@ -89,7 +93,7 @@ const copy = isFa
       <img
         class="world-photo"
         src="/assets/world-seo-editorial.webp"
-        alt=""
+        alt={copy.seoWorldAlt}
         width="1344"
         height="756"
         fetchpriority="high"
@@ -105,7 +109,7 @@ const copy = isFa
       <img
         class="world-photo"
         src="/assets/world-dev-engineering.webp"
-        alt=""
+        alt={copy.devWorldAlt}
         width="1344"
         height="756"
         decoding="async"

@@ -39,9 +39,16 @@ const layerTwoEyebrow = isFa
   ? "لایه دوم · پشت صحنه فنی و معماری"
   : "LAYER 2 · ENGINEERING & ARCHITECTURE";
 const hasSecurity = Boolean(project.securityTable && project.securityTable.rows.length > 0);
+const hasNearbySpotlight = Boolean(project.nearbySpotlight);
+const galleryAltBand = !hasNearbySpotlight;
+const quickStartAltBand = hasNearbySpotlight;
+const securityAltBand = !hasNearbySpotlight;
+const archAltBand = hasSecurity ? hasNearbySpotlight : !hasNearbySpotlight;
+const licenseAltBand = !archAltBand;
 const showSupport = project.sourceTone === "os";
-const relatedAltBand = showSupport ? hasSecurity : !hasSecurity;
-const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
+const supportAltBand = !licenseAltBand;
+const relatedAltBand = showSupport ? !supportAltBand : !licenseAltBand;
+const faqAltBand = !relatedAltBand;
 ---
 
 <section class="product-hero">
@@ -301,9 +308,94 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
   </section>
 )}
 
+<!-- Dedicated Send Nearby Showcase (ARZHIVA Wi-Fi, Cloud-to-Device & VPN Isolation) -->
+{project.nearbySpotlight && (
+  <section id="send-nearby" class="section-band section-band--alt">
+    <div class="container">
+      <div class={`eyebrow eyebrow--${project.pillar}`} style="margin-bottom:6px;">
+        {project.nearbySpotlight.eyebrow}
+      </div>
+      <h2 class="display-type section-title">{project.nearbySpotlight.heading}</h2>
+      <p class="nearby-lead">{project.nearbySpotlight.lead}</p>
+
+      <div class="nearby-stage">
+        <figure class="nearby-figure">
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span>{project.nearbySpotlight.desktopShot.caption}</span>
+              <span>LocalSend v2 · :53317</span>
+            </div>
+            <img
+              src={project.nearbySpotlight.desktopShot.src}
+              alt={project.nearbySpotlight.desktopShot.alt}
+              width="1024"
+              height="621"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="nearby-figure-caption">
+            <strong>{project.nearbySpotlight.desktopShot.caption}</strong>
+            {project.nearbySpotlight.desktopShot.detail}
+          </figcaption>
+        </figure>
+
+        <figure class="nearby-figure nearby-mobile-figure">
+          <div class="phone-frame">
+            <img
+              src={project.nearbySpotlight.mobileShot.src}
+              alt={project.nearbySpotlight.mobileShot.alt}
+              width="840"
+              height="1820"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="nearby-figure-caption">
+            <strong>{project.nearbySpotlight.mobileShot.caption}</strong>
+            {project.nearbySpotlight.mobileShot.detail}
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="feature-grid" style="margin-top:30px;">
+        {project.nearbySpotlight.highlights.map((item, idx) => (
+          <article class={`feature-card feature-card--${project.pillar}`}>
+            <div class="feature-num mono" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</div>
+            <h3 class="display-type feature-title">{item.title}</h3>
+            <p class="feature-detail">{item.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <h3 class="display-type nearby-compare-head">{project.nearbySpotlight.comparisonHeading}</h3>
+      <p class="nearby-compare-intro">{project.nearbySpotlight.comparisonIntro}</p>
+      <div class="security-table-wrap">
+        <table class="security-table security-table--3col">
+          <thead>
+            <tr>
+              {project.nearbySpotlight.comparisonHeaders.map((head) => (
+                <th scope="col">{head}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {project.nearbySpotlight.comparisonRows.map((row, idx) => (
+              <tr class={idx === project.nearbySpotlight!.comparisonRows.length - 1 ? "nearby-highlight-row" : undefined}>
+                <th scope="row">{row[0]}</th>
+                <td data-label={project.nearbySpotlight!.comparisonHeaders[1]}>{row[1]}</td>
+                <td data-label={project.nearbySpotlight!.comparisonHeaders[2]}>{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+)}
+
 <!-- Real Interface Screenshot Gallery (Desktop Window & Mobile Phone Frames) -->
 {((project.desktopScreenshots && project.desktopScreenshots.length > 0) || project.screenshots.length > 0) && (
-  <section class="section-band section-band--alt">
+  <section class={galleryAltBand ? "section-band section-band--alt" : "section-band"}>
     <div class="container">
       <div class="section-head">
         <h2 class="display-type section-title">{galleryHeading}</h2>
@@ -372,7 +464,7 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
 
 <!-- Quick Start 3-Step Guide -->
 {project.quickStartSteps && project.quickStartSteps.length > 0 && (
-  <section class="section-band">
+  <section class={quickStartAltBand ? "section-band section-band--alt" : "section-band"}>
     <div class="container">
       <div class="section-head">
         <h2 class="display-type section-title">{quickStartHeading}</h2>
@@ -396,7 +488,7 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
 
 <!-- Security & Privacy Model Table (when provided, e.g. ARZHIVA) -->
 {project.securityTable && project.securityTable.rows.length > 0 && (
-  <section class="section-band section-band--alt">
+  <section class={securityAltBand ? "section-band section-band--alt" : "section-band"}>
     <div class="container">
       <div class="section-head">
         <h2 class="display-type section-title">
@@ -427,7 +519,7 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
 )}
 
 <!-- Layer 2: Deep Engineering Sections -->
-<section class={project.securityTable ? "section-band" : "section-band section-band--alt"}>
+<section class={archAltBand ? "section-band section-band--alt" : "section-band"}>
   <div class="container">
     <div class="section-head" style="align-items:flex-end;">
       <div>
@@ -486,7 +578,7 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
 </section>
 
 <!-- Official Access & Licensing Clarity Band -->
-<section class={project.securityTable ? "section-band section-band--alt" : "section-band"}>
+<section class={licenseAltBand ? "section-band section-band--alt" : "section-band"}>
   <div class="container">
     <div class="editorial-split editorial-split--plain" style="border-bottom:0;padding-block:0;">
       <div>
@@ -517,7 +609,7 @@ const faqAltBand = showSupport ? !hasSecurity : hasSecurity;
   <CryptoSupport
     lang={lang}
     id="support"
-    altBand={!hasSecurity}
+    altBand={supportAltBand}
     compact={true}
     pillar={project.pillar}
   />

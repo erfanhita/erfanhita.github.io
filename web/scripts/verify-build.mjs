@@ -161,6 +161,15 @@ for (const file of htmlFiles) {
   } catch (e) {
     errors.push(`${routePath}: invalid JSON-LD (${e.message})`);
   }
+
+  // 6. Image alt-attribute completeness check (every <img> must carry a non-empty alt)
+  for (const imgMatch of html.matchAll(/<img\b[^>]*>/gi)) {
+    const imgTag = imgMatch[0];
+    const altMatch = imgTag.match(/\balt=(["'])([\s\S]*?)\1/i);
+    if (!altMatch || !altMatch[2].trim()) {
+      errors.push(`${routePath}: <img> missing or empty alt attribute (${imgTag.slice(0, 90)})`);
+    }
+  }
 }
 
 for (const sitemapUrl of sitemapEntries.keys()) {

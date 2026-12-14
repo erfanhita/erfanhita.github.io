@@ -57,6 +57,19 @@ export interface ProductSecurityTable {
   rows: Array<[string, string]>;
 }
 
+export interface ProductNearbySpotlight {
+  eyebrow: string;
+  heading: string;
+  lead: string;
+  desktopShot: ProductShot;
+  mobileShot: ProductShot;
+  highlights: ProductFeature[];
+  comparisonHeading: string;
+  comparisonIntro: string;
+  comparisonHeaders: [string, string, string];
+  comparisonRows: Array<[string, string, string]>;
+}
+
 export interface ProjectItem {
   slug: "serptect" | "arzhiva" | "rata-note" | "babri-khan";
   name: string;
@@ -103,6 +116,7 @@ export interface ProjectItem {
   quickStartSteps?: ProductQuickStep[];
   securityHeading?: string;
   securityTable?: ProductSecurityTable;
+  nearbySpotlight?: ProductNearbySpotlight;
   galleryNote: string;
   desktopScreenshots?: ProductShot[];
   screenshots: ProductShot[];
@@ -337,6 +351,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Stores each website in its own SQLite WAL database and exports .xlsx maps, RTL/LTR .docx briefs, and Nginx/.htaccess redirect rules directly.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "BUILT-IN MODULE · SEND NEARBY (LOCALSEND V2)",
+        heading: "Transfer Phone, PC & Cloud Files Over Wi-Fi With VPNs Active",
+        lead: "Standalone transfer tools break on active VPNs, push ads, or limit you to local storage. Send Nearby inside ARZHIVA works as an ad-free SHAREit and LocalSend alternative for Android, Windows, and Linux that connects phone, laptop, and cloud drives over local Wi-Fi or mobile hotspots.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "ARZHIVA Desktop Send Nearby screen showing live discovery of a phone while VPN Wi-Fi bypass is active",
+          caption: "ARZHIVA Desktop Send Nearby (Linux & Windows)",
+          detail: "Live Wi-Fi and VPN bypass indicator on 192.168.100.15:53317 detecting a nearby Android phone automatically.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "ARZHIVA Android Send Nearby screen discovering a desktop computer with active VPN Wi-Fi bypass badge",
+          caption: "ARZHIVA Android Send Nearby",
+          detail: "Mutual discovery while Android VPN stays enabled (key icon in status bar) with customizable save destinations.",
+        },
+        highlights: [
+          {
+            title: "Send From Cloud Drives & Save Straight to Cloud",
+            detail:
+              "Standard Wi-Fi transfer apps only pick files already downloaded on your phone. Inside Send Nearby, pick files directly from Telegram Private Cloud, ArvanCloud/S3 buckets, WebDAV, SMB/NAS, or SFTP and stream them over local Wi-Fi to another phone or PC. For example, you can beam a multi-gigabyte video from your Telegram channel straight to a laptop, or save incoming files into a connected cloud vault without using phone storage.",
+          },
+          {
+            title: "Keep v2ray, Hiddify & WireGuard Internet Alive",
+            detail:
+              "Active VPN tunnels and mobile hotspots often stop devices from discovering each other or break internet when subnet scans hit tun0. Direct LAN socket binding pins UDP multicast (224.0.0.167:53317) and transfers to physical Wi-Fi and hotspot interfaces, filters out cellular CGNAT routes, prioritizes ARP neighbors, and supports Android 17 ACCESS_LOCAL_NETWORK.",
+          },
+          {
+            title: "LocalSend v2 Interoperability & Reverse-Pull Fallback",
+            detail:
+              "Two-way discovery works over HTTP or HTTPS with standalone LocalSend clients across Windows, Linux, Android, macOS, and iOS. Between two ARZHIVA devices, a built-in reverse-pull channel activates automatically when a laptop firewall or hotspot AP isolation blocks direct one-way uploads.",
+          },
+          {
+            title: "Always-On Receiver, Global Prompt, Quick Save & PIN",
+            detail:
+              "Background listening starts when the app opens, incoming transfers trigger a global prompt from any tab (and bring minimized desktop windows forward), SHA-256 checksums verify every batch, and optional Quick Save auto-accept, PIN protection, and manual IP entry handle restricted Wi-Fi networks.",
+          },
+        ],
+        comparisonHeading: "How ARZHIVA Send Nearby Compares to Cables & Other Apps",
+        comparisonIntro: "Side-by-side comparison across offline Wi-Fi transfer, cloud integration, and VPN compatibility:",
+        comparisonHeaders: ["Transfer Method", "Local Wi-Fi & Cloud Access", "VPN, Hotspot & Firewall Behavior"],
+        comparisonRows: [
+          [
+            "USB Cable",
+            "Local device folders only; physical wire required between Android and PC",
+            "Not affected by VPNs, though MTP transfers stall on large media batches",
+          ],
+          [
+            "Ad-Supported Apps (SHAREit, Zapya)",
+            "Ad-heavy interface with extra permissions; local device storage only",
+            "Frequently bundled with tracking; cannot access Telegram, S3, or NAS clouds",
+          ],
+          [
+            "Standalone LocalSend App",
+            "Clean, open-source, ad-free local Wi-Fi transfer; local device storage only",
+            "Requires manual Allow LAN toggles or disabling WireGuard/hotspots when discovery fails",
+          ],
+          [
+            "ARZHIVA Send Nearby (LocalSend v2)",
+            "Ad-free LocalSend v2 plus direct streaming from/to Telegram, S3, WebDAV, NAS & SFTP",
+            "Direct Wi-Fi socket bypass keeps VPN internet alive; adds Reverse Pull, Quick Save & PIN",
+          ],
+        ],
+      },
       quickStartHeading: "Quick Start in 3 Steps",
       quickStartSteps: [
         {
@@ -423,7 +501,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       name: "ARZHIVA",
       brandSubtitle: "File Manager & Unlimited Encrypted Telegram Cloud",
       inspectLabel: "Explore ARZHIVA & Download →",
-      archHeading: "Behind the App: 928 Kotlin Multiplatform Files, 5 ADRs & 387 Tests",
+      archHeading: "Behind the App: 934 Kotlin Multiplatform Files, 5 ADRs & 421 Tests",
       logo: {
         src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "ARZHIVA official icon",
@@ -435,12 +513,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/arzhiva/",
       metaTitle: "ARZHIVA — File Manager & Unlimited Telegram Cloud — Erfan Hita",
       metaDescription:
-        "Running out of phone or PC storage? Back up files to unlimited encrypted Telegram cloud with ARZHIVA, free up space, and send files over Wi-Fi.",
-      heroTitle: "ARZHIVA — File Manager & Encrypted Unlimited Telegram Cloud",
+        "Back up files to encrypted Telegram cloud with ARZHIVA, free up storage, and send local or cloud files over Wi-Fi even with VPNs active.",
+      heroTitle: "ARZHIVA — File Manager, Telegram Cloud & Wi-Fi Transfer",
       heroLead:
-        "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is a free, open-source file manager for Android, Windows, and Linux that lets you encrypt and upload photos, videos, and large files to unlimited Telegram cloud storage (or your own S3, WebDAV, NAS, and SFTP drives) so you can safely free up device space. It works locally from first launch with zero sign-up walls and includes fast Wi-Fi transfers between phone and PC.",
+        "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is an open-source file manager and ad-free LocalSend alternative for Android, Windows, and Linux that encrypts and uploads photos, videos, and large files to unlimited Telegram cloud storage (or S3, WebDAV, SMB, and SFTP drives) so you reclaim device space. With built-in Send Nearby, you can also transfer local or cloud files over Wi-Fi between phone and PC without USB cables or internet data, even while VPN tunnels or mobile hotspots are running.",
       oneLiner:
-        "Free open-source file manager for Android, Windows, and Linux. Encrypt and upload phone or PC files to unlimited Telegram cloud, free up device storage, and transfer over Wi-Fi.",
+        "Free open-source Android, Windows, and Linux file manager with encrypted unlimited Telegram cloud storage and VPN-safe Wi-Fi file transfer (Send Nearby) between phone, PC, and cloud drives.",
       statusLabel: "Open Source · v2.0 Pre-Release",
       statusTone: "os",
       sourceLabel: "GNU AGPLv3",
@@ -452,8 +530,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "ARZHIVA Desktop file manager and encrypted cloud hub interface",
       },
       metrics: [
-        { value: "928", label: "Kotlin Source Files" },
-        { value: "387", label: "Passing Tests (116 Suites)" },
+        { value: "934", label: "Kotlin Source Files" },
+        { value: "421", label: "Passing Tests (124 Suites)" },
         { value: "6 Sources", label: "Local, TG, S3, WebDAV, SMB, SFTP" },
         { value: "5 ADRs", label: "Architecture Decisions" },
       ],
@@ -478,9 +556,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Opens straight to your device folders on first launch with one-tap category views (Photos, Videos, PDFs, Documents, Audio, Archives), inline thumbnails, and hidden system dotfiles filtered out by default.",
         },
         {
-          title: "Phone-to-PC Wi-Fi Sharing That Works With VPNs On (LocalSend v2)",
+          title: "Transfer Files Over Wi-Fi With VPNs On (Send Nearby)",
           detail:
-            "Send files directly between phones and computers over local Wi-Fi with zero cloud uploads. It binds directly to physical Wi-Fi interfaces so nearby devices still connect even while v2ray, Clash, Hiddify, or WireGuard tunnels are running.",
+            "Compatible with LocalSend v2 (HTTP and HTTPS on port 53317) to send files from phone to PC or Linux without USB cables or internet data. Stream files straight from Telegram or S3 clouds to nearby devices, save incoming transfers directly into a cloud vault, and isolate LAN traffic so v2ray, Hiddify, Clash, or WireGuard never drops.",
         },
         {
           title: "All Clouds and Network Drives in One App",
@@ -493,6 +571,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Search across every connected source offline with tags and version history; preview camera RAW photos, SVG, PSD, multi-page PDFs, Office documents, spreadsheets, archives (ZIP, 7z, TAR), SQLite databases, and 70+ code formats.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "BUILT-IN MODULE · SEND NEARBY (LOCALSEND V2)",
+        heading: "Transfer Phone, PC & Cloud Files Over Wi-Fi With VPNs Active",
+        lead: "Standalone transfer tools break on active VPNs, push ads, or limit you to local storage. Send Nearby inside ARZHIVA works as an ad-free SHAREit and LocalSend alternative for Android, Windows, and Linux that connects phone, laptop, and cloud drives over local Wi-Fi or mobile hotspots.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "ARZHIVA Desktop Send Nearby screen showing live discovery of a phone while VPN Wi-Fi bypass is active",
+          caption: "ARZHIVA Desktop Send Nearby (Linux & Windows)",
+          detail: "Live Wi-Fi and VPN bypass indicator on 192.168.100.15:53317 detecting a nearby Android phone automatically.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "ARZHIVA Android Send Nearby screen discovering a desktop computer with active VPN Wi-Fi bypass badge",
+          caption: "ARZHIVA Android Send Nearby",
+          detail: "Mutual discovery while Android VPN stays enabled (key icon in status bar) with customizable save destinations.",
+        },
+        highlights: [
+          {
+            title: "Send From Cloud Drives & Save Straight to Cloud",
+            detail:
+              "Standard Wi-Fi transfer apps only pick files already downloaded on your phone. Inside Send Nearby, pick files directly from Telegram Private Cloud, ArvanCloud/S3 buckets, WebDAV, SMB/NAS, or SFTP and stream them over local Wi-Fi to another phone or PC. For example, you can beam a multi-gigabyte video from your Telegram channel straight to a laptop, or save incoming files into a connected cloud vault without using phone storage.",
+          },
+          {
+            title: "Keep v2ray, Hiddify & WireGuard Internet Alive",
+            detail:
+              "Active VPN tunnels and mobile hotspots often stop devices from discovering each other or break internet when subnet scans hit tun0. Direct LAN socket binding pins UDP multicast (224.0.0.167:53317) and transfers to physical Wi-Fi and hotspot interfaces, filters out cellular CGNAT routes, prioritizes ARP neighbors, and supports Android 17 ACCESS_LOCAL_NETWORK.",
+          },
+          {
+            title: "LocalSend v2 Interoperability & Reverse-Pull Fallback",
+            detail:
+              "Two-way discovery works over HTTP or HTTPS with standalone LocalSend clients across Windows, Linux, Android, macOS, and iOS. Between two ARZHIVA devices, a built-in reverse-pull channel activates automatically when a laptop firewall or hotspot AP isolation blocks direct one-way uploads.",
+          },
+          {
+            title: "Always-On Receiver, Global Prompt, Quick Save & PIN",
+            detail:
+              "Background listening starts when the app opens, incoming transfers trigger a global prompt from any tab (and bring minimized desktop windows forward), SHA-256 checksums verify every batch, and optional Quick Save auto-accept, PIN protection, and manual IP entry handle restricted Wi-Fi networks.",
+          },
+        ],
+        comparisonHeading: "How ARZHIVA Send Nearby Compares to Cables & Other Apps",
+        comparisonIntro: "Side-by-side comparison across offline Wi-Fi transfer, cloud integration, and VPN compatibility:",
+        comparisonHeaders: ["Transfer Method", "Local Wi-Fi & Cloud Access", "VPN, Hotspot & Firewall Behavior"],
+        comparisonRows: [
+          [
+            "USB Cable",
+            "Local device folders only; physical wire required between Android and PC",
+            "Not affected by VPNs, though MTP transfers stall on large media batches",
+          ],
+          [
+            "Ad-Supported Apps (SHAREit, Zapya)",
+            "Ad-heavy interface with extra permissions; local device storage only",
+            "Frequently bundled with tracking; cannot access Telegram, S3, or NAS clouds",
+          ],
+          [
+            "Standalone LocalSend App",
+            "Clean, open-source, ad-free local Wi-Fi transfer; local device storage only",
+            "Requires manual Allow LAN toggles or disabling WireGuard/hotspots when discovery fails",
+          ],
+          [
+            "ARZHIVA Send Nearby (LocalSend v2)",
+            "Ad-free LocalSend v2 plus direct streaming from/to Telegram, S3, WebDAV, NAS & SFTP",
+            "Direct Wi-Fi socket bypass keeps VPN internet alive; adds Reverse Pull, Quick Save & PIN",
+          ],
+        ],
+      },
       quickStartHeading: "Quick Start in 3 Steps",
       quickStartSteps: [
         {
@@ -569,9 +711,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           src: "/images/projects/arzhiva-ui-3.webp",
-          alt: "ARZHIVA cross-device pairing dialog supporting QR scan and local Wi-Fi transfer",
-          caption: "Phone-to-PC Wi-Fi & QR Pairing",
-          detail: "Pair phone and desktop over local Wi-Fi or QR tokens without uploading through the internet.",
+          alt: "ARZHIVA Sync Phone and PC pairing dialog for transferring credentials and settings with QR code or local PIN",
+          caption: "Sync Phone / PC Account (QR & PIN)",
+          detail: "Copy channel settings and login sessions between phone and desktop over local Wi-Fi with QR and PIN pairing.",
         },
       ],
       downloads: [
@@ -607,8 +749,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "Shared Core",
-          heading: "928 Kotlin Multiplatform Files & Strict Clean Architecture",
-          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA isolates Presentation -> Domain <- Data across 928 Kotlin files with zero Clean Architecture violations, running all 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP) behind a single StreamingStorageProvider contract.",
+          heading: "934 Kotlin Multiplatform Files & Strict Clean Architecture",
+          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA isolates Presentation -> Domain <- Data across 934 Kotlin files with zero Clean Architecture violations, running all 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP) behind a single StreamingStorageProvider contract.",
         },
         {
           eyebrow: "Resilience & Size",
@@ -617,8 +759,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           eyebrow: "Documentation & Tests",
-          heading: "5 Architecture Decision Records & 387 Passing Tests",
-          body: "Key engineering decisions covering KMP boundaries, 20+ GiB chunking, BYOK credentials, and the ARZHIVA 2.0 local-first multi-source model live in 5 ADRs (0001–0005), backed by 387 passing tests across 116 Gradle suites covering Room v21 migrations, FTS4 search, LocalSend v2, and VPN bypass.",
+          heading: "5 Architecture Decision Records & 421 Passing Tests",
+          body: "Key engineering decisions covering KMP boundaries, 20+ GiB chunking, BYOK credentials, and the ARZHIVA 2.0 local-first multi-source model live in 5 ADRs (0001–0005), backed by 421 passing tests across 124 Gradle suites covering Room v21 migrations, FTS4 search, LocalSend v2, and VPN bypass.",
         },
       ],
       relatedLinks: [
@@ -642,12 +784,16 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           a: "No, with encryption enabled ARZHIVA locks both file contents and filenames on your device using AES-256-GCM before uploading opaque blocks to your private Telegram channel. No intermediary server exists.",
         },
         {
-          q: "How do I recover my Telegram cloud files if I switch phones or laptops?",
-          a: "Install ARZHIVA on your new device, sign in with the same Telegram account, and enter your recovery passphrase to resynchronize your entire folder structure and file index.",
+          q: "Is Telegram required, why enter my own api_id, and how do I recover files on a new device?",
+          a: "Connecting Telegram is optional because ARZHIVA manages local device folders and Wi-Fi transfers without any account. When connecting Telegram, your own free api_id and api_hash from my.telegram.org link your phone directly to Telegram with zero shared servers, and signing in with that account plus your passphrase on a new device restores your cloud folder index.",
         },
         {
-          q: "Do I have to connect Telegram, and why do I enter my own api_id?",
-          a: "Connecting Telegram is completely optional because ARZHIVA works locally on device folders from first launch. When you connect Telegram, using your own free api_id and api_hash from my.telegram.org keeps your device talking straight to Telegram with zero shared middleware.",
+          q: "Can I transfer files between Android and PC over Wi-Fi while my VPN or mobile hotspot is active?",
+          a: "Yes. Send Nearby pins discovery multicast (224.0.0.167:53317) and local transfers directly to physical Wi-Fi and hotspot interfaces so v2ray, Hiddify, Clash, or WireGuard tunnels do not cut internet access. If a strict VPN blocks all local LAN sockets, a banner guides you to enable Allow LAN or connect manually by IP.",
+        },
+        {
+          q: "Do both devices need ARZHIVA installed for Send Nearby, and can I send Telegram cloud files directly?",
+          a: "Send Nearby speaks standard LocalSend v2 over HTTP and HTTPS, so you can also send and receive local files with devices running the standalone LocalSend app. Installing ARZHIVA on both devices unlocks Cloud-to-Nearby streaming from Telegram, S3, WebDAV, SMB, or SFTP, direct receive-to-cloud saving, and automatic reverse-pull fallback across restrictive firewalls.",
         },
         {
           q: "Which operating systems have prebuilt installers?",
@@ -728,6 +874,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Keeps English terms and code snippets aligned cleanly inside Persian paragraphs across a modern light and dark interface.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "BUILT-IN MODULE · SEND NEARBY (LOCALSEND V2)",
+        heading: "Transfer Phone, PC & Cloud Files Over Wi-Fi With VPNs Active",
+        lead: "Standalone transfer tools break on active VPNs, push ads, or limit you to local storage. Send Nearby inside ARZHIVA works as an ad-free SHAREit and LocalSend alternative for Android, Windows, and Linux that connects phone, laptop, and cloud drives over local Wi-Fi or mobile hotspots.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "ARZHIVA Desktop Send Nearby screen showing live discovery of a phone while VPN Wi-Fi bypass is active",
+          caption: "ARZHIVA Desktop Send Nearby (Linux & Windows)",
+          detail: "Live Wi-Fi and VPN bypass indicator on 192.168.100.15:53317 detecting a nearby Android phone automatically.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "ARZHIVA Android Send Nearby screen discovering a desktop computer with active VPN Wi-Fi bypass badge",
+          caption: "ARZHIVA Android Send Nearby",
+          detail: "Mutual discovery while Android VPN stays enabled (key icon in status bar) with customizable save destinations.",
+        },
+        highlights: [
+          {
+            title: "Send From Cloud Drives & Save Straight to Cloud",
+            detail:
+              "Standard Wi-Fi transfer apps only pick files already downloaded on your phone. Inside Send Nearby, pick files directly from Telegram Private Cloud, ArvanCloud/S3 buckets, WebDAV, SMB/NAS, or SFTP and stream them over local Wi-Fi to another phone or PC. For example, you can beam a multi-gigabyte video from your Telegram channel straight to a laptop, or save incoming files into a connected cloud vault without using phone storage.",
+          },
+          {
+            title: "Keep v2ray, Hiddify & WireGuard Internet Alive",
+            detail:
+              "Active VPN tunnels and mobile hotspots often stop devices from discovering each other or break internet when subnet scans hit tun0. Direct LAN socket binding pins UDP multicast (224.0.0.167:53317) and transfers to physical Wi-Fi and hotspot interfaces, filters out cellular CGNAT routes, prioritizes ARP neighbors, and supports Android 17 ACCESS_LOCAL_NETWORK.",
+          },
+          {
+            title: "LocalSend v2 Interoperability & Reverse-Pull Fallback",
+            detail:
+              "Two-way discovery works over HTTP or HTTPS with standalone LocalSend clients across Windows, Linux, Android, macOS, and iOS. Between two ARZHIVA devices, a built-in reverse-pull channel activates automatically when a laptop firewall or hotspot AP isolation blocks direct one-way uploads.",
+          },
+          {
+            title: "Always-On Receiver, Global Prompt, Quick Save & PIN",
+            detail:
+              "Background listening starts when the app opens, incoming transfers trigger a global prompt from any tab (and bring minimized desktop windows forward), SHA-256 checksums verify every batch, and optional Quick Save auto-accept, PIN protection, and manual IP entry handle restricted Wi-Fi networks.",
+          },
+        ],
+        comparisonHeading: "How ARZHIVA Send Nearby Compares to Cables & Other Apps",
+        comparisonIntro: "Side-by-side comparison across offline Wi-Fi transfer, cloud integration, and VPN compatibility:",
+        comparisonHeaders: ["Transfer Method", "Local Wi-Fi & Cloud Access", "VPN, Hotspot & Firewall Behavior"],
+        comparisonRows: [
+          [
+            "USB Cable",
+            "Local device folders only; physical wire required between Android and PC",
+            "Not affected by VPNs, though MTP transfers stall on large media batches",
+          ],
+          [
+            "Ad-Supported Apps (SHAREit, Zapya)",
+            "Ad-heavy interface with extra permissions; local device storage only",
+            "Frequently bundled with tracking; cannot access Telegram, S3, or NAS clouds",
+          ],
+          [
+            "Standalone LocalSend App",
+            "Clean, open-source, ad-free local Wi-Fi transfer; local device storage only",
+            "Requires manual Allow LAN toggles or disabling WireGuard/hotspots when discovery fails",
+          ],
+          [
+            "ARZHIVA Send Nearby (LocalSend v2)",
+            "Ad-free LocalSend v2 plus direct streaming from/to Telegram, S3, WebDAV, NAS & SFTP",
+            "Direct Wi-Fi socket bypass keeps VPN internet alive; adds Reverse Pull, Quick Save & PIN",
+          ],
+        ],
+      },
       quickStartHeading: "Quick Start in 3 Steps",
       quickStartSteps: [
         {
@@ -1043,6 +1253,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "هر وب‌سایت دیتابیس SQLite مجزای خودش را دارد و خروجی اکسل، بریف راست‌به‌چپ .docx و قوانین ریدایرکت Nginx و .htaccess مستقیم آماده می‌شود.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "بخش اختصاصی · SEND NEARBY (LOCALSEND V2)",
+        heading: "انتقال فایل بین گوشی و کامپیوتر بدون کابل، حتی با VPN روشن و مستقیم از ابر",
+        lead: "بسیاری از نرم‌افزارهای انتقال فایل بدون کابل روی گوشی ویندوز، اندروید و لینوکس هنگام روشن بودن ابزارهای VPN یا هات‌اسپات موبایل از کار می‌افتند و فقط به فایل‌های حافظه داخلی محدود هستند. بخش Send Nearby در آرژیوا مثل یک برنامه انتقال فایل سریع و بدون تبلیغات، گوشی، کامپیوتر و فضاهای ابری شما را روی وای‌فای محلی به هم متصل می‌کند.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه دسکتاپ آرژیوا با وضعیت سبز بای‌پس مستقیم وای‌فای هنگام روشن بودن VPN",
+          caption: "نمای دسکتاپ Send Nearby روی لینوکس و ویندوز",
+          detail: "شناسایی خودکار گوشی روی وای‌فای محلی (192.168.100.15:53317) با نمایش وضعیت فعال بودن بای‌پس VPN.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه اندروید آرژیوا هنگام شناسایی کامپیوتر با VPN فعال",
+          caption: "نمای موبایل Send Nearby در اندروید",
+          detail: "شناسایی دوطرفه لپ‌تاپ هم‌زمان با روشن بودن VPN در نوار وضعیت گوشی و امکان تغییر مسیر ذخیره فایل ورودی.",
+        },
+        highlights: [
+          {
+            title: "ارسال مستقیم از فضای ابری و ذخیره مستقیم در ابر",
+            detail:
+              "برخلاف برنامه‌های انتقال فایل رایج که فقط فایل‌های ذخیره شده در گوشی را می‌فرستند، در بخش Send Nearby آرژیوا می‌توانید فایل‌ها را مستقیم از کانال تلگرام، آروان‌کلود، S3، سرور WebDAV یا شبکه خانگی SMB/NAS و SFTP انتخاب کنید و از طریق وای‌فای به کامپیوتر یا گوشی دیگر بفرستید؛ یا در سمت گیرنده، فایل ورودی را بدون اشغال حافظه گوشی مستقیم در فضای ابری ذخیره کنید.",
+          },
+          {
+            title: "روشن ماندن VPN و قطع نشدن اینترنت در وای‌فای و هات‌اسپات",
+            detail:
+              "سوکت‌های شبکه محلی آرژیوا روی وای‌فای یا هات‌اسپات موبایل از مسیر مستقیم سخت‌افزاری عبور می‌کنند، آدرس‌های شبکه سیم‌کارت و ترافیک اسکن محلی را وارد تونل VPN نمی‌فرستند و همسایه‌های واقعی شبکه را در اولویت قرار می‌دهند. در نتیجه هنگام کار با v2ray، Hiddify، Clash یا WireGuard هم دستگاه‌ها پیدا می‌شوند و هم اینترنت اصلی برقرار می‌ماند؛ ضمن آنکه مجوز شبکه محلی اندروید ۱۷ نیز پشتیبانی می‌شود.",
+          },
+          {
+            title: "سازگاری کامل با LocalSend v2 و مسیر جایگزین فایروال",
+            detail:
+              "آرژیوا از طریق پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) با اپلیکیشن‌های مستقل LocalSend روی دستگاه‌های دیگر ارتباط برقرار می‌کند. بین دو دستگاه دارای آرژیوا، اگر فایروال سیستم یا تنظیمات ایزوله‌سازی هات‌اسپات مسیر ارسال مستقیم را ببندد، کانال جایگزین دریافت معکوس (Reverse Pull) به‌صورت خودکار وارد عمل می‌شود.",
+          },
+          {
+            title: "دریافت همیشه آماده، تایید خودکار و قفل PIN",
+            detail:
+              "گیرنده وای‌فای آرژیوا بلافاصله پس از باز شدن برنامه آماده دریافت است و پیام درخواست فایل در هر صفحه‌ای از برنامه (همراه با بالاآوردن پنجره دسکتاپ) نمایش داده می‌شود. سلامت تمام فایل‌ها با SHA-256 بررسی می‌شود و می‌توانید تایید خودکار (Quick Save)، کد PIN یا اتصال دستی با آدرس IP را فعال کنید.",
+          },
+        ],
+        comparisonHeading: "مقایسه بخش Send Nearby آرژیوا با کابل و نرم‌افزارهای انتقال فایل",
+        comparisonIntro: "تفاوت ارسال فایل بدون کابل در آرژیوا با روش‌های رایج، به این صورت است:",
+        comparisonHeaders: ["روش یا برنامه انتقال فایل", "انتقال وای‌فای و دسترسی ابری", "وضعیت با VPN روشن، هات‌اسپات و فایروال"],
+        comparisonRows: [
+          [
+            "کابل USB",
+            "فقط فایل‌های حافظه دستگاه؛ نیازمند کابل سالم و درایور سیستم",
+            "وابسته به VPN نیست، ولی در جابه‌جایی فایل‌های حجیم MTP ناپایدار می‌شود",
+          ],
+          [
+            "برنامه‌های تبلیغاتی (مثل شریت و زاپیا)",
+            "محیط شلوغ و تبلیغاتی؛ بدون اتصال به فضای ابری و NAS",
+            "محدود به حافظه داخلی و دارای ردیاب‌ها و مجوزهای اضافه",
+          ],
+          [
+            "اپلیکیشن مستقل LocalSend",
+            "رایگان، منبع‌باز و تمیز؛ اما فقط محدود به فایل‌های روی دستگاه",
+            "با برخی ابزارهای VPN یا هات‌اسپات موبایل نیازمند خاموش کردن VPN یا تنظیم دستی است",
+          ],
+          [
+            "بخش Send Nearby در آرژیوا",
+            "رایگان و بدون تبلیغ، سازگار با LocalSend v2 به همراه ارسال و دریافت مستقیم ابری",
+            "بای‌پس مستقیم وای‌فای بدون قطع اینترنت VPN به همراه کانال جایگزین فایروال و کد PIN",
+          ],
+        ],
+      },
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
@@ -1129,7 +1403,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       name: "آرژیوا (ARZHIVA)",
       brandSubtitle: "فایل منیجر و فضای ابری نامحدود تلگرام",
       inspectLabel: "بررسی و دانلود آرژیوا ←",
-      archHeading: "پشت صحنه فنی: ۹۲۸ فایل کاتلین مالتی‌پلتفرم، ۵ سند ADR و ۳۸۷ تست",
+      archHeading: "پشت صحنه فنی در ۹۳۴ فایل کاتلین مالتی‌پلتفرم، ۵ سند ADR و ۴۲۱ تست",
       logo: {
         src: "/images/projects/arzhiva-icon-sm.webp",
         alt: "لوگوی آرژیوا",
@@ -1141,12 +1415,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/arzhiva/",
       metaTitle: "آرژیوا | فایل منیجر و فضای ابری نامحدود تلگرام — عرفان هیتا",
       metaDescription:
-        "حافظه گوشی پر شده؟ با فایل منیجر آرژیوا، فایل‌های گوشی و کامپیوتر را با رمزگذاری در فضای ابری نامحدود تلگرام آپلود کنید و فضا خالی کنید.",
-      heroTitle: "آرژیوا — فایل منیجر و فضای ابری نامحدود تلگرام برای گوشی و کامپیوتر",
+        "با فایل منیجر آرژیوا فایل‌ها را در تلگرام رمزگذاری و ذخیره کنید و حتی با VPN روشن، بین گوشی و کامپیوتر بدون کابل و با وای‌فای ارسال کنید.",
+      heroTitle: "آرژیوا — فایل منیجر، فضای ابری تلگرام و انتقال فایل بدون کابل",
       heroLead:
-        "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس است که اجازه می‌دهد عکس‌ها، ویدیوها و فایل‌هایتان را با رمزگذاری کامل در فضای ابری نامحدود تلگرام (یا سرویس‌های ابری دلخواه خودتان) آپلود کنید و با خیال راحت حافظه گوشی و لپ‌تاپ را خالی کنید. از همان لحظه نصب، بدون ثبت‌نام روی فایل‌های دستگاه کار می‌کند و حتی برای انتقال سریع فایل از گوشی به کامپیوتر با وای‌فای هم کنارتان است.",
+        "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس است که فایل‌ها را رمزگذاری می‌کند و در فضای ابری نامحدود تلگرام (یا سرویس‌های S3، آروان‌کلود، WebDAV و NAS) ذخیره می‌کند تا حافظه دستگاه را آزاد کنید. همچنین با بخش Send Nearby، فایل‌های حافظه گوشی یا حتی فایل‌های داخل فضای ابری را بدون کابل و با وای‌فای بین گوشی و کامپیوتر ارسال می‌کنید؛ حتی زمانی که VPN یا هات‌اسپات موبایل روشن است.",
       oneLiner:
-        "فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس؛ فایل‌های گوشی و کامپیوترتان را با رمزگذاری کامل در فضای ابری نامحدود تلگرام آپلود کنید و حافظه دستگاهتان را خالی کنید.",
+        "فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس با فضای ابری رمزگذاری‌شده تلگرام و انتقال وای‌فای بدون کابل (Send Nearby) بین گوشی، کامپیوتر و فضای ابری حتی با VPN روشن.",
       statusLabel: "منبع‌باز · در آستانه v2.0",
       statusTone: "os",
       sourceLabel: "لایسنس GNU AGPLv3",
@@ -1158,8 +1432,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "نمای محیط دسکتاپ فایل منیجر و فضای ابری رمزگذاری‌شده آرژیوا",
       },
       metrics: [
-        { value: "۹۲۸", label: "فایل کد کاتلین" },
-        { value: "۳۸۷", label: "تست موفق (۱۱۶ مجموعه)" },
+        { value: "۹۳۴", label: "فایل کد کاتلین" },
+        { value: "۴۲۱", label: "تست موفق (۱۲۴ مجموعه)" },
         { value: "۶ منبع", label: "دستگاه، تلگرام، S3، NAS و..." },
         { value: "۵ سند", label: "تصمیم معماری (ADR)" },
       ],
@@ -1184,9 +1458,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "حتی بدون اتصال به تلگرام یا اینترنت، مثل یک فایل منیجر تمیز روی حافظه گوشی و کامپیوتر کار می‌کند؛ با دسته‌بندی یک‌کلیکه برای عکس‌ها، ویدیوها، فایل‌های PDF، اسناد، صوتی و آرشیوها، پیش‌نمایش بندانگشتی و مخفی‌ماندن پیش‌فرض فایل‌های سیستمی.",
         },
         {
-          title: "انتقال فایل از گوشی به کامپیوتر با وای‌فای، حتی با VPN روشن (Send Nearby)",
+          title: "انتقال فایل از گوشی به کامپیوتر با وای‌فای و هات‌اسپات حتی با VPN روشن",
           detail:
-            "سازگار با پروتکل LocalSend v2 برای ارسال مستقیم فایل بین گوشی و لپ‌تاپ بدون کابل و بدون مصرف اینترنت؛ با اتصال مستقیم به شبکه وای‌فای تا هنگام روشن بودن فیلترشکن‌ها و ابزارهای VPN (مثل v2ray، Hiddify، Clash و WireGuard) هم دستگاه‌ها همدیگر را پیدا کنند.",
+            "بخش Send Nearby با پشتیبانی از پروتکل LocalSend v2 روی پورت 53317 فایل‌ها را بین گوشی و کامپیوتر بدون کابل و بدون مصرف اینترنت جابه‌جا می‌کند. می‌توانید فایل را مستقیم از ابر تلگرام یا S3 به دستگاه نزدیک بفرستید، فایل دریافتی را مستقیم در ابر ذخیره کنید و بدون قطع شدن اینترنت، هنگام روشن بودن ابزارهای VPN هم تبادل فایل داشته باشید.",
         },
         {
           title: "یکجا کردن همه فضاهای ابری و شبکه خانگی در یک برنامه",
@@ -1199,6 +1473,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "جستجوی سریع در تمام پوشه‌ها و ابرهای متصل (FTS4)، برچسب‌گذاری و تاریخچه نسخه‌ها؛ باز کردن عکس‌های RAW دوربین، SVG، PSD، PDF چندصفحه‌ای، اسناد Word و PowerPoint، جداول اکسل و CSV، آرشیوهای ZIP و 7z و TAR، دیتابیس SQLite و پخش ویدیو درون برنامه.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "بخش اختصاصی · SEND NEARBY (LOCALSEND V2)",
+        heading: "انتقال فایل بین گوشی و کامپیوتر بدون کابل، حتی با VPN روشن و مستقیم از ابر",
+        lead: "بسیاری از نرم‌افزارهای انتقال فایل بدون کابل روی گوشی ویندوز، اندروید و لینوکس هنگام روشن بودن ابزارهای VPN یا هات‌اسپات موبایل از کار می‌افتند و فقط به فایل‌های حافظه داخلی محدود هستند. بخش Send Nearby در آرژیوا مثل یک برنامه انتقال فایل سریع و بدون تبلیغات، گوشی، کامپیوتر و فضاهای ابری شما را روی وای‌فای محلی به هم متصل می‌کند.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه دسکتاپ آرژیوا با وضعیت سبز بای‌پس مستقیم وای‌فای هنگام روشن بودن VPN",
+          caption: "نمای دسکتاپ Send Nearby روی لینوکس و ویندوز",
+          detail: "شناسایی خودکار گوشی روی وای‌فای محلی (192.168.100.15:53317) با نمایش وضعیت فعال بودن بای‌پس VPN.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه اندروید آرژیوا هنگام شناسایی کامپیوتر با VPN فعال",
+          caption: "نمای موبایل Send Nearby در اندروید",
+          detail: "شناسایی دوطرفه لپ‌تاپ هم‌زمان با روشن بودن VPN در نوار وضعیت گوشی و امکان تغییر مسیر ذخیره فایل ورودی.",
+        },
+        highlights: [
+          {
+            title: "ارسال مستقیم از فضای ابری و ذخیره مستقیم در ابر",
+            detail:
+              "برخلاف برنامه‌های انتقال فایل رایج که فقط فایل‌های ذخیره شده در گوشی را می‌فرستند، در بخش Send Nearby آرژیوا می‌توانید فایل‌ها را مستقیم از کانال تلگرام، آروان‌کلود، S3، سرور WebDAV یا شبکه خانگی SMB/NAS و SFTP انتخاب کنید و از طریق وای‌فای به کامپیوتر یا گوشی دیگر بفرستید؛ یا در سمت گیرنده، فایل ورودی را بدون اشغال حافظه گوشی مستقیم در فضای ابری ذخیره کنید.",
+          },
+          {
+            title: "روشن ماندن VPN و قطع نشدن اینترنت در وای‌فای و هات‌اسپات",
+            detail:
+              "سوکت‌های شبکه محلی آرژیوا روی وای‌فای یا هات‌اسپات موبایل از مسیر مستقیم سخت‌افزاری عبور می‌کنند، آدرس‌های شبکه سیم‌کارت و ترافیک اسکن محلی را وارد تونل VPN نمی‌فرستند و همسایه‌های واقعی شبکه را در اولویت قرار می‌دهند. در نتیجه هنگام کار با v2ray، Hiddify، Clash یا WireGuard هم دستگاه‌ها پیدا می‌شوند و هم اینترنت اصلی برقرار می‌ماند؛ ضمن آنکه مجوز شبکه محلی اندروید ۱۷ نیز پشتیبانی می‌شود.",
+          },
+          {
+            title: "سازگاری کامل با LocalSend v2 و مسیر جایگزین فایروال",
+            detail:
+              "آرژیوا از طریق پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) با اپلیکیشن‌های مستقل LocalSend روی دستگاه‌های دیگر ارتباط برقرار می‌کند. بین دو دستگاه دارای آرژیوا، اگر فایروال سیستم یا تنظیمات ایزوله‌سازی هات‌اسپات مسیر ارسال مستقیم را ببندد، کانال جایگزین دریافت معکوس (Reverse Pull) به‌صورت خودکار وارد عمل می‌شود.",
+          },
+          {
+            title: "دریافت همیشه آماده، تایید خودکار و قفل PIN",
+            detail:
+              "گیرنده وای‌فای آرژیوا بلافاصله پس از باز شدن برنامه آماده دریافت است و پیام درخواست فایل در هر صفحه‌ای از برنامه (همراه با بالاآوردن پنجره دسکتاپ) نمایش داده می‌شود. سلامت تمام فایل‌ها با SHA-256 بررسی می‌شود و می‌توانید تایید خودکار (Quick Save)، کد PIN یا اتصال دستی با آدرس IP را فعال کنید.",
+          },
+        ],
+        comparisonHeading: "مقایسه بخش Send Nearby آرژیوا با کابل و نرم‌افزارهای انتقال فایل",
+        comparisonIntro: "تفاوت ارسال فایل بدون کابل در آرژیوا با روش‌های رایج، به این صورت است:",
+        comparisonHeaders: ["روش یا برنامه انتقال فایل", "انتقال وای‌فای و دسترسی ابری", "وضعیت با VPN روشن، هات‌اسپات و فایروال"],
+        comparisonRows: [
+          [
+            "کابل USB",
+            "فقط فایل‌های حافظه دستگاه؛ نیازمند کابل سالم و درایور سیستم",
+            "وابسته به VPN نیست، ولی در جابه‌جایی فایل‌های حجیم MTP ناپایدار می‌شود",
+          ],
+          [
+            "برنامه‌های تبلیغاتی (مثل شریت و زاپیا)",
+            "محیط شلوغ و تبلیغاتی؛ بدون اتصال به فضای ابری و NAS",
+            "محدود به حافظه داخلی و دارای ردیاب‌ها و مجوزهای اضافه",
+          ],
+          [
+            "اپلیکیشن مستقل LocalSend",
+            "رایگان، منبع‌باز و تمیز؛ اما فقط محدود به فایل‌های روی دستگاه",
+            "با برخی ابزارهای VPN یا هات‌اسپات موبایل نیازمند خاموش کردن VPN یا تنظیم دستی است",
+          ],
+          [
+            "بخش Send Nearby در آرژیوا",
+            "رایگان و بدون تبلیغ، سازگار با LocalSend v2 به همراه ارسال و دریافت مستقیم ابری",
+            "بای‌پس مستقیم وای‌فای بدون قطع اینترنت VPN به همراه کانال جایگزین فایروال و کد PIN",
+          ],
+        ],
+      },
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
@@ -1275,9 +1613,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           src: "/images/projects/arzhiva-ui-3.webp",
-          alt: "پنجره ارسال فایل و جفت‌سازی آرژیوا بین موبایل و دسکتاپ با QR کد و شبکه محلی",
-          caption: "انتقال وای‌فای بین گوشی و کامپیوتر",
-          detail: "ارسال سریع فایل بین گوشی و لپ‌تاپ از طریق وای‌فای محلی و جفت‌سازی QR بدون اینترنت.",
+          alt: "پنجره همگام‌سازی حساب بین گوشی و دسکتاپ آرژیوا با کد QR و شبکه محلی",
+          caption: "همگام‌سازی حساب بین گوشی و کامپیوتر (QR)",
+          detail: "انتقال سریع تنظیمات کانال‌ها و نشست کاربری بین موبایل و دسکتاپ از طریق اسکن QR یا کد تایید روی وای‌فای محلی.",
         },
       ],
       downloads: [
@@ -1313,7 +1651,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "هسته مشترک",
-          heading: "۹۲۸ فایل کاتلین مالتی‌پلتفرم با معماری تمیز (Clean Architecture)",
+          heading: "۹۳۴ فایل کاتلین مالتی‌پلتفرم با معماری تمیز (Clean Architecture)",
           body: "جداسازی کامل لایه‌های Presentation -> Domain <- Data با صفر نقض وابستگی انجام شده و تمام ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP) پشت قرارداد واحد StreamingStorageProvider پیاده‌سازی شده‌اند.",
         },
         {
@@ -1323,8 +1661,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           eyebrow: "تست و مستندسازی",
-          heading: "۵ سند تصمیم معماری (ADR 0001–0005) و ۳۸۷ تست خودکار",
-          body: "تمام تصمیم‌های فنی نسخه ۲.۰ در ۵ سند ADR ثبت شده و ۳۸۷ تست خودکار در ۱۱۶ مجموعه Gradle شامل مهاجرت Room v21، جستجوی آفلاین FTS4، انتقال بین منابع، LocalSend v2 و بای‌پس VPN به‌صورت پیوسته اجرا می‌شوند.",
+          heading: "۵ سند تصمیم معماری (ADR 0001–0005) و ۴۲۱ تست خودکار",
+          body: "تمام تصمیم‌های فنی نسخه ۲.۰ در ۵ سند ADR ثبت شده و ۴۲۱ تست خودکار در ۱۲۴ مجموعه Gradle شامل مهاجرت Room v21، جستجوی آفلاین FTS4، انتقال بین منابع، LocalSend v2 و بای‌پس VPN به‌صورت پیوسته اجرا می‌شوند.",
         },
       ],
       relatedLinks: [
@@ -1348,12 +1686,16 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           a: "خیر، با فعال بودن رمزگذاری، آرژیوا پیش از ارسال هر تکه فایل، هم محتوا و هم نام فایل‌ها را روی خود دستگاه شما با AES-256-GCM قفل می‌کند. هیچ سرور واسطی وجود ندارد و کلید بازیابی فقط در اختیار خودتان است.",
         },
         {
-          q: "اگر گوشی یا کامپیوترم عوض شود، بازیابی فضای ابری تلگرام و فایل‌هایم چطور انجام می‌شود؟",
-          a: "کافی است آرژیوا را روی دستگاه جدید نصب کنید، با همان حساب تلگرام وارد شوید و عبارت عبور بازیابی خود را بزنید تا فهرست کامل پوشه‌ها و فایل‌ها دوباره همگام‌سازی و آماده دانلود شود.",
+          q: "آیا اتصال به تلگرام اجباری است، چرا api_id شخصی وارد می‌کنیم و بازیابی روی گوشی جدید چطور انجام می‌شود؟",
+          a: "خیر، آرژیوا بدون اتصال به تلگرام هم به‌عنوان فایل منیجر و ابزار ارسال وای‌فای کار می‌کند. برای اتصال به تلگرام، وارد کردن کلید رایگان شخصی از my.telegram.org باعث می‌شود برنامه مستقیم و بدون سرور واسط به تلگرام وصل شود و با نصب مجدد روی دستگاه جدید و وارد کردن عبارت عبور بازیابی، تمام پوشه‌ها و فایل‌ها دوباره همگام‌سازی می‌شوند.",
         },
         {
-          q: "آیا برای استفاده از آرژیوا حتماً باید به تلگرام وصل شوم و چرا api_id خودم را وارد می‌کنم؟",
-          a: "خیر، اتصال تلگرام کاملاً اختیاری است و آرژیوا بدون آن هم یک فایل منیجر کامل برای گوشی و کامپیوتر است. اگر تلگرام را وصل کنید، وارد کردن کلید رایگان شخصی از my.telegram.org باعث می‌شود برنامه مستقیم از دستگاه شما به تلگرام وصل شود و هیچ سرور واسطی میان شما نباشد.",
+          q: "آیا با روشن بودن VPN یا هات‌اسپات موبایل، انتقال فایل بین گوشی و کامپیوتر بدون کابل کار می‌کند؟",
+          a: "بله. بخش Send Nearby در آرژیوا ترافیک جست‌وجو (پورت 53317) و انتقال فایل را مستقیم روی کارت وای‌فای یا هات‌اسپات هدایت می‌کند و بسته‌های شبکه محلی را وارد تونل v2ray، Hiddify، Clash یا WireGuard نمی‌فرستد تا هم دستگاه‌ها همدیگر را پیدا کنند و هم اینترنت شما قطع نشود. اگر یک VPN به‌طور کامل دسترسی شبکه محلی را ببندد، برنامه گزینه Allow LAN و ورود دستی IP را راهنمایی می‌کند.",
+        },
+        {
+          q: "آیا برای ارسال فایل با وای‌فای باید هر دو طرف آرژیوا نصب داشته باشند؟",
+          a: "خیر. آرژیوا از پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) پشتیبانی می‌کند؛ بنابراین می‌توانید با دستگاهی که برنامه مستقل LocalSend دارد هم فایل تبادل کنید. با نصب آرژیوا در هر دو دستگاه، قابلیت‌های اختصاصی مانند ارسال مستقیم از فضای ابری، ذخیره مستقیم در ابر و دریافت معکوس در برابر فایروال نیز فعال می‌شوند.",
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
@@ -1434,6 +1776,70 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "نوشتن اصطلاح انگلیسی، لینک یا کد وسط پاراگراف فارسی جهت خط و نقطه‌گذاری را به هم نمی‌ریزد و رابط کاربری مدرن آن در حالت روشن و تیره روان اجرا می‌شود.",
         },
       ],
+      nearbySpotlight: {
+        eyebrow: "بخش اختصاصی · SEND NEARBY (LOCALSEND V2)",
+        heading: "انتقال فایل بین گوشی و کامپیوتر بدون کابل، حتی با VPN روشن و مستقیم از ابر",
+        lead: "بسیاری از نرم‌افزارهای انتقال فایل بدون کابل روی گوشی ویندوز، اندروید و لینوکس هنگام روشن بودن ابزارهای VPN یا هات‌اسپات موبایل از کار می‌افتند و فقط به فایل‌های حافظه داخلی محدود هستند. بخش Send Nearby در آرژیوا مثل یک برنامه انتقال فایل سریع و بدون تبلیغات، گوشی، کامپیوتر و فضاهای ابری شما را روی وای‌فای محلی به هم متصل می‌کند.",
+        desktopShot: {
+          src: "/images/projects/arzhiva-desktop-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه دسکتاپ آرژیوا با وضعیت سبز بای‌پس مستقیم وای‌فای هنگام روشن بودن VPN",
+          caption: "نمای دسکتاپ Send Nearby روی لینوکس و ویندوز",
+          detail: "شناسایی خودکار گوشی روی وای‌فای محلی (192.168.100.15:53317) با نمایش وضعیت فعال بودن بای‌پس VPN.",
+        },
+        mobileShot: {
+          src: "/images/projects/arzhiva-mobile-nearby.webp",
+          alt: "نمای واقعی بخش Send Nearby در نسخه اندروید آرژیوا هنگام شناسایی کامپیوتر با VPN فعال",
+          caption: "نمای موبایل Send Nearby در اندروید",
+          detail: "شناسایی دوطرفه لپ‌تاپ هم‌زمان با روشن بودن VPN در نوار وضعیت گوشی و امکان تغییر مسیر ذخیره فایل ورودی.",
+        },
+        highlights: [
+          {
+            title: "ارسال مستقیم از فضای ابری و ذخیره مستقیم در ابر",
+            detail:
+              "برخلاف برنامه‌های انتقال فایل رایج که فقط فایل‌های ذخیره شده در گوشی را می‌فرستند، در بخش Send Nearby آرژیوا می‌توانید فایل‌ها را مستقیم از کانال تلگرام، آروان‌کلود، S3، سرور WebDAV یا شبکه خانگی SMB/NAS و SFTP انتخاب کنید و از طریق وای‌فای به کامپیوتر یا گوشی دیگر بفرستید؛ یا در سمت گیرنده، فایل ورودی را بدون اشغال حافظه گوشی مستقیم در فضای ابری ذخیره کنید.",
+          },
+          {
+            title: "روشن ماندن VPN و قطع نشدن اینترنت در وای‌فای و هات‌اسپات",
+            detail:
+              "سوکت‌های شبکه محلی آرژیوا روی وای‌فای یا هات‌اسپات موبایل از مسیر مستقیم سخت‌افزاری عبور می‌کنند، آدرس‌های شبکه سیم‌کارت و ترافیک اسکن محلی را وارد تونل VPN نمی‌فرستند و همسایه‌های واقعی شبکه را در اولویت قرار می‌دهند. در نتیجه هنگام کار با v2ray، Hiddify، Clash یا WireGuard هم دستگاه‌ها پیدا می‌شوند و هم اینترنت اصلی برقرار می‌ماند؛ ضمن آنکه مجوز شبکه محلی اندروید ۱۷ نیز پشتیبانی می‌شود.",
+          },
+          {
+            title: "سازگاری کامل با LocalSend v2 و مسیر جایگزین فایروال",
+            detail:
+              "آرژیوا از طریق پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) با اپلیکیشن‌های مستقل LocalSend روی دستگاه‌های دیگر ارتباط برقرار می‌کند. بین دو دستگاه دارای آرژیوا، اگر فایروال سیستم یا تنظیمات ایزوله‌سازی هات‌اسپات مسیر ارسال مستقیم را ببندد، کانال جایگزین دریافت معکوس (Reverse Pull) به‌صورت خودکار وارد عمل می‌شود.",
+          },
+          {
+            title: "دریافت همیشه آماده، تایید خودکار و قفل PIN",
+            detail:
+              "گیرنده وای‌فای آرژیوا بلافاصله پس از باز شدن برنامه آماده دریافت است و پیام درخواست فایل در هر صفحه‌ای از برنامه (همراه با بالاآوردن پنجره دسکتاپ) نمایش داده می‌شود. سلامت تمام فایل‌ها با SHA-256 بررسی می‌شود و می‌توانید تایید خودکار (Quick Save)، کد PIN یا اتصال دستی با آدرس IP را فعال کنید.",
+          },
+        ],
+        comparisonHeading: "مقایسه بخش Send Nearby آرژیوا با کابل و نرم‌افزارهای انتقال فایل",
+        comparisonIntro: "تفاوت ارسال فایل بدون کابل در آرژیوا با روش‌های رایج، به این صورت است:",
+        comparisonHeaders: ["روش یا برنامه انتقال فایل", "انتقال وای‌فای و دسترسی ابری", "وضعیت با VPN روشن، هات‌اسپات و فایروال"],
+        comparisonRows: [
+          [
+            "کابل USB",
+            "فقط فایل‌های حافظه دستگاه؛ نیازمند کابل سالم و درایور سیستم",
+            "وابسته به VPN نیست، ولی در جابه‌جایی فایل‌های حجیم MTP ناپایدار می‌شود",
+          ],
+          [
+            "برنامه‌های تبلیغاتی (مثل شریت و زاپیا)",
+            "محیط شلوغ و تبلیغاتی؛ بدون اتصال به فضای ابری و NAS",
+            "محدود به حافظه داخلی و دارای ردیاب‌ها و مجوزهای اضافه",
+          ],
+          [
+            "اپلیکیشن مستقل LocalSend",
+            "رایگان، منبع‌باز و تمیز؛ اما فقط محدود به فایل‌های روی دستگاه",
+            "با برخی ابزارهای VPN یا هات‌اسپات موبایل نیازمند خاموش کردن VPN یا تنظیم دستی است",
+          ],
+          [
+            "بخش Send Nearby در آرژیوا",
+            "رایگان و بدون تبلیغ، سازگار با LocalSend v2 به همراه ارسال و دریافت مستقیم ابری",
+            "بای‌پس مستقیم وای‌فای بدون قطع اینترنت VPN به همراه کانال جایگزین فایروال و کد PIN",
+          ],
+        ],
+      },
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
@@ -1786,7 +2192,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "Shipping Standard",
       noteTitle: "Real devices, real stores, transparent code status.",
       noteBody:
-        "Open-source systems like ARZHIVA publish 928 Kotlin source files, 387 passing tests, and 5 architecture decision records under GNU AGPLv3. Store releases like Rata and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
+        "Open-source systems like ARZHIVA publish 934 Kotlin source files, 421 passing tests, and 5 architecture decision records under GNU AGPLv3. Store releases like Rata and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
       bottomCta: { label: "Inspect SerpTect Web Workspace →", href: "/projects/serptect/" },
       otherPillarCta: { label: "Switch to SEO Architecture", href: "/seo/" },
       faq: [
@@ -1909,7 +2315,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "استاندارد انتشار",
       noteTitle: "اجرای واقعی روی گوشی و شفافیت کامل در کد.",
       noteBody:
-        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۲۸ فایل کاتلین، ۳۸۷ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
+        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۳۴ فایل کاتلین، ۴۲۱ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
       bottomCta: { label: "بررسی رابط وب سرپتکت ←", href: "/fa/projects/serptect/" },
       otherPillarCta: { label: "ورود به بخش سئو", href: "/fa/seo/" },
       faq: [
@@ -2165,7 +2571,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "02 · Native & Multiplatform Craft",
           heading: "Kotlin Multiplatform & Jetpack Compose",
-          body: "Across 928 Kotlin files in ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
+          body: "Across 934 Kotlin files in ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
           tags: ["KMP + Compose", "TDLib", "Gyroscope", "AudioTrack"],
         },
         {
@@ -2184,7 +2590,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "Open Source",
       relatedTitle: "Explore ARZHIVA on 4 Operating Systems",
-      relatedBody: "Audit the 928-file Kotlin Multiplatform repository, 5 ADRs, and v2.0.0 desktop/mobile installers on the ARZHIVA page.",
+      relatedBody: "Audit the 934-file Kotlin Multiplatform repository, 5 ADRs, and v2.0.0 desktop/mobile installers on the ARZHIVA page.",
       relatedPrimary: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
       relatedLinks: [
         { label: "Modular Architecture & Encryption →", href: "/developer/architecture-backend-ai/" },
@@ -2198,7 +2604,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
-          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and an experimental unsigned CI Apple Silicon macOS (.dmg) package from one 928-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
+          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and an experimental unsigned CI Apple Silicon macOS (.dmg) package from one 934-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
         },
         {
           q: "How do you manage separate Iranian app stores like Cafe Bazaar and Myket?",
@@ -2226,7 +2632,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "01 · Data & Crypto",
           heading: "Client-Side Encryption & Deterministic Local Indexes",
-          body: "ARZHIVA isolates chunk splitting, key derivation, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), local Room FTS4 queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 387 passing tests across 116 Gradle suites.",
+          body: "ARZHIVA isolates chunk splitting, key derivation, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), local Room FTS4 queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 421 passing tests across 124 Gradle suites.",
           tags: ["AES-256-GCM", "5 ADRs", "Room FTS4", "WebDAV"],
         },
         {
@@ -2270,7 +2676,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "What verifies behavior before releases are published?",
-          a: "ARZHIVA validates its core modules with 387 passing tests across 116 Gradle suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
+          a: "ARZHIVA validates its core modules with 421 passing tests across 124 Gradle suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
         },
       ],
     },
@@ -2506,7 +2912,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "در آرژیوا ۲.۰، ۹۲۸ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
+          body: "در آرژیوا ۲.۰، ۹۳۴ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
         {
@@ -2540,7 +2946,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا یک پروژه Kotlin Multiplatform می‌تواند خروجی دسکتاپ استاندارد هم بدهد؟",
-          a: "بله، پروژه آرژیوا از یک کد مشترک ۹۲۸ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
+          a: "بله، پروژه آرژیوا از یک کد مشترک ۹۳۴ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
         },
         {
           q: "انتشار هم‌زمان روی کافه‌بازار و مایکت چطور مدیریت می‌شود؟",
@@ -2568,7 +2974,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۱ · داده و امنیت",
           heading: "رمزنگاری سمت کاربر و ایندکس محلی",
-          body: "آرژیوا بخش رمزنگاری قطعات فایل، ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، دیتابیس Room FTS4 و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۳۸۷ تست خودکار جدا کرده است.",
+          body: "آرژیوا بخش رمزنگاری قطعات فایل، ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، دیتابیس Room FTS4 و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۴۲۱ تست خودکار جدا کرده است.",
           tags: ["AES-256-GCM", "۵ سند ADR", "Room FTS4", "WebDAV"],
         },
         {
@@ -2589,7 +2995,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         "ثبت تصمیم‌های کلیدی سیستم در قالب اسناد ADR داخل مخزن کد",
         "رمزنگاری سمت کلاینت با AES-256-GCM پیش از ارسال داده به فضای ابری",
         "تفکیک لایه Repository و ایزولاسیون دیتابیس هر پروژه در حالت WAL",
-        "پشتوانه ۳۱۶ تست پایتون و ۳۸۷ تست کاتلین پیش از ارائه هر نسخه",
+        "پشتوانه ۳۱۶ تست پایتون و ۴۲۱ تست کاتلین پیش از ارائه هر نسخه",
       ],
       relatedEyebrow: "همکاری",
       relatedTitle: "نیاز به طراحی معماری یا ابزار اختصاصی دارید؟",
@@ -2612,7 +3018,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "صحت عملکرد سیستم‌ها پیش از انتشار چطور تست می‌شود؟",
-          a: "در آرژیوا ۳۸۷ تست کاتلین در ۱۱۶ مجموعه Gradle و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
+          a: "در آرژیوا ۴۲۱ تست کاتلین در ۱۲۴ مجموعه Gradle و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
         },
       ],
     },
@@ -2666,14 +3072,14 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "Multi-Platform Crypto Architecture · Open Source",
-        title: "Sharing 928 Kotlin Files Across Android and Desktop Targets in ARZHIVA 2.0",
+        title: "Sharing 934 Kotlin Files Across Android and Desktop Targets in ARZHIVA 2.0",
         dateAndSource: "2026-12-14 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
         problem:
           "Duplicating AES-256-GCM chunk encryption, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), LocalSend v2 LAN sharing, and Room FTS4 search across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
         method:
-          "Isolated chunking, key derivation, StreamingStorageProvider adapters, and Room v21 FTS4 indexing inside shared Kotlin Multiplatform source sets, documented 5 tradeoffs in ADRs (0001–0005), and verified targets via 116 Gradle suites and GitHub Actions packaging.",
+          "Isolated chunking, key derivation, StreamingStorageProvider adapters, and Room v21 FTS4 indexing inside shared Kotlin Multiplatform source sets, documented 5 tradeoffs in ADRs (0001–0005), and verified targets via 124 Gradle suites and GitHub Actions packaging.",
         findings: [
-          "928 tracked .kt files share core cryptography, 6 storage backends, and Compose Multiplatform screens across 116 Gradle suites (387 passing tests, 0 Clean Architecture violations).",
+          "934 tracked .kt files share core cryptography, 6 storage backends, and Compose Multiplatform screens across 124 Gradle suites (421 passing tests, 0 Clean Architecture violations).",
           "Release v2.0.0 ships keystore-signed split Android APKs (18.58 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
           "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
@@ -2756,14 +3162,14 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "معماری کراس‌پلتفرم · منبع‌باز",
-        title: "نگهداشت ۹۲۸ فایل کاتلین و اجرای آرژیوا ۲.۰ با یک هسته مشترک",
+        title: "نگهداشت ۹۳۴ فایل کاتلین و اجرای آرژیوا ۲.۰ با یک هسته مشترک",
         dateAndSource: "۲۳ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
         problem:
           "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، ۶ منبع ذخیره‌سازی (دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، انتقال وای‌فای LocalSend v2 و جستجوی محلی Room FTS4 برای هر سیستم‌عامل، باعث ناهماهنگی و خطاهای امنیتی می‌شود.",
         method:
-          "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس Room v21 در ماژول مشترک Kotlin Multiplatform جدا شدند، ۵ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۱۱۶ مجموعه تست Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
+          "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس Room v21 در ماژول مشترک Kotlin Multiplatform جدا شدند، ۵ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۱۲۴ مجموعه تست Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
-          "۹۲۸ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۳۸۷ تست موفق در ۱۱۶ مجموعه Gradle با صفر نقض معماری تمیز قرار دارند.",
+          "۹۳۴ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۴۲۱ تست موفق در ۱۲۴ مجموعه Gradle با صفر نقض معماری تمیز قرار دارند.",
           "نسخه ۲.۰.۰ شامل فایل اندروید امضاشده (arm64-v8a با حجم ۱۸.۵۸ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
           "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
@@ -2853,7 +3259,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "Planned Essay · Multi-Platform",
         title: "Practical TDLib Chunk Encryption Inside Kotlin Multiplatform",
         summary:
-          "Lessons from structuring 928 Kotlin files, 387 passing tests, and 5 ADRs for ARZHIVA 2.0 across Android, Windows, Linux, and macOS.",
+          "Lessons from structuring 934 Kotlin files, 421 passing tests, and 5 ADRs for ARZHIVA 2.0 across Android, Windows, Linux, and macOS.",
         status: "In Preparation",
         href: "/projects/arzhiva/",
         linkLabel: "ARZHIVA Code & Releases →",
@@ -2898,7 +3304,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "مقاله در دست تدوین · نرم‌افزار",
         title: "چالش‌های واقعی پیاده‌سازی TDLib و رمزنگاری فایل در Kotlin Multiplatform",
         summary:
-          "مرور تصمیم‌های معماری و تست‌های پروژه ۹۲۸ فایلی آرژیوا ۲.۰ روی موبایل و سه سیستم‌عامل دسکتاپ.",
+          "مرور تصمیم‌های معماری و تست‌های پروژه ۹۳۴ فایلی آرژیوا ۲.۰ روی موبایل و سه سیستم‌عامل دسکتاپ.",
         status: "در حال آماده‌سازی",
         href: "/fa/projects/arzhiva/",
         linkLabel: "کد و دانلود آرژیوا ←",
@@ -2921,7 +3327,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (928 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {
@@ -2969,7 +3375,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
     bioBody2:
-      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا ۲.۰ با ۹۲۸ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
+      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا ۲.۰ با ۹۳۴ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
     principlesHeading: "اصول کاری من",
     principles: [
       {

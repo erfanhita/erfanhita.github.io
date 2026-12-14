@@ -2554,6 +2554,116 @@ html[lang="fa"] .security-table thead th {
   }
 }
 
+.nearby-lead {
+  margin: 10px 0 0;
+  max-width: 74ch;
+  font-size: clamp(1rem, 1.25vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.nearby-stage {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(210px, 260px);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+}
+
+.nearby-figure {
+  margin: 0;
+}
+
+.nearby-figure-caption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.nearby-figure-caption strong {
+  display: block;
+  color: var(--ink-primary);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.nearby-mobile-figure {
+  width: 100%;
+  max-width: 256px;
+  justify-self: center;
+}
+
+.nearby-compare-head {
+  margin: 34px 0 6px;
+  font-size: clamp(1.18rem, 1.6vw, 1.42rem);
+  color: var(--ink-primary);
+}
+
+.nearby-compare-intro {
+  margin: 0 0 14px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.security-table--3col tbody th {
+  width: 24%;
+  min-width: 155px;
+}
+
+.nearby-highlight-row {
+  background-color: rgba(30, 70, 86, 0.055);
+}
+
+.nearby-highlight-row th {
+  color: var(--accent-dev);
+}
+
+@media (max-width: 820px) {
+  .nearby-stage {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .nearby-mobile-figure {
+    max-width: 248px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .security-table--3col thead {
+    display: none;
+  }
+  .security-table--3col tbody tr {
+    display: block;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .security-table--3col tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .security-table--3col tbody th {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0 0 8px;
+    font-size: 14.5px;
+  }
+  .security-table--3col tbody td {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 4px 0;
+    font-size: 13.5px;
+  }
+  .security-table--3col tbody td::before {
+    content: attr(data-label) " — ";
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+}
+
 /* ================================================================
    CRYPTO SUPPORT COMPONENT (USDT · BNB SMART CHAIN · BEP20)
    ================================================================ */
