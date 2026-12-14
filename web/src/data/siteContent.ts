@@ -519,7 +519,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is an open-source file manager and ad-free LocalSend alternative for Android, Windows, and Linux that encrypts and uploads photos, videos, and large files to unlimited Telegram cloud storage (or S3, WebDAV, SMB, and SFTP drives) so you reclaim device space. With built-in Send Nearby, you can also transfer local or cloud files over Wi-Fi between phone and PC without USB cables or internet data, even while VPN tunnels or mobile hotspots are running.",
       oneLiner:
         "Free open-source Android, Windows, and Linux file manager with encrypted unlimited Telegram cloud storage and VPN-safe Wi-Fi file transfer (Send Nearby) between phone, PC, and cloud drives.",
-      statusLabel: "Open Source · v2.0 Pre-Release",
+      statusLabel: "Open Source · v2.0.0",
       statusTone: "os",
       sourceLabel: "GNU AGPLv3",
       sourceTone: "os",
@@ -535,8 +535,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { value: "6 Sources", label: "Local, TG, S3, WebDAV, SMB, SFTP" },
         { value: "5 ADRs", label: "Architecture Decisions" },
       ],
-      downloadsHeading: "Download Latest Stable Release (v1.0.0)",
-      downloadsSub: "Live v1.0.0 installers for Android, Windows, and Linux (v2.0.0 binaries coming next on GitHub Releases)",
+      downloadsHeading: "Download Latest Release Directly (v2.0.0)",
+      downloadsSub: "Direct v2.0.0 installers for Android, Windows, and Linux (plus universal APK & experimental macOS build on GitHub)",
       featuresHeading: "What ARZHIVA Does for You",
       featuresSub: "Free · Zero intermediary server · GNU AGPLv3",
       features: [
@@ -720,29 +720,29 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "Android (ARM64)",
           title: "Android APK — Modern Phones",
-          meta: "v1.0.0 · Signed arm64-v8a (~13.6 MiB) · Recommended for Android 8+",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-arm64-v8a-release.apk",
+          meta: "v2.0.0 · arm64-v8a (~19.4 MiB) · Recommended for Android 8+",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "Download Android ARM64 .apk ↓",
         },
         {
           os: "Windows x64",
           title: "Windows Installer (.msi)",
-          meta: "v1.0.0 · Bundled JVM + VLC media support · Win 10/11",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0.msi",
+          meta: "v2.0.0 · Bundled JVM + VLC media support · Win 10/11",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0.msi",
           buttonLabel: "Download Windows .msi ↓",
         },
         {
           os: "Linux AppImage",
           title: "Portable Linux (.AppImage)",
-          meta: "v1.0.0 · x86_64 universal portable binary for any distro",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-x86_64.AppImage",
+          meta: "v2.0.0 · x86_64 universal portable binary for any distro",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-x86_64.AppImage",
           buttonLabel: "Download .AppImage ↓",
         },
         {
           os: "Ubuntu / Debian",
           title: "Debian Package (.deb)",
-          meta: "v1.0.0 · amd64 native installer with desktop entry",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/arzhiva_1.0.0_amd64.deb",
+          meta: "v2.0.0 · amd64 native installer with desktop entry",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/arzhiva_2.0.0_amd64.deb",
           buttonLabel: "Download .deb ↓",
         },
       ],
@@ -755,7 +755,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Resilience & Size",
           heading: "Built for Unstable Networks & Low Device Overhead",
-          body: "Transfers pipeline 256 KiB buffers with up to 3 concurrent small-file uploads, detect dropped VPN tunnels within 12 seconds, and resume without re-encrypting chunks. Split ABI packaging keeps the arm64-v8a Android APK lean at 18.58 MiB while desktop playback bounds libVLC memory cleanly.",
+          body: "Transfers pipeline 256 KiB buffers with up to 3 concurrent small-file uploads, detect dropped VPN tunnels within 12 seconds, and resume without re-encrypting chunks. Split ABI packaging keeps the arm64-v8a Android APK lean at 19.41 MiB with FFmpeg audio decoding included while desktop playback bounds libVLC memory cleanly.",
         },
         {
           eyebrow: "Documentation & Tests",
@@ -797,7 +797,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "Which operating systems have prebuilt installers?",
-          a: "Stable v1.0.0 installers (Android arm64/universal APKs, Windows .msi, Linux .AppImage and .deb) are live for direct download, while v2.0.0 source is already on GitHub main with final release packages publishing next. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached on GitHub Releases without physical Mac verification yet.",
+          a: "Prebuilt v2.0.0 installers (Android arm64-v8a and universal APKs, Windows .msi, Linux .AppImage and .deb) are published directly on GitHub Releases and linked above. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached on GitHub Releases without physical Mac verification yet.",
         },
       ],
     },
@@ -1421,7 +1421,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس است که فایل‌ها را رمزگذاری می‌کند و در فضای ابری نامحدود تلگرام (یا سرویس‌های S3، آروان‌کلود، WebDAV و NAS) ذخیره می‌کند تا حافظه دستگاه را آزاد کنید. همچنین با بخش Send Nearby، فایل‌های حافظه گوشی یا حتی فایل‌های داخل فضای ابری را بدون کابل و با وای‌فای بین گوشی و کامپیوتر ارسال می‌کنید؛ حتی زمانی که VPN یا هات‌اسپات موبایل روشن است.",
       oneLiner:
         "فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس با فضای ابری رمزگذاری‌شده تلگرام و انتقال وای‌فای بدون کابل (Send Nearby) بین گوشی، کامپیوتر و فضای ابری حتی با VPN روشن.",
-      statusLabel: "منبع‌باز · در آستانه v2.0",
+      statusLabel: "منبع‌باز · v2.0.0",
       statusTone: "os",
       sourceLabel: "لایسنس GNU AGPLv3",
       sourceTone: "os",
@@ -1437,8 +1437,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { value: "۶ منبع", label: "دستگاه، تلگرام، S3، NAS و..." },
         { value: "۵ سند", label: "تصمیم معماری (ADR)" },
       ],
-      downloadsHeading: "دانلود مستقیم آخرین نسخه پایدار (v1.0.0)",
-      downloadsSub: "فایل‌های آماده v1.0.0 برای اندروید، ویندوز و لینوکس (نصاب‌های نسخه ۲.۰.۰ به‌زودی منتشر می‌شوند)",
+      downloadsHeading: "دانلود مستقیم آخرین نسخه (v2.0.0)",
+      downloadsSub: "فایل‌های آماده v2.0.0 برای اندروید، ویندوز و لینوکس (نسخه APK عمومی و بیلد آزمایشی مک در گیت‌هاب)",
       featuresHeading: "آرژیوا چه کاری برای شما انجام می‌دهد؟",
       featuresSub: "رایگان · بدون سرور میانی · لایسنس منبع‌باز GNU AGPLv3",
       features: [
@@ -1622,29 +1622,29 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "اندروید (پیشنهادی ARM64)",
           title: "فایل نصب اندروید — گوشی‌های جدید",
-          meta: "نسخه ۱.۰.۰ · APK امضاشده arm64-v8a (~۱۳.۶ مگابایت) · اندروید ۸ و بالاتر",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-arm64-v8a-release.apk",
+          meta: "نسخه ۲.۰.۰ · arm64-v8a (~۱۹.۴ مگابایت) · اندروید ۸ و بالاتر",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "دانلود اندروید ARM64 (.apk) ↓",
         },
         {
           os: "ویندوز (Windows x64)",
           title: "نصاب ویندوز (.msi)",
-          meta: "نسخه ۱.۰.۰ · همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰ و ۱۱",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0.msi",
+          meta: "نسخه ۲.۰.۰ · همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰ و ۱۱",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0.msi",
           buttonLabel: "دانلود نسخه ویندوز (.msi) ↓",
         },
         {
           os: "لینوکس پورتابل (AppImage)",
           title: "نسخه پورتابل لینوکس (.AppImage)",
-          meta: "نسخه ۱.۰.۰ · اجرای بدون نصب روی تمامی توزیع‌های x86_64",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/Arzhiva-1.0.0-x86_64.AppImage",
+          meta: "نسخه ۲.۰.۰ · اجرای بدون نصب روی تمامی توزیع‌های x86_64",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-x86_64.AppImage",
           buttonLabel: "دانلود لینوکس (.AppImage) ↓",
         },
         {
           os: "اوبونتو / دبیان (Linux .deb)",
           title: "بسته نصبی دبیان و اوبونتو (.deb)",
-          meta: "نسخه ۱.۰.۰ · معماری amd64 با میانبر منوی دسکتاپ",
-          href: "https://github.com/erfanhita/arzhiva/releases/download/v1.0.0/arzhiva_1.0.0_amd64.deb",
+          meta: "نسخه ۲.۰.۰ · معماری amd64 با میانبر منوی دسکتاپ",
+          href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/arzhiva_2.0.0_amd64.deb",
           buttonLabel: "دانلود بسته دبیان (.deb) ↓",
         },
       ],
@@ -1657,7 +1657,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "تاب‌آوری شبکه و حجم کم",
           heading: "طراحی‌شده برای اینترنت ناپایدار و مصرف بهینه منابع",
-          body: "بافر انتقال ۲۵۶ کیلوبایتی، آپلود هم‌زمان تا ۳ فایل کوچک، تشخیص ۱۲ ثانیه‌ای قطعی VPN با ادامه انتقال بدون رمزگذاری مجدد، کاهش حجم APK نسخه arm64-v8a به ۱۸.۵۸ مگابایت و کنترل حافظه پخش ویدیو روی دسکتاپ.",
+          body: "بافر انتقال ۲۵۶ کیلوبایتی، آپلود هم‌زمان تا ۳ فایل کوچک، تشخیص ۱۲ ثانیه‌ای قطعی VPN با ادامه انتقال بدون رمزگذاری مجدد، بسته‌بندی arm64-v8a با حجم ۱۹.۴۱ مگابایت (همراه با رمزگشای صوتی FFmpeg) و کنترل حافظه پخش ویدیو روی دسکتاپ.",
         },
         {
           eyebrow: "تست و مستندسازی",
@@ -1699,7 +1699,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
-          a: "نصاب‌های پایدار نسخه ۱.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) هم‌اکنون آماده دانلود هستند و نصاب‌های نسخه ۲.۰.۰ پس از تست نهایی منتشر می‌شوند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک آزمایش نشده است.",
+          a: "نصاب‌های نسخه ۲.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) هم‌اکنون در بخش Releases گیت‌هاب و همین صفحه آماده دانلود هستند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک آزمایش نشده است.",
         },
       ],
     },
@@ -3080,7 +3080,7 @@ export const CASE_STUDIES: Record<
           "Isolated chunking, key derivation, StreamingStorageProvider adapters, and Room v21 FTS4 indexing inside shared Kotlin Multiplatform source sets, documented 5 tradeoffs in ADRs (0001–0005), and verified targets via 124 Gradle suites and GitHub Actions packaging.",
         findings: [
           "934 tracked .kt files share core cryptography, 6 storage backends, and Compose Multiplatform screens across 124 Gradle suites (421 passing tests, 0 Clean Architecture violations).",
-          "Release v2.0.0 ships keystore-signed split Android APKs (18.58 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
+          "Release v2.0.0 ships split Android APKs (19.41 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
           "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
         limitation:
@@ -3170,7 +3170,7 @@ export const CASE_STUDIES: Record<
           "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس Room v21 در ماژول مشترک Kotlin Multiplatform جدا شدند، ۵ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۱۲۴ مجموعه تست Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
           "۹۳۴ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۴۲۱ تست موفق در ۱۲۴ مجموعه Gradle با صفر نقض معماری تمیز قرار دارند.",
-          "نسخه ۲.۰.۰ شامل فایل اندروید امضاشده (arm64-v8a با حجم ۱۸.۵۸ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
+          "نسخه ۲.۰.۰ شامل فایل اندروید (arm64-v8a با حجم ۱۹.۴۱ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
           "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
         limitation:
