@@ -40,9 +40,17 @@ if (!fs.existsSync(robotsPath)) errors.push("Missing dist/robots.txt");
 
 if (errors.length > 0) fail(errors);
 
+const ISO_LASTMOD_RE = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}Z)?$/;
+
 const sitemapIndexXml = fs.readFileSync(sitemapIndexPath, "utf8");
 if (!sitemapIndexXml.includes(`${ORIGIN}/sitemap-0.xml`)) {
   errors.push("sitemap-index.xml does not reference sitemap-0.xml");
+}
+const indexLastmodMatch = sitemapIndexXml.match(/<lastmod>(.*?)<\/lastmod>/);
+if (!indexLastmodMatch || !ISO_LASTMOD_RE.test(indexLastmodMatch[1].trim())) {
+  errors.push(
+    `sitemap-index.xml missing or invalid <lastmod> (${JSON.stringify(indexLastmodMatch?.[1] ?? null)})`
+  );
 }
 
 const robotsTxt = fs.readFileSync(robotsPath, "utf8");
@@ -60,6 +68,12 @@ for (const urlBlock of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     continue;
   }
   const loc = locMatch[1].trim();
+  const lastmodMatch = block.match(/<lastmod>(.*?)<\/lastmod>/);
+  if (!lastmodMatch || !ISO_LASTMOD_RE.test(lastmodMatch[1].trim())) {
+    errors.push(
+      `Sitemap <url> missing or invalid <lastmod> for ${loc} (${JSON.stringify(lastmodMatch?.[1] ?? null)})`
+    );
+  }
   const alternates = {};
   for (const altMatch of block.matchAll(
     /<xhtml:link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"\s*\/>/g
