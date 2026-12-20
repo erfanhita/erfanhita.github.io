@@ -1533,7 +1533,8 @@ html[lang="fa"] .article-card-title {
 
 .article-card-title a {
   display: inline-block;
-  padding-block: 4px;
+  min-height: 44px;
+  padding-block: 7px;
   transition: color var(--dur-micro) var(--ease-out);
 }
 
@@ -2227,6 +2228,19 @@ html[data-pillar="dev"] .article-tldr {
 
 .article-prose ul {
   max-width: 70ch;
+}
+
+.article-prose strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.article-closing-paragraphs {
+  margin-top: 16px;
+}
+
+.article-closing-paragraphs .article-p:last-child {
+  margin-bottom: 0;
 }
 
 .article-inline-link {

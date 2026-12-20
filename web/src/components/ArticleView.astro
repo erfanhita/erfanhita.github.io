@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqBand from "./FaqBand.astro";
-import type { FullArticleData } from "../data/articlesContent";
+import type { FullArticleData, ParagraphChunk } from "../data/articlesContent";
 
 interface Props {
   article: FullArticleData;
@@ -113,6 +113,34 @@ const articleSchema: Record<string, unknown> = {
       </nav>
 
       <div class="article-layout article-prose">
+      {article.introParagraphs && article.introParagraphs.length > 0 && (
+        <div class="article-section">
+          {article.introParagraphs.map((para) => (
+            <p class="article-p">
+              {para.map((chunk: ParagraphChunk) =>
+                typeof chunk === "string" ? (
+                  chunk
+                ) : "bold" in chunk ? (
+                  <strong>{chunk.bold}</strong>
+                ) : chunk.external ? (
+                  <a
+                    class="article-inline-link"
+                    href={chunk.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {chunk.label}
+                  </a>
+                ) : (
+                  <a class="article-inline-link" href={chunk.href}>
+                    {chunk.label}
+                  </a>
+                )
+              )}
+            </p>
+          ))}
+        </div>
+      )}
 
       {article.sections.map((sec) => (
         <article class="article-section" id={sec.id}>
@@ -120,9 +148,20 @@ const articleSchema: Record<string, unknown> = {
 
           {sec.paragraphs.map((para) => (
             <p class="article-p">
-              {para.map((chunk) =>
+              {para.map((chunk: ParagraphChunk) =>
                 typeof chunk === "string" ? (
                   chunk
+                ) : "bold" in chunk ? (
+                  <strong>{chunk.bold}</strong>
+                ) : chunk.external ? (
+                  <a
+                    class="article-inline-link"
+                    href={chunk.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {chunk.label}
+                  </a>
                 ) : (
                   <a class="article-inline-link" href={chunk.href}>
                     {chunk.label}
@@ -163,9 +202,63 @@ const articleSchema: Record<string, unknown> = {
           {sec.bullets && sec.bullets.length > 0 && (
             <ul>
               {sec.bullets.map((b) => (
-                <li>{b}</li>
+                <li>
+                  {typeof b === "string" ? (
+                    b
+                  ) : (
+                    b.map((chunk: ParagraphChunk) =>
+                      typeof chunk === "string" ? (
+                        chunk
+                      ) : "bold" in chunk ? (
+                        <strong>{chunk.bold}</strong>
+                      ) : chunk.external ? (
+                        <a
+                          class="article-inline-link"
+                          href={chunk.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {chunk.label}
+                        </a>
+                      ) : (
+                        <a class="article-inline-link" href={chunk.href}>
+                          {chunk.label}
+                        </a>
+                      )
+                    )
+                  )}
+                </li>
               ))}
             </ul>
+          )}
+
+          {sec.closingParagraphs && sec.closingParagraphs.length > 0 && (
+            <div class="article-closing-paragraphs">
+              {sec.closingParagraphs.map((para) => (
+                <p class="article-p">
+                  {para.map((chunk: ParagraphChunk) =>
+                    typeof chunk === "string" ? (
+                      chunk
+                    ) : "bold" in chunk ? (
+                      <strong>{chunk.bold}</strong>
+                    ) : chunk.external ? (
+                      <a
+                        class="article-inline-link"
+                        href={chunk.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {chunk.label}
+                      </a>
+                    ) : (
+                      <a class="article-inline-link" href={chunk.href}>
+                        {chunk.label}
+                      </a>
+                    )
+                  )}
+                </p>
+              ))}
+            </div>
           )}
         </article>
       ))}

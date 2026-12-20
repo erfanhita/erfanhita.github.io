@@ -3277,6 +3277,18 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     slots: [
       {
         pillar: "dev",
+        eyebrow: "مقاله منتشرشده · هوش مصنوعی و برنامه‌نویسی",
+        title: "وایب کدینگ چیست؟ آینده برنامه نویسی با هوش مصنوعی",
+        summary:
+          "بررسی آمارهای ۲۰۲۵ و ۲۰۲۶، تفاوت وایب کدینگ با مهندسی ایجنتی و تجربه واقعی ساخت رتا، ببری خان و آرژیوا با هوش مصنوعی.",
+        status: "منتشرشده",
+        href: "/fa/blog/what-is-vibe-coding/",
+        linkLabel: "مطالعه مقاله کامل ←",
+        secondaryHref: "/fa/developer/architecture-backend-ai/",
+        secondaryLabel: "معماری نرم‌افزار و هوش مصنوعی ←",
+      },
+      {
+        pillar: "dev",
         eyebrow: "مقاله منتشرشده · فلاتر و موبایل",
         title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (تجربه واقعی محصول)",
         summary:

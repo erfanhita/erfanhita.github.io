@@ -25,6 +25,7 @@ Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.
 
 - [View Source vs. Rendered DOM in Technical SEO Audits](https://erfanhita.com/blog/view-source-vs-rendered-dom-audit/): Engineering guide comparing HTTP raw HTML against Playwright rendered DOM, canonical traps, and static Astro builds.
 - [فلاتر چیست و چه زمانی انتخاب درستی است؟](https://erfanhita.com/fa/blog/what-is-flutter-and-when-to-use-it/): Persian engineering breakdown comparing Flutter (Rata) against Kotlin Multiplatform (ARZHIVA) and Jetpack Compose (Babri Khan).
+- [وایب کدینگ چیست؟ آینده برنامه نویسی با هوش مصنوعی](https://erfanhita.com/fa/blog/what-is-vibe-coding/): Persian analytical essay on Vibe Coding vs. Agentic Engineering, 2025–2026 research data (Stack Overflow, METR, Veracode, DORA), and real building experience across Rata, Babri Khan, and ARZHIVA.
 - [Case Studies](https://erfanhita.com/case-studies/): Real engineering and SERP architecture case studies with reproducible crawl metrics.
 
 ## Author, About & Contact
