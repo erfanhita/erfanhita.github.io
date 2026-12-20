@@ -4,15 +4,15 @@
   "version": "2.0.0",
   "versionCode": 2,
   "minSupportedVersion": "1.0.0",
-  "publishedAt": "2026-12-14T18:30:13Z",
+  "publishedAt": "2026-12-20T20:38:00Z",
   "pageUrl": {
     "en": "https://erfanhita.com/projects/arzhiva/",
     "fa": "https://erfanhita.com/fa/projects/arzhiva/"
   },
   "releaseUrl": "https://github.com/erfanhita/arzhiva/releases/tag/v2.0.0",
   "notes": {
-    "en": "ARZHIVA v2.0.0: GNU AGPLv3, local-first 6-source workspace, Send Nearby (LocalSend v2 with Cloud-to-Device streaming & active-VPN Wi-Fi bypass), two-way Sync Phone/PC, cross-platform Local WebDAV server, and hybrid erfanhita.com update checker.",
-    "fa": "نسخه ۲.۰.۰ آرژیوا: لایسنس GNU AGPLv3، محیط ۶منبعی بدون ثبت‌نام، Send Nearby (ارسال وای‌فای با VPN روشن و ارسال مستقیم از فضای ابری)، همگام‌سازی گوشی و دسکتاپ با QR، سرور WebDAV و چک آپدیت ترکیبی."
+    "en": "ARZHIVA v2.0.0 (refreshed build): GNU AGPLv3, local-first workspace with Google Drive (standard & custom Client ID), Telegram encrypted vault, S3/WebDAV/SMB/SFTP, built-in Download Manager (direct batch links + YouTube/Instagram with optional account sign-in), full Persian RTL/Vazirmatn localization, Send Nearby (LocalSend v2), Phone/PC multi-cloud sync, and static broadcast announcements.",
+    "fa": "نسخه 2.0.0 آرژیوا (بیلد به‌روزشده): لایسنس GNU AGPLv3، محیط محلی‌محور با گوگل درایو (حالت ساده و شناسه کلاینت شخصی)، فضای ابری رمزنگاری‌شده تلگرام، S3/WebDAV/SMB/SFTP، دانلود منیجر داخلی (لینک مستقیم گروهی و یوتیوب/اینستاگرام با امکان اتصال حساب یوتیوب)، فارسی‌سازی کامل RTL با فونت وزیرمتن، ارسال بی‌سیم (LocalSend v2)، همگام‌سازی چندمنبعی گوشی و رایانه و سامانه اعلان‌های ایستا."
   },
   "downloads": {
     "android_arm64": "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",

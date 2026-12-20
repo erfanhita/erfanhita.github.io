@@ -720,7 +720,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "Android (ARM64)",
           title: "Android APK — Modern Phones",
-          meta: "v2.0.0 · arm64-v8a (~19.4 MiB) · Recommended for Android 8+",
+          meta: "v2.0.0 · arm64-v8a (~35.4 MiB) · Recommended for Android 8+",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "Download Android ARM64 .apk ↓",
         },
@@ -755,7 +755,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Resilience & Size",
           heading: "Built for Unstable Networks & Low Device Overhead",
-          body: "Transfers pipeline 256 KiB buffers with up to 3 concurrent small-file uploads, detect dropped VPN tunnels within 12 seconds, and resume without re-encrypting chunks. Split ABI packaging keeps the arm64-v8a Android APK lean at 19.41 MiB with FFmpeg audio decoding included while desktop playback bounds libVLC memory cleanly.",
+          body: "Transfers pipeline 256 KiB buffers with up to 3 concurrent small-file uploads, detect dropped VPN tunnels within 12 seconds, and resume without re-encrypting chunks. Split ABI packaging keeps the refreshed arm64-v8a Android APK at 35.36 MiB (including bundled media download engine, Vazirmatn fonts, Google Drive, and full EN/FA UI) while desktop playback bounds libVLC memory cleanly.",
         },
         {
           eyebrow: "Documentation & Tests",
@@ -1622,7 +1622,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "اندروید (پیشنهادی ARM64)",
           title: "فایل نصب اندروید — گوشی‌های جدید",
-          meta: "نسخه ۲.۰.۰ · arm64-v8a (~۱۹.۴ مگابایت) · اندروید ۸ و بالاتر",
+          meta: "نسخه ۲.۰.۰ · arm64-v8a (~۳۵.۴ مگابایت) · اندروید ۸ و بالاتر",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "دانلود اندروید ARM64 (.apk) ↓",
         },
@@ -1657,7 +1657,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "تاب‌آوری شبکه و حجم کم",
           heading: "طراحی‌شده برای اینترنت ناپایدار و مصرف بهینه منابع",
-          body: "بافر انتقال ۲۵۶ کیلوبایتی، آپلود هم‌زمان تا ۳ فایل کوچک، تشخیص ۱۲ ثانیه‌ای قطعی VPN با ادامه انتقال بدون رمزگذاری مجدد، بسته‌بندی arm64-v8a با حجم ۱۹.۴۱ مگابایت (همراه با رمزگشای صوتی FFmpeg) و کنترل حافظه پخش ویدیو روی دسکتاپ.",
+          body: "بافر انتقال ۲۵۶ کیلوبایتی، آپلود هم‌زمان تا ۳ فایل کوچک، تشخیص ۱۲ ثانیه‌ای قطعی VPN با ادامه انتقال بدون رمزگذاری مجدد، بسته‌بندی arm64-v8a به‌روزشده با حجم ۳۵.۳۶ مگابایت (شامل موتور دانلود رسانه، فونت وزیرمتن، گوگل درایو و رابط کاربری کامل فارسی/انگلیسی) و کنترل حافظه پخش ویدیو روی دسکتاپ.",
         },
         {
           eyebrow: "تست و مستندسازی",
