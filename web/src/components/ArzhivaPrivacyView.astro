@@ -1,0 +1,210 @@
+---
+interface Props {
+  lang: "en" | "fa";
+}
+
+interface PolicySection {
+  eyebrow: string;
+  heading: string;
+  body: string;
+}
+
+const { lang } = Astro.props;
+const isFa = lang === "fa";
+
+const homeHref = isFa ? "/fa/" : "/";
+const projectsHref = isFa ? "/fa/projects/" : "/projects/";
+const arzhivaHref = isFa ? "/fa/projects/arzhiva/" : "/projects/arzhiva/";
+const contactHref = isFa ? "/fa/contact/" : "/contact/";
+
+const homeLabel = isFa ? "خانه" : "Home";
+const projectsLabel = isFa ? "پروژه‌ها" : "Projects";
+const currentLabel = isFa ? "سیاست حریم خصوصی" : "Privacy Policy";
+
+const eyebrow = isFa ? "آرژیوا · حریم خصوصی و داده‌های کاربر" : "ARZHIVA · PRIVACY & USER DATA";
+const h1Title = isFa ? "سیاست حریم خصوصی آرژیوا" : "ARZHIVA Privacy Policy";
+const lead = isFa
+  ? "آرژیوا (ARZHIVA) توسط عرفان هیتا توسعه داده می‌شود و به‌صورت محلی روی اندروید، ویندوز، لینوکس و مک اجرا می‌شود. این صفحه توضیح می‌دهد برنامه با فایل‌های دستگاه، دسترسی گوگل درایو (drive.file)، سرویس‌های ابری و پرداخت‌های حمایتی دقیقاً چه کار می‌کند. هیچ سرور مرکزی برای ردیابی، نمایش تبلیغات یا فروش اطلاعات کاربران وجود ندارد."
+  : "Erfan Hita builds ARZHIVA as a local-first file manager and encrypted cloud tool for Android, Windows, Linux, and macOS. This policy explains what ARZHIVA does with local files, Google Drive access, connected clouds, and optional donations. No central ARZHIVA server tracks you, serves ads, or sells personal data.";
+
+const effectiveLabel = isFa
+  ? "آخرین به‌روزرسانی: 29 آذر 1405 (20 دسامبر 2026)"
+  : "Effective Date: December 20, 2026";
+const contactEmail = "erfan.hita@gmail.com";
+
+const sections: PolicySection[] = isFa
+  ? [
+      {
+        eyebrow: "معماری محلی",
+        heading: "بدون سرور مرکزی و بدون تبلیغات",
+        body: "فایل‌ها، تنظیمات و اطلاعات اتصال حساب‌ها فقط روی دستگاه خود شما ذخیره می‌شوند. آرژیوا هیچ SDK تبلیغاتی، ردیاب رفتاری یا سرور واسط برای جمع‌آوری فایل‌ها ندارد و هنگام انتقال داده، ارتباط مستقیم بین دستگاه شما و سرویس ابری انتخابی‌تان برقرار می‌شود.",
+      },
+      {
+        eyebrow: "گوگل درایو (OAuth 2.0)",
+        heading: "استفاده محدود از داده‌های گوگل درایو",
+        body: "در حالت پیش‌فرض، آرژیوا فقط مجوز غیرحساس https://www.googleapis.com/auth/drive.file را درخواست می‌کند. با این مجوز، برنامه تنها به فایل‌ها و پوشه‌هایی دسترسی دارد که خود آرژیوا می‌سازد یا شما صریحاً در برنامه انتخاب می‌کنید. اگر در بخش تنظیمات پیشرفته کلید Google Cloud اختصاصی خودتان را وارد کنید، آن کلید و توکن‌ها فقط روی دستگاه شما باقی می‌مانند. توکن‌های OAuth به‌صورت رمزنگاری‌شده در حافظه امن دستگاه (EncryptedSourceCredentialStore) ذخیره می‌شوند.",
+      },
+      {
+        eyebrow: "تعهد Limited Use گوگل",
+        heading: "رعایت سیاست داده‌های کاربر گوگل",
+        body: "استفاده و انتقال اطلاعات دریافت‌شده از APIهای گوگل در آرژیوا کاملاً تابع Google API Services User Data Policy و الزامات Limited Use است. آرژیوا اطلاعات گوگل کاربران را به هیچ شخص ثالثی نمی‌فروشد، برای تبلیغات هدفمند استفاده نمی‌کند و برای آموزش مدل‌های عمومی هوش مصنوعی یا یادگیری ماشین به کار نمی‌برد.",
+      },
+      {
+        eyebrow: "سایر سرویس‌ها و ارسال نزدیک",
+        heading: "تلگرام، S3، WebDAV، SMB، SFTP و شبکه محلی",
+        body: "هنگام اتصال به تلگرام (MTProto)، فضای S3، سرور WebDAV، شبکه محلی SMB یا SFTP، اطلاعات اتصال و کلیدهای رمزگذاری به‌صورت رمزنگاری‌شده روی دستگاه خودتان نگه داشته می‌شوند. قابلیت ارسال نزدیک (Send Nearby) فایل‌ها را فقط داخل شبکه وای‌فای محلی بین دستگاه‌های خود شما منتقل می‌کند و هیچ داده‌ای به سرور خارجی ارسال نمی‌شود.",
+      },
+      {
+        eyebrow: "دانلود منیجر و ورود اختیاری",
+        heading: "لینک‌های مستقیم و نشست اختیاری یوتوب",
+        body: "فایل‌های دانلودشده به‌طور پیش‌فرض در پوشه Downloads/Arzhiva/Downloads روی دستگاه شما ذخیره می‌شوند. اگر برای رفع بررسی امنیتی یوتوب تصمیم بگیرید داخل برنامه وارد حساب یوتوب شوید، کوکی نشست فقط به‌صورت خصوصی در حافظه پشتیبان‌گیری‌نشده دستگاه (noBackupFilesDir) نگهداری می‌شود و هر زمان می‌توانید از بخش تنظیمات دانلود منیجر آن را حذف کنید.",
+      },
+      {
+        eyebrow: "حمایت مالی و پرداخت‌ها",
+        heading: "تراکنش‌های مارکت‌ها و کیف پول کریپتو",
+        body: "پرداخت‌های حمایتی اختیاری در نسخه‌های مایکت و کافه‌بازار مستقیماً توسط درگاه پرداخت همان مارکت پردازش می‌شوند و آرژیوا اطلاعات کارت بانکی شما را نمی‌بیند. در نسخه‌های وب‌سایت و دسکتاپ فقط یک آدرس ثابت کیف پول نمایش داده می‌شود و هیچ اطلاعات پرداخت شخصی جمع‌آوری نمی‌گردد.",
+      },
+      {
+        eyebrow: "کنترل و حذف داده‌ها",
+        heading: "لغو دسترسی گوگل و پاک‌کردن کامل اطلاعات",
+        body: "هر زمان که بخواهید می‌توانید اتصال گوگل درایو را از بخش ابرها و درایوها قطع کنید، داده‌های برنامه را از تنظیمات سیستم‌عامل پاک کنید و مجوز دسترسی آرژیوا را از نشانی myaccount.google.com/permissions در حساب گوگل خود لغو نمایید. با قطع اتصال، توکن‌های محلی از روی دستگاه حذف می‌شوند.",
+      },
+      {
+        eyebrow: "تماس با توسعه‌دهنده",
+        heading: "پاسخ‌گویی درباره حریم خصوصی",
+        body: "برای پرسش‌ها یا گزارش موارد مربوط به حریم خصوصی و دسترسی داده‌ها در آرژیوا، می‌توانید از طریق ایمیل erfan.hita@gmail.com یا صفحه تماس وب‌سایت با عرفان هیتا در ارتباط باشید.",
+      },
+    ]
+  : [
+      {
+        eyebrow: "LOCAL-FIRST DESIGN",
+        heading: "No Central Tracking Server or Ads",
+        body: "Your files, preferences, and connection credentials stay on your own device. For example, when you back up a folder to cloud storage, data moves straight from your phone or computer to the provider you chose. ARZHIVA does not include ad networks, analytics trackers, or a central ARZHIVA file server.",
+      },
+      {
+        eyebrow: "GOOGLE DRIVE (OAUTH 2.0)",
+        heading: "Minimal Scope and Local Token Storage",
+        body: "By default, ARZHIVA requests only 1 non-sensitive Google Drive scope: https://www.googleapis.com/auth/drive.file. That scope lets the app read and write only the files and folders ARZHIVA creates or that you pick directly. If you enter your own Google Cloud Client ID inside advanced settings, those credentials stay on your device as well. OAuth access and refresh tokens are saved locally in encrypted storage (EncryptedSourceCredentialStore).",
+      },
+      {
+        eyebrow: "GOOGLE LIMITED USE",
+        heading: "Compliance With Google API Services Policy",
+        body: "ARZHIVA follows the Google API Services User Data Policy, including its Limited Use requirements. The app does not sell Google user data, does not transfer it to data brokers or ad platforms, and does not use Google Workspace API data to train generalized AI or machine learning models. Only the actions you trigger inside the app use your connected Drive data.",
+      },
+      {
+        eyebrow: "OTHER CLOUDS & WI-FI",
+        heading: "Telegram, S3, WebDAV, SMB, SFTP, and Send Nearby",
+        body: "When you connect Telegram (MTProto), S3-compatible buckets, WebDAV, SMB, or SFTP, your keys remain encrypted on your device. Requests go straight to the endpoint you configured. Send Nearby transfers files over your local Wi-Fi network between your own devices, and nothing passes through an external relay server.",
+      },
+      {
+        eyebrow: "DOWNLOAD MANAGER",
+        heading: "Local Saves and Optional YouTube Session",
+        body: "Downloaded files save to Downloads/Arzhiva/Downloads on your device (Download/Arzhiva/Downloads on Android). If you sign in to YouTube inside the downloader to clear a bot verification prompt, session cookies stay private inside the app no-backup directory (noBackupFilesDir). You can delete those cookies in 1 tap from Download Manager Settings.",
+      },
+      {
+        eyebrow: "OPTIONAL SUPPORT",
+        heading: "Store Billing and Static Wallet Donations",
+        body: "Optional coffee donations on Myket and Cafe Bazaar run through the official billing SDK of each store. ARZHIVA never sees your bank card number or billing address. Direct Android and Desktop builds show a public crypto wallet address for voluntary tips and collect no personal payment records.",
+      },
+      {
+        eyebrow: "RETENTION & DELETION",
+        heading: "Disconnect and Revoke Access at Any Time",
+        body: "You control how long local data stays on your device. Remove Google Drive inside Clouds & Drives to delete local OAuth tokens right away, or uninstall the app to clear local storage. You can also revoke ARZHIVA access from your Google Account at https://myaccount.google.com/permissions in under 30 seconds.",
+      },
+      {
+        eyebrow: "CONTACT",
+        heading: "Privacy Questions and Data Requests",
+        body: "Write to erfan.hita@gmail.com for privacy questions, security reports, or requests about ARZHIVA. Responses come directly from Erfan Hita, the developer of ARZHIVA.",
+      },
+    ];
+
+const backToArzhivaLabel = isFa ? "بازگشت به صفحه آرژیوا" : "Back to ARZHIVA";
+const contactLabel = isFa ? "صفحه تماس" : "Contact Page";
+const googleRevokeLabel = isFa ? "لغو دسترسی در حساب گوگل ↗" : "Google Permissions ↗";
+const googlePolicyLabel = isFa
+  ? "سیاست داده‌های کاربر گوگل ↗"
+  : "Google API User Data Policy ↗";
+---
+
+<section class="product-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label={isFa ? "مسیر صفحه" : "Breadcrumb"}>
+      <a href={homeHref}>{homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={projectsHref}>{projectsLabel}</a>
+      <span aria-hidden="true">/</span>
+      <a href={arzhivaHref}>ARZHIVA</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page" style="color:var(--ink-primary);">{currentLabel}</span>
+    </nav>
+
+    <div style="max-width:780px;">
+      <div class="eyebrow eyebrow--dev" style="margin-bottom:10px;">{eyebrow}</div>
+      <h1 class="display-type pillar-h1">{h1Title}</h1>
+      <p class="pillar-lead">{lead}</p>
+      <p class="mono" style="font-size:12px;color:var(--ink-muted);margin:0 0 22px;">
+        {effectiveLabel}
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-dev" href={arzhivaHref}>{backToArzhivaLabel}</a>
+        <a class="btn btn-outline" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        <a
+          class="btn btn-outline"
+          href="https://myaccount.google.com/permissions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {googleRevokeLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-band section-band--alt">
+  <div class="container">
+    {sections.map((sec) => (
+      <article class="editorial-split">
+        <div>
+          <div class="eyebrow eyebrow--dev">{sec.eyebrow}</div>
+          <h2 class="display-type spec-title">{sec.heading}</h2>
+        </div>
+        <div>
+          <p class="spec-body">{sec.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    <div class="editorial-split editorial-split--plain" style="border-bottom:0;padding-block:0;">
+      <div>
+        <div class="eyebrow eyebrow--dev">{isFa ? "مراجع رسمی" : "OFFICIAL REFERENCES"}</div>
+        <h2 class="display-type section-title">
+          {isFa ? "مدیریت دسترسی و لینک‌های مرتبط" : "Manage Access and Related Links"}
+        </h2>
+      </div>
+      <div>
+        <p class="spec-body" style="margin-bottom:20px;">
+          {isFa
+            ? "متن کامل سیاست رسمی گوگل درباره استفاده محدود از داده‌های API و صفحه معرفی و دانلود آرژیوا از لینک‌های زیر در دسترس است."
+            : "Read the official Google policy covering Limited Use for Workspace and Drive APIs, or return to the ARZHIVA product page for downloads and source code."}
+        </p>
+        <div class="cta-group">
+          <a
+            class="btn btn-outline"
+            href="https://developers.google.com/terms/api-services-user-data-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {googlePolicyLabel}
+          </a>
+          <a class="btn btn-outline" href={arzhivaHref}>{backToArzhivaLabel}</a>
+          <a class="btn btn-outline" href={contactHref}>{contactLabel}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

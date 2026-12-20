@@ -113,6 +113,11 @@ const faqAltBand = !relatedAltBand;
           <a class="btn btn-outline" href={project.pillarHref}>
             {project.backPillarLabel}
           </a>
+          {project.slug === "arzhiva" && (
+            <a class="btn btn-outline" href={isFa ? "/fa/projects/arzhiva/privacy/" : "/projects/arzhiva/privacy/"}>
+              {isFa ? "سیاست حریم خصوصی" : "Privacy Policy"}
+            </a>
+          )}
         </div>
       </div>
 
@@ -598,6 +603,11 @@ const faqAltBand = !relatedAltBand;
               {lnk.label}
             </a>
           ))}
+          {project.slug === "arzhiva" && (
+            <a class="btn btn-outline" href={isFa ? "/fa/projects/arzhiva/privacy/" : "/projects/arzhiva/privacy/"}>
+              {isFa ? "سیاست حریم خصوصی" : "Privacy Policy"}
+            </a>
+          )}
         </div>
       </div>
     </div>
