@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "announcements": [
+    {
+      "id": "welcome-v2-2026-12",
+      "active": true,
+      "channels": ["all"],
+      "minVersion": "1.0.0",
+      "maxVersion": null,
+      "expiresAt": "2027-02-28T23:59:59Z",
+      "priority": "normal",
+      "showSystemNotification": true,
+      "title": {
+        "fa": "خوش آمدید به نسخه جدید آرژیوا",
+        "en": "Welcome to the New ARZHIVA"
+      },
+      "body": {
+        "fa": "آرژیوا اکنون از اتصال گوگل درایو، همگام‌سازی دوتایی گوشی و کامپیوتر، دانلود منیجر حرفه‌ای و اعلان‌های رسمی از طریق وب‌سایت پشتیبانی می‌کند. برای دریافت نسخه‌های دسکتاپ و آخرین اخبار، صفحه رسمی آرژیوا را ببینید.",
+        "en": "ARZHIVA now supports Google Drive, two-way Phone/PC Sync, the pro media downloader, and official announcements delivered directly from the website. Visit the official ARZHIVA page for desktop builds and updates."
+      },
+      "ctaLabel": {
+        "fa": "مشاهده صفحه آرژیوا",
+        "en": "Visit ARZHIVA Page"
+      },
+      "actionUrl": {
+        "fa": "https://erfanhita.com/fa/projects/arzhiva/",
+        "en": "https://erfanhita.com/projects/arzhiva/"
+      }
+    }
+  ]
+}
