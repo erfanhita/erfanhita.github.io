@@ -399,7 +399,7 @@ const faqAltBand = !relatedAltBand;
 )}
 
 <!-- Real Interface Screenshot Gallery (Desktop Window & Mobile Phone Frames) -->
-{((project.desktopScreenshots && project.desktopScreenshots.length > 0) || project.screenshots.length > 0) && (
+{((project.desktopScreenshots && project.desktopScreenshots.length > 0) || project.landscapeShowcase || project.screenshots.length > 0) && (
   <section class={galleryAltBand ? "section-band section-band--alt" : "section-band"}>
     <div class="container">
       <div class="section-head">
@@ -408,6 +408,24 @@ const faqAltBand = !relatedAltBand;
           {project.galleryNote}
         </span>
       </div>
+
+      {project.landscapeShowcase && (
+        <figure style="margin:0 0 28px;">
+          <div class="banner-frame">
+            <img
+              src={project.landscapeShowcase.src}
+              alt={project.landscapeShowcase.alt}
+              width="1280"
+              height="720"
+              loading="lazy"
+            />
+          </div>
+          <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
+            <strong style="color:var(--ink-primary);display:block;font-weight:600;">{project.landscapeShowcase.caption}</strong>
+            {project.landscapeShowcase.detail}
+          </figcaption>
+        </figure>
+      )}
 
       {project.desktopScreenshots && project.desktopScreenshots.length > 0 && (
         <div class="desktop-gallery">

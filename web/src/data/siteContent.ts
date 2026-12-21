@@ -118,6 +118,7 @@ export interface ProjectItem {
   securityTable?: ProductSecurityTable;
   nearbySpotlight?: ProductNearbySpotlight;
   galleryNote: string;
+  landscapeShowcase?: ProductShot;
   desktopScreenshots?: ProductShot[];
   screenshots: ProductShot[];
   downloads?: ProductDownload[];
@@ -1021,9 +1022,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "babri-khan",
       name: "Babri Khan",
-      brandSubtitle: "The First Iranian Heads Up & Party Game",
-      inspectLabel: "View Babri Khan Gameplay →",
-      archHeading: "Behind the Game: Native Jetpack Compose, Gyroscope Calibration & AudioTrack",
+      brandSubtitle: "Persian Heads Up, Charades & Word Party Game",
+      inspectLabel: "View Babri Khan v1.3.0 →",
+      archHeading: "Behind the Game: Native Jetpack Compose, Gyroscope Tilt & AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "Babri Khan official game emblem",
@@ -1035,122 +1036,133 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/babri-khan/",
       metaTitle: "Babri Khan — Persian Heads Up & Word Party Game — Erfan Hita",
       metaDescription:
-        "First Iranian Heads Up and forehead word-guessing party game for Android. Play offline with 114+ Persian decks, charades, and 2–4 team rounds.",
-      heroTitle: "Babri Khan — The First Iranian Heads Up & Party Game",
+        "Persian Heads Up and forehead word-guessing party game for Android (v1.3.0). Play offline with 79 decks, 21,095 cards, 5 modes, and 2–4 teams.",
+      heroTitle: "Babri Khan — Persian Word Guessing & Heads Up Game",
       heroLead:
-        "Put your phone on your forehead while your friends try to get you to guess the word before time runs out. Only your group can see the screen, giving clues through explanations, examples, charades, or sound effects (just never saying the word itself). Babri Khan is the first Iranian Heads Up and forehead word-guessing game for Persian-speaking gatherings, running completely offline with no cards, paper, or setup.",
+        "Place one Android phone on your forehead while your group sees the Persian word on screen. Teammates give clues through explanations, examples, charades, or sound effects without saying the word itself. Version 1.3.0 brings a warm cardstock redesign, 79 themed decks, 21,095 Persian cards, 5 play modes, Mix Mode, and offline 2–4 team rounds with zero internet or paper setup.",
       oneLiner:
-        "The first Iranian Heads Up and forehead word-guessing game for Android; 100% offline with 114+ Persian decks, charades, and 2–4 team rounds.",
-      statusLabel: "Released · v1.2.0",
+        "Persian Heads Up and forehead word-guessing party game for Android (v1.3.0); 100% offline with 79 decks, 21,095 cards, 5 modes, and 2–4 team tournaments.",
+      statusLabel: "Released · v1.3.0",
       statusTone: "rel",
       sourceLabel: "Closed Source",
       sourceTone: "priv",
-      stack: ["Kotlin", "Jetpack Compose v1.2.0", "114+ Decks", "2–4 Team Mode", "Gyroscope + AudioTrack"],
+      stack: ["Kotlin", "Jetpack Compose v1.3.0", "79 Decks · 21,095 Cards", "5 Play Modes", "Gyroscope + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
-        src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "Babri Khan illustrated market banner showing players guessing Persian words on forehead",
+        src: "/images/projects/babrikhan-v13-hero.webp",
+        alt: "Babri Khan v1.3.0 market banner showing the royal cat mascot, 79 topic decks, 21,000+ cards, and offline play",
       },
       cardPreview: {
-        src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "Babri Khan Persian Heads Up party game market showcase banner",
+        src: "/images/projects/babrikhan-v13-hero.webp",
+        alt: "Babri Khan v1.3.0 Persian Heads Up party game showcase banner",
       },
       metrics: [
-        { value: "v1.2.0", label: "Production Release" },
-        { value: "114+", label: "Persian Topic Decks" },
-        { value: "1,500+", label: "Curated Words" },
-        { value: "2–4 Teams", label: "Offline Tournament Mode" },
+        { value: "v1.3.0", label: "Production Release (~6.8 MB)" },
+        { value: "79 Decks", label: "12 Groups (4 Free · 12 Bundles)" },
+        { value: "21,095", label: "Persian Cards (0 Dupes / Deck)" },
+        { value: "5 Modes", label: "Plus 2–4 Team & Mix Mode" },
       ],
-      featuresHeading: "Why Babri Khan Works for Every Gathering",
-      featuresSub: "100% offline · No cards, paper, or setup needed",
+      featuresHeading: "What Changed in v1.3.0 for Party Nights",
+      featuresSub: "100% offline · Android 7.0+ · ~3.5 MB smaller APK",
       features: [
         {
-          title: "114+ Persian Decks & 1,500+ Words Across 14 Groups",
+          title: "79 Persian Decks & 21,095 Cards Across 12 Groups",
           detail:
-            "Moves from familiar everyday topics to creative clue categories covering movies, Persian food, music, proverbs, trivia, and charades.",
+            "Start free with 4 open decks covering Iranian food, pets, nostalgia, and football. Unlock 75 additional decks or 12 discounted bundles (~30% average savings), including the new Classic Persian Proverbs deck with 87 complete proverbs.",
         },
         {
-          title: "2–4 Team Tournament Mode",
+          title: "5 Play Modes in One App",
           detail:
-            "Set custom team names and 1 to 5 rounds; the game tracks live scores, hand-off screens, and final winner trophies automatically.",
+            "Switch rules in one tap between Classic, Mime (charades), Sound Effects, One-Word clues, and the fast 5-Second challenge. For example, playing the Food deck in Mime mode changes every clue strategy for the group.",
         },
         {
-          title: "Hands-Free Forehead Tilt Controls",
+          title: "Mix Mode for 2 to 5 Decks",
           detail:
-            "Tilt down to score every correct guess and tilt up to skip difficult words without touching the screen, backed by instant zero-stutter audio feedback.",
+            "Combine any 2 to 5 open decks into one balanced round. Say you pair Iranian Foods (164 cards) with Pets (79 cards); Babri Khan shuffles all 243 cards across both topics without repeats inside the queue.",
         },
         {
-          title: "10-Second Interactive Onboarding",
+          title: "Team Mode With Pass Limits & Golden Tie-Breaker",
           detail:
-            "First-time players practice tilting up and down inside a quick interactive guide so nobody stalls a party reading rules.",
+            "Set custom names for 2 to 4 teams, pick 1 to 5 rounds, and choose Unlimited, 3, or 5 passes per turn. When time ends, tap any card on the solo or team results screen to switch Correct and Pass with instant score updates.",
         },
         {
-          title: "100% Offline, Zero Setup & Full Scorecards",
+          title: "Warm Cardstock Redesign & Forehead Tilt Controls",
           detail:
-            "Grab one Android phone and start immediately with no cards, paper, or internet; review every guessed and skipped word at the end of each round.",
+            "Version 1.3.0 replaces the older dark layout with a sunlit cream-and-terracotta tabletop palette and physical card shadows. Tilt down to score, tilt up to pass, or switch to large 48dp touch buttons when preferred.",
+        },
+        {
+          title: "Transparent Card Previews & Full Offline Play",
+          detail:
+            "Before buying a locked deck, preview 2 real cards while the rest stay blurred, and compare single-deck pricing directly against the full bundle. Every deck, timer, gyroscope gesture, and scorecard runs offline.",
         },
       ],
       quickStartHeading: "How to Play in 3 Steps",
       quickStartSteps: [
         {
-          title: "Pick a Deck & Mode",
+          title: "Pick Decks, Rule Mode & Timer",
           detail:
-            "Choose from 114+ Persian categories, set your round timer, and pick free play or a 2–4 team tournament.",
+            "Choose a single deck or mix 2 to 5 open decks, select one of the 5 play modes, set 60s, 90s, 120s, or Endless, and pick solo play or 2–4 teams.",
         },
         {
           title: "Hold Phone to Forehead",
           detail:
-            "Only your friends see the word on screen; they explain, act out charades, or make sounds without saying the word itself.",
+            "Keep the landscape screen facing your friends. They act out charades, describe clues, or imitate sounds without saying the word on the card.",
         },
         {
-          title: "Tilt to Score & Beat Your Record",
+          title: "Tilt, Review & Fix Mistakes in One Tap",
           detail:
-            "Tilt down for each correct guess, tilt up to skip hard words, and review the full scorecard when time runs out.",
+            "Tilt down for each correct guess and tilt up to pass hard cards. At the end of the round, tap any row on the scorecard to toggle Correct or Pass and save your real record.",
         },
       ],
-      galleryNote: "Official Cafe Bazaar & Myket showcase screenshots from Babri Khan v1.2.0",
+      galleryNote: "Official v1.3.0 Cafe Bazaar & Myket showcase screens (cardstock redesign)",
+      landscapeShowcase: {
+        src: "/images/projects/babrikhan-v13-gameplay.webp",
+        alt: "Babri Khan v1.3.0 active landscape gameplay displaying a Persian food card with forehead tilt and touch buttons",
+        caption: "Landscape Forehead Gameplay & Touch Fallback",
+        detail: "High-contrast Persian card typography readable across a room, pairing forehead tilt gestures with on-screen Correct and Pass buttons.",
+      },
       screenshots: [
         {
-          src: "/images/projects/babrikhan-categories.webp",
-          alt: "Babri Khan categories screen displaying Persian movies, food, folklore, and curated decks",
-          caption: "114+ Persian Topic Decks",
-          detail: "14 topic groups spanning cinema, food, music, proverbs, trivia, and pantomime for every age.",
+          src: "/images/projects/babrikhan-v13-home-decks.webp",
+          alt: "Babri Khan v1.3.0 home screen showing 79 themed decks, 21,000+ cards, 4 free starter decks, and bundle card",
+          caption: "79 Decks & 21,095 Cards",
+          detail: "Warm cardstock home screen with 4 free starter decks, 12 topic groups, and instant offline launch.",
         },
         {
-          src: "/images/projects/babrikhan-forehead.webp",
-          alt: "Babri Khan forehead word-guessing mode ready for friends' clues",
-          caption: "Forehead Guess Mode",
-          detail: "High-contrast prompt typography designed so players across the room read hints effortlessly.",
+          src: "/images/projects/babrikhan-v13-mix-mode.webp",
+          alt: "Babri Khan Mix Mode selector combining 2 to 5 open decks for a balanced 243-card round",
+          caption: "Mix Mode (2–5 Decks)",
+          detail: "Blend multiple open decks in one round with balanced topic shuffling and zero repeat cards inside the queue.",
         },
         {
-          src: "/images/projects/babrikhan-gameplay-new.webp",
-          alt: "Babri Khan active landscape round showing pass/correct tilt actions",
-          caption: "Instant Gyroscope Tilt Play",
-          detail: "Zero-lag accelerometer/gyroscope pitch detection paired with real-time AudioTrack cues.",
+          src: "/images/projects/babrikhan-v13-rule-modes.webp",
+          alt: "Babri Khan quick-start sheet showing 5 rule modes: Classic, Mime, Sound, One-Word, and 5-Second",
+          caption: "5 Play Modes & Team Setup",
+          detail: "Pick Classic, Mime, Sound, One-Word, or 5-Second rules alongside 60s–120s or Endless timers.",
         },
         {
-          src: "/images/projects/babrikhan-custom.webp",
-          alt: "Babri Khan custom round settings for time limits, difficulty, and deck filtering",
-          caption: "Custom Rounds & Team Settings",
-          detail: "Choose round duration, 2–4 team tournaments, and custom category mixes before starting.",
+          src: "/images/projects/babrikhan-v13-results-edit.webp",
+          alt: "Babri Khan results screen with one-tap Correct and Pass toggle plus suggested Persian Proverbs deck",
+          caption: "One-Tap Result Editing",
+          detail: "Fix accidental tilts right after each round with live score and high-score updates on solo and team scorecards.",
         },
         {
-          src: "/images/projects/babrikhan-results.webp",
-          alt: "Babri Khan post-round results scoreboard showing guessed and passed words",
-          caption: "Round Summary & Scoreboard",
-          detail: "Complete word-by-word breakdown after every round so everyone tracks team scores.",
+          src: "/images/projects/babrikhan-v13-bundles-offline.webp",
+          alt: "Babri Khan bundle comparison sheet displaying permanent offline access and 30 percent average savings",
+          caption: "Discounted Bundles & Previews",
+          detail: "Compare single decks against 12 permanent offline bundles averaging 30% savings, plus 2 visible preview cards.",
         },
       ],
       sections: [
         {
           eyebrow: "Hardware & Sound",
-          heading: "Zero-Lag Sensor Input & Direct AudioTrack Buffers",
-          body: "Standard MediaPlayer calls stall when rapid card flips happen several times per second. Babri Khan synthesizes PCM sound cues directly through Android's low-latency AudioTrack API alongside calibrated accelerometer and gyroscope thresholds, so slight hand jitter never triggers accidental skips.",
+          heading: "Low-Latency AudioTrack Buffers & Calibrated Sensors",
+          body: "Standard MediaPlayer calls can stutter when players flip several cards per second. Babri Khan synthesizes PCM sound cues directly through Android's AudioTrack API and reads calibrated accelerometer and gyroscope thresholds via SystemClock.elapsedRealtime(). In v1.3.0, live rawPitch state broadcasting stopped during active rounds to keep scrolling and card transitions smooth.",
         },
         {
-          eyebrow: "Distribution Engineering",
-          heading: "Native Jetpack Compose & Zero-Impact Store Flavors",
-          body: "Written purely in native Kotlin and Jetpack Compose without a heavy 3D game engine to keep APK size lean and Persian typography sharp. Dedicated Bazaar (Poolakey), Myket (AIDL), and Dev Gradle product flavors isolate store billing cleanly from gameplay state.",
+          eyebrow: "Release Engineering",
+          heading: "Native Jetpack Compose & Lean Multi-Flavor Store Builds",
+          body: "Built in pure Kotlin and Jetpack Compose (Compose BOM 2025.05.00, core-ktx 1.16.0, lifecycle 2.9.0, datastore-preferences 1.1.7) without a heavy 3D engine. Version 1.3.0 trims roughly 3.5 MB from the APK, bringing arm64-v8a builds to 6.78 MB (Cafe Bazaar) and 6.75 MB (Myket), with Poolakey, AIDL, and AdTrace 2.6.1 isolated per Gradle flavor.",
         },
       ],
       relatedLinks: [
@@ -1158,27 +1170,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Clean Module Boundaries →", href: "/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "Babri Khan is a closed-source commercial Android game available on Cafe Bazaar and Myket. The source repository stays private; download the signed v1.2.0 store release below.",
+        "Babri Khan is a closed-source commercial Android game distributed on Cafe Bazaar and Myket. The source repository stays private; install the free v1.3.0 store release below (optional in-app decks and bundles).",
       externalLinks: [
         { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "Get on Myket ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
       ],
       faq: [
         {
-          q: "How does Persian Heads Up forehead word guessing work in Babri Khan?",
-          a: "One player holds the phone landscape on their forehead so only friends see the word. Teammates give verbal clues, charades, or sound effects without saying the word itself, while the guesser tilts down to score or tilts up to skip.",
+          q: "What is new in Babri Khan v1.3.0?",
+          a: "Version 1.3.0 adds a complete warm cardstock UI redesign, the Classic Persian Proverbs deck (87 complete proverbs), 5 play modes, Mix Mode for 2–5 decks, team pass limits, one-tap Correct/Pass editing on results screens, 2-card pre-purchase previews, purchase restoration fixes, and an APK about 3.5 MB smaller.",
         },
         {
-          q: "Can groups play Babri Khan offline without internet access?",
-          a: "Yes, all 114+ Persian topic decks, 1,500+ words, round timers, gyroscope tilt controls, and scoreboards run 100% offline on a single Android phone with no cards or setup.",
+          q: "How many decks and cards are free vs paid?",
+          a: "Babri Khan ships with 79 themed decks and 21,095 Persian cards across 12 groups. Four decks (Iranian Foods, Pets, 1980s/90s Nostalgia, and Football Players) are free from install, and the other 75 decks are available individually or in 12 discounted bundles averaging 30% savings.",
         },
         {
-          q: "How many people can play Babri Khan together?",
-          a: "Anything from two friends to a full family party. Built-in Team Mode supports 2 to 4 custom teams across 1 to 5 rounds with automatic turn hand-offs.",
+          q: "Can groups play without internet access?",
+          a: "Yes. Every deck, timer, gyroscope gesture, sound effect, Mix Mode round, and team scorecard runs 100% offline on a single Android 7.0+ phone.",
         },
         {
-          q: "Where can I download Babri Khan, and is it open source?",
-          a: "Release v1.2.0 is available free to install on Cafe Bazaar and Myket; the source repository remains commercial and closed source.",
+          q: "What if the motion sensor misreads a tilt during a fast round?",
+          a: "On both solo and team results screens, tap any word to flip its status between Correct and Pass. The game updates scores and personal records immediately.",
         },
       ],
     },
@@ -1923,9 +1935,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "babri-khan",
       name: "ببری خان",
-      brandSubtitle: "اولین بازی هدزآپ ایرانی، دورهمی و پانتومیم",
-      inspectLabel: "بررسی بازی ببری خان ←",
-      archHeading: "پشت صحنه فنی: کاتلین نیتیو، سنسور ژیروسکوپ و صدای بدون تاخیر AudioTrack",
+      brandSubtitle: "بازی دورهمی ایرانی، حدس کلمه و پانتومیم",
+      inspectLabel: "بررسی نسخه ۱.۳.۰ ببری خان ←",
+      archHeading: "پشت صحنه فنی: کاتلین بومی، حسگر حرکتی و صدای بدون تأخیر AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
         alt: "لوگوی بازی ببری خان",
@@ -1937,122 +1949,133 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/babri-khan/",
       metaTitle: "ببری خان | بازی دورهمی، حدس کلمه و پانتومیم — عرفان هیتا",
       metaDescription:
-        "دانلود ببری خان نسخه ۱.۲.۰ برای اندروید؛ اولین بازی هدزآپ ایرانی، اسم روی پیشانی، حدس کلمه و پانتومیم آفلاین با ۱۱۴+ دسته و مسابقه تیمی.",
-      heroTitle: "ببری خان — اولین بازی هدزآپ ایرانی، دورهمی و پانتومیم",
+        "دانلود ببری خان نسخه ۱.۳.۰ برای اندروید. بازی دورهمی خانوادگی، حدس کلمه گروهی، اسم روی پیشانی و پانتومیم آفلاین با ۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی.",
+      heroTitle: "ببری خان — بازی دورهمی، حدس کلمه گروهی و پانتومیم",
       heroLead:
-        "گوشی را روی پیشانی بگذارید؛ کلمه روی صفحه را فقط دوستانتان می‌بینند و باید با توضیح دادن، مثال زدن، پانتومیم یا صدا درآوردن کاری کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است! ببری خان، اولین بازی هدزآپ (Heads Up) ایرانی و اسم روی پیشانی برای دورهمی‌های فارسی‌زبان است که کاملاً آفلاین و بدون نیاز به کارت، کاغذ یا آماده‌سازی، هر جمع دوستانه و خانوادگی را در چند ثانیه گرم می‌کند.",
+        "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن کمک کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است. ببری خان یک بازی دورهمی اندروید و هدزآپ (Heads Up) فارسی برای جمع‌های دوستانه و بازی دورهمی خانوادگی است که در نسخه ۱.۳.۰ با ظاهر گرم «جعبه مقوایی»، ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و اجرای کاملاً آفلاین عرضه شده است.",
       oneLiner:
-        "اولین بازی هدزآپ (Heads Up) ایرانی و اسم روی پیشانی برای دورهمی‌های فارسی؛ حدس کلمه و پانتومیم کاملاً آفلاین با بیش از ۱۱۴ دسته‌بندی و مسابقه تیمی.",
-      statusLabel: "منتشرشده · v1.2.0",
+        "بازی دورهمی، حدس کلمه گروهی و پانتومیم آفلاین برای اندروید (نسخه ۱.۳.۰) با ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و مسابقه ۲ تا ۴ تیمه.",
+      statusLabel: "منتشرشده · v1.3.0",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
       sourceTone: "priv",
-      stack: ["Kotlin نیتیو", "Jetpack Compose v1.2.0", "۱۱۴+ دسته کارت", "مسابقه ۲ تا ۴ تیمه", "ژیروسکوپ + AudioTrack"],
+      stack: ["Kotlin نیتیو", "Jetpack Compose v1.3.0", "۷۹ دسته · ۲۱٬۰۹۵ کارت", "۵ سبک بازی", "ژیروسکوپ + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
-        src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "بنر معرفی بازی ببری خان: گوشی رو بذار روی پیشونیت، دوستات سرنخ میدن، تو حدس بزن",
+        src: "/images/projects/babrikhan-v13-hero.webp",
+        alt: "بنر بازی ببری خان نسخه ۱.۳.۰ با نماد ببری خان، ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت واقعی و اجرای کاملاً آفلاین",
       },
       cardPreview: {
-        src: "/images/projects/babrikhan-hero-banner.webp",
-        alt: "تصویر معرفی بازی هدزآپ و دورهمی ببری خان در بازار و مایکت",
+        src: "/images/projects/babrikhan-v13-hero.webp",
+        alt: "تصویر معرفی نسخه ۱.۳.۰ بازی دورهمی، حدس کلمه و پانتومیم ببری خان",
       },
       metrics: [
-        { value: "v1.2.0", label: "نسخه منتشرشده" },
-        { value: "۱۱۴+", label: "دسته‌بندی فارسی" },
-        { value: "۱۵۰۰+", label: "کلمه و موضوع متنوع" },
-        { value: "۲ تا ۴ تیم", label: "مسابقه تیمی آفلاین" },
+        { value: "v1.3.0", label: "نسخه منتشرشده (حدود ۶.۸ مگابایت)" },
+        { value: "۷۹ دسته", label: "۱۲ گروه اصلی (۴ دسته رایگان)" },
+        { value: "۲۱٬۰۹۵", label: "کارت فارسی (بدون تکرار در هر دسته)" },
+        { value: "۵ سبک بازی", label: "همراه با مسابقه تیمی و ترکیب دسته‌ها" },
       ],
-      featuresHeading: "امکانات بازی (چرا برای هر دورهمی جواب می‌دهد؟)",
-      featuresSub: "۱۰۰٪ آفلاین · بدون نیاز به کارت، کاغذ یا اینترنت",
+      featuresHeading: "در نسخه ۱.۳.۰ ببری خان چه امکاناتی آماده است؟",
+      featuresSub: "۱۰۰٪ آفلاین · اندروید ۷ به بالا · کاهش حدود ۳.۵ مگابایتی حجم برنامه",
       features: [
         {
-          title: "اولین بازی هدزآپ ایرانی با بیش از ۱۱۴ دسته و ۱۵۰۰ کلمه فارسی",
+          title: "۷۹ دسته فارسی و ۲۱٬۰۹۵ کارت در ۱۲ گروه موضوعی",
           detail:
-            "در ۱۴ گروه موضوعی از موضوعات آشنا و ساده مثل فیلم و سریال و غذاهای ایرانی تا دسته‌هایی که برای توضیح دادنشان باید خلاقیت به خرج دهید؛ مناسب دوستان، خانواده و جمع‌های چندنفره.",
+            "چهار دسته «غذاهای ایرانی»، «حیوانات خانگی»، «نوستالژی دهه ۶۰ و ۷۰» و «بازیکنان فوتبال» از لحظه نصب رایگان باز هستند. ۷۵ دسته دیگر و ۱۲ بسته تخفیف‌دار (میانگین ۳۰٪ صرفه‌جویی) به همراه دسته تازه «ضرب‌المثل‌های ایرانی» با ۸۷ ضرب‌المثل کامل در دسترس قرار دارند.",
         },
         {
-          title: "مسابقه تیمی برای ۲ تا ۴ تیم (Team Mode)",
+          title: "۵ سبک بازی در یک برنامه برای بازی پانتومیم و دورهمی",
           detail:
-            "نام تیم‌ها و تعداد دور بازی (۱ تا ۵ دور) را مشخص کنید؛ بازی صفحه نوبت هر تیم، امتیاز زنده و اعلام برنده نهایی را خودکار مدیریت می‌کند.",
+            "با یک لمس میان سبک‌های «عادی»، «پانتومیم»، «صدابازی»، «تک‌کلمه‌ای» و «۵ ثانیه‌ای» جابه‌جا شوید. این تنوع باعث می‌شود یک بازی دورهمی خنده‌دار حتی با تکرار یک دسته، حال‌وهوای تازه‌ای بسازد.",
         },
         {
-          title: "امتیازگیری سریع با حرکت گوشی روی پیشانی",
+          title: "ترکیب چند دسته (Mix Mode) بدون تکرار در یک راند",
           detail:
-            "بدون نیاز به لمس صفحه؛ با هر حدس درست گوشی را رو به پایین و برای رد کردن کلمه سخت رو به بالا خم کنید تا امتیاز فوری همراه با افکت صوتی ثبت شود و رکورد خود را بهتر کنید.",
+            "از میان دسته‌های باز، ۲ تا ۵ دسته را هم‌زمان انتخاب کنید تا کارت‌ها به‌صورت متوازن و نوبتی بُر زده شوند. برای نمونه، ترکیب «غذاهای ایرانی» (۱۶۴ کارت) و «حیوانات خانگی» (۷۹ کارت) یک راند ترکیبی با ۲۴۳ کارت می‌سازد.",
         },
         {
-          title: "آموزش تعاملی ۱۰ ثانیه‌ای برای بازیکن‌های تازه‌کار",
+          title: "مسابقه تیمی (Team Mode) با سقف پاس و راند طلایی",
           detail:
-            "در شروع بازی یک شبیه‌ساز کوتاه نحوه خم کردن گوشی را تمرین می‌دهد تا هیچ‌کس در مهمانی معطل یاد گرفتن قوانین نشود.",
+            "برای ۲ تا ۴ تیم نام دلخواه بگذارید و ۱ تا ۵ دور بازی تعریف کنید. این بازی فکری گروهی امکان تعیین سقف پاس (نامحدود، ۳ پاس یا ۵ پاس) و راند طلایی تساوی‌شکنی را نیز دارد.",
         },
         {
-          title: "کاملاً آفلاین، بدون کارت و کاغذ، با کارنامه پایان هر دور",
+          title: "بازطراحی کامل «جعبه مقوایی» و کنترل با حرکت گوشی",
           detail:
-            "فقط گوشی را بردارید و بازی را شروع کنید؛ بدون اینترنت و بدون ثبت‌نام، با زمان قابل تنظیم برای هر دور و نمایش فهرست کامل کلمات درست و ردشده در پایان دست.",
+            "رنگ‌بندی تیره قبلی جای خود را به پالت گرم و خوانای کاغذی (کتان، سفالی ایرانی، سبز کاجی و عسلی کهنه) با سایه فیزیکی کارت‌ها داده است. برای امتیازگیری می‌توانید گوشی را رو به پایین و برای پاس دادن رو به بالا خم کنید یا از دکمه‌های لمسی استفاده کنید.",
+        },
+        {
+          title: "پیش‌نمایش کارت‌ها پیش از خرید و اصلاح سریع امتیاز",
+          detail:
+            "پیش از خرید هر دسته قفل‌شده، ۲ کارت واقعی نمایش داده می‌شود و قیمت بسته کامل در کنار خرید تکی قرار می‌گیرد. همچنین در صفحه نتایج انفرادی و تیمی می‌توانید با یک لمس وضعیت هر کلمه را بین «درست ⇄ پاس» عوض کنید.",
         },
       ],
       quickStartHeading: "چطور در ۳ قدم بازی را شروع کنید؟",
       quickStartSteps: [
         {
-          title: "انتخاب دسته و حالت بازی",
+          title: "انتخاب دسته، سبک بازی و زمان راند",
           detail:
-            "دسته‌بندی دلخواه، مدت هر دور و حالت بازی (آزاد یا مسابقه ۲ تا ۴ تیمه) را انتخاب کنید.",
+            "یک دسته یا ترکیب ۲ تا ۵ دسته باز را انتخاب کنید، یکی از ۵ سبک بازی را برگزینید و زمان ۶۰، ۹۰، ۱۲۰ ثانیه یا حالت بی‌پایان را برای بازی تکی یا مسابقه ۲ تا ۴ تیمه تنظیم کنید.",
         },
         {
           title: "گوشی روی پیشانی و شروع سرنخ‌ها",
           detail:
-            "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن سرنخ بدهند (گفتن خود کلمه ممنوع است).",
+            "گوشی را افقی روی پیشانی بگذارید تا فقط هم‌تیمی‌ها کلمه روی صفحه را ببینند و با توضیح، مثال، اجرای پانتومیم یا صدا درآوردن سرنخ بدهند (گفتن خود کلمه ممنوع است).",
         },
         {
-          title: "خم کردن گوشی و ثبت رکورد",
+          title: "خم کردن گوشی و ویرایش سریع نتایج",
           detail:
-            "با هر حدس درست گوشی را به سمت پایین و برای رد کردن کلمه سخت به سمت بالا خم کنید و در پایان وقت کارنامه امتیاز و رکوردتان را ببینید.",
+            "با هر حدس درست گوشی را به سمت پایین و برای رد کردن کلمه سخت به سمت بالا خم کنید. در پایان وقت، اگر حرکت گوشی اشتباه ثبت شد، با یک لمس در کارنامه «درست ⇄ پاس» را اصلاح کنید.",
         },
       ],
-      galleryNote: "اسکرین‌شات‌های رسمی کافه‌بازار و مایکت از نسخه ۱.۲.۰ بازی ببری خان",
+      galleryNote: "اسکرین‌شات‌های رسمی کافه‌بازار و مایکت از نسخه ۱.۳.۰ (بازطراحی جعبه مقوایی)",
+      landscapeShowcase: {
+        src: "/images/projects/babrikhan-v13-gameplay.webp",
+        alt: "تصویر گیم‌پلی افقی نسخه ۱.۳.۰ ببری خان با کارت «ساطری‌پلو»، تایمر و دکمه‌های لمسی درست و پاس",
+        caption: "گیم‌پلی افقی روی پیشانی با فونت درشت فارسی",
+        detail: "نمایش پرکنتراست کلمه برای خواندن آسان در فاصله مهمانی، همراه با پشتیبانی هم‌زمان از حسگر حرکتی سر و دکمه‌های لمسی روی صفحه.",
+      },
       screenshots: [
         {
-          src: "/images/projects/babrikhan-categories.webp",
-          alt: "صفحه دسته‌بندی موضوعات و بسته‌های کلمات ببری خان",
-          caption: "بیش از ۱۱۴ دسته‌بندی موضوعی",
-          detail: "۱۴ گروه متنوع از فیلم، غذاهای ایرانی و ضرب‌المثل تا پانتومیم و دانستنی‌ها برای هر جمع.",
+          src: "/images/projects/babrikhan-v13-home-decks.webp",
+          alt: "صفحه خانه نسخه ۱.۳.۰ ببری خان با نمایش ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت و ۴ دسته رایگان",
+          caption: "۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی",
+          detail: "صفحه اصلی با سبک گرم مقوایی، ۴ دسته رایگان برای شروع فوری و دسترسی به ۱۲ گروه موضوعی.",
         },
         {
-          src: "/images/projects/babrikhan-forehead.webp",
-          alt: "حالت قرارگیری گوشی روی پیشانی در دورهمی ببری خان",
-          caption: "بازی هدزآپ و اسم روی پیشانی",
-          detail: "نمایش درشت و پرکنتراست کلمه روی صفحه تا هم‌تیمی‌ها از فاصله راحت سرنخ بدهند.",
+          src: "/images/projects/babrikhan-v13-mix-mode.webp",
+          alt: "صفحه ترکیب چند دسته ببری خان برای انتخاب هم‌زمان ۲ تا ۵ دسته باز در یک بازی",
+          caption: "ترکیب ۲ تا ۵ دسته (Mix Mode)",
+          detail: "بُر زدن متوازن کارت‌ها میان دسته‌های مختلف برای ساخت راندهای تازه بدون تکرار کارت در یک صف.",
         },
         {
-          src: "/images/projects/babrikhan-gameplay-new.webp",
-          alt: "گیم‌پلی افقی بازی ببری خان و تشخیص حرکت گوشی با ژیروسکوپ",
-          caption: "امتیازگیری سریع با خم کردن گوشی",
-          detail: "تشخیص فوری زاویه پیشانی با سنسور ژیروسکوپ همراه با افکت صوتی بدون تاخیر AudioTrack.",
+          src: "/images/projects/babrikhan-v13-rule-modes.webp",
+          alt: "صفحه شروع سریع ببری خان با ۵ سبک بازی عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای",
+          caption: "۵ سبک بازی در یک برنامه",
+          detail: "تنظیم سریع سبک‌های عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای کنار تایمر و مسابقه تیمی.",
         },
         {
-          src: "/images/projects/babrikhan-custom.webp",
-          alt: "تنظیمات شخصی‌سازی زمان دورها و مسابقه تیمی در ببری خان",
-          caption: "مسابقه تیمی و شخصی‌سازی دورها",
-          detail: "انتخاب زمان هر دست، حالت ۲ تا ۴ تیمه و ترکیب موضوعات دلخواه قبل از شروع رقابت.",
+          src: "/images/projects/babrikhan-v13-results-edit.webp",
+          alt: "صفحه نتایج نسخه ۱.۳.۰ ببری خان با دکمه اصلاح سریع درست و پاس و پیشنهاد دسته ضرب‌المثل‌های ایرانی",
+          caption: "اصلاح سریع «درست ⇄ پاس»",
+          detail: "تغییر وضعیت هر کلمه با یک لمس در پایان راند انفرادی و تیمی همراه با به‌روزرسانی لحظه‌ای امتیاز.",
         },
         {
-          src: "/images/projects/babrikhan-results.webp",
-          alt: "جدول نتایج و مرور کلمات درست و ردشده در پایان بازی ببری خان",
-          caption: "کارنامه و جدول امتیازات",
-          detail: "مرور کامل کلمات حدس‌زده‌شده و ردشده در پایان هر دست برای شمارش دقیق امتیاز تیم‌ها.",
+          src: "/images/projects/babrikhan-v13-bundles-offline.webp",
+          alt: "صفحه معرفی بسته اقتصادی ادبیات و کتاب ببری خان با ۳۰ درصد تخفیف و دسترسی دائمی آفلاین",
+          caption: "بسته‌های اقتصادی و پیش‌نمایش کارت",
+          detail: "نمایش ۲ کارت واقعی پیش از خرید و مقایسه مستقیم قیمت تکی با ۱۲ بسته تخفیف‌دار دائمی.",
         },
       ],
       sections: [
         {
-          eyebrow: "سنسور و صدا",
-          heading: "واکنش آنی با ژیروسکوپ و موتور صوتی AudioTrack",
-          body: "به‌جای MediaPlayer معمولی که در ریتم تند بازی دچار تاخیر می‌شود، شکل‌موج‌های صوتی مستقیم و بدون تاخیر با AudioTrack پخش می‌شوند و آستانه ژیروسکوپ و شتاب‌سنج طوری تنظیم شده که لرزش دست خطای امتیاز ایجاد نکند.",
+          eyebrow: "حسگر و صدا",
+          heading: "پخش صدای بدون تأخیر با AudioTrack و کالیبراسیون حسگر حرکتی",
+          body: "پخش‌کننده معمولی MediaPlayer در ریتم تند بازی دچار مکث می‌شود. ببری خان افکت‌های صوتی PCM را مستقیم با API سطح پایین AudioTrack پخش می‌کند و زاویه گوشی را با شتاب‌سنج، ژیروسکوپ و تایمر SystemClock.elapsedRealtime() می‌سنجد. در نسخه ۱.۳.۰، انتشار مداوم داده خام rawPitch حین بازی متوقف شد تا اسکرول و جابه‌جایی کارت‌ها روان‌تر اجرا شوند.",
         },
         {
-          eyebrow: "کاتلین نیتیو و انتشار",
-          heading: "Jetpack Compose و تفکیک نسخه (Multi-Flavor) بازار و مایکت",
-          body: "ساخته‌شده با کاتلین نیتیو و Jetpack Compose بدون سنگینی موتورهای سه‌بعدی برای حجم نصبی کم، مصرف بهینه باتری و خوانایی بالا در تایپوگرافی فارسی؛ همراه با جداسازی کامل پرداخت Poolakey (بازار)، AIDL (مایکت) و محیط تست dev.",
+          eyebrow: "کاتلین بومی و انتشار",
+          heading: "Jetpack Compose و تفکیک بیلد بازار و مایکت (Multi-Flavor)",
+          body: "این بازی با Kotlin بومی و Jetpack Compose (نسخه Compose BOM 2025.05.00، کتابخانه core-ktx 1.16.0، مجموعه lifecycle 2.9.0 و datastore-preferences 1.1.7) و بدون موتور سه‌بعدی سنگین ساخته شده است. حجم فایل نصبی حدود ۳.۵ مگابایت کمتر شده و بیلد arm64-v8a به ۶.۷۸ مگابایت در کافه‌بازار و ۶.۷۵ مگابایت در مایکت رسیده است. پرداخت Poolakey، رابط AIDL و ردیابی AdTrace 2.6.1 نیز در قالب بیلدهای جداگانه نگه داشته شده‌اند.",
         },
       ],
       relatedLinks: [
@@ -2060,27 +2083,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اصول معماری نرم‌افزار ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت عرضه می‌شود. سورس آن در گیت‌هاب عمومی نمی‌شود و نسخه اصلی مستقیماً از کافه‌بازار و مایکت قابل نصب است.",
+        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت منتشر می‌شود. سورس آن خصوصی می‌ماند و برای دانلود بازی دورهمی و دانلود بازی پانتومیم ببری خان، نسخه اصلی ۱.۳.۰ به‌صورت رایگان از لینک‌های زیر نصب می‌شود (بسته‌های بیشتر اختیاری و درون‌برنامه‌ای هستند).",
       externalLinks: [
         { label: "نصب ببری خان از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "نصب ببری خان از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
       ],
       faq: [
         {
-          q: "بازی هدزآپ و اسم روی پیشانی ببری خان چطور انجام می‌شود؟",
-          a: "یکی از بازیکنان گوشی را روی پیشانی می‌گذارد تا فقط جمع کلمه روی صفحه را ببیند؛ بقیه با توضیح، مثال، پانتومیم یا صدا درآوردن سرنخ می‌دهند (بدون گفتن خود کلمه) و بازیکن با خم کردن گوشی به پایین امتیاز می‌گیرد یا با خم کردن به بالا کلمه سخت را رد می‌کند.",
+          q: "در نسخه ۱.۳.۰ ببری خان چه تغییراتی انجام شده است؟",
+          a: "بازطراحی کامل رابط کاربری با سبک گرم مقوایی، افزودن دسته «ضرب‌المثل‌های ایرانی» با ۸۷ ضرب‌المثل کامل، ۵ سبک بازی (عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای)، ترکیب هم‌زمان ۲ تا ۵ دسته، تعیین سقف پاس در مسابقه تیمی، اصلاح سریع «درست ⇄ پاس» در نتایج، پیش‌نمایش ۲ کارت پیش از خرید، رفع اشکال بازیابی خریدها و کاهش حدود ۳.۵ مگابایتی حجم برنامه از مهم‌ترین تغییرات این نسخه است.",
         },
         {
-          q: "آیا ببری خان بدون اینترنت و در سفر یا مهمانی کار می‌کند؟",
-          a: "بله، تمام ۱۱۴ دسته‌بندی، ۱۵۰۰ کلمه، تایمر، تشخیص حرکت گوشی و جدول امتیاز به‌صورت ۱۰۰٪ آفلاین و بدون نیاز به کارت یا کاغذ روی یک گوشی اندرویدی اجرا می‌شوند.",
+          q: "چند دسته در ببری خان رایگان است و قیمت بسته‌ها چطور محاسبه می‌شود؟",
+          a: "از میان ۷۹ دسته موضوعی و ۲۱٬۰۹۵ کارت فارسی، ۴ دسته رایگان از لحظه نصب باز هستند. ۷۵ دسته دیگر به‌صورت تکی یا در قالب ۱۲ بسته اقتصادی با میانگین حدود ۳۰٪ تخفیف در کافه‌بازار و مایکت ارائه می‌شوند و پیش از خرید می‌توانید ۲ کارت واقعی هر دسته را ببینید.",
         },
         {
-          q: "چند نفر می‌توانند هم‌زمان ببری خان بازی کنند؟",
-          a: "از جمع‌های ۲ نفره تا مهمانی‌های بزرگ خانوادگی و دوستانه؛ در حالت مسابقه تیمی هم می‌توانید ۲ تا ۴ تیم با نام دلخواه تعریف کنید.",
+          q: "آیا ببری خان بدون اینترنت در سفر و مهمانی اجرا می‌شود؟",
+          a: "بله، تمام دسته‌ها، کارت‌ها، تایمر، تشخیص حرکت گوشی، صداها، حالت ترکیبی و جدول امتیازها به‌صورت ۱۰۰٪ آفلاین روی یک گوشی اندروید ۷ به بالا اجرا می‌شوند.",
         },
         {
-          q: "ببری خان را از کجا دانلود کنیم و آیا رایگان است؟",
-          a: "نسخه رسمی v1.2.0 روی کافه‌بازار و مایکت در دسترس است؛ بازی رایگان نصب می‌شود و دسته‌بندی‌های متنوع برای شروع فوری باز هستند (سورس پروژه تجاری و خصوصی است).",
+          q: "اگر حسگر حرکتی گوشی یک کلمه را اشتباه درست یا پاس ثبت کرد، چه کار کنیم؟",
+          a: "در پایان هر راند (چه در بازی تکی و چه در مسابقه تیمی)، کافی است روی همان کلمه بزنید تا وضعیتش بین «درست ⇄ پاس» جابه‌جا شود و امتیاز و بهترین رکورد در همان لحظه اصلاح شوند.",
         },
       ],
     },
@@ -2202,7 +2225,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "Which of your software projects are open source vs closed source?",
-          a: "ARZHIVA (GNU AGPLv3) and the sanitized core engine of SerpTect (Apache 2.0) are open source on GitHub, whereas commercial store apps Rata (v1.5.0+10) and Babri Khan (v1.2.0) stay private to protect store infrastructure.",
+          a: "ARZHIVA (GNU AGPLv3) and the sanitized core engine of SerpTect (Apache 2.0) are open source on GitHub, whereas commercial store apps Rata (v1.5.0+10) and Babri Khan (v1.3.0) stay private to protect store infrastructure.",
         },
         {
           q: "How do you handle bilingual English and Persian interfaces in mobile apps?",
@@ -2325,7 +2348,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "کدام پروژه‌های شما منبع‌باز هستند و کدام‌ها سورس بسته دارند؟",
-          a: "آرژیوا (GNU AGPLv3) و موتور پاک‌سازی‌شده سرپتکت (Apache 2.0) به‌صورت منبع‌باز در گیت‌هاب منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا (v1.5.0+10) و ببری خان (v1.2.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
+          a: "آرژیوا (GNU AGPLv3) و موتور پاک‌سازی‌شده سرپتکت (Apache 2.0) به‌صورت منبع‌باز در گیت‌هاب منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا (v1.5.0+10) و ببری خان (v1.3.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
         },
         {
           q: "پشتیبانی واقعی از فارسی و انگلیسی در اپ‌های موبایل چطور انجام می‌شود؟",
@@ -2571,7 +2594,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "02 · Native & Multiplatform Craft",
           heading: "Kotlin Multiplatform & Jetpack Compose",
-          body: "Across 934 Kotlin files in ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.2.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
+          body: "Across 934 Kotlin files in ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly across Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.3.0) uses pure Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
           tags: ["KMP + Compose", "TDLib", "Gyroscope", "AudioTrack"],
         },
         {
@@ -2600,7 +2623,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "Do your cross-platform apps work cleanly without an active internet connection?",
-          a: "Yes, Rata runs completely offline using Hive boxes and Babri Khan stores all 114+ game decks locally, while ARZHIVA works locally on device folders from first launch and syncs encrypted cloud files when connected.",
+          a: "Yes, Rata runs completely offline using Hive boxes and Babri Khan stores all 79 game decks (21,095 cards) locally, while ARZHIVA works locally on device folders from first launch and syncs encrypted cloud files when connected.",
         },
         {
           q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
@@ -2912,7 +2935,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "در آرژیوا ۲.۰، ۹۳۴ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.2.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
+          body: "در آرژیوا ۲.۰، ۹۳۴ فایل کاتلین با Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.3.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
         {
@@ -3339,7 +3362,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.2.0).",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.3.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {

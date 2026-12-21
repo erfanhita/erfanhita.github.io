@@ -30,7 +30,7 @@ const BILINGUAL_ROUTES: ReadonlyArray<{ enPath: string; lastmod: string }> = [
   { enPath: "/projects/arzhiva/", lastmod: "2026-12-20T18:30:00Z" },
   { enPath: "/projects/arzhiva/privacy/", lastmod: "2026-12-20T18:30:00Z" },
   { enPath: "/projects/rata-note/", lastmod: "2026-12-14T11:17:29Z" },
-  { enPath: "/projects/babri-khan/", lastmod: "2026-12-14T11:17:29Z" },
+  { enPath: "/projects/babri-khan/", lastmod: "2026-12-21T14:40:00Z" },
   { enPath: "/case-studies/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/blog/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/about/", lastmod: "2026-12-14T12:23:52Z" },
