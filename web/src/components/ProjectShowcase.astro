@@ -1,6 +1,7 @@
 ---
 import CryptoSupport from "./CryptoSupport.astro";
 import FaqBand from "./FaqBand.astro";
+import { getImageSize } from "../data/imageDims";
 import type { ProjectItem } from "../data/siteContent";
 
 interface Props {
@@ -436,7 +437,7 @@ const faqAltBand = !relatedAltBand;
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
                   <span>{shot.caption}</span>
                 </div>
-                <img src={shot.src} alt={shot.alt} loading="lazy" />
+                <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
               </div>
               <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                 <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
@@ -456,7 +457,7 @@ const faqAltBand = !relatedAltBand;
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
                   <span>{shot.caption}</span>
                 </div>
-                <img src={shot.src} alt={shot.alt} loading="lazy" />
+                <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
               </div>
               <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                 {shot.detail}
@@ -470,7 +471,7 @@ const faqAltBand = !relatedAltBand;
             {project.screenshots.map((shot) => (
               <figure style="margin:0;">
                 <div class="phone-frame">
-                  <img src={shot.src} alt={shot.alt} loading="lazy" />
+                  <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
                 </div>
                 <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                   <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>

@@ -1,0 +1,40 @@
+export const PROJECT_IMAGE_DIMS: Readonly<Record<string, readonly [number, number]>> = {
+  "/images/projects/arzhiva-desktop-files.webp": [1280, 800],
+  "/images/projects/arzhiva-desktop-nearby.webp": [1024, 621],
+  "/images/projects/arzhiva-desktop-vault.webp": [1280, 800],
+  "/images/projects/arzhiva-desktop-webdav.webp": [1100, 1150],
+  "/images/projects/arzhiva-icon-sm.webp": [128, 128],
+  "/images/projects/arzhiva-icon.png": [512, 512],
+  "/images/projects/arzhiva-mobile-nearby.webp": [840, 1820],
+  "/images/projects/arzhiva-mobile-vault.webp": [412, 915],
+  "/images/projects/arzhiva-ui-1.webp": [840, 1776],
+  "/images/projects/arzhiva-ui-2.webp": [840, 1776],
+  "/images/projects/arzhiva-ui-3.webp": [840, 1776],
+  "/images/projects/babrikhan-logo-sm.webp": [128, 128],
+  "/images/projects/babrikhan-logo.png": [192, 192],
+  "/images/projects/babrikhan-v13-bundles-offline.webp": [720, 1280],
+  "/images/projects/babrikhan-v13-gameplay.webp": [1280, 720],
+  "/images/projects/babrikhan-v13-hero.webp": [1280, 720],
+  "/images/projects/babrikhan-v13-home-decks.webp": [720, 1280],
+  "/images/projects/babrikhan-v13-mix-mode.webp": [720, 1280],
+  "/images/projects/babrikhan-v13-results-edit.webp": [720, 1280],
+  "/images/projects/babrikhan-v13-rule-modes.webp": [720, 1280],
+  "/images/projects/rata-fa-home.webp": [615, 1280],
+  "/images/projects/rata-fa-pomodoro.webp": [614, 1280],
+  "/images/projects/rata-fa-writer.webp": [612, 1280],
+  "/images/projects/rata-live-1.webp": [780, 1688],
+  "/images/projects/rata-live-2.webp": [780, 1688],
+  "/images/projects/rata-live-editor.webp": [780, 1688],
+  "/images/projects/rata-live-pomodoro.webp": [780, 1688],
+  "/images/projects/rata-logo-sm.webp": [128, 128],
+  "/images/projects/rata-logo.png": [512, 512],
+  "/images/projects/serptect-en-architecture.webp": [1600, 1000],
+  "/images/projects/serptect-en-overview.webp": [1600, 1000],
+  "/images/projects/serptect-fa-architecture.webp": [1600, 1000],
+  "/images/projects/serptect-fa-overview.webp": [1600, 1000],
+};
+
+export function getImageSize(src: string): { width?: number; height?: number } {
+  const dims = PROJECT_IMAGE_DIMS[src];
+  return dims ? { width: dims[0], height: dims[1] } : {};
+}

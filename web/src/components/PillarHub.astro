@@ -1,5 +1,6 @@
 ---
 import FaqBand from "./FaqBand.astro";
+import { getImageSize } from "../data/imageDims";
 import type { PillarPageData, ProjectItem } from "../data/siteContent";
 
 interface Props {
@@ -120,6 +121,7 @@ const checklistItems = isFa
               <img
                 src={proj.cardPreview.src}
                 alt={proj.cardPreview.alt}
+                {...getImageSize(proj.cardPreview.src)}
                 loading="lazy"
                 style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
               />

@@ -83,6 +83,8 @@ const SEGMENT_LABELS: Record<string, { en: string; fa: string }> = {
   "babri-khan": { en: "Babri Khan", fa: "ببری خان" },
   "case-studies": { en: "Case Studies", fa: "گزارش کار و نمونه‌کار" },
   blog: { en: "Blog", fa: "مقالات" },
+  "view-source-vs-rendered-dom-audit": { en: "View Source vs DOM", fa: "مقایسه سورس و DOM" },
+  "what-is-flutter-and-when-to-use-it": { en: "What Is Flutter", fa: "فلاتر چیست" },
   "what-is-vibe-coding": { en: "What Is Vibe Coding", fa: "وایب کدینگ چیست" },
   about: { en: "About", fa: "درباره من" },
   contact: { en: "Contact", fa: "تماس" },
@@ -215,7 +217,10 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     provider: { "@id": personEntityId },
     availableLanguage: ["en", "fa"],
   });
-} else if (canonicalPath.includes("/projects/serptect/")) {
+} else if (
+  canonicalPath === "/projects/serptect/" ||
+  canonicalPath === "/fa/projects/serptect/"
+) {
   routeGraph.push({
     "@type": "SoftwareSourceCode",
     name: "SerpTect",
@@ -228,7 +233,10 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@id": personEntityId },
   });
-} else if (canonicalPath.includes("/projects/arzhiva/")) {
+} else if (
+  canonicalPath === "/projects/arzhiva/" ||
+  canonicalPath === "/fa/projects/arzhiva/"
+) {
   routeGraph.push({
     "@type": "SoftwareSourceCode",
     name: "ARZHIVA",
@@ -242,7 +250,10 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     author: { "@id": personEntityId },
   });
-} else if (canonicalPath.includes("/projects/rata-note/")) {
+} else if (
+  canonicalPath === "/projects/rata-note/" ||
+  canonicalPath === "/fa/projects/rata-note/"
+) {
   routeGraph.push({
     "@type": "SoftwareApplication",
     name: "Rata",
@@ -252,10 +263,14 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     applicationCategory: "ProductivityApplication",
     operatingSystem: "Android",
     softwareVersion: "1.5.0+10",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
     installUrl: ["https://cafebazaar.ir/app/ir.hita.rata", "https://myket.ir/app/ir.hita.rata"],
     author: { "@id": personEntityId },
   });
-} else if (canonicalPath.includes("/projects/babri-khan/")) {
+} else if (
+  canonicalPath === "/projects/babri-khan/" ||
+  canonicalPath === "/fa/projects/babri-khan/"
+) {
   routeGraph.push({
     "@type": "SoftwareApplication",
     name: "Babri Khan",
