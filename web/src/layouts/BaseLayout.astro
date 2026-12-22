@@ -445,7 +445,7 @@ const footerSocialLinks: Array<{
         <a
           class="lang-switch"
           href={altPath}
-          aria-label={isFa ? "Switch to English" : "تغییر زبان به فارسی"}
+          aria-label={isFa ? "EN — Switch to English" : "FA — تغییر زبان به فارسی"}
         >
           {altLabel}
         </a>
@@ -463,7 +463,7 @@ const footerSocialLinks: Array<{
   </header>
 
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <aside
+  <div
     id="mobile-drawer"
     class="mobile-drawer"
     role="dialog"
@@ -480,7 +480,7 @@ const footerSocialLinks: Array<{
         <a class="drawer-link" href={item.href}>{item.label}</a>
       ))}
     </nav>
-  </aside>
+  </div>
 
   <main>
     <slot />

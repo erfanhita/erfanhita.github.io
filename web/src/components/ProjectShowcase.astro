@@ -1,7 +1,7 @@
 ---
 import CryptoSupport from "./CryptoSupport.astro";
 import FaqBand from "./FaqBand.astro";
-import { getImageSize } from "../data/imageDims";
+import { getImageSize, getResponsiveImageAttrs } from "../data/imageDims";
 import type { ProjectItem } from "../data/siteContent";
 
 interface Props {
@@ -134,8 +134,7 @@ const faqAltBand = !relatedAltBand;
             <img
               src={project.screenshots[0].src}
               alt={project.screenshots[0].alt}
-              width="1280"
-              height="800"
+              {...getResponsiveImageAttrs(project.screenshots[0].src, "(max-width:767px) 100vw, 560px")}
               fetchpriority="high"
             />
           </div>
@@ -457,7 +456,7 @@ const faqAltBand = !relatedAltBand;
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
                   <span>{shot.caption}</span>
                 </div>
-                <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                <img src={shot.src} alt={shot.alt} {...getResponsiveImageAttrs(shot.src)} loading="lazy" />
               </div>
               <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                 {shot.detail}

@@ -29,12 +29,37 @@ export const PROJECT_IMAGE_DIMS: Readonly<Record<string, readonly [number, numbe
   "/images/projects/rata-logo-sm.webp": [128, 128],
   "/images/projects/rata-logo.png": [512, 512],
   "/images/projects/serptect-en-architecture.webp": [1600, 1000],
+  "/images/projects/serptect-en-architecture-sm.webp": [800, 500],
   "/images/projects/serptect-en-overview.webp": [1600, 1000],
+  "/images/projects/serptect-en-overview-sm.webp": [800, 500],
   "/images/projects/serptect-fa-architecture.webp": [1600, 1000],
+  "/images/projects/serptect-fa-architecture-sm.webp": [800, 500],
   "/images/projects/serptect-fa-overview.webp": [1600, 1000],
+  "/images/projects/serptect-fa-overview-sm.webp": [800, 500],
+};
+
+const RESPONSIVE_WEBP_SM: Readonly<Record<string, string>> = {
+  "/images/projects/serptect-en-overview.webp": "/images/projects/serptect-en-overview-sm.webp",
+  "/images/projects/serptect-en-architecture.webp": "/images/projects/serptect-en-architecture-sm.webp",
+  "/images/projects/serptect-fa-overview.webp": "/images/projects/serptect-fa-overview-sm.webp",
+  "/images/projects/serptect-fa-architecture.webp": "/images/projects/serptect-fa-architecture-sm.webp",
 };
 
 export function getImageSize(src: string): { width?: number; height?: number } {
   const dims = PROJECT_IMAGE_DIMS[src];
   return dims ? { width: dims[0], height: dims[1] } : {};
+}
+
+export function getResponsiveImageAttrs(
+  src: string,
+  sizes = "(max-width:767px) 100vw, 680px"
+): { width?: number; height?: number; srcset?: string; sizes?: string } {
+  const size = getImageSize(src);
+  const sm = RESPONSIVE_WEBP_SM[src];
+  if (!sm) return size;
+  return {
+    ...size,
+    srcset: `${sm} 800w, ${src} 1600w`,
+    sizes,
+  };
 }

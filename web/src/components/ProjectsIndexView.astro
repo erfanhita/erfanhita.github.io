@@ -1,5 +1,5 @@
 ---
-import { getImageSize } from "../data/imageDims";
+import { getResponsiveImageAttrs } from "../data/imageDims";
 import { PROJECTS, type Lang } from "../data/siteContent";
 
 interface Props {
@@ -51,7 +51,7 @@ const lead = isFa
               <img
                 src={proj.cardPreview.src}
                 alt={proj.cardPreview.alt}
-                {...getImageSize(proj.cardPreview.src)}
+                {...getResponsiveImageAttrs(proj.cardPreview.src, "(max-width:767px) 100vw, 560px")}
                 loading="lazy"
                 style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
               />
