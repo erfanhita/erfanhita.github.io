@@ -232,6 +232,9 @@ export const SOCIAL_PROFILES = {
   github: "https://github.com/erfanhita",
   linkedin: "https://www.linkedin.com/in/erfan-hita/",
   telegram: "https://t.me/Erfan_Hita",
+  devto: "https://dev.to/erfanhita",
+  hashnode: "https://hashnode.com/@erfanhita",
+  x: "https://x.com/erfan_hita",
   telegramHandle: "@Erfan_Hita",
   email: "erfan.hita@gmail.com",
 } as const;
@@ -255,6 +258,9 @@ export const PERSON_JSONLD_EN = {
     SOCIAL_PROFILES.github,
     SOCIAL_PROFILES.linkedin,
     SOCIAL_PROFILES.telegram,
+    SOCIAL_PROFILES.devto,
+    SOCIAL_PROFILES.hashnode,
+    SOCIAL_PROFILES.x,
   ],
 };
 
@@ -707,7 +713,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Shared Core",
           heading: "934 Kotlin Multiplatform Files & Strict Clean Architecture",
-          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA isolates Presentation -> Domain <- Data across 934 Kotlin files with zero Clean Architecture violations, running all 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP) behind a single StreamingStorageProvider contract.",
+          body: "Rewriting cryptography and storage logic per operating system quickly introduces sync bugs. ARZHIVA isolates Presentation -> Domain <- Data across 934 Kotlin files with zero Clean Architecture violations, running all 7 storage backends (Local, Google Drive, Telegram, S3, WebDAV, SMB, SFTP) behind a single StreamingStorageProvider contract.",
         },
         {
           eyebrow: "Resilience & Size",
@@ -2440,7 +2446,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "01 · Data & Crypto",
           heading: "Client-Side Encryption & Deterministic Local Indexes",
-          body: "ARZHIVA isolates chunk splitting, key derivation, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), local Room FTS4 queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 421 passing tests across 124 Gradle suites.",
+          body: "ARZHIVA isolates chunk splitting, key derivation, 7 storage backends (Local, Google Drive, Telegram, S3, WebDAV, SMB, SFTP), local Room FTS4 queries, and desktop WebDAV mounting (127.0.0.1:8551) behind strict Kotlin Multiplatform boundaries covered by 421 passing tests across 124 Gradle suites.",
           tags: ["AES-256-GCM", "5 ADRs", "Room FTS4", "WebDAV"],
         },
         {
@@ -2782,7 +2788,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۱ · داده و امنیت",
           heading: "رمزنگاری سمت کاربر و ایندکس محلی",
-          body: "آرژیوا بخش رمزنگاری قطعات فایل، ۶ منبع ذخیره‌سازی (حافظه دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، دیتابیس Room FTS4 و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۴۲۱ تست خودکار جدا کرده است.",
+          body: "آرژیوا بخش رمزنگاری قطعات فایل، ۷ منبع ذخیره‌سازی (حافظه دستگاه، Google Drive، تلگرام، S3، WebDAV، SMB و SFTP)، دیتابیس Room FTS4 و سرویس WebDAV محلی (127.0.0.1:8551) را با مرزهای مشخص و ۴۲۱ تست خودکار جدا کرده است.",
           tags: ["AES-256-GCM", "۵ سند ADR", "Room FTS4", "WebDAV"],
         },
         {
@@ -2883,12 +2889,12 @@ export const CASE_STUDIES: Record<
         title: "Sharing 934 Kotlin Files Across Android and Desktop Targets in ARZHIVA 2.0",
         dateAndSource: "2026-12-14 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
         problem:
-          "Duplicating AES-256-GCM chunk encryption, 6 storage backends (Local, Telegram, S3, WebDAV, SMB, SFTP), LocalSend v2 LAN sharing, and Room FTS4 search across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
+          "Duplicating AES-256-GCM chunk encryption, 7 storage backends (Local, Google Drive, Telegram, S3, WebDAV, SMB, SFTP), LocalSend v2 LAN sharing, and Room FTS4 search across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
         method:
           "Isolated chunking, key derivation, StreamingStorageProvider adapters, and Room v21 FTS4 indexing inside shared Kotlin Multiplatform source sets, documented 5 tradeoffs in ADRs (0001–0005), and verified targets via 124 Gradle suites and GitHub Actions packaging.",
         findings: [
-          "934 tracked .kt files share core cryptography, 6 storage backends, and Compose Multiplatform screens across 124 Gradle suites (421 passing tests, 0 Clean Architecture violations).",
-          "Release v2.0.0 ships split Android APKs (19.41 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
+          "934 tracked .kt files share core cryptography, 7 storage backends, and Compose Multiplatform screens across 124 Gradle suites (421 passing tests, 0 Clean Architecture violations).",
+          "Release v2.0.0 ships split Android APKs (~35.4 MiB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server on 127.0.0.1:8551.",
           "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
         limitation:
@@ -2973,12 +2979,12 @@ export const CASE_STUDIES: Record<
         title: "نگهداشت ۹۳۴ فایل کاتلین و اجرای آرژیوا ۲.۰ با یک هسته مشترک",
         dateAndSource: "۲۳ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
         problem:
-          "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، ۶ منبع ذخیره‌سازی (دستگاه، تلگرام، S3، WebDAV، SMB و SFTP)، انتقال وای‌فای LocalSend v2 و جستجوی محلی Room FTS4 برای هر سیستم‌عامل، باعث ناهماهنگی و خطاهای امنیتی می‌شود.",
+          "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، ۷ منبع ذخیره‌سازی (دستگاه، Google Drive، تلگرام، S3، WebDAV، SMB و SFTP)، انتقال وای‌فای LocalSend v2 و جستجوی محلی Room FTS4 برای هر سیستم‌عامل، باعث ناهماهنگی و خطاهای امنیتی می‌شود.",
         method:
           "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس Room v21 در ماژول مشترک Kotlin Multiplatform جدا شدند، ۵ تصمیم کلیدی در اسناد ADR ثبت شد و خروجی‌ها با ۱۲۴ مجموعه تست Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
           "۹۳۴ فایل کاتلین مشترک و رابط کاربری Compose Multiplatform زیر پوشش ۴۲۱ تست موفق در ۱۲۴ مجموعه Gradle با صفر نقض معماری تمیز قرار دارند.",
-          "نسخه ۲.۰.۰ شامل فایل اندروید (arm64-v8a با حجم ۱۹.۴۱ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
+          "نسخه ۲.۰.۰ شامل فایل اندروید (arm64-v8a با حجم ۳۵.۴ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV روی 127.0.0.1:8551 است.",
           "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
         limitation:
@@ -3039,6 +3045,18 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     lead: "I publish one deep technical write-up every 4–6 weeks once foundation systems are live—each grounded in crawl telemetry, source files, and measurable engineering tradeoffs.",
     slots: [
       {
+        pillar: "dev",
+        eyebrow: "Published Guide · Kotlin Multiplatform",
+        title: "Why Active VPNs Break LAN Transfers and How to Fix It",
+        summary:
+          "How VPN routing, fake-IP adapters, and Android 17 ACCESS_LOCAL_NETWORK break Wi-Fi transfers, with real Kotlin socket-binding code from ARZHIVA v2.0.0.",
+        status: "Published",
+        href: "/blog/lan-file-transfer-with-active-vpn/",
+        linkLabel: "Read Full Article →",
+        secondaryHref: "/projects/arzhiva/",
+        secondaryLabel: "Explore ARZHIVA v2.0.0 →",
+      },
+      {
         pillar: "seo",
         eyebrow: "Published Guide · Technical SEO",
         title: "View Source vs Rendered DOM in Technical SEO Audits",
@@ -3061,18 +3079,6 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         linkLabel: "Explore Site Architecture & Mapping →",
         secondaryHref: "/case-studies/",
         secondaryLabel: "View Identity SERP Case Study →",
-      },
-      {
-        pillar: "dev",
-        eyebrow: "Planned Essay · Multi-Platform",
-        title: "Practical TDLib Chunk Encryption Inside Kotlin Multiplatform",
-        summary:
-          "Lessons from structuring 934 Kotlin files, 421 passing tests, and 5 ADRs for ARZHIVA 2.0 across Android, Windows, Linux, and macOS.",
-        status: "In Preparation",
-        href: "/projects/arzhiva/",
-        linkLabel: "ARZHIVA Code & Releases →",
-        secondaryHref: "/developer/architecture-backend-ai/",
-        secondaryLabel: "Software Architecture Breakdown →",
       },
     ],
   },

@@ -689,14 +689,16 @@ const faqAltBand = !relatedAltBand;
             <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
           </span>
           <div class="editorial-byline-links">
-            <a href={isFa ? (project.slug === "rata-note" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (project.slug === "serptect" ? "/blog/view-source-vs-rendered-dom-audit/" : "/blog/")}>
+            <a href={isFa ? (project.slug === "rata-note" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (project.slug === "serptect" ? "/blog/view-source-vs-rendered-dom-audit/" : project.slug === "arzhiva" ? "/blog/lan-file-transfer-with-active-vpn/" : "/blog/")}>
               {isFa
                 ? project.slug === "rata-note"
                   ? "مقاله مقایسه فلاتر و کاتلین ←"
                   : "یادداشت‌های فنی و مقالات ←"
                 : project.slug === "serptect"
                   ? "View Source vs Rendered DOM Guide →"
-                  : "Technical Notes →"}
+                  : project.slug === "arzhiva"
+                    ? "Why VPNs Break LAN Transfers Guide →"
+                    : "Technical Notes →"}
             </a>
             <a href={projectsHref}>{isFa ? "فهرست کامل پروژه‌ها ←" : "All 4 Projects →"}</a>
           </div>

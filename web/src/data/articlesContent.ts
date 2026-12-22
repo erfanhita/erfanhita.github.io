@@ -50,6 +50,7 @@ export interface FullArticleData {
 
 export const FULL_ARTICLES: Record<
   | "view-source-vs-rendered-dom-audit"
+  | "lan-file-transfer-with-active-vpn"
   | "what-is-flutter-and-when-to-use-it"
   | "what-is-vibe-coding",
   FullArticleData
@@ -188,6 +189,224 @@ export const FULL_ARTICLES: Record<
     nextLinks: [
       { label: "Technical SEO Pillar →", href: "/seo/" },
       { label: "Request an Architecture Audit →", href: "/contact/" },
+    ],
+  },
+
+  "lan-file-transfer-with-active-vpn": {
+    slug: "lan-file-transfer-with-active-vpn",
+    lang: "en",
+    pillar: "dev",
+    path: "/blog/lan-file-transfer-with-active-vpn/",
+    altPath: "/fa/blog/",
+    metaTitle: "Why Active VPNs Break LAN Transfers and How to Fix It",
+    metaDescription:
+      "Why VPN routing, fake-IP adapters, and Android 17 ACCESS_LOCAL_NETWORK break Wi-Fi transfers, and how direct LAN socket binding fixes them.",
+    breadcrumbLabel: "LAN Transfers & Active VPNs",
+    eyebrow: "Kotlin Multiplatform · Networking & Android 17",
+    h1: "Why VPNs Break Local File Transfers and How to Keep Them Working",
+    lead: "Turn on a VPN on your phone or laptop, and local Wi-Fi file sharing can suddenly go quiet. Both devices share the same router, yet peer discovery finds 0 devices and uploads time out.",
+    introParagraphs: [
+      [
+        "The router and transfer protocol are often working fine. An active VPN changes how the operating system picks network interfaces, routes UDP multicast discovery packets, and opens TCP connections. While building Send Nearby, a ",
+        { label: "LocalSend Protocol", href: "https://github.com/localsend/protocol", external: true },
+        "-compatible transfer engine inside ",
+        { label: "ARZHIVA", href: "/projects/arzhiva/" },
+        ", I tracked these failures down to four layers and solved them with physical-interface binding, bounded subnet discovery, and explicit OS permission checks.",
+      ],
+    ],
+    publishedDate: "2026-12-22",
+    updatedDate: "2026-12-22",
+    readingTime: "7 min read",
+    tldrHeading: "Direct Summary",
+    tldrPoints: [
+      "Depending on each VPN client's routing and DNS rules, active tunnels (tun0, wg0) can capture UDP multicast (224.0.0.167:53317) or expose benchmark fake-IP addresses (198.18.0.0/15).",
+      "Binding discovery sockets and local HTTP transfers directly to TRANSPORT_WIFI or TRANSPORT_ETHERNET keeps LAN traffic on Wi-Fi while internet traffic stays in the VPN tunnel.",
+      "When Android 17 runs an app targeting SDK 37, denied ACCESS_LOCAL_NETWORK permission can block local sockets with EPERM or timeouts even when no VPN runs.",
+      "RFC1918 private addresses are broader than a single Wi-Fi subnet, which means corporate VPNs using 10.x.x.x need stricter subnet-aware routing rules.",
+    ],
+    sections: [
+      {
+        id: "network-stack",
+        heading: "What Actually Changes on the Network Stack",
+        paragraphs: [
+          [
+            "Most local-first transfer apps follow a two-step pattern: announce peers over UDP multicast (224.0.0.167:53317), then transfer files over direct HTTP or HTTPS on port 53317.",
+          ],
+          [
+            "Depending on your VPN client's routing rules and DNS mode (v2ray, Hiddify, Clash, xray, or WireGuard), one or more of four failures can happen (not necessarily in one fixed order).",
+          ],
+        ],
+        codeBlock: {
+          caption: "Conceptual path split: internet traffic stays in VPN while LAN sockets bind to Wi-Fi",
+          code: "Normal internet traffic          Local Wi-Fi transfer (Send Nearby)\n-----------------------          ----------------------------------\n[App] -> [VPN Tunnel (tun0)]     [App] -> [Network.bindSocket / SocketFactory]\n      -> [Encrypted Route]             -> [Physical Wi-Fi (wlan0)]\n      -> [Public Internet]             -> [Nearby Device on 192.168.1.x:53317]",
+        },
+        table: {
+          caption: "Four networking layers that break peer discovery under an active VPN",
+          headers: ["Failure Layer", "What Happens Under Active Routing or Policy Rules", "Visible Symptom"],
+          rows: [
+            ["Tunnel Capture (tun0 / wg0)", "Default route forwards UDP multicast into the virtual tunnel", "0 nearby devices appear"],
+            ["Fake-IP Ranges (198.18.0.0/15)", "Benchmark ranges (used by some proxy fake-IP modes) pollute interface lists", "App announces an unreachable IP"],
+            ["Multicast Drop / AP Isolation", "Router or VPN drops multicast while direct TCP port 53317 still responds", "Manual IP works, scan stays empty"],
+            ["OS Lockdown or Missing Permission", "Android 17 denies ACCESS_LOCAL_NETWORK, or VPN sets isBypassable == false", "SecurityException or EPERM"],
+          ],
+        },
+        closingParagraphs: [
+          [
+            "Suppose your phone connects over a VPN while your desktop connects over Wi-Fi on the same router. Turning the VPN off makes peer discovery work immediately. That single test narrows the bug from your router to interface selection, socket routing, and OS policy.",
+          ],
+        ],
+      },
+      {
+        id: "filter-interfaces",
+        heading: "Step 1: Filter Virtual Tunnels and Fake-IP Ranges",
+        paragraphs: [
+          [
+            "Never trust the first interface returned by NetworkInterface.getNetworkInterfaces(). Inside Kotlin Multiplatform (shared/), ARZHIVA defines a platform contract (LocalLanNetworkBinding) that returns real local interfaces along with each interface's IPv4 address, prefixLength (subnet mask length), and gatewayAddress.",
+          ],
+          [
+            "Desktop JVM code (JvmLocalLanNetworkBinding) excludes virtual tunnel names (tun0, wg0, v2ray, clash, xray, nekobox, hiddify, tailscale) and drops benchmark fake-IP addresses in 198.18.0.0/15 (used by some proxy clients such as sing-box or Clash fake-IP modes, though not by every VPN).",
+          ],
+          [
+            "Android code (AndroidLocalLanNetworkBinding) queries ConnectivityManager for networks with TRANSPORT_WIFI or TRANSPORT_ETHERNET while explicitly excluding TRANSPORT_VPN and TRANSPORT_CELLULAR.",
+          ],
+        ],
+        codeBlock: {
+          caption: "AndroidLocalLanNetworkBinding.kt — ranking physical Wi-Fi and Ethernet networks",
+          code: "private fun allLanCandidateNetworks(cm: ConnectivityManager): List<Network> =\n    runCatching {\n        val scored = mutableListOf<Pair<Int, Network>>()\n        cm.allNetworks.forEach { network ->\n            val caps = cm.getNetworkCapabilities(network) ?: return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return@forEach\n            val score = when {\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> 0\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> 1\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI_AWARE) -> 2\n                else -> return@forEach\n            }\n            scored.add(score to network)\n        }\n        scored.sortedBy { it.first }.map { it.second }\n    }.getOrDefault(emptyList())",
+        },
+        closingParagraphs: [
+          [
+            "One Android detail also saves subtle bugs on older devices: ",
+            { label: "WifiManager.MulticastLock", href: "https://developer.android.com/reference/android/net/wifi/WifiManager.MulticastLock", external: true },
+            ". Prior to Android 13 with T Extensions 7, apps had to hold a multicast lock even in the foreground to receive multicast packets reliably. From T Extensions 7 onward, the OS manages foreground multicast reception automatically, while background discovery still needs careful radio and battery handling.",
+          ],
+        ],
+      },
+      {
+        id: "bind-udp",
+        heading: "Step 2: Bind UDP Discovery Sockets to the Physical Network",
+        paragraphs: [
+          [
+            "Filtering interfaces helps only when outgoing packets actually use that physical network. Calling ",
+            { label: "Network.bindSocket()", href: "https://developer.android.com/reference/android/net/Network", external: true },
+            " on Android pins the UDP discovery socket directly to the Wi-Fi handle even while a VPN owns the default route.",
+          ],
+        ],
+        codeBlock: {
+          caption: "AndroidLocalLanNetworkBinding.kt — pinning UDP discovery onto physical Wi-Fi",
+          code: "override fun bindUdpSocket(socket: DatagramSocket): Boolean {\n    if (!isVpnActive()) return false\n    val network = findPreferredLanNetwork() ?: return false\n    return runCatching {\n        network.bindSocket(socket)\n        true\n    }.getOrDefault(false)\n}",
+        },
+      },
+      {
+        id: "bind-tcp",
+        heading: "Delegate OkHttp File Transfers Dynamically (and Watch RFC1918)",
+        paragraphs: [
+          [
+            "For OkHttp file transfers (/info, /register, /prepare-upload, /upload, /cancel), ARZHIVA wraps requests in a dynamic DelegatingLanSocketFactory resolved at socket creation time so switching Wi-Fi networks never leaves stale sockets cached.",
+          ],
+        ],
+        codeBlock: {
+          caption: "LocalSendClient.kt — delegating TCP sockets per active physical LAN network",
+          code: "private class DelegatingLanSocketFactory(\n    private val lanBinding: LocalLanNetworkBinding\n) : SocketFactory() {\n    private fun delegate(): SocketFactory =\n        lanBinding.directLanSocketFactory() ?: getDefault()\n\n    override fun createSocket(): Socket = delegate().createSocket()\n    override fun createSocket(host: String?, port: Int): Socket =\n        delegate().createSocket(host, port)\n    // Remaining createSocket overloads delegate identically\n}",
+        },
+        closingParagraphs: [
+          [
+            { bold: "An important caveat: RFC1918 vs. your actual subnet. " },
+            { label: "RFC 1918", href: "https://datatracker.ietf.org/doc/html/rfc1918", external: true },
+            " defines three private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). ARZHIVA's current guard (isPrivateOrLinkLocalLanIp) checks private and link-local addresses while excluding Tailscale (100.64.x.x) and loopback (127.0.0.1). If your users also reach corporate 10.x.x.x networks through a VPN, comparing the destination IP against the selected interface's real subnet (address + prefixLength) and route table is the stricter check.",
+          ],
+          [
+            "Socket binding by itself does not replace encryption or guarantee zero external exposure. Once the destination belongs to the local Wi-Fi subnet, binding keeps transfer traffic on the local network path instead of routing it through the VPN. HTTPS/TLS and explicit peer confirmation still matter for protecting file contents.",
+          ],
+        ],
+      },
+      {
+        id: "subnet-fallback",
+        heading: "Step 3: Layer Bounded Subnet Fallback When Multicast Drops",
+        paragraphs: [
+          [
+            "Some routers and VPN rules drop multicast (224.0.0.167:53317) while still permitting unicast TCP on port 53317. LocalSend's protocol specification covers legacy HTTP fallback requests for exactly this scenario. In ARZHIVA's implementation, three discovery paths run together.",
+          ],
+        ],
+        bullets: [
+          [{ bold: "Per-interface multicast (224.0.0.167:53317): " }, "Pinned via IP_MULTICAST_IF onto non-tunnel interfaces."],
+          [{ bold: "Directed subnet broadcast: " }, "Calculated from each interface's IP and prefix (for example, 192.168.1.255:53317) with broadcast = true."],
+          [{ bold: "Bounded unicast fallback probe: " }, "candidateSubnetHosts clamps the effective prefix (prefixLength.coerceIn(24, 30), capped at maxHosts = 512), probes hosts with a 450 ms connect timeout and 64 concurrent workers, then sends a reciprocal POST /api/localsend/v2/register reply."],
+        ],
+        closingParagraphs: [
+          [
+            "Note that /24 probing is ARZHIVA's bounded fallback choice, not a universal Wi-Fi rule. Larger networks (10.0.0.0/16) cannot be scanned blindly without hurting latency and battery life.",
+          ],
+        ],
+      },
+      {
+        id: "android-17-permission",
+        heading: "Step 4: Separate Android 17 Permissions From VPN Lockdown",
+        paragraphs: [
+          [
+            "Apps targeting Android 17 (targetSdk = 37) hit a new local-network rule documented under ",
+            { label: "Android Local Network Permission", href: "https://developer.android.com/privacy-and-security/local-network-permission", external: true },
+            ". Access to LAN addresses is blocked by default until the app declares and requests android.permission.ACCESS_LOCAL_NETWORK at runtime.",
+          ],
+          [
+            "ARZHIVA targets targetSdk = 37, declares the permission in AndroidManifest.xml, and maps it on Build.VERSION.SDK_INT >= 37. Because a denied runtime permission can trigger EPERM or TCP timeouts with no VPN installed, blaming every SecurityException on VPN lockdown misleads users.",
+          ],
+        ],
+        codeBlock: {
+          caption: "AppPermissionManifest.kt — Android 17 runtime permission mapping",
+          code: "AppPermission.LOCAL_NETWORK ->\n    if (Build.VERSION.SDK_INT >= 37) {\n        \"android.permission.ACCESS_LOCAL_NETWORK\"\n    } else {\n        null\n    }",
+        },
+        table: {
+          caption: "Three-state diagnostic UX separating Android 17 permission from VPN lockdown",
+          headers: ["Detected Condition", "Recommended User Message", "User Action Needed"],
+          rows: [
+            ["Physical LAN socket bound cleanly alongside VPN", "VPN active · Direct Wi-Fi available", "None, transfer directly"],
+            ["ACCESS_LOCAL_NETWORK denied (Android 17+, targetSdk >= 37)", "Local network permission required", "Grant Nearby / Local Network permission"],
+            ["VPN enforces isBypassable == false or OS blocks direct socket", "VPN blocking direct LAN access", "Enable Allow LAN / split-tunnel in VPN"],
+          ],
+        },
+      },
+      {
+        id: "verified-status",
+        heading: "What Is Verified in Code Today",
+        paragraphs: [
+          [
+            "Rather than citing unlogged manual tests, the matrix below lists strictly what is verified inside the ARZHIVA repository and Gradle test suite today. You can inspect the full cross-platform architecture (934 Kotlin files across Android, Windows, Linux, and experimental macOS) inside our ",
+            { label: "Kotlin Multiplatform and Flutter engineering overview", href: "/developer/flutter-cross-platform/" },
+            " and ",
+            { label: "software architecture notes", href: "/developer/architecture-backend-ai/" },
+            ".",
+          ],
+        ],
+        table: {
+          caption: "FIRST_PARTY_MEASURED status verified in ARZHIVA v2.0.0 source and unit tests",
+          headers: ["Component", "Verified Status", "Scope / Caveat"],
+          rows: [
+            ["VPN tunnel & fake-IP filtering", "Unit-tested in LocalSendProtocolTest (421 passing tests across 124 Gradle suites)", "Filters tun0, wg0, 198.18.0.0/15, and 100.64.x.x"],
+            ["Android 17 ACCESS_LOCAL_NETWORK", "Declared in AndroidManifest.xml with targetSdk = 37 and SDK >= 37 mapping", "Must be granted on Android 17 devices"],
+            ["Non-bypassable VPN detection", "Checks VpnTransportInfo.isBypassable == false + SecurityException / EPERM fallback", "Depends on VPN app setting lockdown flags"],
+            ["Private-IP vs. subnet routing", "Uses isPrivateOrLinkLocalLanIp today with prefixLength tracked per interface", "Corporate 10.x.x.x VPNs need stricter subnet matching"],
+          ],
+        },
+      },
+    ],
+    faq: [
+      {
+        q: "Can missing Android 17 permissions look like a VPN error?",
+        a: "Yes. When Android 17 runs an app targeting SDK 37, a denied ACCESS_LOCAL_NETWORK permission blocks local UDP and TCP access by default, producing EPERM or timeouts even when no VPN runs.",
+      },
+      {
+        q: "Should every app treat all RFC1918 addresses as local Wi-Fi?",
+        a: "No. 10.0.0.0/8 and 172.16.0.0/12 also appear on corporate VPNs. Checking whether a destination belongs to the physical interface's own subnet avoids breaking office routes.",
+      },
+      {
+        q: "Why keep HTTPS enabled on direct Wi-Fi transfers?",
+        a: "Bypassing the VPN only changes which network path packets take. TLS encryption and peer approval protect file contents on shared or public Wi-Fi routers.",
+      },
+    ],
+    nextLinks: [
+      { label: "Explore ARZHIVA v2.0.0 →", href: "/projects/arzhiva/" },
+      { label: "Software Architecture Pillar →", href: "/developer/" },
     ],
   },
 
