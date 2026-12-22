@@ -128,27 +128,46 @@ const faqAltBand = !relatedAltBand;
           <div class="browser-frame">
             <div class="browser-chrome">
               <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>{project.browserLabel || "serptect.local"}</span>
-              <span>FastAPI Web UI</span>
+              <span title={project.browserLabel || "serptect.local"}>{project.browserLabel || "serptect.local"}</span>
             </div>
-            <img
-              src={project.screenshots[0].src}
-              alt={project.screenshots[0].alt}
-              {...getResponsiveImageAttrs(project.screenshots[0].src, "(max-width:767px) 100vw, 560px")}
-              fetchpriority="high"
-            />
+            <button
+              type="button"
+              class="shot-zoom-btn"
+              data-zoom-src={project.screenshots[0].src}
+              data-zoom-alt={project.screenshots[0].alt}
+              data-zoom-caption={project.screenshots[0].caption}
+              aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.screenshots[0].caption}` : `Enlarge screenshot: ${project.screenshots[0].caption}`}
+            >
+              <img
+                src={project.screenshots[0].src}
+                alt={project.screenshots[0].alt}
+                {...getResponsiveImageAttrs(project.screenshots[0].src, "(max-width:900px) 100vw, 680px")}
+                fetchpriority="high"
+              />
+              <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+            </button>
           </div>
         )}
 
         {project.visualKind === "banner" && project.heroBanner && (
           <div class="banner-frame">
-            <img
-              src={project.heroBanner.src}
-              alt={project.heroBanner.alt}
-              width="1280"
-              height="720"
-              fetchpriority="high"
-            />
+            <button
+              type="button"
+              class="shot-zoom-btn"
+              data-zoom-src={project.heroBanner.src}
+              data-zoom-alt={project.heroBanner.alt}
+              data-zoom-caption={project.name}
+              aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.name}` : `Enlarge screenshot: ${project.name}`}
+            >
+              <img
+                src={project.heroBanner.src}
+                alt={project.heroBanner.alt}
+                width="1280"
+                height="720"
+                fetchpriority="high"
+              />
+              <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+            </button>
           </div>
         )}
 
@@ -202,34 +221,61 @@ const faqAltBand = !relatedAltBand;
           project.screenshots[1] ? (
             <div class="hero-phones-pair">
               <div class="phone-frame phone-frame--compact">
-                <img
-                  src={project.screenshots[0].src}
-                  alt={project.screenshots[0].alt}
-                  width="780"
-                  height="1688"
-                  fetchpriority="high"
-                />
+                <button
+                  type="button"
+                  class="shot-zoom-btn"
+                  data-zoom-src={project.screenshots[0].src}
+                  data-zoom-alt={project.screenshots[0].alt}
+                  data-zoom-caption={project.screenshots[0].caption}
+                  aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.screenshots[0].caption}` : `Enlarge screenshot: ${project.screenshots[0].caption}`}
+                >
+                  <img
+                    src={project.screenshots[0].src}
+                    alt={project.screenshots[0].alt}
+                    {...getImageSize(project.screenshots[0].src)}
+                    fetchpriority="high"
+                  />
+                  <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                </button>
               </div>
               <div class="phone-frame phone-frame--compact phone-frame--offset">
-                <img
-                  src={project.screenshots[1].src}
-                  alt={project.screenshots[1].alt}
-                  width="780"
-                  height="1688"
-                  fetchpriority="high"
-                />
+                <button
+                  type="button"
+                  class="shot-zoom-btn"
+                  data-zoom-src={project.screenshots[1].src}
+                  data-zoom-alt={project.screenshots[1].alt}
+                  data-zoom-caption={project.screenshots[1].caption}
+                  aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.screenshots[1].caption}` : `Enlarge screenshot: ${project.screenshots[1].caption}`}
+                >
+                  <img
+                    src={project.screenshots[1].src}
+                    alt={project.screenshots[1].alt}
+                    {...getImageSize(project.screenshots[1].src)}
+                    fetchpriority="high"
+                  />
+                  <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                </button>
               </div>
             </div>
           ) : (
             <div class="hero-phone-single">
               <div class="phone-frame phone-frame--compact">
-                <img
-                  src={project.screenshots[0].src}
-                  alt={project.screenshots[0].alt}
-                  width="780"
-                  height="1688"
-                  fetchpriority="high"
-                />
+                <button
+                  type="button"
+                  class="shot-zoom-btn"
+                  data-zoom-src={project.screenshots[0].src}
+                  data-zoom-alt={project.screenshots[0].alt}
+                  data-zoom-caption={project.screenshots[0].caption}
+                  aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.screenshots[0].caption}` : `Enlarge screenshot: ${project.screenshots[0].caption}`}
+                >
+                  <img
+                    src={project.screenshots[0].src}
+                    alt={project.screenshots[0].alt}
+                    {...getImageSize(project.screenshots[0].src)}
+                    fetchpriority="high"
+                  />
+                  <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                </button>
               </div>
             </div>
           )
@@ -328,16 +374,25 @@ const faqAltBand = !relatedAltBand;
           <div class="browser-frame">
             <div class="browser-chrome">
               <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span>{project.nearbySpotlight.desktopShot.caption}</span>
-              <span>LocalSend v2 · :53317</span>
+              <span title={project.nearbySpotlight.desktopShot.caption}>{project.nearbySpotlight.desktopShot.caption}</span>
             </div>
-            <img
-              src={project.nearbySpotlight.desktopShot.src}
-              alt={project.nearbySpotlight.desktopShot.alt}
-              width="1024"
-              height="621"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="shot-zoom-btn"
+              data-zoom-src={project.nearbySpotlight.desktopShot.src}
+              data-zoom-alt={project.nearbySpotlight.desktopShot.alt}
+              data-zoom-caption={project.nearbySpotlight.desktopShot.caption}
+              aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.nearbySpotlight.desktopShot.caption}` : `Enlarge screenshot: ${project.nearbySpotlight.desktopShot.caption}`}
+            >
+              <img
+                src={project.nearbySpotlight.desktopShot.src}
+                alt={project.nearbySpotlight.desktopShot.alt}
+                width="1024"
+                height="621"
+                loading="lazy"
+              />
+              <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+            </button>
           </div>
           <figcaption class="nearby-figure-caption">
             <strong>{project.nearbySpotlight.desktopShot.caption}</strong>
@@ -347,13 +402,23 @@ const faqAltBand = !relatedAltBand;
 
         <figure class="nearby-figure nearby-mobile-figure">
           <div class="phone-frame">
-            <img
-              src={project.nearbySpotlight.mobileShot.src}
-              alt={project.nearbySpotlight.mobileShot.alt}
-              width="840"
-              height="1820"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="shot-zoom-btn"
+              data-zoom-src={project.nearbySpotlight.mobileShot.src}
+              data-zoom-alt={project.nearbySpotlight.mobileShot.alt}
+              data-zoom-caption={project.nearbySpotlight.mobileShot.caption}
+              aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.nearbySpotlight.mobileShot.caption}` : `Enlarge screenshot: ${project.nearbySpotlight.mobileShot.caption}`}
+            >
+              <img
+                src={project.nearbySpotlight.mobileShot.src}
+                alt={project.nearbySpotlight.mobileShot.alt}
+                width="840"
+                height="1820"
+                loading="lazy"
+              />
+              <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+            </button>
           </div>
           <figcaption class="nearby-figure-caption">
             <strong>{project.nearbySpotlight.mobileShot.caption}</strong>
@@ -412,13 +477,23 @@ const faqAltBand = !relatedAltBand;
       {project.landscapeShowcase && (
         <figure style="margin:0 0 28px;">
           <div class="banner-frame">
-            <img
-              src={project.landscapeShowcase.src}
-              alt={project.landscapeShowcase.alt}
-              width="1280"
-              height="720"
-              loading="lazy"
-            />
+            <button
+              type="button"
+              class="shot-zoom-btn"
+              data-zoom-src={project.landscapeShowcase.src}
+              data-zoom-alt={project.landscapeShowcase.alt}
+              data-zoom-caption={project.landscapeShowcase.caption}
+              aria-label={isFa ? `بزرگ‌نمایی تصویر: ${project.landscapeShowcase.caption}` : `Enlarge screenshot: ${project.landscapeShowcase.caption}`}
+            >
+              <img
+                src={project.landscapeShowcase.src}
+                alt={project.landscapeShowcase.alt}
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+              <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+            </button>
           </div>
           <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
             <strong style="color:var(--ink-primary);display:block;font-weight:600;">{project.landscapeShowcase.caption}</strong>
@@ -428,15 +503,25 @@ const faqAltBand = !relatedAltBand;
       )}
 
       {project.desktopScreenshots && project.desktopScreenshots.length > 0 && (
-        <div class="desktop-gallery">
+        <div class={`desktop-gallery desktop-gallery--${project.desktopScreenshots.length}`}>
           {project.desktopScreenshots.map((shot) => (
             <figure style="margin:0;">
               <div class="browser-frame">
                 <div class="browser-chrome">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>{shot.caption}</span>
+                  <span title={shot.caption}>{shot.caption}</span>
                 </div>
-                <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                <button
+                  type="button"
+                  class="shot-zoom-btn"
+                  data-zoom-src={shot.src}
+                  data-zoom-alt={shot.alt}
+                  data-zoom-caption={shot.caption}
+                  aria-label={isFa ? `بزرگ‌نمایی تصویر: ${shot.caption}` : `Enlarge screenshot: ${shot.caption}`}
+                >
+                  <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                  <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                </button>
               </div>
               <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                 <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
@@ -448,17 +533,28 @@ const faqAltBand = !relatedAltBand;
       )}
 
       {project.visualKind === "browser" ? (
-        <div class="desktop-gallery">
+        <div class={`desktop-gallery desktop-gallery--${project.screenshots.length}`}>
           {project.screenshots.map((shot) => (
             <figure style="margin:0;">
               <div class="browser-frame">
                 <div class="browser-chrome">
                   <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span>{shot.caption}</span>
+                  <span title={shot.caption}>{shot.caption}</span>
                 </div>
-                <img src={shot.src} alt={shot.alt} {...getResponsiveImageAttrs(shot.src)} loading="lazy" />
+                <button
+                  type="button"
+                  class="shot-zoom-btn"
+                  data-zoom-src={shot.src}
+                  data-zoom-alt={shot.alt}
+                  data-zoom-caption={shot.caption}
+                  aria-label={isFa ? `بزرگ‌نمایی تصویر: ${shot.caption}` : `Enlarge screenshot: ${shot.caption}`}
+                >
+                  <img src={shot.src} alt={shot.alt} {...getResponsiveImageAttrs(shot.src, "(max-width:820px) 100vw, 50vw")} loading="lazy" />
+                  <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                </button>
               </div>
               <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
+                <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
                 {shot.detail}
               </figcaption>
             </figure>
@@ -470,7 +566,17 @@ const faqAltBand = !relatedAltBand;
             {project.screenshots.map((shot) => (
               <figure style="margin:0;">
                 <div class="phone-frame">
-                  <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                  <button
+                    type="button"
+                    class="shot-zoom-btn"
+                    data-zoom-src={shot.src}
+                    data-zoom-alt={shot.alt}
+                    data-zoom-caption={shot.caption}
+                    aria-label={isFa ? `بزرگ‌نمایی تصویر: ${shot.caption}` : `Enlarge screenshot: ${shot.caption}`}
+                  >
+                    <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                    <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
+                  </button>
                 </div>
                 <figcaption style="margin-top:10px;font-size:13.5px;color:var(--ink-secondary);">
                   <strong style="color:var(--ink-primary);display:block;font-weight:600;">{shot.caption}</strong>
@@ -670,3 +776,92 @@ const faqAltBand = !relatedAltBand;
 </section>
 
 <FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={faqAltBand} />
+
+<dialog class="shot-lightbox" data-shot-lightbox aria-label={isFa ? "پیش‌نمایش بزرگ تصویر" : "Enlarged screenshot preview"}>
+  <div class="shot-lightbox-bar">
+    <span class="shot-lightbox-caption" data-lightbox-caption></span>
+    <div class="shot-lightbox-actions">
+      <button
+        type="button"
+        class="shot-lightbox-zoom"
+        data-lightbox-zoom
+        data-label-in={isFa ? "بزرگ‌تر +" : "Zoom +"}
+        data-label-out={isFa ? "نمای کامل −" : "Fit −"}
+      >
+        {isFa ? "بزرگ‌تر +" : "Zoom +"}
+      </button>
+      <button type="button" class="shot-lightbox-close" data-lightbox-close aria-label={isFa ? "بستن پیش‌نمایش" : "Close preview"}>×</button>
+    </div>
+  </div>
+  <div class="shot-lightbox-body" data-lightbox-body>
+    <img data-lightbox-img alt={isFa ? "پیش‌نمایش بزرگ تصویر" : "Enlarged screenshot preview"} />
+  </div>
+</dialog>
+
+<script is:inline>
+  (function () {
+    function initShotLightbox() {
+      var dialog = document.querySelector("[data-shot-lightbox]");
+      if (!dialog || dialog.dataset.bound === "true") return;
+      dialog.dataset.bound = "true";
+      var body = dialog.querySelector("[data-lightbox-body]");
+      var img = dialog.querySelector("[data-lightbox-img]");
+      var caption = dialog.querySelector("[data-lightbox-caption]");
+      var closeBtn = dialog.querySelector("[data-lightbox-close]");
+      var zoomBtn = dialog.querySelector("[data-lightbox-zoom]");
+      function setZoomed(state) {
+        if (!body) return;
+        body.classList.toggle("is-zoomed", state);
+        if (zoomBtn) {
+          zoomBtn.textContent = state
+            ? zoomBtn.getAttribute("data-label-out") || "Fit −"
+            : zoomBtn.getAttribute("data-label-in") || "Zoom +";
+        }
+        if (state) {
+          body.scrollTop = 0;
+          body.scrollLeft = 0;
+        }
+      }
+      document.querySelectorAll("[data-zoom-src]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!img) return;
+          setZoomed(false);
+          img.src = btn.getAttribute("data-zoom-src") || "";
+          img.alt = btn.getAttribute("data-zoom-alt") || "";
+          if (caption) caption.textContent = btn.getAttribute("data-zoom-caption") || "";
+          if (typeof dialog.showModal === "function") dialog.showModal();
+        });
+      });
+      if (zoomBtn) {
+        zoomBtn.addEventListener("click", function () {
+          if (!body) return;
+          setZoomed(!body.classList.contains("is-zoomed"));
+        });
+      }
+      if (img) {
+        img.addEventListener("click", function () {
+          if (!body) return;
+          setZoomed(!body.classList.contains("is-zoomed"));
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener("click", function () {
+          setZoomed(false);
+          dialog.close();
+        });
+      }
+      dialog.addEventListener("close", function () {
+        setZoomed(false);
+      });
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) dialog.close();
+      });
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initShotLightbox, { once: true });
+    } else {
+      initShotLightbox();
+    }
+    document.addEventListener("astro:page-load", initShotLightbox);
+  })();
+</script>

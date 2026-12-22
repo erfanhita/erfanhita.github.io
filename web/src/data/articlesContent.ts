@@ -75,7 +75,7 @@ export const FULL_ARTICLES: Record<
       "View Source reflects exact HTTP response bytes returned at status 200 before any JavaScript runs.",
       "Rendered DOM shows the final Chromium tree after hydration scripts, router effects, and API calls complete.",
       "Delayed canonical tags, click-only cards missing <a href> attributes, and mismatched alternates break crawling quietly.",
-      "SerpTect compares both layers across 226 Python modules and catches 585 px title overflows before publishing.",
+      "SerpTect compares both layers across 170 core Python modules (236 files) and catches 585 px title overflows before publishing.",
     ],
     sections: [
       {
@@ -138,11 +138,11 @@ export const FULL_ARTICLES: Record<
           [
             "Inside the ",
             { label: "SerpTect Crawling & Architecture Engine", href: "/projects/serptect/" },
-            " spanning 226 Python modules, Scrapy fetches raw status codes, 301 and 302 redirect hops, self-canonical tags, and raw word counts. Alongside Scrapy, a Playwright worker renders pages in headless Chromium to check visual overflow, visible copy, and computed heading widths.",
+            " spanning 170 core Python modules, Scrapy fetches raw status codes, 301 and 302 redirect hops, self-canonical tags, and raw word counts. Alongside Scrapy, a Playwright worker renders pages in headless Chromium to check visual overflow, visible copy, and computed heading widths.",
           ],
           [
             "Before deploying erfanhita.com, that exact check audited all 34 paired routes defined in our ",
-            { label: "21-field website architecture", href: "/seo/website-architecture/" },
+            { label: "website architecture and keyword mapping", href: "/seo/website-architecture/" },
             ". Run reports caught 585 px Persian titles exceeding the 580 px ceiling and detected an llms.txt parser rejection caused by a two-line blockquote header. Recorded metrics from that audit appear directly inside our ",
             { label: "engineering case studies", href: "/case-studies/" },
             ".",

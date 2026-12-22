@@ -1247,21 +1247,47 @@ html[lang="fa"] .download-card-os {
 
 .desktop-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 32px);
   margin-top: 28px;
+}
+
+.desktop-gallery > * {
+  min-width: 0;
+}
+
+.desktop-gallery--3 > figure:last-child {
+  grid-column: 1 / -1;
+  max-width: 720px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 820px) {
+  .desktop-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .desktop-gallery--3 > figure:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
 }
 
 .product-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
 
+.product-hero-grid > * {
+  min-width: 0;
+}
+
 @media (max-width: 900px) {
   .product-hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1273,22 +1299,219 @@ html[lang="fa"] .download-card-os {
   box-shadow: 0 18px 42px rgba(20, 20, 19, 0.08);
 }
 
+.browser-frame:hover {
+  border-color: var(--ink-muted);
+}
+
 .browser-chrome {
-  height: 32px;
-  padding-inline: 12px;
+  min-height: 36px;
+  padding: 6px 12px;
   background-color: var(--bg-canvas);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--ink-muted);
 }
 
 .browser-dots {
   display: inline-flex;
   gap: 6px;
+  flex-shrink: 0;
+}
+
+.browser-chrome > span:not(.browser-dots) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shot-zoom-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: inherit;
+  color: inherit;
+}
+
+.shot-zoom-btn:focus-visible {
+  outline: 2px solid var(--accent-seo, #234e5e);
+  outline-offset: -2px;
+}
+
+.shot-zoom-hint {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 13px;
+  line-height: 1;
+  border-radius: 50%;
+  opacity: 0.78;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.shot-zoom-btn:hover .shot-zoom-hint,
+.shot-zoom-btn:focus-visible .shot-zoom-hint {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+dialog.shot-lightbox {
+  max-width: min(94vw, 1440px);
+  max-height: 92vh;
+  width: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-primary);
+  color: var(--ink-primary);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  margin: auto;
+}
+
+dialog.shot-lightbox::backdrop {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.shot-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 13px;
+  color: var(--ink-primary);
+}
+
+.shot-lightbox-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.shot-lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.shot-lightbox-zoom {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding-inline: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-primary);
+  color: var(--ink-primary);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shot-lightbox-zoom:hover,
+.shot-lightbox-zoom:focus-visible {
+  background: var(--bg-canvas);
+}
+
+.shot-lightbox-close {
+  flex-shrink: 0;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-primary);
+  color: var(--ink-primary);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.shot-lightbox-close:hover,
+.shot-lightbox-close:focus-visible {
+  background: var(--bg-canvas);
+}
+
+.shot-lightbox-body {
+  padding: 12px;
+  background: var(--bg-canvas);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  max-height: calc(92vh - 54px);
+}
+
+.shot-lightbox-body img {
+  max-width: 100%;
+  max-height: calc(92vh - 80px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+
+.shot-lightbox-body.is-zoomed {
+  display: block;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.shot-lightbox-body.is-zoomed img {
+  max-width: none;
+  max-height: none;
+  width: max(100%, 960px);
+  height: auto;
+  cursor: zoom-out;
+}
+
+@media (max-width: 640px) {
+  dialog.shot-lightbox {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 92dvh;
+  }
+
+  .shot-lightbox-body {
+    padding: 8px;
+    max-height: calc(92dvh - 54px);
+  }
+
+  .shot-lightbox-body img {
+    max-height: calc(92dvh - 76px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-zoom-hint {
+    transition: none;
+  }
 }
 
 .browser-dots span {
@@ -1312,15 +1535,16 @@ html[lang="fa"] .download-card-os {
 
 .phone-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 240px));
+  grid-template-columns: repeat(auto-fit, minmax(235px, 285px));
   justify-content: center;
-  gap: 18px;
+  gap: 22px;
   margin-top: 22px;
 }
 
 .phone-gallery--5 {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+  justify-content: center;
+  gap: 20px;
 }
 
 .phone-gallery--3 .phone-frame img {
@@ -1339,14 +1563,14 @@ html[lang="fa"] .download-card-os {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
-  max-width: 430px;
+  max-width: 470px;
   margin-inline: auto;
   align-items: start;
   padding-bottom: 10px;
 }
 
 .hero-phone-single {
-  max-width: 240px;
+  max-width: 280px;
   margin-inline: auto;
 }
 
@@ -1374,18 +1598,14 @@ html[lang="fa"] .download-card-os {
   display: block;
 }
 
-@media (max-width: 960px) {
-  .phone-gallery--5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .phone-gallery,
   .phone-gallery--5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: minmax(0, 300px);
+    justify-content: center;
+    gap: 28px;
   }
+
   .hero-phones-pair {
     max-width: 340px;
     gap: 10px;

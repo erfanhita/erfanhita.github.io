@@ -8,9 +8,9 @@ export const CRYPTO_DONATION_WALLET = {
   walletProvider: "Trust Wallet",
   address: "0x8035a4dEbC778803934A343FF27a2C702eb70BcA",
   qrImage: {
-    src: "/images/support/usdt-bep20-qr.jpg",
-    width: 756,
-    height: 756,
+    src: "/images/support/usdt-bep20-qr.webp",
+    width: 420,
+    height: 420,
   },
 } as const;
 

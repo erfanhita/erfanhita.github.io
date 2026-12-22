@@ -286,9 +286,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "SerpTect",
-      brandSubtitle: "Open-Source Technical SEO & 21-Field Engine",
+      brandSubtitle: "Open-Source Technical SEO & Site Architecture Engine",
       inspectLabel: "Inspect SerpTect Engine →",
-      archHeading: "Behind the Engine: Python Modules, PathGuard Isolation & Tests",
+      archHeading: "Behind the Engine: 170 Core Modules, Per-Site Isolation & 332 Tests",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "SerpTect official emblem",
@@ -300,137 +300,156 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/serptect/",
       metaTitle: "SerpTect — Open-Source Technical SEO & Crawl Tool — Erfan Hita",
       metaDescription:
-        "Open-source Python technical SEO crawler and 21-field URL architecture tool with Scrapy vs Playwright DOM diffs, GEO scoring, and FastAPI UI.",
-      heroTitle: "SerpTect — Open-Source Technical SEO & 21-Field Engine",
+        "Open-source Python technical SEO crawler and site architecture tool with Scrapy vs Playwright DOM diffs, keyword mapping, GEO scoring, and FastAPI UI.",
+      heroTitle: "SerpTect — Open-Source Technical SEO & Site Architecture Engine",
       heroLead:
-        "Replace scattered spreadsheets and recurring cloud crawler fees. SerpTect runs locally on your machine, compares raw server HTML against Playwright-rendered DOM, eliminates cannibalization through a 21-field URL matrix, and surfaces every check in an English/Persian web dashboard.",
+        "Stop paying annual crawler fees or juggling five spreadsheets per site. Give Claude Code, Antigravity, or Cursor one prompt to connect 94 self-documenting MCP tools, or run a single CLI command for offline HTML audits, Search Console CSV imports, speed diagnostics, backlink disavow screening, and AI/GEO bot checks.",
       oneLiner:
-        "Open-source local technical SEO crawler and 21-field URL architecture workspace with raw vs Playwright DOM diffs, GEO scoring, and bilingual FastAPI UI.",
-      statusLabel: "v1.1.0 Open Source",
+        "Open-source local technical SEO crawler, 94-tool MCP server, and site architecture workspace with raw vs Playwright DOM diffs, keyword mapping, GSC CSV import, and bilingual EN/FA UI.",
+      statusLabel: "v1.2.0 Open Source",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "FastAPI (91 Routes)", "SQLite WAL", "Scrapy + Playwright", "Docker", "MCP", "pytest (321 Tests)"],
+      stack: ["Python 3.11+", "FastAPI (101 Routes)", "94 MCP Tools", "SQLite WAL", "Scrapy + Playwright", "Docker", "pytest (332 Tests)"],
       visualKind: "browser",
-      browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
+      browserLabel: "localhost:8000/?lang=en — SerpTect v1.2.0 Web UI (EN)",
       cardPreview: {
         src: "/images/projects/serptect-en-architecture.webp",
-        alt: "SerpTect English FastAPI Web UI displaying 21-field page architecture and keyword matrix",
+        alt: "SerpTect English FastAPI Web UI displaying imported keywords CSV and site architecture keyword-mapping table",
       },
       metrics: [
-        { value: "164 / 228", label: "Core Modules / Python Files" },
-        { value: "91", label: "FastAPI Web Routes" },
-        { value: "321", label: "Automated Tests" },
-        { value: "EN / FA", label: "Bilingual Web UI" },
+        { value: "170 / 236", label: "Core Modules / Python Files" },
+        { value: "101", label: "FastAPI Web Routes" },
+        { value: "94", label: "Self-Documenting MCP Tools" },
+        { value: "332", label: "Automated Tests" },
       ],
       featuresHeading: "What SerpTect Automates for You",
-      featuresSub: "Local execution · Zero recurring cloud crawl seats",
+      featuresSub: "1-prompt AI agent setup · Zero recurring cloud crawl seats",
       features: [
+        {
+          title: "1-Prompt AI Agent Setup (94 MCP Tools + Custom Skills)",
+          detail:
+            "Built-in operating instructions let Claude Code, Antigravity, Cursor, and Claude Desktop run audits and read your own SKILL.md checklists automatically without manual prompt coaching.",
+        },
         {
           title: "Dual-Layer Crawl Audits (Raw HTML vs. Playwright DOM)",
           detail:
-            "Catches JavaScript templates that look healthy in a browser yet omit canonical tags, H1s, or internal links at initial HTTP 200.",
+            "Catches JavaScript templates that look healthy in a browser yet drop canonical tags, H1s, or internal links at initial HTTP 200.",
         },
         {
-          title: "Deterministic Technical Checks in Seconds",
+          title: "Zero-OAuth Search Console & Keywords CSV Import",
           detail:
-            "Audits multi-hop 301/302 redirect chains, orphan pages, desktop title pixel limits (<= 580 px), and meta descriptions (<= 920 px) reproducibly.",
+            "Upload GSC .zip/.csv exports plus Semrush, Ahrefs, Keyword Planner, KWFinder, or Ubersuggest files straight into isolated SQLite storage with automatic intent tagging.",
         },
         {
-          title: "21-Field URL Architecture Without Cannibalization",
+          title: "Speed Readiness, Backlink Disavow & Regression Monitor",
           detail:
-            "Tracks parent-child depth, live SERP proof, legacy link equity, and explicit KEEP, MERGE, or 301 actions per route instead of flat CSV keyword lists.",
+            "Measures TTFB, HTML weight, compression, and CLS image risks, screens toxic links while protecting trusted domains, and alerts on 404, canonical, noindex, H1, or GEO drops.",
+        },
+        {
+          title: "Site Architecture & Keyword Mapping Without Cannibalization",
+          detail:
+            "Replaces scattered spreadsheets with one structured page plan: assigns every URL its primary keyword, parent-child hierarchy, live SERP proof, and exact action (keep, optimize, split, merge, 301 redirect, or 410) so two pages never compete for the same query.",
         },
         {
           title: "AI Visibility & GEO Scoring (SchemaGeoAnalyzer)",
           detail:
-            "Validates JSON-LD @graph entities, /llms.txt formatting, and robots.txt directives across 27 AI crawlers automatically.",
-        },
-        {
-          title: "Isolated Per-Site Workspaces & Bilingual Exports",
-          detail:
-            "Stores each website in its own SQLite WAL database and exports .xlsx maps, RTL/LTR .docx briefs, and Nginx/.htaccess redirect rules directly.",
+            "Checks JSON-LD @graph entities, OpenGraph metadata, /llms.txt validity, and robots.txt rules across 27 AI crawlers in one command.",
         },
       ],
       quickStartHeading: "Quick Start in 3 Steps",
       quickStartSteps: [
         {
-          title: "Install Lightweight Core",
+          title: "Paste 1 Prompt Into Your AI Agent (or Run pip)",
           detail:
-            "Clone the repo and run pip install -e . (no Chromium or WeasyPrint needed to start), or launch instantly with docker compose up --build.",
+            "Tell Claude Code, Antigravity, or Cursor to clone erfanhita/serptect, run pip install -e ., and register serptect mcp-config (optionally with your own SKILL.md folder).",
         },
         {
-          title: "Run a One-Line Live Audit",
+          title: "Run Real SEO Checks in One Line",
           detail:
-            "Execute serptect audit https://erfanhita.com/ --geo --html report.html to inspect on-page SEO, /llms.txt, JSON-LD, and 27 AI bots with zero config.",
+            "Use serptect audit <url> --geo --html report.html, serptect speed <url>, serptect gsc import, serptect keywords import, or serptect disavow with zero config files.",
         },
         {
-          title: "Launch Demo & Bilingual Web UI",
+          title: "Launch the Bilingual Web UI or Docker",
           detail:
-            "Run serptect demo then serptect web (bound safely to 127.0.0.1:8000) to open DemoTech Store, or connect Claude/Cursor via serptect mcp.",
+            "Run serptect demo && serptect web (or docker compose up --build) on 127.0.0.1:8000, inspect DemoTech Store, and click Delete Demo whenever you add your own sites.",
         },
       ],
-      galleryNote: "Live 2x Retina captures from the bilingual English Web UI running on sample erfanhita.com data",
+      galleryNote: "Live English LTR captures from SerpTect v1.2.0 running on isolated synthetic DemoTech Store sample data",
       screenshots: [
         {
-          src: "/images/projects/serptect-en-architecture.webp",
-          alt: "SerpTect English architecture workspace displaying parent-child tree and cannibalization checks",
-          caption: "Page Architecture & Cannibalization Matrix (EN)",
+          src: "/images/projects/serptect-en-overview.webp",
+          alt: "SerpTect English project overview dashboard with Run First Crawl and Star on GitHub controls",
+          caption: "Project Overview & One-Click First Crawl (EN)",
           detail:
-            "Every URL gets one owner keyword, a defined parent node, a migration status, and explicit SERP evidence before production starts.",
+            "Shows page architecture totals, technical findings, tenant isolation status, and direct access to run a first crawl.",
         },
         {
-          src: "/images/projects/serptect-en-overview.webp",
-          alt: "SerpTect English project overview dashboard tracking crawl checks and metrics",
-          caption: "Project Overview & Tenant Isolation (EN)",
+          src: "/images/projects/serptect-en-architecture.webp",
+          alt: "SerpTect English keywords CSV import and site architecture keyword-mapping table",
+          caption: "Keywords CSV Import & Site Architecture Map (EN)",
           detail:
-            "Tenant isolation separates client data, crawl snapshots, and migration queues inside strict local SQLite stores.",
+            "Imports multi-source keyword CSVs with automatic search-intent tags above a structured parent-child URL table that prevents cannibalization.",
+        },
+        {
+          src: "/images/projects/serptect-en-gsc.webp",
+          alt: "SerpTect English Google Search Console CSV import panel showing clicks, impressions, CTR, and position",
+          caption: "Search Console CSV / ZIP Import — No OAuth (EN)",
+          detail:
+            "Loads exported Search Console Queries, Pages, and Dates into local SQLite tagged as first-party measured data so real stats never mix with estimates.",
+        },
+        {
+          src: "/images/projects/serptect-en-toolkit.webp",
+          alt: "SerpTect English Speed readiness audit, Backlink Disavow builder, and Regression Watchlist panel",
+          caption: "Speed · Disavow · Regression Monitor (EN)",
+          detail:
+            "Measures TTFB and CLS risks, flags toxic backlink candidates for human review, and watches critical URLs for regressions.",
         },
       ],
       sections: [
         {
-          eyebrow: "Script-First Core",
-          heading: "164 Core Modules, CLI, MCP & 91 FastAPI Routes",
-          body: "Instead of fragile prompt chains, SerpTect separates deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity validation (SchemaGeoAnalyzer), a one-line CLI (serptect audit), and Model Context Protocol (MCP) hooks across 164 core modules (228 Python files total) exposed through 91 FastAPI routes.",
+          eyebrow: "Built for AI Workflows",
+          heading: "170 Core Modules, CLI, 94 MCP Tools & 101 FastAPI Routes",
+          body: "Instead of fragile prompt chains, SerpTect splits deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity checks (SchemaGeoAnalyzer), CLI audits, and 94 self-documenting MCP tools across 170 core modules (236 Python files total) exposed through 101 FastAPI routes.",
         },
         {
           eyebrow: "Provenance & Isolation",
-          heading: "Fail-Closed PathGuard & Verified Data Tags",
-          body: "Every numeric metric carries an explicit provenance tag (FIRST_PARTY_MEASURED, FIELD_OBSERVED, THIRD_PARTY_ESTIMATE, or MODEL_HYPOTHESIS), while fail-closed PathGuard rules guarantee each site's SQLite WAL workspace stays strictly isolated.",
+          heading: "Verified Data Labels, Network Safety & Per-Site Isolation",
+          body: "Every metric clearly marks its source so real Search Console stats never mix with live crawl observations or third-party estimates. Outbound network requests pass safety checks (SSRFGuard), and path guards (PathGuard) keep each website's local SQLite database isolated on disk.",
         },
         {
           eyebrow: "Public Code Boundary",
-          heading: "321 Automated pytest Checks & GitHub CI Under Apache 2.0",
-          body: "The public Apache 2.0 release publishes the complete engine, CLI, Docker setup, bilingual FastAPI Web UI, and 321 passing pytest checks (CI on Python 3.11 & 3.12) while excluding private client databases and personal SEO SOP skills cleanly at the repository boundary.",
+          heading: "332 Automated pytest Checks & Green GitHub CI Under Apache 2.0",
+          body: "The public Apache 2.0 release ships the full engine, CLI, Docker files, 94-tool MCP server, bilingual FastAPI Web UI, and 332 passing pytest checks (CI on Python 3.11 and 3.12 with Chromium rendering tests). Private client databases and personal SEO skills stay outside Git.",
         },
       ],
       relatedLinks: [
         { label: "Technical SEO Audit Methodology →", href: "/seo/technical-audit/" },
-        { label: "21-Field Website Architecture →", href: "/seo/website-architecture/" },
+        { label: "Website Architecture & Keyword Mapping →", href: "/seo/website-architecture/" },
         { label: "Python SEO Automation →", href: "/seo/automation/" },
       ],
       licensingNote:
-        "SerpTect v1.1.0 is open-source software licensed under Apache 2.0 on GitHub. The public release includes the lightweight CLI, Docker setup, MCP server config, bilingual EN/FA FastAPI Web UI, and 321 automated checks, with private client tenants excluded.",
+        "SerpTect v1.2.0 is open-source software licensed under Apache 2.0 on GitHub. If it saves you time on technical SEO audits or AI agent workflows, leaving a Star on GitHub helps other engineers and SEOs find the project.",
       externalLinks: [
-        { label: "Inspect SerpTect on GitHub (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
-        { label: "View v1.1.0 Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.1.0" },
+        { label: "Star & Inspect SerpTect on GitHub ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "View v1.2.0 Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.2.0" },
       ],
       faq: [
         {
-          q: "Do I need a paid subscription or cloud server to run SerpTect?",
-          a: "No, SerpTect is open source under Apache 2.0 and runs directly on your own computer or server with Python.",
+          q: "Can Claude Code, Antigravity, or Cursor run SerpTect without manual explanation?",
+          a: "Yes. SerpTect embeds operating instructions directly on its 94-tool MCP server and exposes get_ai_quickstart_guide, so connected agents learn every workflow, provenance rule, and safety check automatically.",
         },
         {
-          q: "How does SerpTect differ from standard desktop or cloud SEO crawlers?",
-          a: "Alongside raw HTML vs. Playwright DOM comparisons, SerpTect keeps each website in an isolated SQLite database paired with a 21-field URL architecture tree, Search Console deltas, GEO scoring, and a bilingual EN/FA dashboard.",
+          q: "Do I need Google Cloud OAuth credentials to view Search Console data?",
+          a: "No. Export a .zip or .csv file from Google Search Console (Performance → Export → Download CSV) and import it via the Web UI or serptect gsc import.",
         },
         {
-          q: "Can SerpTect audit both English LTR and Persian RTL sites?",
-          a: "Yes, both the FastAPI interface and technical extractors support English and Persian pages, measuring title pixel width, hreflang reciprocity, RTL brief exports, and Schema/GEO readiness on each language variant.",
+          q: "Can I connect my own custom SKILL.md checklists?",
+          a: "Yes. Pass --skills-dir to serptect mcp-config or set SERPTECT_GLOBAL_SKILLS_DIR so your AI agent reads your personal skills read-only without copying them into this repo.",
         },
         {
-          q: "Does the public SerpTect repository expose private client SEO data?",
-          a: "No, the public Apache 2.0 repository only ships the 164 core modules (228 Python files), CLI, FastAPI dashboard, and 321 automated checks while excluding private client tenants and Search Console exports.",
+          q: "Does SerpTect replace paid backlink or search volume databases?",
+          a: "No. It replaces recurring local crawler seats, spreadsheet mapping, and GEO/speed checks. For global backlink indexes or third-party volumes, export CSVs from Ahrefs, Semrush, or GSC and import them into SerpTect.",
         },
       ],
     },
@@ -1072,9 +1091,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "سرپتکت (SerpTect)",
-      brandSubtitle: "ابزار بررسی سئو سایت و اتوماسیون ۲۱ ستونی",
+      brandSubtitle: "ابزار بررسی سئو سایت، سئو تکنیکال و معماری سایت",
       inspectLabel: "بررسی ابزار سرپتکت ←",
-      archHeading: "پشت صحنه فنی: ۲۲۶ ماژول پایتون، ایزولاسیون PathGuard و ۳۱۶ تست",
+      archHeading: "پشت صحنه فنی: ۱۷۰ ماژول پایتون، ۹۴ ابزار MCP، ایزولاسیون کامل هر سایت و ۳۳۲ تست",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "لوگوی سرپتکت",
@@ -1086,137 +1105,157 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/serptect/",
       metaTitle: "سرپتکت (SerpTect) | ابزار بررسی و اتوماسیون سئو — عرفان هیتا",
       metaDescription:
-        "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو با پایتون؛ کرال دوگانه Scrapy و Playwright، نقشه ۲۱ ستونی سایت، امتیاز GEO و پنل فارسی FastAPI.",
-      heroTitle: "سرپتکت (SerpTect) — ابزار بررسی سئو سایت و معماری ۲۱ ستونی",
+        "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو با پایتون؛ کرال دوگانه Scrapy و Playwright، معماری سایت بدون کنیبالیزیشن، امتیاز GEO و پنل فارسی FastAPI.",
+      heroTitle: "سرپتکت (SerpTect) — ابزار بررسی سئو سایت، سئو تکنیکال و معماری سایت",
       heroLead:
-        "جایگزین فایل‌های اکسل پراکنده و کرالرهای ابری پرهزینه. سرپتکت روی سیستم خودتان اجرا می‌شود، صفحات را هم در کد خام HTML و هم خروجی رندرشده مرورگر می‌سنجد، تداخل کلمات کلیدی را با نقشه ۲۱ ستونی از بین می‌برد و همه گزارش‌ها را در یک پنل وب فارسی و انگلیسی تحویل می‌دهد.",
+        "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، فقط یک پرامپت به هوش مصنوعی کدنویسی خود بدهید تا به ۹۴ ابزار MCP سرپتکت متصل شود و ممیزی سئو تکنیکال، تحلیل سرچ کنسول، بررسی اسکیما سایت، سرعت صفحه و رد کردن بک‌لینک‌های اسپم (disavow.txt) را روی سیستم خودتان اجرا کند.",
       oneLiner:
-        "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو روی سیستم خودتان؛ کرال سریع، کشف خطای رندر جاوااسکریپت، نقشه ۲۱ ستونی و پنل وب فارسی و انگلیسی.",
-      statusLabel: "نسخه v1.1.0 منبع‌باز",
+        "ابزار سئو سایت رایگان و منبع‌باز با ۹۴ ابزار هوش مصنوعی سئو (MCP)، کرال دوگانه HTML و مرورگر، تحلیل سرچ کنسول بدون نیاز به OAuth و پنل وب فارسی و انگلیسی.",
+      statusLabel: "نسخه v1.2.0 منبع‌باز",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "FastAPI (۹۱ مسیر)", "SQLite WAL", "Scrapy + Playwright", "Docker", "MCP", "pytest (۳۲۱ تست)"],
+      stack: ["Python 3.11+", "FastAPI (۱۰۱ مسیر)", "۹۴ ابزار MCP", "SQLite WAL", "Scrapy + Playwright", "Docker", "pytest (۳۳۲ تست)"],
       visualKind: "browser",
-      browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
+      browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect v1.2.0",
       cardPreview: {
         src: "/images/projects/serptect-fa-architecture.webp",
-        alt: "نمای فارسی پنل وب سرپتکت برای مدیریت معماری ۲۱ ستونی صفحات و بررسی تداخل کلمات",
+        alt: "نمای فارسی پنل وب سرپتکت شامل جدول تحقیق کلمات کلیدی (CSV) و ساختار صفحات سایت",
       },
       metrics: [
-        { value: "۱۶۴ / ۲۲۸", label: "ماژول هسته / کل فایل پایتون" },
-        { value: "۹۱", label: "مسیر API و وب" },
-        { value: "۳۲۱", label: "تست خودکار" },
-        { value: "FA / EN", label: "پنل وب دوزبانه" },
+        { value: "۱۷۰ / ۲۳۶", label: "ماژول هسته / کل فایل پایتون" },
+        { value: "۱۰۱", label: "مسیر API و وب" },
+        { value: "۹۴", label: "ابزار MCP هوش مصنوعی" },
+        { value: "۳۳۲", label: "تست خودکار" },
       ],
       featuresHeading: "سرپتکت چه کارهایی را برای شما خودکار می‌کند؟",
-      featuresSub: "اجرای محلی روی سیستم خودتان · بدون هزینه اشتراک ماهانه",
+      featuresSub: "راه‌اندازی با ۱ پرامپت هوش مصنوعی · بدون هزینه اشتراک ماهانه",
       features: [
         {
-          title: "کشف خطاهای پنهان رندر (View Source در برابر Playwright)",
+          title: "اتصال به هوش مصنوعی سئو در ۱ پرامپت (۹۴ ابزار MCP)",
           detail:
-            "سایت‌هایی را که در مرورگر سالم دیده می‌شوند اما در HTML اولیه کنونیکال، H1 یا لینک‌های داخلی ندارند، سریع شناسایی می‌کند.",
+            "راهنمای داخلی سرور MCP باعث می‌شود Claude Code، Antigravity، Cursor و Claude Desktop بدون توضیح اضافه با سرپتکت کار کنند و اسکیل‌های شخصی (SKILL.md) شما را فقط‌به‌صورت خواندنی بخوانند.",
         },
         {
-          title: "ممیزی فنی کامل در چند ثانیه",
+          title: "کشف خطاهای پنهان رندر جاوااسکریپت (View Source در برابر Playwright)",
           detail:
-            "زنجیره‌های ریدایرکت ۳۰۱ و ۳۰۲، صفحات بدون لینک داخلی (Orphan Pages)، عرض پیکسلی تایتل (سقف ۵۸۰ پیکسل) و متادیسکریپشن (سقف ۹۲۰ پیکسل) را خودکار کنترل می‌کند.",
+            "صفحاتی را که در مرورگر سالم دیده می‌شوند اما در HTML اولیه کنونیکال، H1 یا لینک‌های داخلی ندارند، سریع شناسایی می‌کند.",
         },
         {
-          title: "نقشه ۲۱ ستونی معماری سایت بدون کنیبالیزیشن",
+          title: "تحلیل سرچ کنسول و وارد کردن CSV کلمات کلیدی بدون OAuth",
           detail:
-            "به‌جای لیست تخت کلمات کلیدی، برای هر صفحه والد، فرزند، شواهد SERP و وضعیت حفظ، ادغام یا ریدایرکت ۳۰۱ را ثبت می‌کند تا دو صفحه هم‌موضوع با هم رقابت نکنند.",
+            "خروجی‌های .zip و .csv سرچ کنسول و فایل‌های Semrush، Ahrefs، Keyword Planner، KWFinder و Ubersuggest را مستقیم در دیتابیس ایزوله هر سایت وارد می‌کند.",
         },
         {
-          title: "سنجش آمادگی هوش مصنوعی (GEO و llms.txt)",
+          title: "بررسی سرعت، رد کردن لینک‌های اسپم (Disavow) و پایش افت سئو",
           detail:
-            "ساختار JSON-LD، اعتبار فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی در robots.txt را امتیازدهی می‌کند.",
+            "زمان پاسخ سرور (TTFB)، حجم HTML، فشرده‌سازی و ریسک CLS را می‌سنجد. دامنه‌های معتبر را در فایل disavow.txt محافظت می‌کند و تغییر کد HTTP به 404 یا اضافه‌شدن noindex را هشدار می‌دهد.",
         },
         {
-          title: "پنل وب فارسی و انگلیسی با ایزولاسیون کامل پروژه‌ها",
+          title: "معماری سایت و کیورد ریسرچ بدون کنیبالیزیشن",
           detail:
-            "هر وب‌سایت دیتابیس SQLite مجزای خودش را دارد و خروجی اکسل، بریف راست‌به‌چپ .docx و قوانین ریدایرکت Nginx و .htaccess مستقیم آماده می‌شود.",
+            "به‌جای فایل‌های اکسل پراکنده، برای هر صفحه از سایت مشخص می‌کند چه کلمه کلیدی اصلی را هدف بگیرد، زیرمجموعه کدام صفحه باشد، چه شواهدی در نتایج گوگل (SERP) دارد و در نهایت صفحه باید بماند، بهینه شود، ادغام شود یا ریدایرکت ۳۰۱ بگیرد تا دو صفحه روی یک کلمه رقابت نکنند.",
+        },
+        {
+          title: "بررسی اسکیما سایت و آمادگی هوش مصنوعی (GEO)",
+          detail:
+            "ساختار JSON-LD، تگ‌های OpenGraph، فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی در robots.txt را امتیازدهی می‌کند.",
         },
       ],
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
-          title: "نصب سبک هسته یا Docker",
+          title: "اتصال با ۱ پرامپت هوش مصنوعی یا نصب سبک",
           detail:
-            "مخزن را کلون کرده و با pip install -e . نسخه سبک CLI و پنل وب را نصب کنید، یا یک‌جا با docker compose up --build بالا بیاورید.",
+            "از پرامپت آماده داخل صفحه گیت‌هاب استفاده کنید تا هوش مصنوعی سرپتکت را کلون و نصب کند، یا خودتان دستور pip install -e . را اجرا کنید.",
         },
         {
-          title: "ممیزی یک‌خطی سایت واقعی",
+          title: "ممیزی سئو تکنیکال، سرعت و سرچ کنسول",
           detail:
-            "با دستور serptect audit https://erfanhita.com/ --geo --html report.html بدون هیچ کانفیگی گزارش HTML مستقل، امتیاز GEO و وضعیت ۲۷ ربات هوش مصنوعی را بگیرید.",
+            "با دستورات سرپتکت مانند serptect audit <url> --geo --html report.html، serptect speed <url> و serptect gsc import گزارش واقعی بگیرید.",
         },
         {
-          title: "دمو و باز کردن پنل وب فارسی",
+          title: "اجرای پنل وب فارسی یا Docker",
           detail:
-            "با serptect demo و سپس serptect web --lang fa پنل روی 127.0.0.1:8000 با پروژه آماده DemoTech Store باز می‌شود؛ اتصال به Claude و Cursor هم با serptect mcp آماده است.",
+            "با serptect demo و serptect web --lang fa (یا docker compose up --build) پنل روی 127.0.0.1:8000 باز می‌شود و می‌توانید با یک کلیک دمو را حذف کنید.",
         },
       ],
-      galleryNote: "اسکرین‌شات‌های واقعی ۲ برابر رتینا از نسخه فارسی پنل FastAPI سرپتکت روی ساختار erfanhita.com",
+      galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت v1.2.0 روی داده‌های نمونه ایزوله DemoTech Store",
       screenshots: [
         {
-          src: "/images/projects/serptect-fa-architecture.webp",
-          alt: "نمای فارسی جدول معماری صفحات و کلمات کلیدی در پنل سرپتکت",
-          caption: "ماتریس معماری ۲۱ ستونی و کنترل کنیبالیزیشن (فارسی)",
+          src: "/images/projects/serptect-fa-overview.webp",
+          alt: "نمای کلی داشبورد فارسی سرپتکت شامل دکمه اجرای اولین کرال و استار در گیت‌هاب",
+          caption: "نمای کلی پروژه و شروع کرال",
           detail:
-            "هر آدرس پیش از تولید کد یا محتوا، کلمه کلیدی اصلی، صفحه والد، وضعیت انتقال و مستندات SERP مشخص دارد.",
+            "خلاصه صفحات معماری، یافته‌های فنی و جداسازی پروژه‌ها در دیتابیس SQLite جداگانه نمایش داده می‌شود.",
         },
         {
-          src: "/images/projects/serptect-fa-overview.webp",
-          alt: "داشبورد فارسی نمای کلی و جداسازی پروژه‌ها در سرپتکت",
-          caption: "نمای کلی و تفکیک پروژه‌ها (فارسی)",
+          src: "/images/projects/serptect-fa-architecture.webp",
+          alt: "نمای فارسی جدول وارد کردن فایل CSV کلمات کلیدی و ساختار صفحات سایت در سرپتکت",
+          caption: "تحقیق کلمات کلیدی (CSV) و معماری سایت",
           detail:
-            "جداسازی دقیق پروژه‌ها و دیتابیس‌های SQLite باعث می‌شود اطلاعات فنی هیچ سایتی با دیگری قاطی نشود.",
+            "کلمات کلیدی با تشخیص خودکار نیت جستجو بالای جدول ساختار والد و فرزند صفحات سایت دسته‌بندی می‌شوند تا از هم‌پوشانی و کنیبالیزیشن جلوگیری شود.",
+        },
+        {
+          src: "/images/projects/serptect-fa-gsc.webp",
+          alt: "بخش تحلیل آمار سرچ کنسول فارسی با وارد کردن فایل CSV یا ZIP بدون نیاز به OAuth",
+          caption: "تحلیل سرچ کنسول بدون OAuth",
+          detail:
+            "خروجی‌های Queries، Pages و Dates سرچ کنسول مستقیم با برچسب «داده واقعی سایت» وارد می‌شوند تا با تخمین ابزارهای دیگر قاطی نشوند.",
+        },
+        {
+          src: "/images/projects/serptect-fa-toolkit.webp",
+          alt: "ابزار بررسی سرعت، ساخت فایل رد لینک‌های اسپم (disavow.txt) و پایش تغییرات در پنل فارسی سرپتکت",
+          caption: "سرعت · رد لینک اسپم · پایش تغییرات",
+          detail:
+            "زمان پاسخ سرور و ریسک CLS را می‌سنجد، لینک‌های مشکوک را برای بررسی انسانی جدا می‌کند و افت صفحات کلیدی را هشدار می‌دهد.",
         },
       ],
       sections: [
         {
-          eyebrow: "هسته پایتونی",
-          heading: "۱۶۴ ماژول هسته، CLI، سرور MCP و ۹۱ مسیر FastAPI",
-          body: "ساختار اسکریپت‌محور و قطعی با خزنده هم‌زمان Scrapy، رندر Playwright، تحلیلگر SchemaGeoAnalyzer، دستور یک‌خطی serptect audit و اتصال MCP در ۱۶۴ ماژول هسته (۲۲۸ فایل پایتون در مجموع) و ۹۱ مسیر FastAPI باعث می‌شود تمام بررسی‌ها تکرارپذیر و بدون خطای دستی اجرا شوند.",
+          eyebrow: "طراحی‌شده برای کار با هوش مصنوعی",
+          heading: "۱۷۰ ماژول هسته، CLI، ۹۴ ابزار MCP و ۱۰۱ مسیر FastAPI",
+          body: "ساختار اسکریپت‌محور و قطعی با خزنده Scrapy، رندر Playwright، تحلیلگر SchemaGeoAnalyzer، ابزار خط فرمان (CLI) و ۹۴ ابزار MCP خودتوصیف باعث می‌شود تمام عملیات ابزار بررسی سئو سایت و ابزار آنالیز سئو سایت تکرارپذیر و بدون خطای دستی اجرا شوند.",
         },
         {
           eyebrow: "اصالت داده و امنیت",
-          heading: "برچسب اصالت داده و ایزولاسیون PathGuard",
-          body: "برای تمام اعداد، برچسب اجباری اصالت داده (از FIRST_PARTY_MEASURED تا MODEL_HYPOTHESIS) ثبت می‌شود و هر وب‌سایت دیتابیس SQLite WAL کاملاً ایزوله دارد.",
+          heading: "تفکیک داده واقعی از تخمین، امنیت شبکه و جداسازی هر سایت",
+          body: "سرپتکت آمار واقعی سرچ کنسول را از داده‌های کرال زنده و تخمین ابزارهای دیگر جدا نگه می‌دارد تا اعداد اشتباهی قاطی نشوند. درخواست‌های شبکه از فیلتر امنیتی (SSRFGuard) عبور می‌کنند و هر وب‌سایت دیتابیس SQLite کاملاً جداگانه روی سیستم دارد (PathGuard).",
         },
         {
           eyebrow: "مرزبندی انتشار عمومی",
-          heading: "پشتوانه ۳۲۱ تست خودکار pytest و CI گیت‌هاب",
-          body: "در نسخه عمومی گیت‌هاب فقط موتور اصلی، CLI، فایل‌های Docker، پنل وب دوزبانه و ۳۲۱ تست خودکار (همراه با GitHub Actions CI روی پایتون ۳.۱۱ و ۳.۱۲) منتشر شده و تمام دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً جدا نگه‌داشته شده‌اند.",
+          heading: "پشتوانه ۳۳۲ تست خودکار pytest و CI سبز گیت‌هاب",
+          body: "در نسخه عمومی گیت‌هاب فقط موتور اصلی، CLI، فایل‌های Docker، سرور MCP، پنل وب دوزبانه و ۳۳۲ تست خودکار (CI روی پایتون ۳.۱۱ و ۳.۱۲ با تست رندر Chromium) منتشر شده‌اند. دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً خارج از گیت باقی مانده‌اند.",
         },
       ],
       relatedLinks: [
         { label: "روش اجرای ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
-        { label: "معماری ۲۱ ستونی سایت و کیورد ریسرچ ←", href: "/fa/seo/website-architecture/" },
+        { label: "معماری سایت، کیورد ریسرچ و جلوگیری از کنیبالیزیشن ←", href: "/fa/seo/website-architecture/" },
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
       ],
       licensingNote:
-        "نسخه v1.1.0 سرپتکت به‌صورت منبع‌باز و تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. تمام امکانات CLI، داکر، اتصال MCP، رابط وب دوزبانه فارسی و انگلیسی و ۳۲۱ تست خودکار در دسترس هستند و داده‌های شخصی پروژه‌ها کاملاً جدا نگه‌داشته می‌شوند.",
+        "نسخه v1.2.0 سرپتکت به‌صورت یک ابزار سئو سایت رایگان و منبع‌باز تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. اگر این ابزار زمان کار شما را کم کرد، ثبت یک Star در گیت‌هاب به دیده‌شدن پروژه کمک می‌کند.",
       externalLinks: [
-        { label: "راهنمای فارسی در گیت‌هاب (README.fa.md) ↗", href: "https://github.com/erfanhita/serptect/blob/main/docs/README.fa.md" },
-        { label: "مخزن اصلی و کد منبع (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "راهنمای فارسی و پرامپت AI در گیت‌هاب ↗", href: "https://github.com/erfanhita/serptect/blob/main/docs/README.fa.md" },
+        { label: "استار و مشاهده کد منبع (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "یادداشت‌های انتشار v1.2.0 ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.2.0" },
       ],
       faq: [
         {
-          q: "آیا برای اجرای سرپتکت نیاز به اشتراک ماهانه یا سرور ابری هست؟",
-          a: "خیر، سرپتکت منبع‌باز با مجوز Apache 2.0 است و مستقیم روی کامپیوتر یا سرور خودتان با پایتون اجرا می‌شود.",
+          q: "آیا هوش مصنوعی مثل Claude Code یا Antigravity بدون توضیح اضافه سرپتکت را اجرا می‌کند؟",
+          a: "بله، سرور MCP سرپتکت راهنمای عملیاتی داخلی و ابزار get_ai_quickstart_guide دارد تا هوش مصنوعی کل ۹۴ ابزار، قوانین اصالت داده و روش اجرا را خودش بخواند و شروع به کار کند.",
         },
         {
-          q: "تفاوت سرپتکت با کرالرهای آماده مثل Screaming Frog چیست؟",
-          a: "علاوه بر کرال خام و مقایسه رندر Playwright، داده‌های هر سایت را در دیتابیس SQLite جداگانه کنار نقشه ۲۱ ستونی معماری صفحات، داده‌های سرچ کنسول و امتیاز GEO نگه می‌دارد و پنل وب فارسی و انگلیسی دارد.",
+          q: "برای تحلیل سرچ کنسول در سرپتکت باید OAuth یا API کلید گوگل تنظیم شود؟",
+          a: "خیر، خروجی .zip یا .csv را از سرچ کنسول دانلود کنید و از طریق پنل وب یا دستور serptect gsc import وارد نمایید.",
         },
         {
-          q: "آیا برای سایت‌های فارسی و دوزبانه کاربرد دارد؟",
-          a: "بله، عرض پیکسلی تایتل و متای فارسی و انگلیسی، تطابق دوطرفه hreflang، اسکیما و خروجی بریف‌های راست‌به‌چپ در هر دو زبان پشتیبانی می‌شود.",
+          q: "آیا می‌توانم اسکیل‌های شخصی (SKILL.md) خودم را به سرپتکت وصل کنم؟",
+          a: "بله، با متغیر SERPTECT_GLOBAL_SKILLS_DIR یا فلگ --skills-dir در دستور serptect mcp-config، هوش مصنوعی اسکیل‌های شما را فقط‌به‌صورت خواندنی می‌خواند.",
         },
         {
-          q: "آیا در مخزن عمومی گیت‌هاب اطلاعات پروژه‌های شخصی مشتریان وجود دارد؟",
-          a: "خیر، فقط ۱۶۴ ماژول هسته (۲۲۸ فایل پایتون)، CLI، پنل وب دوزبانه و ۳۲۱ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی کاملاً جدا و محلی هستند.",
+          q: "آیا سرپتکت جایگزین دیتابیس بک‌لینک یا حجم جستجوی Semrush و Ahrefs است؟",
+          a: "خیر، سرپتکت جایگزین هزینه‌های کرالر محلی، فایل‌های اکسل معماری و بررسی سرعت و GEO می‌شود. برای حجم جستجو یا بک‌لینک می‌توانید خروجی CSV ابزارهای دیگر را وارد سرپتکت کنید.",
         },
       ],
     },
@@ -1862,7 +1901,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       pillar: "seo",
       metaTitle: "Technical SEO Specialist & Architecture — Erfan Hita",
       metaDescription:
-        "Technical SEO audits, 21-field multi-level site architecture, crawling automation, and SerpTect engineering by Erfan Hita.",
+        "Technical SEO audits, multi-level site architecture and keyword mapping, crawling automation, and SerpTect engineering by Erfan Hita.",
       eyebrow: "SEARCH & ARCHITECTURE",
       h1: "Technical SEO built from crawl data and code.",
       lead: "I treat search architecture as engineering. Before writing headings or briefs, I map parent-child URL trees, compare raw HTML against rendered DOM, eliminate cannibalization, and automate repeating audits inside SerpTect.",
@@ -1885,12 +1924,12 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           tag: "02 · Intent & Hierarchy",
-          title: "21-Field Website Architecture",
+          title: "Website Architecture & Keyword Mapping",
           href: "/seo/website-architecture/",
-          ctaLabel: "Explore 21-Field Blueprint →",
+          ctaLabel: "Explore Architecture Blueprint →",
           summary:
             "Design multi-level parent/child hierarchies backed by real SERP evidence and search intent separation—protecting historical link equity on existing URLs.",
-          tags: ["21-Field Mapping", "Cannibalization Check", "KEEP / MERGE / SPLIT", "Hreflang"],
+          tags: ["Keyword Mapping", "Cannibalization Check", "KEEP / MERGE / SPLIT", "Hreflang"],
         },
         {
           tag: "03 · Python & Pipelines",
@@ -1914,8 +1953,8 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           a: "The audit inspects raw View Source HTML alongside Playwright-rendered DOM, maps every HTTP redirect hop, validates canonical and hreflang pairs, checks indexation blockers, and logs concrete template-level fixes.",
         },
         {
-          q: "Why does your website architecture method require 21 fields per page?",
-          a: "A flat keyword sheet cannot prevent overlapping pages. Using 21 structured fields forces each URL to document its parent page, search intent, live SERP evidence, legacy equity, and priority before development starts.",
+          q: "Why use structured site architecture instead of a flat keyword spreadsheet?",
+          a: "A flat keyword sheet cannot prevent overlapping pages from competing for the same query. A structured page plan assigns each URL its parent page, primary keyword, search intent, live SERP proof, legacy equity, and exact action (keep, optimize, merge, or 301 redirect) before development starts.",
         },
         {
           q: "Do you rewrite or delete existing URLs on established sites?",
@@ -1985,7 +2024,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       pillar: "seo",
       metaTitle: "متخصص سئو و مشاور سئو | سئو داخلی و معماری سایت — عرفان هیتا",
       metaDescription:
-        "مشاوره و ممیزی فنی سئو، سئو داخلی (On-Page)، معماری ۲۱ ستونی سایت و سیستم اتوماسیون سئو سرپتکت اثر عرفان هیتا.",
+        "مشاوره و ممیزی فنی سئو، سئو داخلی (On-Page)، معماری سایت و کیورد ریسرچ و سیستم اتوماسیون سئو سرپتکت اثر عرفان هیتا.",
       eyebrow: "جستجو و معماری رشد",
       h1: "سئو تکنیکال بر پایه داده کرال و مهندسی وب.",
       lead: "سئو برای من با کد و ساختار شروع می‌شود، نه با شعارهای تکراری. پیش از تولید محتوا، درخت والد و فرزند آدرس‌ها را طراحی می‌کنم، خروجی سورس خام را با DOM رندرشده مقایسه می‌کنم و تداخل صفحات را در سیستم سرپتکت از بین می‌برم.",
@@ -2008,12 +2047,12 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           tag: "۰۲ · قصد جستجو و ساختار",
-          title: "معماری ۲۱ ستونی وب‌سایت",
+          title: "معماری سایت و کیورد ریسرچ",
           href: "/fa/seo/website-architecture/",
-          ctaLabel: "بررسی معماری ۲۱ ستونی سایت ←",
+          ctaLabel: "بررسی معماری سایت و کیورد ریسرچ ←",
           summary:
             "چیدمان چندلایه صفحات بر اساس شواهد واقعی SERP و تفکیک قصد کاربر، همراه با حفظ اعتبار لینک‌ها و ترافیک صفحات قدیمی.",
-          tags: ["معماری ۲۱ ستونی", "کنترل کنیبالیزیشن", "حفظ یا ادغام URL", "Hreflang"],
+          tags: ["معماری سایت", "کنترل کنیبالیزیشن", "حفظ یا ادغام URL", "Hreflang"],
         },
         {
           tag: "۰۳ · پایتون و پایپ‌لاین",
@@ -2037,8 +2076,8 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
           a: "کد HTML اولیه (View Source) در کنار خروجی رندرشده مرورگر، زنجیره‌های ریدایرکت ۳۰۱/۳۰۲، تگ‌های کنونیکال و hreflang، وضعیت ایندکس‌پذیری، سرعت پاسخ سرور و ساختار اسکیما بررسی و با راه‌حل دقیق مستند می‌شوند.",
         },
         {
-          q: "چرا در معماری سایت به جای جدول ساده کلمات کلیدی از استاندارد ۲۱ ستونی استفاده می‌کنید؟",
-          a: "یک جدول ساده مشخص نمی‌کند کدام صفحه مالک اصلی یک عبارت است و چه صفحه‌هایی نباید ساخته شوند؛ مدل ۲۱ ستونی شواهد SERP، والد و فرزند، قصد کاربر و اعتبار آدرس‌های قبلی را پیش از اجرا قفل می‌کند.",
+          q: "چرا به‌جای یک لیست ساده کلمات کلیدی از نقشه ساختارمند معماری سایت استفاده می‌کنید؟",
+          a: "یک جدول ساده مشخص نمی‌کند کدام صفحه مالک اصلی یک کلمه کلیدی است و کدام صفحات نباید ساخته شوند؛ اما در نقشه معماری سایت برای هر صفحه والد و فرزند، شواهد نتایج گوگل (SERP)، قصد کاربر، اعتبار آدرس‌های قبلی و تصمیم نهایی (ماندن، بهینه‌سازی، ادغام یا ریدایرکت ۳۰۱) پیش از اجرا مشخص می‌شود.",
         },
         {
           q: "آیا هنگام طراحی معماری جدید، آدرس‌های قدیمی سایت حذف می‌شوند؟",
@@ -2153,10 +2192,10 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       relatedEyebrow: "Tooling & Proof",
       relatedTitle: "Executed reproducibly inside SerpTect",
       relatedBody:
-        "Every technical audit workflow runs deterministically inside SerpTect across 316 automated checks, pairing Scrapy crawl graphs with clean SQLite diffing.",
+        "Every technical audit workflow runs deterministically inside SerpTect across 332 automated checks, pairing Scrapy crawl graphs with clean SQLite diffing.",
       relatedPrimary: { label: "Inspect SerpTect Engine →", href: "/projects/serptect/" },
       relatedLinks: [
-        { label: "21-Field Website Architecture →", href: "/seo/website-architecture/" },
+        { label: "Website Architecture & Keyword Mapping →", href: "/seo/website-architecture/" },
         { label: "Python SEO Automation →", href: "/seo/automation/" },
         { label: "View Source vs Rendered DOM Guide →", href: "/blog/view-source-vs-rendered-dom-audit/" },
         { label: "Read Technical Case Studies →", href: "/case-studies/" },
@@ -2169,7 +2208,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "How many pages can SerpTect check during a technical audit?",
-          a: "SerpTect crawls small 34-page sites like erfanhita.com in under 3 seconds and scales to multi-thousand URL sites via async Scrapy workers paired with SQLite WAL tracking.",
+          a: "SerpTect crawls small 34-page sites like erfanhita.com in under 3 seconds and scales to multi-thousand URL sites via async Scrapy workers backed by an isolated local SQLite database per website.",
         },
         {
           q: "Will changing redirects hurt pages that already rank?",
@@ -2180,7 +2219,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "website-architecture": {
       key: "website-architecture",
       pillar: "seo",
-      metaTitle: "Website Architecture SEO & 21-Field URL Mapping — Erfan Hita",
+      metaTitle: "Website Architecture SEO & Keyword Mapping — Erfan Hita",
       metaDescription:
         "Multi-level parent/child website architecture, search intent separation, cannibalization prevention, and bilingual hreflang structure.",
       path: "/seo/website-architecture/",
@@ -2188,10 +2227,10 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       parentHref: "/seo/",
       parentLabel: "SEO",
       crumb: "Website Architecture",
-      eyebrow: "Website Architecture · 21-Field Method",
+      eyebrow: "Website Architecture · Keyword Mapping",
       h1: "Website architecture for SEO backed by SERP evidence.",
       lead: "Good site architecture solves two problems simultaneously: visitors immediately understand where they sit inside the hierarchy, and search engines never hesitate over which overlapping page should rank for a commercial query.",
-      primaryCta: { label: "See 21-Field Mapping in SerpTect →", href: "/projects/serptect/" },
+      primaryCta: { label: "See Site Architecture in SerpTect →", href: "/projects/serptect/" },
       secondaryCta: { label: "Plan Site Architecture", href: "/contact/" },
       blocks: [
         {
@@ -2209,13 +2248,13 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "03 · Bilingual Parity",
           heading: "Clean Root EN + /fa/ Subfolder Ownership",
-          body: "Bilingual websites need independent native keyword targeting per language instead of literal translations. For example, on erfanhita.com, all 17 English pages and 17 Persian /fa/ pages trace back to a unified 21-field matrix with zero broken hreflang references and zero automatic IP redirects.",
+          body: "Bilingual websites need independent native keyword targeting per language instead of literal translations. For example, on erfanhita.com, all 17 English pages and 17 Persian /fa/ pages trace back to a unified site architecture and keyword map with zero broken hreflang references and zero automatic IP redirects.",
           tags: ["34-Page Blueprint", "Native Keyword Mapping", "Trailing Slash Hygiene"],
         },
       ],
-      deliverablesHeading: "Outputs inside every 21-field architecture pack",
+      deliverablesHeading: "Outputs inside every site architecture pack",
       deliverables: [
-        "Complete 21-field URL specification CSV, JSON, and workbook across 3+ levels",
+        "Complete URL-to-keyword mapping table in CSV, JSON, and workbook formats across 3+ levels",
         "Competitor SERP evidence log justifying every standalone page decision",
         "Legacy URL preservation ledger (KEEP / OPTIMIZE / MERGE / 301 mapping)",
         "Two-part SEO title framework and pixel-width targets matched to each keyword",
@@ -2241,7 +2280,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           a: "No, search demand and user phrasing differ across languages, so Persian /fa/ pages target real Persian queries verified via SEO Signal while English pages target global technical phrasing.",
         },
         {
-          q: "How does a 21-field map prevent keyword cannibalization?",
+          q: "How does a keyword-to-URL map prevent cannibalization?",
           a: "Each row assigns exactly one primary keyword and search intent owner to one URL while checking parent, child, and sibling pages for overlap prior to publishing.",
         },
       ],
@@ -2271,9 +2310,9 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           eyebrow: "02 · Internal Control Plane",
-          heading: "91-Route Local Workspace",
-          body: "SerpTect turns scattered command-line scripts into a structured visual workflow across 226 Python modules and 91 API routes, backed by strict per-tenant SQLite WAL isolation and 316 passing automated pytest checks.",
-          tags: ["Tenant Isolation", "316 Tests", "MCP Integration"],
+          heading: "101-Route Local Workspace & 94 MCP Tools",
+          body: "SerpTect turns scattered command-line scripts into a visual workflow across 170 core Python modules (236 files total), 101 FastAPI routes, and 94 self-documenting MCP tools, backed by an isolated local SQLite database per website and 332 passing automated pytest checks.",
+          tags: ["Tenant Isolation", "332 Tests", "94 MCP Tools"],
         },
         {
           eyebrow: "03 · Safe Guardrails",
@@ -2287,7 +2326,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         "Scrapy + Playwright multi-engine crawler storing snapshots in per-tenant SQLite",
         "Automated Google Search Console delta and cannibalization detectors",
         "CI/CD pre-launch guardrails preventing accidental staging indexation or broken links",
-        "Structured .xlsx, .docx, and CSV brief exporters aligned with 21-field trees",
+        "Structured .xlsx, .docx, and CSV brief exporters aligned with your site architecture tree",
       ],
       relatedEyebrow: "Flagship Tool",
       relatedTitle: "Inside SerpTect",
@@ -2302,14 +2341,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "What tasks in SEO actually benefit from custom Python automation?",
-          a: "Large multi-thousand-row Search Console variant merging, pre-deploy broken-link and noindex regression tests, redirect chain verification, and 21-field cannibalization linting benefit far more than generic copy generators.",
+          a: "Large multi-thousand-row Search Console variant merging, pre-deploy broken-link and noindex regression tests, redirect chain verification, and keyword-to-URL cannibalization checks benefit far more than generic copy generators.",
         },
         {
           q: "Does SerpTect replace Google Search Console or analytics tools?",
           a: "No, SerpTect ingests real Google Search Console telemetry and pairs it with HTML crawl snapshots so analysis relies on verified first-party numbers.",
         },
         {
-          q: "Are the 316 tests run against production client databases?",
+          q: "Are the 332 tests run against production client databases?",
           a: "No, dedicated test isolation guards block test suites from ever touching production tenant SQLite files and run deterministically on temporary fixtures.",
         },
       ],
@@ -2407,8 +2446,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "02 · Python Control Planes",
           heading: "FastAPI Backends & Automated Verification",
-          body: "SerpTect organizes 226 Python modules and 91 FastAPI routes around repository-level SQLite WAL connections per tenant, verified by 316 passing pytest checks. Isolating each client tenant inside its own database eliminates lock contention and prevents cross-project contamination.",
-          tags: ["FastAPI", "SQLite", "316 Tests", "CI/CD Gates"],
+          body: "SerpTect organizes 170 core Python modules (236 files total), 101 FastAPI routes, and 94 MCP tools around an isolated local SQLite (WAL) database per website, verified by 332 passing pytest checks. Separating each website's database eliminates lock contention and prevents cross-project contamination.",
+          tags: ["FastAPI", "SQLite (WAL)", "332 Tests", "CI/CD Gates"],
         },
         {
           eyebrow: "03 · Reliable Deployment & AI Tooling",
@@ -2421,8 +2460,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       deliverables: [
         "Written Architecture Decision Records (ADRs) documenting tradeoffs and invariants",
         "Client-side AES-256-GCM chunk encryption before data ever leaves the device",
-        "Strict SQLite WAL per-tenant isolation and repository layer separation",
-        "Automated pytest (316) and Gradle unit test suites (100) guarding regressions",
+        "Isolated local SQLite (WAL) database per website with strict repository-layer separation",
+        "Automated pytest (332) and Gradle unit test suites (421 across 124 suites) guarding regressions",
       ],
       relatedEyebrow: "Collaboration",
       relatedTitle: "Need clear technical architecture?",
@@ -2440,12 +2479,12 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           a: "ADRs preserve the exact reasoning behind chunk sizes, concurrency limits, and database choices so future contributors understand constraints before refactoring critical code.",
         },
         {
-          q: "Why does SerpTect use SQLite WAL per tenant instead of a single shared database?",
-          a: "Giving each website its own isolated tenant SQLite file prevents write-lock bottlenecks during async Scrapy crawls and makes backup, deletion, and portability clean.",
+          q: "Why does SerpTect keep a separate local SQLite database per website instead of one shared database?",
+          a: "Giving each website its own isolated SQLite (WAL) file prevents write-lock bottlenecks during async Scrapy crawls and makes backup, deletion, and portability clean.",
         },
         {
           q: "What verifies behavior before releases are published?",
-          a: "ARZHIVA validates its core modules with 421 passing tests across 124 Gradle suites, SerpTect runs 316 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
+          a: "ARZHIVA validates its core modules with 421 passing tests across 124 Gradle suites, SerpTect runs 332 pytest checks, and web builds verify static HTML routes and Playwright viewports automatically.",
         },
       ],
     },
@@ -2496,10 +2535,10 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "ابزار اختصاصی",
       relatedTitle: "اجرای مداوم چک‌لیست ممیزی درون سرپتکت",
-      relatedBody: "تمامی چک‌لیست‌های ممیزی فنی درون محیط کنترل‌شده سرپتکت به همراه ۳۱۶ تست خودکار و گزارش تغییرات ذخیره و پایش می‌شوند.",
+      relatedBody: "تمامی چک‌لیست‌های ممیزی فنی درون محیط کنترل‌شده سرپتکت به همراه ۳۳۲ تست خودکار و گزارش تغییرات ذخیره و پایش می‌شوند.",
       relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       relatedLinks: [
-        { label: "معماری ۲۱ ستونی سایت ←", href: "/fa/seo/website-architecture/" },
+        { label: "معماری سایت و کیورد ریسرچ ←", href: "/fa/seo/website-architecture/" },
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
         { label: "گزارش کار و نمونه‌کار ←", href: "/fa/case-studies/" },
       ],
@@ -2530,10 +2569,10 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       parentHref: "/fa/seo/",
       parentLabel: "سئو",
       crumb: "معماری سایت",
-      eyebrow: "معماری سایت · استاندارد ۲۱ ستونی",
+      eyebrow: "معماری سایت · کیورد ریسرچ و نیت جستجو",
       h1: "معماری سایت چندسطحی بر پایه شواهد واقعی گوگل.",
       lead: "معماری درست هم مسیر کاربر را کوتاه و روشن می‌کند و هم مانع سردرگمی موتور جستجو بین دو صفحه مشابه می‌شود.",
-      primaryCta: { label: "بررسی نقشه ۲۱ ستونی در سرپتکت ←", href: "/fa/projects/serptect/" },
+      primaryCta: { label: "بررسی معماری سایت در سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "طراحی معماری سایت", href: "/fa/contact/" },
       blocks: [
         {
@@ -2555,16 +2594,16 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           tags: ["نقشه ۳۴ صفحه‌ای", "کیورد بومی", "بدون ریدایرکت IP"],
         },
       ],
-      deliverablesHeading: "خروجی استاندارد معماری ۲۱ ستونی سایت",
+      deliverablesHeading: "خروجی استاندارد معماری سایت و کیورد ریسرچ",
       deliverables: [
-        "فایل کامل ۲۱ ستونی صفحات در قالب CSV، JSON و اکسل تا سطوح عمیق Parent/Child",
+        "جدول کامل ساختار صفحات و تخصیص کلمات کلیدی در قالب CSV، JSON و اکسل تا سطوح عمیق Parent/Child",
         "مستندسازی URL و عنوان رقبای گوگل (SERP Evidence) برای هر تصمیم",
         "تعیین تکلیف قطعی آدرس‌های قدیمی (حفظ، بهبود، ادغام یا ۳۰۱ هدفمند)",
         "عنوان‌های دو بخشی سئو زیر سقف پیکسلی همراه با بریف صفحه هدف",
       ],
       relatedEyebrow: "نمونه زنده",
       relatedTitle: "همین وب‌سایت با نقشه ۳۴ صفحه‌ای",
-      relatedBody: "ساختار ۳۴ صفحه‌ای این وب‌سایت نیز دقیقاً طبق جدول ۲۱ ستونی، کنترل کنیبالیزیشن و بررسی‌های کرال سرپتکت پیاده‌سازی شده است.",
+      relatedBody: "ساختار ۳۴ صفحه‌ای این وب‌سایت نیز دقیقاً طبق همین جدول ساختار صفحات، کنترل کنیبالیزیشن و بررسی‌های کرال سرپتکت پیاده‌سازی شده است.",
       relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       relatedLinks: [
         { label: "ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
@@ -2582,7 +2621,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
           a: "خیر، رفتار جستجوی کاربران فارسی و انگلیسی متفاوت است؛ صفحات /fa/ بر اساس داده‌های SEO Signal بهینه‌سازی می‌شوند و نسخه انگلیسی ساختار بومی خود را دنبال می‌کند.",
         },
         {
-          q: "نقشه ۲۱ ستونی چطور از کنیبالیزیشن جلوگیری می‌کند؟",
+          q: "نقشه معماری سایت چطور از کنیبالیزیشن جلوگیری می‌کند؟",
           a: "برای هر صفحه فقط یک کلمه کلیدی اصلی، یک قصد جستجو و مرز مشخص نسبت به صفحه والد و صفحات هم‌رده تعریف می‌شود و پیش از اجرا تداخل آن‌ها بررسی می‌گردد.",
         },
       ],
@@ -2612,9 +2651,9 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           eyebrow: "۰۲ · میز کار وب",
-          heading: "۹۱ مسیر عملیاتی در یک پنل محلی",
-          body: "سرپتکت اسکریپت‌های پراکنده را در قالب ۲۲۶ ماژول پایتون، رابط وب دوزبانه و ۳۱۶ تست خودکار با دیتابیس‌های کاملاً مجزای SQLite به هم متصل می‌کند.",
-          tags: ["۳۱۶ تست", "تفکیک پروژه", "MCP"],
+          heading: "۱۰۱ مسیر عملیاتی و ۹۴ ابزار MCP در یک پنل محلی",
+          body: "سرپتکت اسکریپت‌های پراکنده را در قالب ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، ۱۰۱ مسیر وب، ۹۴ ابزار MCP، رابط وب دوزبانه و ۳۳۲ تست خودکار با یک دیتابیس SQLite کاملاً مجزا برای هر سایت به هم متصل می‌کند.",
+          tags: ["۳۳۲ تست", "۹۴ ابزار MCP", "تفکیک پروژه"],
         },
         {
           eyebrow: "۰۳ · دروازه کیفیت و اصالت داده",
@@ -2632,7 +2671,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "سیستم اصلی",
       relatedTitle: "درون سرپتکت چه خبر است؟",
-      relatedBody: "تصاویر واقعی محیط کار فارسی و انگلیسی و جزئیات ۲۲۶ ماژول سرپتکت را در صفحه محصول ببینید.",
+      relatedBody: "تصاویر واقعی محیط کار فارسی و انگلیسی و جزئیات ۱۷۰ ماژول هسته و ۹۴ ابزار MCP سرپتکت را در صفحه محصول ببینید.",
       relatedPrimary: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       relatedLinks: [
         { label: "ممیزی سئو تکنیکال ←", href: "/fa/seo/technical-audit/" },
@@ -2643,7 +2682,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "کدام بخش‌های سئو واقعاً به اتوماسیون اختصاصی نیاز دارند؟",
-          a: "ادغام کوئری‌های سرچ کنسول در مقیاس بالا، تست سلامت متا و لینک‌ها پس از هر آپدیت سایت، کشف ریدایرکت‌های چندمرحله‌ای و بررسی ۲۱ ستونی معماری بیشترین سود را از اسکریپت‌های پایتونی می‌برند.",
+          a: "ادغام کوئری‌های سرچ کنسول در مقیاس بالا، تست سلامت متا و لینک‌ها پس از هر آپدیت سایت، کشف ریدایرکت‌های چندمرحله‌ای و کنترل تداخل کلمات کلیدی در معماری سایت بیشترین سود را از اسکریپت‌های پایتونی می‌برند.",
         },
         {
           q: "آیا سرپتکت جایگزین سرچ کنسول گوگل می‌شود؟",
@@ -2749,8 +2788,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         {
           eyebrow: "۰۲ · بک‌اند پایتون",
           heading: "پلتفرم FastAPI و پایپ‌لاین تست",
-          body: "سرپتکت با ۲۲۶ ماژول پایتون، ۹۱ مسیر وب و ۳۱۶ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد و داده‌های هر وب‌سایت را در دیتابیس SQLite WAL اختصاصی خود ایزوله می‌کند.",
-          tags: ["FastAPI", "SQLite WAL", "۳۱۶ تست", "تست خودکار"],
+          body: "سرپتکت با ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، ۱۰۱ مسیر وب، ۹۴ ابزار MCP و ۳۳۲ تست خودکار ساختار پروژه‌های فنی را پایدار نگه می‌دارد و داده‌های هر وب‌سایت را در یک فایل دیتابیس SQLite اختصاصی ایزوله می‌کند.",
+          tags: ["FastAPI", "SQLite", "۳۳۲ تست", "تست خودکار"],
         },
         {
           eyebrow: "۰۳ · زیرساخت استقرار و ابزارسازی",
@@ -2763,8 +2802,8 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       deliverables: [
         "ثبت تصمیم‌های کلیدی سیستم در قالب اسناد ADR داخل مخزن کد",
         "رمزنگاری سمت کلاینت با AES-256-GCM پیش از ارسال داده به فضای ابری",
-        "تفکیک لایه Repository و ایزولاسیون دیتابیس هر پروژه در حالت WAL",
-        "پشتوانه ۳۱۶ تست پایتون و ۴۲۱ تست کاتلین پیش از ارائه هر نسخه",
+        "تفکیک لایه Repository و دیتابیس محلی SQLite جداگانه برای هر سایت",
+        "پشتوانه ۳۳۲ تست پایتون و ۴۲۱ تست کاتلین پیش از ارائه هر نسخه",
       ],
       relatedEyebrow: "همکاری",
       relatedTitle: "نیاز به طراحی معماری یا ابزار اختصاصی دارید؟",
@@ -2783,11 +2822,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "چرا در سرپتکت از دیتابیس SQLite مجزا برای هر پروژه استفاده شده است؟",
-          a: "ایزوله کردن هر پروژه در فایل SQLite WAL اختصاصی مانع تداخل نوشتن هنگام کرال‌های هم‌زمان می‌شود و پشتیبان‌گیری یا جابه‌جایی آن را ساده می‌کند.",
+          a: "جدا کردن دیتابیس محلی هر سایت در یک فایل SQLite اختصاصی مانع تداخل نوشتن هنگام کرال‌های هم‌زمان می‌شود و پشتیبان‌گیری یا حذف آن را ساده می‌کند.",
         },
         {
           q: "صحت عملکرد سیستم‌ها پیش از انتشار چطور تست می‌شود؟",
-          a: "در آرژیوا ۴۲۱ تست کاتلین در ۱۲۴ مجموعه Gradle و در سرپتکت ۳۱۶ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
+          a: "در آرژیوا ۴۲۱ تست کاتلین در ۱۲۴ مجموعه Gradle و در سرپتکت ۳۳۲ تست خودکار pytest پیش از انتشار روی کد اجرا می‌شوند.",
         },
       ],
     },
@@ -2823,7 +2862,7 @@ export const CASE_STUDIES: Record<
         problem:
           "Phase 1 Google SERP inspection showed that Erfan's legal name collided with established medical and academic entities. Publishing a flat portfolio risked brand ambiguity and overlapping service URLs.",
         method:
-          "Executed a 21-field URL map across 17 English root routes and 17 Persian /fa/ routes, plus 2 standalone guides. Persian volumes came from SEO Signal (THIRD_PARTY_ESTIMATE). English routes followed live SERP intent, for example splitting technical audits from Python automation.",
+          "Built a structured URL and keyword-mapping blueprint across 17 English root routes and 17 Persian /fa/ routes, plus 2 standalone guides. Persian search volumes came from SEO Signal (third-party estimate). English routes followed live SERP intent, for example splitting technical audits from Python automation.",
         findings: [
           "Aligned entity name, erfanhita.com, github.com/erfanhita, and Person @graph schema 1:1 to 'Erfan Hita' (with Persian alternateName in JSON-LD).",
           "Built 36 static Astro routes (34 paired EN/FA URLs with reciprocal hreflang plus 2 standalone posts omitting cross-topic alternates) and submitted sitemap-index.xml in Search Console.",
@@ -2831,7 +2870,7 @@ export const CASE_STUDIES: Record<
         ],
         limitation:
           "The domain went live on 2026-12-12 with 0 baseline Search Console clicks; real organic ranking and traffic gains take 3 to 6 months to measure.",
-        linkLabel: "Read 21-Field Website Architecture →",
+        linkLabel: "Read Website Architecture & Keyword Mapping →",
         linkHref: "/seo/website-architecture/",
         secondaryLinkLabel: "Inspect SerpTect Engine →",
         secondaryLinkHref: "/projects/serptect/",
@@ -2874,7 +2913,7 @@ export const CASE_STUDIES: Record<
         findings: [
           "Initial run (run_1797077540) crawled 34 URLs in 1.73 s and flagged 2 over-length Persian titles (585 px on /fa/projects/arzhiva/, 596 px on /fa/developer/architecture-backend-ai/) plus 4 descriptions up to 939 px.",
           "Post-fix re-crawl (run_1797079704) completed in 1.83 s with max title width reduced to 563 px (0 > 580 px) and max description width reduced to 895 px (0 > 920 px).",
-          "SchemaGeoAnalyzer scored 100/100 across 36 built routes (27/27 AI crawlers allowed in Go-Live robots.txt and llms.txt valid across 4 sections); SerpTect's engine spans 226 Python modules, 91 FastAPI routes, and 316 passing pytest checks.",
+          "SchemaGeoAnalyzer scored 100/100 across 36 built routes (27/27 AI crawlers allowed in Go-Live robots.txt and llms.txt valid across 4 sections); SerpTect's v1.2.0 engine spans 170 core modules (236 Python files), 101 FastAPI routes, 94 MCP tools, and 332 passing pytest checks.",
         ],
         limitation:
           "The 1.7–1.8 s crawl timing covers 34 lightweight static pages, not a multi-thousand-URL store. This audit records internal pre-launch QA, not a third-party client engagement.",
@@ -2889,7 +2928,7 @@ export const CASE_STUDIES: Record<
       },
     ],
     evidenceTableHeading: "Recorded Pre-Launch Audit Diff (2026-12-12)",
-    evidenceTableNote: "FIRST_PARTY_MEASURED · Extracted from tenant crawl logs",
+    evidenceTableNote: "FIRST_PARTY_MEASURED (داده‌های اندازه‌گیری‌شده واقعی) · Extracted from crawl logs",
     evidenceTableCaption: "Comparison of pre-fix (12:12 UTC) and post-fix (12:48 UTC) crawl runs on erfanhita.com",
     evidenceTableHeaders: ["Audit Check", "Before Fix (run_1797077540)", "After Fix (run_1797079704)", "Verified Scope"],
     evidenceTableRows: [
@@ -2913,7 +2952,7 @@ export const CASE_STUDIES: Record<
         problem:
           "در بررسی اولیه صفحه نتایج گوگل مشخص شد نام شناسنامه‌ای من با صفحات پزشکی و دانشگاهی تداخل سنگین دارد و ساخت یک سایت تک‌صفحه‌ای بدون تفکیک موضوعی باعث هم‌پوشانی خدمات می‌شود.",
         method:
-          "معماری ۲۱ ستونی برای ۱۷ مسیر انگلیسی در ریشه و ۱۷ مسیر فارسی در شاخه /fa/ (همراه با ۲ مقاله مستقل) تدوین شد. حجم جستجوی عبارات فارسی از ابزار SEO Signal استخراج شد و صفحات انگلیسی بر پایه نیت واقعی نتایج گوگل چیده شدند.",
+          "معماری سایت و تخصیص کلمات کلیدی برای ۱۷ مسیر انگلیسی در ریشه و ۱۷ مسیر فارسی در شاخه /fa/ (همراه با ۲ مقاله مستقل) تدوین شد. حجم جستجوی عبارات فارسی از ابزار SEO Signal استخراج شد و صفحات انگلیسی بر پایه نیت واقعی نتایج گوگل چیده شدند.",
         findings: [
           "هم‌راستاسازی یکپارچه نام برند، دامنه erfanhita.com، حساب گیت‌هاب و اسکیما روی «عرفان هیتا» («Erfan Hita»).",
           "تولید ۳۶ صفحه استاتیک در Astro (۳۴ مسیر جفت با hreflang متناظر و ۲ مقاله تک‌زبانه بدون hreflang اشتباه) و ثبت در سرچ کنسول گوگل.",
@@ -2921,7 +2960,7 @@ export const CASE_STUDIES: Record<
         ],
         limitation:
           "سایت در تاریخ ۲۲ آذر ۱۴۰۵ منتشر شده است و در زمان راه‌اندازی کلیک سرچ کنسول برابر صفر بوده است. سنجش رشد رتبه و ترافیک ارگانیک به ۳ تا ۶ ماه داده پس از انتشار نیاز دارد.",
-        linkLabel: "مشاهده معماری ۲۱ ستونی سایت ←",
+        linkLabel: "مشاهده معماری سایت و کیورد ریسرچ ←",
         linkHref: "/fa/seo/website-architecture/",
         secondaryLinkLabel: "بررسی سیستم سرپتکت ←",
         secondaryLinkHref: "/fa/projects/serptect/",
@@ -2964,7 +3003,7 @@ export const CASE_STUDIES: Record<
         findings: [
           "اجرای اول (run_1797077540) ۳۴ مسیر را در ۱.۷۳ ثانیه بررسی کرد و ۲ تایتل فارسی بالای سقف (۵۸۵ پیکسل در /fa/projects/arzhiva/ و ۵۹۶ پیکسل در /fa/developer/architecture-backend-ai/) به همراه ۴ متای بالای ۹۲۰ تا ۹۳۹ پیکسل را ثبت کرد.",
           "اجرای دوم پس از اصلاح (run_1797079704) در ۱.۸۳ ثانیه با حداکثر عرض تایتل ۵۶۳ پیکسل و حداکثر عرض متای ۸۹۵ پیکسل (صفر خطای سرریز) ثبت شد.",
-          "تحلیلگر SchemaGeoAnalyzer امتیاز ۱۰۰ از ۱۰۰ را روی ۳۶ صفحه نهایی ثبت کرد و هسته سرپتکت با ۲۲۶ ماژول پایتون، ۹۱ مسیر FastAPI و ۳۱۶ تست موفق پشتیبانی می‌شود.",
+          "تحلیلگر SchemaGeoAnalyzer امتیاز ۱۰۰ از ۱۰۰ را روی ۳۶ صفحه نهایی ثبت کرد و هسته نسخه v1.2.0 سرپتکت با ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، ۱۰۱ مسیر FastAPI، ۹۴ ابزار MCP و ۳۳۲ تست موفق پشتیبانی می‌شود.",
         ],
         limitation:
           "زمان کرال ۱.۷ تا ۱.۸ ثانیه روی ۳۴ صفحه استاتیک و سبک اندازه‌گیری شده است (نه یک فروشگاه چند هزار صفحه‌ای) و نتیجه کنترل کیفیت داخلی پیش از انتشار همین سایت است.",
@@ -2995,7 +3034,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
   en: {
     metaTitle: "Blog — Technical SEO & Software Engineering Notes — Erfan Hita",
     metaDescription:
-      "Upcoming engineering notes and deep technical articles on crawling, 21-field URL architecture, Kotlin Multiplatform, and Flutter by Erfan Hita.",
+      "Upcoming engineering notes and deep technical articles on crawling, site architecture and keyword mapping, Kotlin Multiplatform, and Flutter by Erfan Hita.",
     h1: "Engineering & SEO Notes",
     lead: "I publish one deep technical write-up every 4–6 weeks once foundation systems are live—each grounded in crawl telemetry, source files, and measurable engineering tradeoffs.",
     slots: [
@@ -3014,12 +3053,12 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
       {
         pillar: "seo",
         eyebrow: "Planned Essay · Architecture",
-        title: "Designing a 21-Field Bilingual Site Blueprint Without Cannibalization",
+        title: "Designing a Bilingual Site Blueprint Without Cannibalization",
         summary:
           "Why flat keyword sheets break on dual-language sites, and how SerpTect enforces SERP-backed parent-child ownership across 34 EN/FA pages.",
         status: "In Preparation",
         href: "/seo/website-architecture/",
-        linkLabel: "Explore 21-Field Architecture →",
+        linkLabel: "Explore Site Architecture & Mapping →",
         secondaryHref: "/case-studies/",
         secondaryLabel: "View Identity SERP Case Study →",
       },
@@ -3040,7 +3079,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
   fa: {
     metaTitle: "مقالات سئو تکنیکال و مهندسی نرم‌افزار — عرفان هیتا",
     metaDescription:
-      "یادداشت‌های فنی عرفان هیتا درباره سئو تکنیکال، معماری ۲۱ ستونی سایت، کاتلین مالتی‌پلتفرم و تجربه انتشار در بازار و مایکت.",
+      "یادداشت‌های فنی عرفان هیتا درباره سئو تکنیکال، معماری سایت و کیورد ریسرچ، کاتلین مالتی‌پلتفرم و تجربه انتشار در بازار و مایکت.",
     h1: "یادداشت‌های فنی سئو و مهندسی نرم‌افزار",
     lead: "هر ۴ تا ۶ هفته یک مقاله عمیق بر پایه تجربه‌های واقعی کدنویسی و بررسی فنی سایت‌ها اینجا منتشر می‌شود؛ بدون بازنویسی مطالب تکراری.",
     slots: [
@@ -3073,10 +3112,10 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "مقاله در دست تدوین · معماری سئو",
         title: "چطور یک نقشه سایت دوزبانه را بدون تداخل کلمات کلیدی معماری کنیم",
         summary:
-          "بررسی دقیق خطاهای رایج در سایت‌های دوزبانه فارسی و انگلیسی و شیوه چیدمان ۲۱ ستونی ۳۴ صفحه در سرپتکت.",
+          "بررسی دقیق خطاهای رایج در سایت‌های دوزبانه فارسی و انگلیسی و شیوه چیدمان ساختار صفحات و تخصیص کلمات کلیدی برای ۳۴ صفحه در سرپتکت.",
         status: "در حال آماده‌سازی",
         href: "/fa/seo/website-architecture/",
-        linkLabel: "معماری ۲۱ ستونی وب‌سایت ←",
+        linkLabel: "معماری سایت و کیورد ریسرچ ←",
         secondaryHref: "/fa/projects/serptect/",
         secondaryLabel: "معرفی کامل سرپتکت ←",
       },
@@ -3108,7 +3147,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (226 Python modules) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.3.0).",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (170 core modules, 236 Python files) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.3.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {
@@ -3121,7 +3160,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         title: "Zero Cannibalization",
-        text: "This website follows the same 34-page bilingual 21-field blueprint and automated HTML, canonical, and Schema/GEO verification gates built inside SerpTect.",
+        text: "This website follows the same 34-page bilingual site architecture and automated HTML, canonical, and Schema/GEO verification gates built inside SerpTect.",
       },
     ],
     crossLinks: [
@@ -3141,7 +3180,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "Can we collaborate specifically on either SEO architecture or software engineering?",
-        a: "Yes, each discipline runs as an independent capability—you can collaborate strictly on a technical SEO audit and 21-field site map or on Kotlin Multiplatform, Android, and Flutter development.",
+        a: "Yes, each discipline runs as an independent capability—you can collaborate strictly on a technical SEO audit and site architecture plan or on Kotlin Multiplatform, Android, and Flutter development.",
       },
     ],
   },
@@ -3156,7 +3195,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
     bioBody2:
-      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۲۲۶ ماژول پایتون، آرژیوا ۲.۰ با ۹۳۴ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
+      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، آرژیوا ۲.۰ با ۹۳۴ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
     principlesHeading: "اصول کاری من",
     principles: [
       {
@@ -3169,7 +3208,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         title: "تست‌شده روی سایت خودم",
-        text: "ساختار ۳۴ صفحه‌ای همین وب‌سایت با قوانین ۲۱ ستونی سرپتکت چیده شده و با تست‌های خودکار لینک، کنونیکال و رندر موبایل کنترل می‌شود.",
+        text: "ساختار ۳۴ صفحه‌ای همین وب‌سایت با قوانین معماری سایت سرپتکت چیده شده و با تست‌های خودکار لینک، کنونیکال و رندر موبایل کنترل می‌شود.",
       },
     ],
     crossLinks: [
@@ -3189,7 +3228,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "آیا می‌توان فقط برای سئو یا فقط برای ساخت نرم‌افزار همکاری کرد؟",
-        a: "بله، هر دو شاخه به‌صورت مستقل ارائه می‌شوند و همکاری می‌تواند صرفاً روی ممیزی و معماری ۲۱ ستونی سئو یا طراحی اپلیکیشن کاتلین و فلاتر متمرکز باشد.",
+        a: "بله، هر دو شاخه به‌صورت مستقل ارائه می‌شوند و همکاری می‌تواند صرفاً روی ممیزی و معماری سایت یا طراحی اپلیکیشن کاتلین و فلاتر متمرکز باشد.",
       },
     ],
   },
@@ -3208,7 +3247,7 @@ export const CONTACT_COPY: Record<Lang, { metaTitle: string; metaDescription: st
   en: {
     metaTitle: "Contact Erfan Hita — Technical SEO & Software Collaboration",
     metaDescription:
-      "Contact Erfan Hita for technical SEO audits, 21-field website architecture, Kotlin Multiplatform, or Flutter software engineering.",
+      "Contact Erfan Hita for technical SEO audits, website architecture and keyword mapping, Kotlin Multiplatform, or Flutter software engineering.",
     eyebrow: "Contact · Direct",
     h1: "Start a technical conversation.",
     lead: "For technical SEO audits, site architecture mapping, or software builds in Kotlin Multiplatform and Flutter, send a clear brief below or reach out directly.",
@@ -3271,7 +3310,7 @@ export const CONTACT_COPY: Record<Lang, { metaTitle: string; metaDescription: st
       "ارتباط مستقیم با عرفان هیتا برای ممیزی سئو تکنیکال، طراحی معماری سایت، توسعه اپلیکیشن کاتلین و فلاتر یا همکاری فنی.",
     eyebrow: "تماس مستقیم",
     h1: "گفتگو درباره پروژه یا ممیزی فنی.",
-    lead: "برای بررسی ساختار سئو تکنیکال سایت، طراحی معماری ۲۱ ستونی یا همکاری در ساخت اپلیکیشن‌های کاتلین و فلاتر، جزئیات زیر را ارسال کنید یا از راه‌های مستقیم پیام بدهید.",
+    lead: "برای بررسی ساختار سئو تکنیکال سایت، طراحی معماری سایت و کیورد ریسرچ یا همکاری در ساخت اپلیکیشن‌های کاتلین و فلاتر، جزئیات زیر را ارسال کنید یا از راه‌های مستقیم پیام بدهید.",
     nameLabel: "نام شما",
     emailLabel: "ایمیل پاسخ‌گو",
     topicLabel: "موضوع همکاری",
