@@ -1,0 +1,18 @@
+---
+import ArticleView from "../../components/ArticleView.astro";
+import { FULL_ARTICLES, isArticlePublished } from "../../data/articlesContent";
+
+export function getStaticPaths() {
+  const scheduledSlugs = ["connect-local-seo-mcp-server"] as const;
+  return scheduledSlugs
+    .filter((slug) => isArticlePublished(FULL_ARTICLES[slug]))
+    .map((slug) => ({
+      params: { slug },
+      props: { article: FULL_ARTICLES[slug] },
+    }));
+}
+
+const { article } = Astro.props;
+---
+
+<ArticleView article={article} />

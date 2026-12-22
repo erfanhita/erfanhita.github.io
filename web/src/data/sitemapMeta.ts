@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { FULL_ARTICLES } from "./articlesContent";
+import { FULL_ARTICLES, isArticlePublished } from "./articlesContent";
 
 export const ORIGIN = "https://erfanhita.com";
 
@@ -105,7 +105,7 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
     });
   }
 
-  for (const article of Object.values(FULL_ARTICLES)) {
+  for (const article of Object.values(FULL_ARTICLES).filter(isArticlePublished)) {
     const explicitIso = `${article.updatedDate}T00:00:00Z`;
     entries.push({
       loc: `${ORIGIN}${article.path}`,

@@ -48,9 +48,15 @@ export interface FullArticleData {
   nextLinks: Array<{ label: string; href: string }>;
 }
 
+export function isArticlePublished(article: FullArticleData): boolean {
+  const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+  return article.publishedDate <= today;
+}
+
 export const FULL_ARTICLES: Record<
   | "view-source-vs-rendered-dom-audit"
   | "lan-file-transfer-with-active-vpn"
+  | "connect-local-seo-mcp-server"
   | "what-is-flutter-and-when-to-use-it"
   | "what-is-vibe-coding",
   FullArticleData
@@ -407,6 +413,205 @@ export const FULL_ARTICLES: Record<
     nextLinks: [
       { label: "Explore ARZHIVA v2.0.0 →", href: "/projects/arzhiva/" },
       { label: "Software Architecture Pillar →", href: "/developer/" },
+    ],
+  },
+
+  "connect-local-seo-mcp-server": {
+    slug: "connect-local-seo-mcp-server",
+    lang: "en",
+    pillar: "seo",
+    path: "/blog/connect-local-seo-mcp-server/",
+    altPath: "/fa/blog/",
+    metaTitle: "How to Connect a Local Technical SEO MCP Server Safely",
+    metaDescription:
+      "Connect a local-first Python technical SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, read-only SKILL.md, and honest provenance.",
+    breadcrumbLabel: "Local Technical SEO MCP",
+    eyebrow: "Technical SEO · MCP & AI Agents",
+    h1: "How to Connect a Local Technical SEO MCP Server to Your AI Coding Agent",
+    lead: "Giving an AI coding agent access to your technical SEO audits sounds useful until it starts inventing search volumes, confusing data from two different sites, or sending client exports to services you never intended to use.",
+    introParagraphs: [
+      [
+        "A local-first ",
+        { label: "Model Context Protocol (MCP)", href: "https://modelcontextprotocol.io/", external: true },
+        " server gives you more control over where audit data stays, which tools your agent can call, and how results get labeled. It cuts unnecessary uploads to third-party SEO dashboards. Still, one boundary matters upfront: ",
+        { bold: "local execution does not equal fully private AI processing." },
+        " When an agent uses a cloud LLM, tool responses returned into the chat follow that AI provider's data policy, and live crawls still send HTTP requests to target websites.",
+      ],
+      [
+        "While developing ",
+        { label: "SerpTect", href: "/projects/serptect/" },
+        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server (94 registered tools as of December 22, 2026) with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
+      ],
+    ],
+    publishedDate: "2026-12-29",
+    updatedDate: "2026-12-29",
+    readingTime: "7 min read",
+    tldrHeading: "Direct Summary",
+    tldrPoints: [
+      "Run SerpTect locally over MCP stdio, storing each website inside its own SQLite file (tenants/<slug>/data/tenant_seo.db).",
+      "Generate exact client setup commands or JSON using serptect mcp-config.",
+      "Load both project-level (skills/<slug>/SKILL.md) and external read-only (SERPTECT_GLOBAL_SKILLS_DIR) checklists to steer agent decisions.",
+      "Tag findings with five distinct provenance labels so measured outputs, live observations, imports, tool estimates, and model hypotheses never blur together.",
+      "Verify security boundaries honestly: URL guards, redirect checks, and confirm=True delete gates help reduce risk, though they do not replace AI-provider privacy controls or full DNS-pinning defenses.",
+    ],
+    sections: [
+      {
+        id: "mcp-architecture",
+        heading: "How the Local MCP Architecture Works",
+        paragraphs: [
+          [
+            "Before running setup commands, look at what actually runs on your machine and where data crosses the network. Keeping state in local SQLite files and speaking stdio means you never expose an open HTTP audit server on port 8000 just to let a coding agent inspect a site. Meanwhile, only the specific payload you return from a tool enters your AI provider's context window.",
+          ],
+        ],
+        codeBlock: {
+          caption: "Conceptual local MCP architecture (stdio transport + controlled outbound requests)",
+          code: "[AI Coding Agent: Claude Code / Cursor / Antigravity / Claude Desktop]\n                     |\n                     |  MCP over stdio (local process)\n                     v\n[Local SerpTect MCP Server (Python 3.11+, v1.2.0)]\n   |---> SQLite DBs (tenants/<slug>/data/tenant_seo.db)\n   |---> Skills (skills/<slug>/SKILL.md + SERPTECT_GLOBAL_SKILLS_DIR)\n   |---> Guards (SSRFGuard + redirect hop checks + confirm=True gates)\n   |---> Controlled Outbound HTTP ---> Target websites / optional APIs",
+        },
+      },
+      {
+        id: "install-base",
+        heading: "Step 1: Install the Base Package (Without Browser Binaries)",
+        paragraphs: [
+          [
+            "SerpTect separates its base Python package from heavier optional extras (Playwright, Scrapy, WeasyPrint, and ML clustering packages). Note that the base package still installs data libraries listed in pyproject.toml (pandas, numpy, networkx, and openpyxl), so install time depends on your system and network speed.",
+          ],
+        ],
+        codeBlock: {
+          caption: "Install SerpTect from source inside a virtual environment",
+          code: "git clone https://github.com/erfanhita/serptect.git\ncd serptect\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -e .",
+        },
+        closingParagraphs: [
+          [
+            "SerpTect installs from source today, not PyPI. Pinning a local clone lets you audit the exact code running on your machine before granting agent access.",
+          ],
+        ],
+      },
+      {
+        id: "mcp-config",
+        heading: "Step 2: Generate Real Client Config (serptect mcp-config)",
+        paragraphs: [
+          [
+            "Hand-editing JSON paths often breaks Python virtual environment lookup inside MCP clients. Run serptect mcp-config to print the exact command or JSON using your active interpreter and workspace directory. Below is sanitized output from running python -m core.cli mcp-config --client cursor --skills-dir /path/to/my-skills.",
+          ],
+        ],
+        codeBlock: {
+          caption: "Real sanitized JSON output for Cursor (use --client antigravity or claude-desktop identically)",
+          code: "{\n  \"mcpServers\": {\n    \"serptect\": {\n      \"command\": \"/path/to/venv/bin/python\",\n      \"args\": [\"-m\", \"core.cli\", \"mcp\"],\n      \"env\": {\n        \"SERPTECT_HOME\": \"/path/to/serptect\",\n        \"SERPTECT_GLOBAL_SKILLS_DIR\": \"/path/to/my-skills\"\n      }\n    }\n  }\n}\n\n# Matching command from --client claude-code:\nclaude mcp add serptect \\\n  -e SERPTECT_HOME=\"/path/to/serptect\" \\\n  -e SERPTECT_GLOBAL_SKILLS_DIR=\"/path/to/my-skills\" \\\n  -- \"/path/to/venv/bin/python\" -m core.cli mcp",
+        },
+      },
+      {
+        id: "skills-discovery",
+        heading: "Step 3: Load Project Rules vs. External Read-Only Skills",
+        paragraphs: [
+          [
+            "Generic SEO prompts forget your guardrails between sessions. Say you enforce a 580 px title width limit or forbid changing live indexed URLs without human sign-off. SerpTect discovers SKILL.md checklists from two separate places.",
+          ],
+        ],
+        bullets: [
+          [{ bold: "Workspace skills (skills/<slug>/SKILL.md): " }, "Rules specific to one repository or team SOP."],
+          [{ bold: "External read-only skills (SERPTECT_GLOBAL_SKILLS_DIR): " }, "Your personal reusable skill pack kept outside Git."],
+        ],
+        codeBlock: {
+          caption: "Verify which skills your MCP server exposes",
+          code: "serptect skills list",
+        },
+        closingParagraphs: [
+          [
+            "One nuance matters here: ",
+            { bold: "read-only skill files do not make the entire agent read-only." },
+            " If your coding client also has shell write access or file-editing tools enabled, the agent can still modify local files unless you restrict client permissions separately.",
+          ],
+        ],
+      },
+      {
+        id: "five-workflows",
+        heading: "Step 4: Start With Five Essential MCP Workflows",
+        paragraphs: [
+          [
+            "Avoid asking an agent to audit everything in one vague prompt. Start with five focused workflows (each maps to specific MCP tools). For example, suppose you run audit_single_url_geo on a staging product page before deployment and catch a missing canonical tag alongside a broken /llms.txt header.",
+          ],
+        ],
+        table: {
+          caption: "Five starter MCP workflows separating read checks, writes, and destructive actions",
+          headers: ["Workflow", "MCP Tool(s)", "Output or Purpose", "Risk / Guard"],
+          rows: [
+            ["Orient the agent", "get_ai_quickstart_guide", "Lists recipes, rules, and recommended call order", "Read-only"],
+            ["Select or create workspace", "list_tenants, create_tenant", "Keeps each site in its own SQLite database", "Local write (new folder/DB)"],
+            ["Inspect single-URL SEO & GEO", "audit_single_url_geo", "HTTP status, JSON-LD, /llms.txt, and 27 AI bots", "Outbound HTTP via SSRFGuard"],
+            ["Review speed & GSC exports", "run_page_speed_audit, get_gsc_csv_imports", "TTFB/weight/CLS risks and local GSC CSV/ZIP rows", "Optional external API key"],
+            ["Delete obsolete workspace", "delete_project", "Removes tenant DB, registry entry, and files", "Requires confirm=True"],
+          ],
+        },
+        closingParagraphs: [
+          [
+            "When you want to move from single-URL checks into full multi-page ",
+            { label: "Python SEO automation", href: "/seo/automation/" },
+            ", pair these workflows with our ",
+            { label: "technical SEO audit guide", href: "/seo/technical-audit/" },
+            " comparing raw HTML against Playwright rendered DOM.",
+          ],
+        ],
+      },
+      {
+        id: "data-provenance",
+        heading: "Understand Data Provenance (and Its Limits)",
+        paragraphs: [
+          [
+            "AI models frequently mix observed numbers with confident guesses. SerpTect tags tool outputs using five distinct labels so you know what each figure actually represents.",
+          ],
+        ],
+        table: {
+          caption: "Five provenance labels and the real boundary of each label",
+          headers: ["Label", "Definition", "Limit to Remember"],
+          rows: [
+            ["FIRST_PARTY_MEASURED", "Measured from sources under your control (crawl output, code, test runs)", "Can still be partial (for example, a capped crawl)"],
+            ["FIELD_OBSERVED", "Observed directly from a live check at a specific timestamp (HTTP status, headers)", "Point-in-time snapshot, not permanent truth"],
+            ["USER_IMPORTED", "Imported directly from your own exports (GSC CSV/ZIP, keyword sheets)", "Accurate only to the export date and filters"],
+            ["THIRD_PARTY_ESTIMATE", "Estimated metrics from external SEO tools", "Not official Google data"],
+            ["MODEL_HYPOTHESIS", "Analysis, opportunity idea, or unmeasured proposal generated by a model", "Never report as measured data"],
+          ],
+        },
+      },
+      {
+        id: "security-scope",
+        heading: "Verified Security Scope (and Real Gaps to Know)",
+        paragraphs: [
+          [
+            "Before connecting any local MCP server to your coding agent, inspect the actual guards in code. Here is what core/crawler/security.py (SSRFGuard) and related entrypoints in SerpTect v1.2.0 do as of December 22, 2026.",
+          ],
+        ],
+        bullets: [
+          [{ bold: "Blocked IP ranges: " }, "0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16 (cloud metadata), 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 240.0.0.0/4, ::/128, ::1/128, fc00::/7, and fe80::/10, plus reserved domains (.local, .test, .invalid, example.com)."],
+          [{ bold: "Redirect re-validation: " }, "core/cli.py re-runs SSRFGuard checks on every HTTP redirect hop."],
+          [{ bold: "Local Web UI default: " }, "run_web.py and serptect web default to --host 127.0.0.1, avoiding accidental public binding on Wi-Fi."],
+          [{ bold: "Honest limitations: " }, "SSRFGuard caches DNS lookups in memory (_DNS_CACHE) and does not pin resolved IP addresses across the actual socket connection, which means it cannot guarantee complete DNS-rebinding immunity by itself. Its current blocklist also does not explicitly list CGNAT/Tailscale (100.64.0.0/10) or IPv4-mapped IPv6 forms (::ffff:127.0.0.1)."],
+        ],
+        closingParagraphs: [
+          [
+            "Inspect the exact code in the ",
+            { label: "SerpTect GitHub repository", href: "https://github.com/erfanhita/serptect", external: true },
+            " and test against your own threat model before running untrusted URLs.",
+          ],
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does running a local MCP server keep all data off external servers?",
+        a: "No. Local MCP keeps your SQLite databases and exports on disk instead of uploading them to a third-party SEO SaaS platform. Outbound HTTP checks still contact target sites, and cloud AI models receive any tool output included in the chat.",
+      },
+      {
+        q: "Is local-first technical SEO MCP the same as local business SEO?",
+        a: "No. Here, local-first means the tool executes locally on your computer (stdio and SQLite), not local pack rankings for brick-and-mortar businesses.",
+      },
+      {
+        q: "Do I need Google Cloud OAuth to query Search Console exports via MCP?",
+        a: "No. Import exported .csv or .zip reports locally (serptect gsc import), and let the agent inspect stored snapshots via get_gsc_csv_imports.",
+      },
+    ],
+    nextLinks: [
+      { label: "Explore SerpTect v1.2.0 →", href: "/projects/serptect/" },
+      { label: "Technical SEO Pillar →", href: "/seo/" },
     ],
   },
 

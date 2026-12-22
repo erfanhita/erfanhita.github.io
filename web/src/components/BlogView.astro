@@ -1,5 +1,6 @@
 ---
 import { BLOG_COPY, type Lang } from "../data/siteContent";
+import { FULL_ARTICLES, isArticlePublished } from "../data/articlesContent";
 
 interface Props {
   lang: Lang;
@@ -9,7 +10,27 @@ const { lang } = Astro.props;
 const isFa = lang === "fa";
 const data = BLOG_COPY[lang];
 const eyebrow = isFa ? "یادداشت‌های فنی" : "Editorial Archive";
-const publishedSlots = data.slots.filter((s) => s.href.includes("/blog/"));
+const mcpArticle = FULL_ARTICLES["connect-local-seo-mcp-server"];
+const scheduledEnSlots =
+  !isFa && isArticlePublished(mcpArticle)
+    ? [
+        {
+          pillar: "seo" as const,
+          eyebrow: "Published Guide · MCP & AI Agents",
+          title: mcpArticle.metaTitle,
+          summary: mcpArticle.metaDescription,
+          status: "Published",
+          href: mcpArticle.path,
+          linkLabel: "Read Full Article →",
+          secondaryHref: "/projects/serptect/",
+          secondaryLabel: "Explore SerpTect v1.2.0 →",
+        },
+      ]
+    : [];
+const publishedSlots = [
+  ...scheduledEnSlots,
+  ...data.slots.filter((s) => s.href.includes("/blog/")),
+];
 const plannedSlots = data.slots.filter((s) => !s.href.includes("/blog/"));
 ---
 

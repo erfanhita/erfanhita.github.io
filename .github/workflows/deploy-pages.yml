@@ -6,6 +6,9 @@ on:
     paths:
       - "web/**"
       - ".github/workflows/deploy-pages.yml"
+  schedule:
+    # Auto-publish scheduled SerpTect MCP guide on 2026-12-29 at 10:00 AM Asia/Tehran (06:30 UTC)
+    - cron: "30 6 29 12 *"
   workflow_dispatch:
 
 permissions:
