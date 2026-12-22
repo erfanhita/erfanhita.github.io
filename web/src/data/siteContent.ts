@@ -306,11 +306,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Replace scattered spreadsheets and recurring cloud crawler fees. SerpTect runs locally on your machine, compares raw server HTML against Playwright-rendered DOM, eliminates cannibalization through a 21-field URL matrix, and surfaces every check in an English/Persian web dashboard.",
       oneLiner:
         "Open-source local technical SEO crawler and 21-field URL architecture workspace with raw vs Playwright DOM diffs, GEO scoring, and bilingual FastAPI UI.",
-      statusLabel: "In Development",
+      statusLabel: "v1.1.0 Open Source",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (91 Routes)", "SQLite WAL", "Scrapy + Playwright", "pytest (316 Tests)", "MCP"],
+      stack: ["Python 3.11+", "FastAPI (91 Routes)", "SQLite WAL", "Scrapy + Playwright", "Docker", "MCP", "pytest (321 Tests)"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
@@ -318,9 +318,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "SerpTect English FastAPI Web UI displaying 21-field page architecture and keyword matrix",
       },
       metrics: [
-        { value: "226", label: "Python Modules" },
+        { value: "164 / 228", label: "Core Modules / Python Files" },
         { value: "91", label: "FastAPI Web Routes" },
-        { value: "316", label: "Automated Tests" },
+        { value: "321", label: "Automated Tests" },
         { value: "EN / FA", label: "Bilingual Web UI" },
       ],
       featuresHeading: "What SerpTect Automates for You",
@@ -355,19 +355,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       quickStartHeading: "Quick Start in 3 Steps",
       quickStartSteps: [
         {
-          title: "Clone & Install Locally",
+          title: "Install Lightweight Core",
           detail:
-            "Clone the Apache 2.0 repository from GitHub and install Python dependencies via pip install -r requirements.txt.",
+            "Clone the repo and run pip install -e . (no Chromium or WeasyPrint needed to start), or launch instantly with docker compose up --build.",
         },
         {
-          title: "Run the Isolated Demo Pipeline",
+          title: "Run a One-Line Live Audit",
           detail:
-            "Execute python run_project.py --demo to run a full starter crawl and mapping check inside an isolated workspace.",
+            "Execute serptect audit https://erfanhita.com/ --geo --html report.html to inspect on-page SEO, /llms.txt, JSON-LD, and 27 AI bots with zero config.",
         },
         {
-          title: "Open the Bilingual Web UI",
+          title: "Launch Demo & Bilingual Web UI",
           detail:
-            "Start python run_web.py on localhost:8000 (with live EN/FA toggle) to inspect crawls, 21-field maps, and GEO scores.",
+            "Run serptect demo then serptect web (bound safely to 127.0.0.1:8000) to open DemoTech Store, or connect Claude/Cursor via serptect mcp.",
         },
       ],
       galleryNote: "Live 2x Retina captures from the bilingual English Web UI running on sample erfanhita.com data",
@@ -390,8 +390,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "Script-First Core",
-          heading: "226 Python Modules & 91 FastAPI Routes",
-          body: "Instead of fragile prompt chains, SerpTect separates deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity validation (SchemaGeoAnalyzer), and Model Context Protocol (MCP) hooks across 226 typed Python modules exposed through 91 FastAPI routes.",
+          heading: "164 Core Modules, CLI, MCP & 91 FastAPI Routes",
+          body: "Instead of fragile prompt chains, SerpTect separates deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity validation (SchemaGeoAnalyzer), a one-line CLI (serptect audit), and Model Context Protocol (MCP) hooks across 164 core modules (228 Python files total) exposed through 91 FastAPI routes.",
         },
         {
           eyebrow: "Provenance & Isolation",
@@ -400,8 +400,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           eyebrow: "Public Code Boundary",
-          heading: "316 Automated pytest Checks Under Apache 2.0",
-          body: "The public Apache 2.0 release publishes the complete 226-module engine, bilingual FastAPI Web UI, and 316 passing pytest checks on isolated fixtures while excluding private client databases and personal SEO SOP skills cleanly at the repository boundary.",
+          heading: "321 Automated pytest Checks & GitHub CI Under Apache 2.0",
+          body: "The public Apache 2.0 release publishes the complete engine, CLI, Docker setup, bilingual FastAPI Web UI, and 321 passing pytest checks (CI on Python 3.11 & 3.12) while excluding private client databases and personal SEO SOP skills cleanly at the repository boundary.",
         },
       ],
       relatedLinks: [
@@ -410,9 +410,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Python SEO Automation →", href: "/seo/automation/" },
       ],
       licensingNote:
-        "SerpTect is open-source software licensed under Apache 2.0 on GitHub. The public release includes 226 engine modules, the bilingual EN/FA FastAPI Web UI, and 316 automated checks, with private client tenants excluded.",
+        "SerpTect v1.1.0 is open-source software licensed under Apache 2.0 on GitHub. The public release includes the lightweight CLI, Docker setup, MCP server config, bilingual EN/FA FastAPI Web UI, and 321 automated checks, with private client tenants excluded.",
       externalLinks: [
         { label: "Inspect SerpTect on GitHub (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "View v1.1.0 Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.1.0" },
       ],
       faq: [
         {
@@ -429,7 +430,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "Does the public SerpTect repository expose private client SEO data?",
-          a: "No, the public Apache 2.0 repository only ships the 226 engine modules, FastAPI dashboard, and 316 test suites while excluding private client tenants and Search Console exports.",
+          a: "No, the public Apache 2.0 repository only ships the 164 core modules (228 Python files), CLI, FastAPI dashboard, and 321 automated checks while excluding private client tenants and Search Console exports.",
         },
       ],
     },
@@ -1091,11 +1092,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "جایگزین فایل‌های اکسل پراکنده و کرالرهای ابری پرهزینه. سرپتکت روی سیستم خودتان اجرا می‌شود، صفحات را هم در کد خام HTML و هم خروجی رندرشده مرورگر می‌سنجد، تداخل کلمات کلیدی را با نقشه ۲۱ ستونی از بین می‌برد و همه گزارش‌ها را در یک پنل وب فارسی و انگلیسی تحویل می‌دهد.",
       oneLiner:
         "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو روی سیستم خودتان؛ کرال سریع، کشف خطای رندر جاوااسکریپت، نقشه ۲۱ ستونی و پنل وب فارسی و انگلیسی.",
-      statusLabel: "در حال توسعه",
+      statusLabel: "نسخه v1.1.0 منبع‌باز",
       statusTone: "dev",
       sourceLabel: "لایسنس Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.12", "FastAPI (۹۱ مسیر)", "SQLite WAL", "Scrapy + Playwright", "pytest (۳۱۶ تست)", "MCP"],
+      stack: ["Python 3.11+", "FastAPI (۹۱ مسیر)", "SQLite WAL", "Scrapy + Playwright", "Docker", "MCP", "pytest (۳۲۱ تست)"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
@@ -1103,9 +1104,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "نمای فارسی پنل وب سرپتکت برای مدیریت معماری ۲۱ ستونی صفحات و بررسی تداخل کلمات",
       },
       metrics: [
-        { value: "۲۲۶", label: "ماژول پایتون" },
+        { value: "۱۶۴ / ۲۲۸", label: "ماژول هسته / کل فایل پایتون" },
         { value: "۹۱", label: "مسیر API و وب" },
-        { value: "۳۱۶", label: "تست خودکار" },
+        { value: "۳۲۱", label: "تست خودکار" },
         { value: "FA / EN", label: "پنل وب دوزبانه" },
       ],
       featuresHeading: "سرپتکت چه کارهایی را برای شما خودکار می‌کند؟",
@@ -1140,19 +1141,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
-          title: "دریافت مخزن و نصب پایتون",
+          title: "نصب سبک هسته یا Docker",
           detail:
-            "مخزن منبع‌باز را از گیت‌هاب کلون کنید و کتابخانه‌های پایتون (pip install -r requirements.txt) را نصب کنید.",
+            "مخزن را کلون کرده و با pip install -e . نسخه سبک CLI و پنل وب را نصب کنید، یا یک‌جا با docker compose up --build بالا بیاورید.",
         },
         {
-          title: "اجرای پروژه نمونه ایزوله",
+          title: "ممیزی یک‌خطی سایت واقعی",
           detail:
-            "با دستور python run_project.py --demo یک پروژه نمونه ایزوله را در چند ثانیه اجرا و بررسی کنید.",
+            "با دستور serptect audit https://erfanhita.com/ --geo --html report.html بدون هیچ کانفیگی گزارش HTML مستقل، امتیاز GEO و وضعیت ۲۷ ربات هوش مصنوعی را بگیرید.",
         },
         {
-          title: "باز کردن پنل وب فارسی",
+          title: "دمو و باز کردن پنل وب فارسی",
           detail:
-            "پنل فارسی را با python run_web.py --lang fa روی localhost:8000 بالا بیاورید و نتایج کرال، نقشه ۲۱ ستونی و امتیاز GEO را ببینید.",
+            "با serptect demo و سپس serptect web --lang fa پنل روی 127.0.0.1:8000 با پروژه آماده DemoTech Store باز می‌شود؛ اتصال به Claude و Cursor هم با serptect mcp آماده است.",
         },
       ],
       galleryNote: "اسکرین‌شات‌های واقعی ۲ برابر رتینا از نسخه فارسی پنل FastAPI سرپتکت روی ساختار erfanhita.com",
@@ -1175,8 +1176,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       sections: [
         {
           eyebrow: "هسته پایتونی",
-          heading: "۲۲۶ ماژول پایتون و ۹۱ مسیر FastAPI",
-          body: "ساختار اسکریپت‌محور و قطعی با خزنده هم‌زمان Scrapy، رندر Playwright، تحلیلگر SchemaGeoAnalyzer و اتصال MCP باعث می‌شود تمام بررسی‌ها تکرارپذیر و بدون خطای دستی اجرا شوند.",
+          heading: "۱۶۴ ماژول هسته، CLI، سرور MCP و ۹۱ مسیر FastAPI",
+          body: "ساختار اسکریپت‌محور و قطعی با خزنده هم‌زمان Scrapy، رندر Playwright، تحلیلگر SchemaGeoAnalyzer، دستور یک‌خطی serptect audit و اتصال MCP در ۱۶۴ ماژول هسته (۲۲۸ فایل پایتون در مجموع) و ۹۱ مسیر FastAPI باعث می‌شود تمام بررسی‌ها تکرارپذیر و بدون خطای دستی اجرا شوند.",
         },
         {
           eyebrow: "اصالت داده و امنیت",
@@ -1185,8 +1186,8 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           eyebrow: "مرزبندی انتشار عمومی",
-          heading: "پشتوانه ۳۱۶ تست خودکار pytest با مجوز Apache 2.0",
-          body: "در نسخه عمومی گیت‌هاب فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً جدا نگه‌داشته شده‌اند.",
+          heading: "پشتوانه ۳۲۱ تست خودکار pytest و CI گیت‌هاب",
+          body: "در نسخه عمومی گیت‌هاب فقط موتور اصلی، CLI، فایل‌های Docker، پنل وب دوزبانه و ۳۲۱ تست خودکار (همراه با GitHub Actions CI روی پایتون ۳.۱۱ و ۳.۱۲) منتشر شده و تمام دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً جدا نگه‌داشته شده‌اند.",
         },
       ],
       relatedLinks: [
@@ -1195,9 +1196,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
       ],
       licensingNote:
-        "سرپتکت به‌صورت منبع‌باز و تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. تمام ۲۲۶ ماژول پایتونی، رابط وب دوزبانه فارسی و انگلیسی و ۳۱۶ تست در دسترس هستند و داده‌های شخصی پروژه‌ها کاملاً جدا نگه‌داشته می‌شوند.",
+        "نسخه v1.1.0 سرپتکت به‌صورت منبع‌باز و تحت مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. تمام امکانات CLI، داکر، اتصال MCP، رابط وب دوزبانه فارسی و انگلیسی و ۳۲۱ تست خودکار در دسترس هستند و داده‌های شخصی پروژه‌ها کاملاً جدا نگه‌داشته می‌شوند.",
       externalLinks: [
-        { label: "مشاهده سرپتکت در گیت‌هاب (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "راهنمای فارسی در گیت‌هاب (README.fa.md) ↗", href: "https://github.com/erfanhita/serptect/blob/main/docs/README.fa.md" },
+        { label: "مخزن اصلی و کد منبع (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
       ],
       faq: [
         {
@@ -1214,7 +1216,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "آیا در مخزن عمومی گیت‌هاب اطلاعات پروژه‌های شخصی مشتریان وجود دارد؟",
-          a: "خیر، فقط ۲۲۶ ماژول موتور اصلی، پنل وب دوزبانه و ۳۱۶ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی کاملاً جدا و محلی هستند.",
+          a: "خیر، فقط ۱۶۴ ماژول هسته (۲۲۸ فایل پایتون)، CLI، پنل وب دوزبانه و ۳۲۱ تست خودکار منتشر شده و تمام دیتابیس‌های واقعی کاملاً جدا و محلی هستند.",
         },
       ],
     },
