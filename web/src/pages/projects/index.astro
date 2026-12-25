@@ -1,15 +1,31 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectsIndexView from "../../components/ProjectsIndexView.astro";
+
+const projectsFaq = [
+  {
+    q: "Which Erfan Hita projects are open source vs closed source?",
+    a: "SerpTect (Apache 2.0) and ARZHIVA (GNU AGPLv3) publish full public repositories on github.com/erfanhita, while commercial store apps Rata and Babri Khan keep source code private.",
+  },
+  {
+    q: "Where can I download installers or APKs safely?",
+    a: "ARZHIVA v2.0.0 Android, Windows, and Linux installers download directly from GitHub Releases; Rata and Babri Khan install from official Cafe Bazaar and Myket store pages.",
+  },
+  {
+    q: "Which technology stack powers each flagship product?",
+    a: "SerpTect runs on Python, FastAPI, SQLite, and Playwright; ARZHIVA uses Kotlin Multiplatform and Compose Multiplatform; Rata runs on Flutter with BLoC and Hive; Babri Khan uses native Kotlin and Jetpack Compose.",
+  },
+];
 ---
 
 <BaseLayout
   lang="en"
-  title="Projects & Software Products | SEO Tools & Apps — Erfan Hita"
+  title="Erfan Hita Projects | SEO Tools & Apps"
   description="Four systems by Erfan Hita: SerpTect (Python SEO engine), ARZHIVA (KMP file manager), Rata (Flutter), and Babri Khan (Jetpack Compose)."
   canonicalPath="/projects/"
   altPath="/fa/projects/"
   navActive="projects"
+  faq={projectsFaq}
 >
-  <ProjectsIndexView lang="en" />
+  <ProjectsIndexView lang="en" faq={projectsFaq} />
 </BaseLayout>

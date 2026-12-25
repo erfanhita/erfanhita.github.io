@@ -1,11 +1,18 @@
 ---
+import FaqBand from "./FaqBand.astro";
 import { CASE_STUDIES, type Lang } from "../data/siteContent";
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
 
 interface Props {
   lang: Lang;
+  faq?: FaqItem[];
 }
 
-const { lang } = Astro.props;
+const { lang, faq = [] } = Astro.props;
 const isFa = lang === "fa";
 const data = CASE_STUDIES[lang];
 const eyebrow = isFa ? "گزارش کار و نمونه‌کار" : "Case Studies";
@@ -140,3 +147,5 @@ const labels = isFa
     </div>
   </div>
 </section>
+
+<FaqBand lang={lang} pillar="seo" items={faq} altBand={false} />

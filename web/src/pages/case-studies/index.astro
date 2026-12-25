@@ -4,6 +4,20 @@ import CaseStudiesView from "../../components/CaseStudiesView.astro";
 import { CASE_STUDIES } from "../../data/siteContent";
 
 const data = CASE_STUDIES.en;
+const caseFaq = [
+  {
+    q: "Where do the numbers inside these case studies come from?",
+    a: "Every metric traces directly to logged static build audits, repository source counts, automated test runs, or first-party Google Search Console exports, not rounded estimates.",
+  },
+  {
+    q: "Why do the case studies list explicit limitations?",
+    a: "Documenting what has not yet been measured—such as long-term ranking trends on a newly launched domain or untested macOS hardware—prevents unproven claims from mixing with verified facts.",
+  },
+  {
+    q: "Can readers reproduce the HTML, canonical, and Schema checks shown here?",
+    a: "The static verification pipeline, sitemap parity script, and SerpTect SchemaGeoAnalyzer module are open source on github.com/erfanhita so teams can run the exact same checks locally.",
+  },
+];
 ---
 
 <BaseLayout
@@ -12,6 +26,7 @@ const data = CASE_STUDIES.en;
   description={data.metaDescription}
   canonicalPath="/case-studies/"
   altPath="/fa/case-studies/"
+  faq={caseFaq}
 >
-  <CaseStudiesView lang="en" />
+  <CaseStudiesView lang="en" faq={caseFaq} />
 </BaseLayout>

@@ -181,7 +181,7 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "Does Chrome DevTools Inspect show the same HTML that Googlebot sees first?",
-        a: "No. Chrome DevTools Elements shows the live DOM after JavaScript execution, whereas View Source and HTTP crawlers first read raw markup sent by the server before scripts run.",
+        a: "Chrome DevTools Elements shows the live DOM after JavaScript execution, whereas View Source and HTTP crawlers first read raw markup sent by the server before scripts run.",
       },
       {
         q: "How do I check if a page hides internal links inside JavaScript click handlers?",
@@ -189,7 +189,15 @@ export const FULL_ARTICLES: Record<
       },
       {
         q: "When do you need Playwright alongside raw View Source checks?",
-        a: "You need Playwright to catch client-injected overlays, responsive layout overflow across 375 px mobile and 1440 px desktop screens, and rendered pixel widths exceeding 580 px.",
+        a: "Playwright catches client-injected overlays, responsive layout overflow across 375 px mobile and 1440 px desktop screens, and rendered pixel widths exceeding 580 px.",
+      },
+      {
+        q: "What makes a raw vs rendered HTML checker useful during Astro or Next.js migrations?",
+        a: "Comparing server HTML against Playwright output before launch exposes missing H1s, dropped canonical tags, or client-only navigation links while fixes are still cheap.",
+      },
+      {
+        q: "Can a page have valid JSON-LD in DOM Inspect and still miss structured data in crawlers?",
+        a: "Injecting JSON-LD solely through client-side JavaScript delays or skips parsing during wave-one crawling; placing scripts directly in static server HTML keeps entities immediately visible.",
       },
     ],
     nextLinks: [
@@ -204,7 +212,7 @@ export const FULL_ARTICLES: Record<
     pillar: "dev",
     path: "/blog/lan-file-transfer-with-active-vpn/",
     altPath: "/fa/blog/",
-    metaTitle: "Why Active VPNs Break LAN Transfers and How to Fix It",
+    metaTitle: "Why VPNs Break LAN File Transfers and How to Fix It",
     metaDescription:
       "Why VPN routing, fake-IP adapters, and Android 17 ACCESS_LOCAL_NETWORK break Wi-Fi transfers, and how direct LAN socket binding fixes them.",
     breadcrumbLabel: "LAN Transfers & Active VPNs",
@@ -377,7 +385,7 @@ export const FULL_ARTICLES: Record<
         heading: "What Is Verified in Code Today",
         paragraphs: [
           [
-            "Rather than citing unlogged manual tests, the matrix below lists strictly what is verified inside the ARZHIVA repository and Gradle test suite today. You can inspect the full cross-platform architecture (934 Kotlin files across Android, Windows, Linux, and experimental macOS) inside our ",
+            "Instead of citing unlogged manual tests, the matrix below lists strictly what is verified inside the ARZHIVA repository and Gradle test suite today. You can inspect the full cross-platform architecture (934 Kotlin files across Android, Windows, Linux, and experimental macOS) inside our ",
             { label: "Kotlin Multiplatform and Flutter engineering overview", href: "/developer/flutter-cross-platform/" },
             " and ",
             { label: "software architecture notes", href: "/developer/architecture-backend-ai/" },
@@ -399,15 +407,23 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "Can missing Android 17 permissions look like a VPN error?",
-        a: "Yes. When Android 17 runs an app targeting SDK 37, a denied ACCESS_LOCAL_NETWORK permission blocks local UDP and TCP access by default, producing EPERM or timeouts even when no VPN runs.",
+        a: "When Android 17 runs an app targeting SDK 37, a denied ACCESS_LOCAL_NETWORK permission blocks local UDP and TCP access by default, producing EPERM or timeouts even when no VPN runs.",
       },
       {
         q: "Should every app treat all RFC1918 addresses as local Wi-Fi?",
-        a: "No. 10.0.0.0/8 and 172.16.0.0/12 also appear on corporate VPNs. Checking whether a destination belongs to the physical interface's own subnet avoids breaking office routes.",
+        a: "Corporate VPNs also allocate 10.0.0.0/8 and 172.16.0.0/12; checking whether a destination belongs to the physical interface's own subnet avoids breaking office routes.",
       },
       {
         q: "Why keep HTTPS enabled on direct Wi-Fi transfers?",
         a: "Bypassing the VPN only changes which network path packets take. TLS encryption and peer approval protect file contents on shared or public Wi-Fi routers.",
+      },
+      {
+        q: "What happens when a VPN enables strict always-on lockdown mode?",
+        a: "Android reports isBypassable == false and blocks direct physical socket binding, so apps must surface an honest warning prompting the user to enable Allow LAN or transfer over an alternative path.",
+      },
+      {
+        q: "Why filter 198.18.0.0/15 and 100.64.0.0/10 when discovering local peers?",
+        a: "Proxy apps like Clash, v2ray, and Tailscale assign fake-IP and CGNAT ranges to tunnel interfaces; ignoring them prevents peer discovery from advertising unreachable virtual addresses.",
       },
     ],
     nextLinks: [
@@ -422,7 +438,7 @@ export const FULL_ARTICLES: Record<
     pillar: "seo",
     path: "/blog/connect-local-seo-mcp-server/",
     altPath: "/fa/blog/",
-    metaTitle: "How to Connect a Local Technical SEO MCP Server Safely",
+    metaTitle: "Connect a Local Technical SEO MCP Server Safely",
     metaDescription:
       "Connect a local-first Python technical SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, read-only SKILL.md, and honest provenance.",
     breadcrumbLabel: "Local Technical SEO MCP",
@@ -598,15 +614,15 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "Does running a local MCP server keep all data off external servers?",
-        a: "No. Local MCP keeps your SQLite databases and exports on disk instead of uploading them to a third-party SEO SaaS platform. Outbound HTTP checks still contact target sites, and cloud AI models receive any tool output included in the chat.",
+        a: "Local MCP keeps SQLite databases and exports on disk instead of uploading them to a third-party SEO SaaS platform; outbound HTTP checks still contact target sites, and cloud AI models receive any tool output pasted into chat.",
       },
       {
         q: "Is local-first technical SEO MCP the same as local business SEO?",
-        a: "No. Here, local-first means the tool executes locally on your computer (stdio and SQLite), not local pack rankings for brick-and-mortar businesses.",
+        a: "Local-first describes where the tool executes (stdio and SQLite on your computer), distinct from local pack rankings for brick-and-mortar businesses.",
       },
       {
         q: "Do I need Google Cloud OAuth to query Search Console exports via MCP?",
-        a: "No. Import exported .csv or .zip reports locally (serptect gsc import), and let the agent inspect stored snapshots via get_gsc_csv_imports.",
+        a: "Importing exported .csv or .zip reports locally (serptect gsc import) lets the agent inspect stored snapshots via get_gsc_csv_imports with zero OAuth credentials.",
       },
     ],
     nextLinks: [
@@ -719,7 +735,7 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "آیا فلاتر برای ساخت اپلیکیشن فارسی و دوزبانه انتخاب مطمئنی است؟",
-        a: "بله، موتور رندر فلاتر چیدمان راست‌به‌چپ (RTL) و فونت‌های فارسی را یکپارچه ترسیم می‌کند و نسخه دوزبانه رتا با تقویم شمسی و میلادی بدون ناهماهنگی روی گوشی‌های مختلف اندروید کار می‌کند.",
+        a: "موتور رندر فلاتر چیدمان راست‌به‌چپ (RTL) و فونت‌های فارسی را یکپارچه ترسیم می‌کند؛ مثلاً نسخه دوزبانه رتا با تقویم شمسی و میلادی بدون ناهماهنگی روی گوشی‌های مختلف اندروید کار می‌کند.",
       },
       {
         q: "چه زمانی کاتلین مالتی‌پلتفرم به جای فلاتر منطقی‌تر است؟",
@@ -728,6 +744,14 @@ export const FULL_ARTICLES: Record<
       {
         q: "چرا در اپلیکیشن‌های آفلاین فلاتر از ترکیب BLoC و Hive استفاده می‌شود؟",
         a: "الگوی BLoC لایه منطق را از رابط کاربری جدا نگه می‌دارد و دیتابیس Hive اطلاعات کاربر را به‌صورت مستقیم و سریع روی حافظه محلی ذخیره می‌کند تا برنامه بدون اینترنت هم بدون تأخیر کار کند.",
+      },
+      {
+        q: "برای بازی‌های حرکتی یا صوتی با تاخیر پایین کدام گزینه بهتر است؟",
+        a: "در بازی‌هایی مثل ببری خان که به واکنش سریع حسگر ژیروسکوپ، پخش صوت AudioTrack و حجم APK کوچک (۶.۸ مگابایت) نیاز دارند، کاتلین نیتیو و Jetpack Compose کنترل دقیق‌تری روی سخت‌افزار می‌دهند.",
+      },
+      {
+        q: "اگر یک پروژه موبایلی بعداً نیاز به نسخه ویندوز و لینوکس پیدا کند چه می‌شود؟",
+        a: "فلاتر هم خروجی دسکتاپ می‌دهد اما برای کار با کتابخانه‌های سیستم‌عامل، دسترسی فایل بومی و ارتباط با شبکه محلی (مثل Send Nearby در آرژیوا)، کاتلین مالتی‌پلتفرم دردسر کمتری دارد.",
       },
     ],
     nextLinks: [
@@ -742,7 +766,7 @@ export const FULL_ARTICLES: Record<
     pillar: "dev",
     path: "/fa/blog/what-is-vibe-coding/",
     altPath: "/blog/",
-    metaTitle: "وایب کدینگ (Vibe Coding) چیست؟ آیا برنامه نویسی مرده است؟",
+    metaTitle: "وایب کدینگ چیست؟ آیا برنامه نویسی مرده است؟",
     metaDescription:
       "وایب کدینگ (Vibe Coding) چیست و آیا برنامه‌نویسی مرده است؟ آینده برنامه‌نویسی با هوش مصنوعی، آمارهای واقعی و تجربه رتا، ببری خان و آرژیوا.",
     breadcrumbLabel: "وایب کدینگ چیست",
@@ -981,15 +1005,23 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "آیا وایب کدینگ برای شروع یادگیری برنامه نویسی خوب است؟",
-        a: "برای دیدن سریع نتیجه و حفظ انگیزه عالی است. اما اگر هیچ‌وقت کد تولیدشده را نخوانید و عیب‌یابی یاد نگیرید، در اولین خطای جدی گیر می‌کنید.",
+        a: "برای دیدن سریع نتیجه و حفظ انگیزه عالی است؛ اما بدون خواندن کد تولیدشده و یادگیری عیب‌یابی، در اولین خطای جدی متوقف می‌شوید.",
       },
       {
         q: "تفاوت وایب کدینگ با مهندسی ایجنتی چیست؟",
-        a: "در وایب کدینگ بیشتر خروجی ظاهری را چک می‌کنید. در مهندسی ایجنتی، ایجنت‌های هوش مصنوعی را با معماری مشخص، تست و بازبینی انسانی هدایت می‌کنید.",
+        a: "در وایب کدینگ بیشتر خروجی ظاهری را چک می‌کنید؛ در مهندسی ایجنتی، ایجنت‌های هوش مصنوعی را با معماری مشخص، تست خودکار و بازبینی انسانی هدایت می‌کنید.",
       },
       {
         q: "آیا کد تولیدشده با هوش مصنوعی برای پروژه های حساس امن است؟",
-        a: "نه بدون بررسی. آزمون‌های آزمایشگاهی Veracode در ۲۰۲۵ و پاییز ۲۰۲۶ نشان دادند بین ۳۸ تا ۴۵ درصد نمونه‌کدها ایراد امنیتی داشته‌اند، پس تست و بازبینی انسانی هنوز ضروری است.",
+        a: "بدون بازبینی و تست امنیتی خیر؛ آزمون‌های آزمایشگاهی Veracode در ۲۰۲۵ و پاییز ۲۰۲۶ نشان دادند بین ۳۸ تا ۴۵ درصد نمونه‌کدها ایراد امنیتی داشته‌اند.",
+      },
+      {
+        q: "چرا بعضی پروژه‌های تولیدشده با هوش مصنوعی در مقیاس واقعی فرو می‌ریزند؟",
+        a: "تولید سریع کد بدون تست واحد، مرزبندی ماژول‌ها و کنترل وابستگی‌ها باعث می‌شود هر اصلاح تازه بخشی دیگر از برنامه را خراب کند.",
+      },
+      {
+        q: "در محصولات واقعی مثل آرژیوا و رتا نقش هوش مصنوعی کجاست؟",
+        a: "هوش مصنوعی در نوشتن کدهای تکراری و بررسی اولیه سرعت می‌دهد، اما تصمیم معماری، تست نهایی و تأیید امنیت همیشه زیر نظر مهندس نرم‌افزار می‌ماند.",
       },
     ],
     nextLinks: [

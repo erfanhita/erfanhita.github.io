@@ -33,3 +33,4 @@ Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.
 
 - [About Erfan Hita](https://erfanhita.com/about/): Background, operating standards, and author entity profile (https://erfanhita.com/fa/about/).
 - [Contact Erfan Hita](https://erfanhita.com/contact/): Collaboration inquiries, GitHub (https://github.com/erfanhita), LinkedIn (https://www.linkedin.com/in/erfan-hita/), Telegram (https://t.me/Erfan_Hita), and email (erfan.hita@gmail.com).
+- [ARZHIVA Privacy Policy](https://erfanhita.com/projects/arzhiva/privacy/): Local files, Google Drive (drive.file) OAuth scope, encryption, and zero tracking servers (https://erfanhita.com/fa/projects/arzhiva/privacy/).

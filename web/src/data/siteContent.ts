@@ -272,14 +272,14 @@ export const PERSON_JSONLD_FA = {
 
 export const HOME_COPY = {
   en: {
-    metaTitle: "Erfan Hita — Technical SEO Specialist & Software Engineer",
+    metaTitle: "Erfan Hita | Technical SEO & Software Engineering",
     metaDescription:
       "Official bilingual portfolio of Erfan Hita: technical SEO architecture, SerpTect automation, Kotlin Multiplatform, native Android, and Flutter engineering.",
     ledgerHeading: "Systems & Shipped Products",
     ledgerSub: "Product Showcases · Honest Release & Source Status",
   },
   fa: {
-    metaTitle: "عرفان هیتا — متخصص سئو تکنیکال و برنامه‌نویس نرم‌افزار",
+    metaTitle: "عرفان هیتا | متخصص سئو و توسعه دهنده نرم افزار",
     metaDescription:
       "وب‌سایت رسمی عرفان هیتا؛ متخصص سئو تکنیکال، معماری سایت، سیستم اتوماسیون سئو سرپتکت و برنامه‌نویسی اپلیکیشن‌های کاتلین و فلاتر.",
     ledgerHeading: "سیستم‌ها و محصولات منتشرشده",
@@ -304,10 +304,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to SEO Architecture",
       path: "/projects/serptect/",
       altPath: "/fa/projects/serptect/",
-      metaTitle: "SerpTect — Open-Source Technical SEO & Crawl Tool — Erfan Hita",
+      metaTitle: "SerpTect | Technical SEO Automation - Erfan Hita",
       metaDescription:
         "Open-source Python technical SEO crawler and site architecture tool with Scrapy vs Playwright DOM diffs, keyword mapping, GEO scoring, and FastAPI UI.",
-      heroTitle: "SerpTect — Open-Source Technical SEO & Site Architecture Engine",
+      heroTitle: "SerpTect, Open-Source Technical SEO and Crawl Engine",
       heroLead:
         "Stop paying annual crawler fees or juggling five spreadsheets per site. Give Claude Code, Antigravity, or Cursor one prompt to connect 94 self-documenting MCP tools, or run a single CLI command for offline HTML audits, Search Console CSV imports, speed diagnostics, backlink disavow screening, and AI/GEO bot checks.",
       oneLiner:
@@ -443,19 +443,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       faq: [
         {
           q: "Can Claude Code, Antigravity, or Cursor run SerpTect without manual explanation?",
-          a: "Yes. SerpTect embeds operating instructions directly on its 94-tool MCP server and exposes get_ai_quickstart_guide, so connected agents learn every workflow, provenance rule, and safety check automatically.",
+          a: "Connected agents discover workflows automatically because SerpTect embeds operating instructions directly on its 94-tool MCP server and exposes get_ai_quickstart_guide with provenance rules and safety checks.",
         },
         {
           q: "Do I need Google Cloud OAuth credentials to view Search Console data?",
-          a: "No. Export a .zip or .csv file from Google Search Console (Performance → Export → Download CSV) and import it via the Web UI or serptect gsc import.",
+          a: "Exporting a .zip or .csv file from Google Search Console (Performance → Export → Download CSV) and importing it via the Web UI or serptect gsc import works with zero OAuth setup.",
         },
         {
           q: "Can I connect my own custom SKILL.md checklists?",
-          a: "Yes. Pass --skills-dir to serptect mcp-config or set SERPTECT_GLOBAL_SKILLS_DIR so your AI agent reads your personal skills read-only without copying them into this repo.",
+          a: "Passing --skills-dir to serptect mcp-config or setting SERPTECT_GLOBAL_SKILLS_DIR lets your AI agent read personal skills read-only without copying them into the repository.",
         },
         {
           q: "Does SerpTect replace paid backlink or search volume databases?",
-          a: "No. It replaces recurring local crawler seats, spreadsheet mapping, and GEO/speed checks. For global backlink indexes or third-party volumes, export CSVs from Ahrefs, Semrush, or GSC and import them into SerpTect.",
+          a: "SerpTect replaces recurring local crawler seats, spreadsheet mapping, and GEO/speed checks; for global backlink indexes or third-party volumes, import CSV exports from Ahrefs, Semrush, or GSC.",
+        },
+        {
+          q: "How does SerpTect isolate data when auditing multiple client websites on one machine?",
+          a: "Each website lives inside its own isolated SQLite file (tenants/<slug>/data/tenant_seo.db), preventing lock contention and keeping queries, crawl diffs, and reports strictly separated.",
+        },
+        {
+          q: "What happens if an AI coding agent tries to delete tenant records via MCP?",
+          a: "Destructive MCP operations enforce explicit confirm=True safety gates so accidental or unreviewed agent calls cannot wipe stored crawl snapshots or architecture plans.",
         },
       ],
     },
@@ -474,10 +482,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/arzhiva/",
       altPath: "/fa/projects/arzhiva/",
-      metaTitle: "ARZHIVA — File Manager & Unlimited Telegram Cloud — Erfan Hita",
+      metaTitle: "ARZHIVA | Telegram Cloud Storage - Erfan Hita",
       metaDescription:
         "Back up files to encrypted Telegram cloud with ARZHIVA, free up storage, and send local or cloud files over Wi-Fi even with VPNs active.",
-      heroTitle: "ARZHIVA — File Manager, Telegram Cloud & Wi-Fi Transfer",
+      heroTitle: "ARZHIVA, File Manager, Telegram Cloud, and Wi-Fi Transfer",
       heroLead:
         "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is an open-source file manager and ad-free LocalSend alternative for Android, Windows, and Linux that encrypts and uploads photos, videos, and large files to unlimited Telegram cloud storage (or S3, WebDAV, SMB, and SFTP drives) so you reclaim device space. With built-in Send Nearby, you can also transfer local or cloud files over Wi-Fi between phone and PC without USB cables or internet data, even while VPN tunnels or mobile hotspots are running.",
       oneLiner:
@@ -739,28 +747,32 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "How much Telegram cloud storage does ARZHIVA support, and is it really unlimited?",
-          a: "Telegram sets no total storage quota on a private channel, only a 2 GiB single-message limit. ARZHIVA automatically splits and encrypts larger files (20+ GiB) into 512 MiB chunks verified with SHA-256 so they upload cleanly without total-volume caps.",
+          q: "How much Telegram cloud storage does ARZHIVA support?",
+          a: "Telegram sets no total storage quota on a private channel, only a 2 GiB single-message limit. ARZHIVA splits and encrypts larger files (20+ GiB) into 512 MiB chunks verified with SHA-256 so they upload cleanly without total-volume caps.",
         },
         {
-          q: "Can Telegram read my photos, files, or filenames stored with ARZHIVA?",
-          a: "No, with encryption enabled ARZHIVA locks both file contents and filenames on your device using AES-256-GCM before uploading opaque blocks to your private Telegram channel. No intermediary server exists.",
+          q: "Can Telegram read photos, files, or filenames stored with ARZHIVA?",
+          a: "With encryption enabled, ARZHIVA locks both file contents and filenames on your device using AES-256-GCM before uploading opaque blocks to your private Telegram channel. No intermediary server exists.",
         },
         {
-          q: "Is Telegram required, why enter my own api_id, and how do I recover files on a new device?",
-          a: "Connecting Telegram is optional because ARZHIVA manages local device folders and Wi-Fi transfers without any account. When connecting Telegram, your own free api_id and api_hash from my.telegram.org link your phone directly to Telegram with zero shared servers, and signing in with that account plus your passphrase on a new device restores your cloud folder index.",
+          q: "Is a Telegram account required to use ARZHIVA?",
+          a: "Connecting Telegram is optional because ARZHIVA manages local device folders, external drives (Google Drive, S3, WebDAV, SMB, SFTP), and Wi-Fi transfers without any Telegram account.",
         },
         {
-          q: "Can I transfer files between Android and PC over Wi-Fi while my VPN or mobile hotspot is active?",
-          a: "Yes. Send Nearby pins discovery multicast (224.0.0.167:53317) and local transfers directly to physical Wi-Fi and hotspot interfaces so v2ray, Hiddify, Clash, or WireGuard tunnels do not cut internet access. If a strict VPN blocks all local LAN sockets, a banner guides you to enable Allow LAN or connect manually by IP.",
+          q: "Why does Telegram cloud ask for a personal api_id, and how do files recover on a new device?",
+          a: "Using your own free api_id and api_hash from my.telegram.org links your phone directly to Telegram with zero shared servers; signing in with that account plus your passphrase on a new device restores your cloud folder index.",
         },
         {
-          q: "Do both devices need ARZHIVA installed for Send Nearby, and can I send Telegram cloud files directly?",
-          a: "Send Nearby speaks standard LocalSend v2 over HTTP and HTTPS, so you can also send and receive local files with devices running the standalone LocalSend app. Installing ARZHIVA on both devices unlocks Cloud-to-Nearby streaming from Telegram, S3, WebDAV, SMB, or SFTP, direct receive-to-cloud saving, and automatic reverse-pull fallback across restrictive firewalls.",
+          q: "Can I transfer files over Wi-Fi while a VPN or mobile hotspot is active?",
+          a: "Send Nearby pins discovery multicast (224.0.0.167:53317) and local transfers directly to physical Wi-Fi and hotspot interfaces so v2ray, Hiddify, Clash, or WireGuard tunnels do not cut internet access. When a strict VPN enforces lockdown blocking all LAN sockets, a banner guides you to enable Allow LAN or connect by IP.",
+        },
+        {
+          q: "Do both devices need ARZHIVA installed for Send Nearby?",
+          a: "Standard local transfers speak LocalSend v2 over HTTP and HTTPS, working with standalone LocalSend apps as well; installing ARZHIVA on both devices unlocks direct Cloud-to-Nearby streaming, receive-to-cloud saving, and reverse-pull firewall fallback.",
         },
         {
           q: "Which operating systems have prebuilt installers?",
-          a: "Prebuilt v2.0.0 installers (Android arm64-v8a and universal APKs, Windows .msi, Linux .AppImage and .deb) are published directly on GitHub Releases and linked above. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached on GitHub Releases without physical Mac verification yet.",
+          a: "Prebuilt v2.0.0 installers (Android arm64-v8a and universal APKs, Windows .msi, Linux .AppImage and .deb) are published directly on GitHub Releases and linked above. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached without physical Mac verification yet.",
         },
       ],
     },
@@ -779,10 +791,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/rata-note/",
       altPath: "/fa/projects/rata-note/",
-      metaTitle: "Rata — Offline Notes, Daily Planner & Pomodoro — Erfan Hita",
+      metaTitle: "Rata | Offline Notes & Daily Planner - Erfan Hita",
       metaDescription:
         "Offline-first bilingual notes, daily planner, and Pomodoro app for Android with Jalali/Gregorian calendars, Writer Mode, PDF/DOCX/HTML, and voice.",
-      heroTitle: "Rata — Offline Notes, Daily Planner & Pomodoro App",
+      heroTitle: "Rata, Offline Notes, Daily Planner, and Pomodoro App",
       heroLead:
         "Keep your notes, daily tasks, schedules, documents, and focus sessions organized in one fast, private workspace. Rata is an offline-first Android app that combines rich bilingual writing, Jalali and Gregorian planning, Pomodoro productivity analytics, and PDF/DOCX/HTML tools with zero external servers.",
       oneLiner:
@@ -900,20 +912,28 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "Are my notes or files ever uploaded to an external server?",
-          a: "No, all notes, voice memos, tasks, and documents stay 100% offline on your device and are never sent to external servers.",
+          q: "Are notes or files uploaded to an external server in Rata?",
+          a: "All notes, voice memos, tasks, and documents stay 100% offline inside local Hive storage on your device and never leave the phone.",
         },
         {
-          q: "How do I move my Rata notes when changing Android phones?",
+          q: "How do I move Rata notes when changing Android phones?",
           a: "Export an offline JSON backup file inside Rata and import it on your new phone using either Merge or Replace All.",
         },
         {
-          q: "Can Rata open and export PDF, Word (DOCX), and HTML files?",
-          a: "Yes, Rata includes a built-in PDF reader, reads and edits DOCX files, and exports your notes directly to PDF, DOCX, and HTML.",
+          q: "Which document formats can Rata read and export?",
+          a: "Rata includes a built-in PDF reader, reads and edits Word (DOCX) files, and exports notes directly to PDF, DOCX, and HTML.",
         },
         {
           q: "Where can I install the official Rata Android release?",
           a: "Version 1.5.0+10 is officially distributed on Cafe Bazaar and Myket under package ID ir.hita.rata; source code remains private.",
+        },
+        {
+          q: "How does Rata handle mixed Persian and English paragraphs with Jalali dates?",
+          a: "Each paragraph detects and locks its RTL or LTR direction independently, while calendar views switch automatically between Jalali (Shamsi) and Gregorian formats to match the selected language.",
+        },
+        {
+          q: "What happens to a deleted note in Rata?",
+          a: "Deleted entries move into the local recycle bin first so you can restore accidental deletions before permanent removal.",
         },
       ],
     },
@@ -932,10 +952,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to Software Engineering",
       path: "/projects/babri-khan/",
       altPath: "/fa/projects/babri-khan/",
-      metaTitle: "Babri Khan — Persian Heads Up & Word Party Game — Erfan Hita",
+      metaTitle: "Babri Khan | Persian Word Party Game - Erfan Hita",
       metaDescription:
         "Persian Heads Up and forehead word-guessing party game for Android (v1.3.0). Play offline with 79 decks, 21,095 cards, 5 modes, and 2–4 teams.",
-      heroTitle: "Babri Khan — Persian Word Guessing & Heads Up Game",
+      heroTitle: "Babri Khan, Persian Word Guessing and Heads Up Game",
       heroLead:
         "Place one Android phone on your forehead while your group sees the Persian word on screen. Teammates give clues through explanations, examples, charades, or sound effects without saying the word itself. Version 1.3.0 brings a warm cardstock redesign, 79 themed decks, 21,095 Persian cards, 5 play modes, Mix Mode, and offline 2–4 team rounds with zero internet or paper setup.",
       oneLiner:
@@ -1084,11 +1104,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "Can groups play without internet access?",
-          a: "Yes. Every deck, timer, gyroscope gesture, sound effect, Mix Mode round, and team scorecard runs 100% offline on a single Android 7.0+ phone.",
+          a: "Every deck, timer, gyroscope gesture, sound effect, Mix Mode round, and team scorecard runs 100% offline on a single Android 7.0+ phone.",
         },
         {
           q: "What if the motion sensor misreads a tilt during a fast round?",
           a: "On both solo and team results screens, tap any word to flip its status between Correct and Pass. The game updates scores and personal records immediately.",
+        },
+        {
+          q: "How does Mix Mode prevent duplicate cards during a party session?",
+          a: "Mix Mode combines 2 to 5 chosen decks into one shuffled round pool so players rotate seamlessly across categories without repeating cards within the round.",
+        },
+        {
+          q: "What happens if a group plays on a phone with a different store or after reinstalling?",
+          a: "Owned Bazaar or Myket decks restore cleanly inside the app via store purchase restoration, keeping unlocked packs linked to the marketplace account.",
         },
       ],
     },
@@ -1109,10 +1137,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش سئو",
       path: "/fa/projects/serptect/",
       altPath: "/projects/serptect/",
-      metaTitle: "سرپتکت (SerpTect) | ابزار بررسی و اتوماسیون سئو — عرفان هیتا",
+      metaTitle: "سرپتکت | ابزار بررسی و اتوماسیون سئو - عرفان هیتا",
       metaDescription:
         "ابزار منبع‌باز بررسی سئو سایت و اتوماسیون سئو با پایتون؛ کرال دوگانه Scrapy و Playwright، معماری سایت بدون کنیبالیزیشن، امتیاز GEO و پنل فارسی FastAPI.",
-      heroTitle: "سرپتکت (SerpTect) — ابزار بررسی سئو سایت، سئو تکنیکال و معماری سایت",
+      heroTitle: "سرپتکت، ابزار بررسی سئو سایت و معماری سئو تکنیکال",
       heroLead:
         "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، فقط یک پرامپت به هوش مصنوعی کدنویسی خود بدهید تا به ۹۴ ابزار MCP سرپتکت متصل شود و ممیزی سئو تکنیکال، تحلیل سرچ کنسول، بررسی اسکیما سایت، سرعت صفحه و رد کردن بک‌لینک‌های اسپم (disavow.txt) را روی سیستم خودتان اجرا کند.",
       oneLiner:
@@ -1248,20 +1276,28 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "آیا هوش مصنوعی مثل Claude Code یا Antigravity بدون توضیح اضافه سرپتکت را اجرا می‌کند؟",
-          a: "بله، سرور MCP سرپتکت راهنمای عملیاتی داخلی و ابزار get_ai_quickstart_guide دارد تا هوش مصنوعی کل ۹۴ ابزار، قوانین اصالت داده و روش اجرا را خودش بخواند و شروع به کار کند.",
+          q: "هوش مصنوعی مثل Claude Code یا Antigravity چطور سرپتکت را بدون توضیح اضافه اجرا می‌کند؟",
+          a: "سرور MCP سرپتکت راهنمای عملیاتی داخلی و ابزار get_ai_quickstart_guide دارد؛ مثلاً به‌محض اتصال، ایجنت کل ۹۴ ابزار، قوانین اصالت داده و روش اجرا را خودش می‌خواند و شروع به کار می‌کند.",
         },
         {
-          q: "برای تحلیل سرچ کنسول در سرپتکت باید OAuth یا API کلید گوگل تنظیم شود؟",
-          a: "خیر، خروجی .zip یا .csv را از سرچ کنسول دانلود کنید و از طریق پنل وب یا دستور serptect gsc import وارد نمایید.",
+          q: "برای تحلیل سرچ کنسول در سرپتکت نیاز به تنظیم OAuth یا کلید API گوگل هست؟",
+          a: "خروجی .zip یا .csv را مستقیم از سرچ کنسول دانلود کنید و از طریق پنل وب یا دستور serptect gsc import بدون هیچ تنظیم OAuth وارد نمایید.",
         },
         {
-          q: "آیا می‌توانم اسکیل‌های شخصی (SKILL.md) خودم را به سرپتکت وصل کنم؟",
-          a: "بله، با متغیر SERPTECT_GLOBAL_SKILLS_DIR یا فلگ --skills-dir در دستور serptect mcp-config، هوش مصنوعی اسکیل‌های شما را فقط‌به‌صورت خواندنی می‌خواند.",
+          q: "اتصال اسکیل‌های شخصی (SKILL.md) به سرپتکت چطور انجام می‌شود؟",
+          a: "با متغیر SERPTECT_GLOBAL_SKILLS_DIR یا فلگ --skills-dir در دستور serptect mcp-config، هوش مصنوعی اسکیل‌های شما را فقط‌به‌صورت خواندنی می‌خواند و داخل مخزن کپی نمی‌کند.",
         },
         {
           q: "آیا سرپتکت جایگزین دیتابیس بک‌لینک یا حجم جستجوی Semrush و Ahrefs است؟",
-          a: "خیر، سرپتکت جایگزین هزینه‌های کرالر محلی، فایل‌های اکسل معماری و بررسی سرعت و GEO می‌شود. برای حجم جستجو یا بک‌لینک می‌توانید خروجی CSV ابزارهای دیگر را وارد سرپتکت کنید.",
+          a: "سرپتکت جایگزین هزینه‌های کرالر محلی، فایل‌های اکسل معماری و بررسی سرعت و GEO می‌شود؛ برای حجم جستجو یا بک‌لینک می‌توانید خروجی CSV ابزارهای دیگر را وارد کنید.",
+        },
+        {
+          q: "اگر چند سایت مشتری روی یک سیستم بررسی شوند، داده‌ها قاطی می‌شوند؟",
+          a: "هر سایت در فایل دیتابیس SQLite اختصاصی خودش (tenants/<slug>/data/tenant_seo.db) نگهداری می‌شود تا نتایج کرال، گزارش‌ها و کلمات کلیدی هیچ دو پروژه‌ای با هم تداخل نکنند.",
+        },
+        {
+          q: "اگر ایجنت هوش مصنوعی به‌اشتباه دستور حذف داده را از طریق MCP بزند چه می‌شود؟",
+          a: "ابزارهای حساس و حذفی روی سرور MCP تنها با تأیید صریح confirm=True اجرا می‌شوند تا یک فراخوانی ناخواسته نتواند سوابق کرال یا نقشه معماری سایت را پاک کند.",
         },
       ],
     },
@@ -1280,10 +1316,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/arzhiva/",
       altPath: "/projects/arzhiva/",
-      metaTitle: "آرژیوا | فایل منیجر و فضای ابری نامحدود تلگرام — عرفان هیتا",
+      metaTitle: "فضای ابری تلگرام | فایل منیجر آرژیوا - عرفان هیتا",
       metaDescription:
         "با فایل منیجر آرژیوا فایل‌ها را در تلگرام رمزگذاری و ذخیره کنید و حتی با VPN روشن، بین گوشی و کامپیوتر بدون کابل و با وای‌فای ارسال کنید.",
-      heroTitle: "آرژیوا — فایل منیجر، فضای ابری تلگرام و انتقال فایل بدون کابل",
+      heroTitle: "آرژیوا، فایل منیجر و فضای ابری تلگرام با انتقال وای‌فای",
       heroLead:
         "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و منبع‌باز برای اندروید، ویندوز و لینوکس است که فایل‌ها را رمزگذاری می‌کند و در فضای ابری نامحدود تلگرام (یا سرویس‌های S3، آروان‌کلود، WebDAV و NAS) ذخیره می‌کند تا حافظه دستگاه را آزاد کنید. همچنین با بخش Send Nearby، فایل‌های حافظه گوشی یا حتی فایل‌های داخل فضای ابری را بدون کابل و با وای‌فای بین گوشی و کامپیوتر ارسال می‌کنید؛ حتی زمانی که VPN یا هات‌اسپات موبایل روشن است.",
       oneLiner:
@@ -1545,28 +1581,32 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "حجم فضای ابری تلگرام در آرژیوا چقدر است و آیا واقعاً نامحدود است؟",
-          a: "تلگرام برای تعداد فایل‌های ذخیره‌شده در یک کانال شخصی سقف حجم کل ندارد و فقط محدودیت هر پیام ۲ گیگابایت است. آرژیوا فایل‌های حجیم‌تر (حتی بالای ۲۰ گیگابایت) را خودکار تکه‌تکه و رمزگذاری می‌کند تا بدون محدودیت در کانال شخصی خودتان آپلود شوند.",
+          q: "حجم فضای ابری تلگرام در آرژیوا چقدر است؟",
+          a: "تلگرام برای تعداد فایل‌های ذخیره‌شده در یک کانال شخصی سقف حجم کل ندارد و فقط محدودیت هر پیام ۲ گیگابایت است. مثلاً آرژیوا یک فایل حجیم ۲۰ گیگابایتی را خودکار به تکه‌های ۵۱۲ مگابایتی تقسیم و رمزگذاری می‌کند تا بدون محدودیت آپلود شود.",
         },
         {
-          q: "امنیت فضای ابری تلگرام چطور تضمین می‌شود؟ آیا تلگرام می‌تواند عکس‌ها و فایل‌های من را ببیند؟",
-          a: "خیر، با فعال بودن رمزگذاری، آرژیوا پیش از ارسال هر تکه فایل، هم محتوا و هم نام فایل‌ها را روی خود دستگاه شما با AES-256-GCM قفل می‌کند. هیچ سرور واسطی وجود ندارد و کلید بازیابی فقط در اختیار خودتان است.",
+          q: "آیا تلگرام می‌تواند عکس‌ها و نام فایل‌های ذخیره‌شده با آرژیوا را ببیند؟",
+          a: "با فعال بودن رمزگذاری، آرژیوا پیش از ارسال هر تکه فایل، هم محتوا و هم نام فایل‌ها را روی خود دستگاه با AES-256-GCM قفل می‌کند. هیچ سرور واسطی وجود ندارد و کلید بازیابی فقط دست خودتان است.",
         },
         {
-          q: "آیا اتصال به تلگرام اجباری است، چرا api_id شخصی وارد می‌کنیم و بازیابی روی گوشی جدید چطور انجام می‌شود؟",
-          a: "خیر، آرژیوا بدون اتصال به تلگرام هم به‌عنوان فایل منیجر و ابزار ارسال وای‌فای کار می‌کند. برای اتصال به تلگرام، وارد کردن کلید رایگان شخصی از my.telegram.org باعث می‌شود برنامه مستقیم و بدون سرور واسط به تلگرام وصل شود و با نصب مجدد روی دستگاه جدید و وارد کردن عبارت عبور بازیابی، تمام پوشه‌ها و فایل‌ها دوباره همگام‌سازی می‌شوند.",
+          q: "آیا اتصال به حساب تلگرام برای استفاده از آرژیوا اجباری است؟",
+          a: "آرژیوا بدون اتصال به تلگرام هم به‌عنوان فایل منیجر، مدیریت درایوهای ابری دیگر (گوگل درایو، S3، WebDAV، SMB و SFTP) و ابزار ارسال وای‌فای کار می‌کند.",
         },
         {
-          q: "آیا با روشن بودن VPN یا هات‌اسپات موبایل، انتقال فایل بین گوشی و کامپیوتر بدون کابل کار می‌کند؟",
-          a: "بله. بخش Send Nearby در آرژیوا ترافیک جست‌وجو (پورت 53317) و انتقال فایل را مستقیم روی کارت وای‌فای یا هات‌اسپات هدایت می‌کند و بسته‌های شبکه محلی را وارد تونل v2ray، Hiddify، Clash یا WireGuard نمی‌فرستد تا هم دستگاه‌ها همدیگر را پیدا کنند و هم اینترنت شما قطع نشود. اگر یک VPN به‌طور کامل دسترسی شبکه محلی را ببندد، برنامه گزینه Allow LAN و ورود دستی IP را راهنمایی می‌کند.",
+          q: "چرا api_id شخصی وارد می‌کنیم و بازیابی فایل‌ها روی گوشی جدید چطور است؟",
+          a: "کلید رایگان شخصی از my.telegram.org برنامه را مستقیم و بدون سرور واسط به تلگرام وصل می‌کند؛ با نصب مجدد روی دستگاه جدید و وارد کردن همان حساب و عبارت عبور بازیابی، تمام پوشه‌ها دوباره همگام‌سازی می‌شوند.",
+        },
+        {
+          q: "آیا با روشن بودن VPN یا هات‌اسپات موبایل، انتقال فایل بدون کابل کار می‌کند؟",
+          a: "بخش Send Nearby در آرژیوا ترافیک جست‌وجو (پورت 53317) و انتقال فایل را مستقیم روی کارت وای‌فای یا هات‌اسپات هدایت می‌کند تا بسته‌های محلی وارد تونل v2ray، Hiddify، Clash یا WireGuard نشوند. اگر VPN دسترسی شبکه محلی را ببندد، برنامه گزینه Allow LAN و ورود دستی IP را نشان می‌دهد.",
         },
         {
           q: "آیا برای ارسال فایل با وای‌فای باید هر دو طرف آرژیوا نصب داشته باشند؟",
-          a: "خیر. آرژیوا از پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) پشتیبانی می‌کند؛ بنابراین می‌توانید با دستگاهی که برنامه مستقل LocalSend دارد هم فایل تبادل کنید. با نصب آرژیوا در هر دو دستگاه، قابلیت‌های اختصاصی مانند ارسال مستقیم از فضای ابری، ذخیره مستقیم در ابر و دریافت معکوس در برابر فایروال نیز فعال می‌شوند.",
+          a: "آرژیوا از پروتکل استاندارد LocalSend v2 (در هر دو حالت HTTP و HTTPS) پشتیبانی می‌کند و با دستگاهی که برنامه مستقل LocalSend دارد هم فایل تبادل می‌کند. نصب آرژیوا در دو طرف قابلیت‌های ارسال مستقیم از ابر، ذخیره مستقیم در ابر و دریافت معکوس در برابر فایروال را هم باز می‌کند.",
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
-          a: "نصاب‌های نسخه ۲.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) هم‌اکنون در بخش Releases گیت‌هاب و همین صفحه آماده دانلود هستند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک آزمایش نشده است.",
+          a: "نصاب‌های نسخه ۲.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) روی همین صفحه و گیت‌هاب آماده دانلود هستند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک تست نشده است.",
         },
       ],
     },
@@ -1585,10 +1625,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/rata-note/",
       altPath: "/projects/rata-note/",
-      metaTitle: "رتا | اپلیکیشن یادداشت و برنامه‌ریزی روزانه — عرفان هیتا",
+      metaTitle: "رتا | اپلیکیشن برنامه ریزی روزانه و یادداشت - عرفان هیتا",
       metaDescription:
         "اپلیکیشن یادداشت، برنامه‌ریزی روزانه و مدیریت کارهای رتا؛ تقویم شمسی، حالت نویسندگی، پومودورو، PDF و DOCX، نقاشی و ویس کاملاً آفلاین.",
-      heroTitle: "رتا — اپلیکیشن یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
+      heroTitle: "رتا، اپلیکیشن یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
       heroLead:
         "یادداشت‌ها، کارهای روزانه، برنامه‌ریزی تقویم، جلسات مطالعه و اسناد خود را در یک محیط ساده، روان و کاملاً آفلاین مدیریت کنید. رتا یک اپلیکیشن یادداشت‌برداری و بهره‌وری برای اندروید است که بدون ثبت‌نام و بدون ارسال اطلاعات به هیچ سروری، نوشته‌های فارسی و انگلیسی، فایل‌های PDF و Word و تایمر پومودوروی شما را یکجا نگه می‌دارد.",
       oneLiner:
@@ -1707,19 +1747,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       faq: [
         {
           q: "آیا یادداشت‌ها و فایل‌های من در رتا روی سرور ذخیره می‌شوند؟",
-          a: "خیر، تمام یادداشت‌ها، کارها، ویس‌ها و فایل‌های شما به‌صورت ۱۰۰٪ آفلاین روی حافظه گوشی خودتان ذخیره می‌شوند و برای حفظ حریم خصوصی به هیچ سرور خارجی ارسال نمی‌شوند.",
+          a: "تمام یادداشت‌ها، کارها، ویس‌ها و فایل‌های شما به‌صورت ۱۰۰٪ آفلاین درون حافظه محلی گوشی (Hive) ذخیره می‌شوند و به هیچ سرور خارجی ارسال نمی‌شوند.",
         },
         {
           q: "اگر گوشی‌ام را عوض کنم چطور یادداشت‌هایم را منتقل کنم؟",
           a: "از بخش پشتیبان‌گیری یک فایل بکاپ آفلاین JSON ذخیره کنید و روی گوشی جدید با گزینه «ادغام» یا «جایگزینی کامل» بازیابی کنید تا تمام اطلاعاتتان برگردد.",
         },
         {
-          q: "آیا می‌توانم فایل Word یا PDF را در رتا باز کنم یا خروجی بگیرم؟",
-          a: "بله، رتا هم نمایشگر داخلی PDF دارد، هم فایل‌های DOCX را می‌خواند و ویرایش می‌کند، و هم از نوشته‌های شما خروجی آماده PDF، DOCX و HTML می‌سازد.",
+          q: "رتا از چه فرمت‌های سندی برای باز کردن و خروجی گرفتن پشتیبانی می‌کند؟",
+          a: "رتا هم نمایشگر داخلی PDF دارد، هم فایل‌های DOCX را می‌خواند و ویرایش می‌کند و هم از نوشته‌های شما خروجی آماده PDF، DOCX و HTML می‌سازد.",
         },
         {
           q: "اپلیکیشن رتا را از کجا می‌توان نصب کرد؟",
           a: "نسخه رسمی v1.5.0+10 با نام رتا (Rata) و شناسه ir.hita.rata روی کافه‌بازار و مایکت منتشر شده است و مخزن سورس به دلیل زیرساخت فروش خصوصی است.",
+        },
+        {
+          q: "اگر در یک یادداشت فارسی، عبارت انگلیسی یا تاریخ بنویسیم چه می‌شود؟",
+          a: "مثلاً اگر وسط یک پاراگراف فارسی کد یا اصطلاح انگلیسی بنویسید، جهت راست‌به‌چپ یا چپ‌به‌راست هر پاراگراف مستقل تنظیم می‌شود و تقویم همگام با زبان برنامه بین شمسی و میلادی جابه‌جا می‌شود.",
+        },
+        {
+          q: "اگر یک یادداشت مهم به‌اشتباه پاک شود راه برگشت دارد؟",
+          a: "یادداشت‌های حذف‌شده ابتدا به سطل زباله داخلی می‌روند تا پیش از حذف نهایی بتوانید آن‌ها را با یک لمس بازیابی کنید.",
         },
       ],
     },
@@ -1738,10 +1786,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
       path: "/fa/projects/babri-khan/",
       altPath: "/projects/babri-khan/",
-      metaTitle: "ببری خان | بازی دورهمی، حدس کلمه و پانتومیم — عرفان هیتا",
+      metaTitle: "بازی دورهمی ببری خان | حدس کلمه و پانتومیم - عرفان هیتا",
       metaDescription:
         "دانلود ببری خان نسخه ۱.۳.۰ برای اندروید. بازی دورهمی خانوادگی، حدس کلمه گروهی، اسم روی پیشانی و پانتومیم آفلاین با ۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی.",
-      heroTitle: "ببری خان — بازی دورهمی، حدس کلمه گروهی و پانتومیم",
+      heroTitle: "ببری خان، بازی دورهمی، حدس کلمه گروهی و پانتومیم",
       heroLead:
         "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن کمک کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است. ببری خان یک بازی دورهمی اندروید و هدزآپ (Heads Up) فارسی برای جمع‌های دوستانه و بازی دورهمی خانوادگی است که در نسخه ۱.۳.۰ با ظاهر گرم «جعبه مقوایی»، ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و اجرای کاملاً آفلاین عرضه شده است.",
       oneLiner:
@@ -1882,7 +1930,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       faq: [
         {
           q: "در نسخه ۱.۳.۰ ببری خان چه تغییراتی انجام شده است؟",
-          a: "بازطراحی کامل رابط کاربری با سبک گرم مقوایی، افزودن دسته «ضرب‌المثل‌های ایرانی» با ۸۷ ضرب‌المثل کامل، ۵ سبک بازی (عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای)، ترکیب هم‌زمان ۲ تا ۵ دسته، تعیین سقف پاس در مسابقه تیمی، اصلاح سریع «درست ⇄ پاس» در نتایج، پیش‌نمایش ۲ کارت پیش از خرید، رفع اشکال بازیابی خریدها و کاهش حدود ۳.۵ مگابایتی حجم برنامه از مهم‌ترین تغییرات این نسخه است.",
+          a: "بازطراحی کامل رابط کاربری با سبک گرم مقوایی، افزودن دسته «ضرب‌المثل‌های ایرانی» با ۸۷ ضرب‌المثل کامل، ۵ سبک بازی (عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای)، ترکیب هم‌زمان ۲ تا ۵ دسته، تعیین سقف پاس در مسابقه تیمی، اصلاح سریع «درست ⇄ پاس» در نتایج، پیش‌نمایش ۲ کارت پیش از خرید، رفع اشکال بازیابی خریدها و کاهش حدود ۳.۵ مگابایتی حجم برنامه از تغییرات این نسخه است.",
         },
         {
           q: "چند دسته در ببری خان رایگان است و قیمت بسته‌ها چطور محاسبه می‌شود؟",
@@ -1890,11 +1938,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "آیا ببری خان بدون اینترنت در سفر و مهمانی اجرا می‌شود؟",
-          a: "بله، تمام دسته‌ها، کارت‌ها، تایمر، تشخیص حرکت گوشی، صداها، حالت ترکیبی و جدول امتیازها به‌صورت ۱۰۰٪ آفلاین روی یک گوشی اندروید ۷ به بالا اجرا می‌شوند.",
+          a: "تمام دسته‌ها، کارت‌ها، تایمر، تشخیص حرکت گوشی، صداها، حالت ترکیبی و جدول امتیازها به‌صورت ۱۰۰٪ آفلاین روی یک گوشی اندروید ۷ به بالا اجرا می‌شوند.",
         },
         {
           q: "اگر حسگر حرکتی گوشی یک کلمه را اشتباه درست یا پاس ثبت کرد، چه کار کنیم؟",
-          a: "در پایان هر راند (چه در بازی تکی و چه در مسابقه تیمی)، کافی است روی همان کلمه بزنید تا وضعیتش بین «درست ⇄ پاس» جابه‌جا شود و امتیاز و بهترین رکورد در همان لحظه اصلاح شوند.",
+          a: "در پایان هر راند (تکی یا تیمی)، کافی است روی همان کلمه بزنید تا وضعیتش بین «درست ⇄ پاس» جابه‌جا شود و امتیاز و بهترین رکورد همان لحظه اصلاح شوند.",
+        },
+        {
+          q: "حالت ترکیبی (Mix Mode) چطور مانع تکرار کارت‌ها در جمع می‌شود؟",
+          a: "مثلاً وقتی ۳ دسته غذا، فیلم و ضرب‌المثل را هم‌زمان انتخاب کنید، همه کارت‌ها در یک دسته واحد بُر می‌خورند تا در طول همان راند هیچ کلمه‌ای دو بار نیفتد.",
+        },
+        {
+          q: "اگر بازی حذف و دوباره نصب شود، بسته‌های خریداری‌شده برمی‌گردند؟",
+          a: "با ورود به همان حساب کافه‌بازار یا مایکت و زدن گزینه بازیابی خریدها داخل برنامه، تمام بسته‌های قبلی دوباره فعال می‌شوند.",
         },
       ],
     },
@@ -1905,7 +1961,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
   en: {
     seo: {
       pillar: "seo",
-      metaTitle: "Technical SEO Specialist & Architecture — Erfan Hita",
+      metaTitle: "Technical SEO Specialist | Audits - Erfan Hita",
       metaDescription:
         "Technical SEO audits, multi-level site architecture and keyword mapping, crawling automation, and SerpTect engineering by Erfan Hita.",
       eyebrow: "SEARCH & ARCHITECTURE",
@@ -1970,7 +2026,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
     },
     dev: {
       pillar: "dev",
-      metaTitle: "Flutter Software Developer & KMP Engineer — Erfan Hita",
+      metaTitle: "Flutter Software Developer | KMP - Erfan Hita",
       metaDescription:
         "Kotlin Multiplatform, native Jetpack Compose Android apps, offline-first Flutter workspaces, and clean software architecture by Erfan Hita.",
       eyebrow: "CODE & PRODUCTS",
@@ -2028,7 +2084,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
   fa: {
     seo: {
       pillar: "seo",
-      metaTitle: "متخصص سئو و مشاور سئو | سئو داخلی و معماری سایت — عرفان هیتا",
+      metaTitle: "متخصص سئو | مشاور سئو و معماری سایت - عرفان هیتا",
       metaDescription:
         "مشاوره و ممیزی فنی سئو، سئو داخلی (On-Page)، معماری سایت و کیورد ریسرچ و سیستم اتوماسیون سئو سرپتکت اثر عرفان هیتا.",
       eyebrow: "جستجو و معماری رشد",
@@ -2073,7 +2129,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "اصل کاری",
       noteTitle: "داده واقعی سرچ کنسول، نه عددسازی تخیلی.",
       noteBody:
-        "در تمام گزارش‌ها، میان داده‌های واقعی Google Search Console و فرضیه‌های تحلیلی مرز روشن می‌گذارم و پیش از حذف، ادغام یا ریدایرکت هر صفحه قدیمی، تمام ارزش بک‌لینک و ترافیک آن را بررسی می‌کنم.",
+        "در تمام گزارش‌ها، میان داده‌های واقعی Google Search Console و فرضیه‌های تحلیلی مرز روشن می‌گذارم؛ مثلاً پیش از حذف یا ادغام یک صفحه قدیمی در همین پروژه، ایمپرشن، کلیک و ارزش لینک‌های آن را ثبت می‌کنم تا هیچ ترافیک فعالی از دست نرود.",
       bottomCta: { label: "گزارش کار و نمونه‌کار ←", href: "/fa/case-studies/" },
       otherPillarCta: { label: "ورود به بخش برنامه‌نویسی", href: "/fa/developer/" },
       faq: [
@@ -2087,13 +2143,13 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "آیا هنگام طراحی معماری جدید، آدرس‌های قدیمی سایت حذف می‌شوند؟",
-          a: "خیر، هیچ URL قدیمی بدون بررسی کلیک، ایمپرشن، بک‌لینک و درآمد در سرچ کنسول تغییر داده یا حذف نمی‌شود؛ صفحات سالم با برچسب KEEP حفظ می‌شوند و فقط صفحات تکراری با ۳۰۱ تمیز ادغام می‌گردند.",
+          a: "هیچ URL قدیمی بدون بررسی کلیک، ایمپرشن، بک‌لینک و درآمد در سرچ کنسول تغییر داده یا حذف نمی‌شود؛ صفحات سالم با برچسب KEEP حفظ می‌شوند و فقط صفحات تکراری با ۳۰۱ تمیز ادغام می‌گردند.",
         },
       ],
     },
     dev: {
       pillar: "dev",
-      metaTitle: "توسعه‌دهنده نرم‌افزار | طراحی اپلیکیشن و کاتلین — عرفان هیتا",
+      metaTitle: "توسعه دهنده نرم افزار | طراحی اپلیکیشن - عرفان هیتا",
       metaDescription:
         "طراحی و ساخت اپلیکیشن موبایل و دسکتاپ با کاتلین مالتی‌پلتفرم، اندروید نیتیو Jetpack Compose و فلاتر آفلاین با کد تمیز اثر عرفان هیتا.",
       eyebrow: "مهندسی و محصولات",
@@ -2129,7 +2185,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "استاندارد انتشار",
       noteTitle: "اجرای واقعی روی گوشی و شفافیت کامل در کد.",
       noteBody:
-        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۳۴ فایل کاتلین، ۴۲۱ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
+        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۳۴ فایل کاتلین، ۴۲۱ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. مثلاً در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
       bottomCta: { label: "بررسی رابط وب سرپتکت ←", href: "/fa/projects/serptect/" },
       otherPillarCta: { label: "ورود به بخش سئو", href: "/fa/seo/" },
       faq: [
@@ -2155,7 +2211,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "technical-audit": {
       key: "technical-audit",
       pillar: "seo",
-      metaTitle: "Technical SEO Audit | View Source & Crawl — Erfan Hita",
+      metaTitle: "Technical SEO Audit | View Source - Erfan Hita",
       metaDescription:
         "Deep technical SEO audits comparing View Source vs rendered DOM, fixing redirect chains, crawl waste, canonicals, and schema markup.",
       path: "/seo/technical-audit/",
@@ -2218,14 +2274,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "Will changing redirects hurt pages that already rank?",
-          a: "No, working URLs with existing traffic or backlinks are preserved cleanly while multi-hop chains are flattened to single-step 301 rules pointing directly to the matching canonical URL.",
+          a: "Working URLs with existing traffic or backlinks stay untouched while multi-hop chains are flattened to single-step 301 rules pointing directly to the matching canonical URL.",
         },
       ],
     },
     "website-architecture": {
       key: "website-architecture",
       pillar: "seo",
-      metaTitle: "Website Architecture SEO & Keyword Mapping — Erfan Hita",
+      metaTitle: "Website Architecture SEO | Mapping - Erfan Hita",
       metaDescription:
         "Multi-level parent/child website architecture, search intent separation, cannibalization prevention, and bilingual hreflang structure.",
       path: "/seo/website-architecture/",
@@ -2283,7 +2339,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "Should Persian and English pages share identical translated titles and keywords?",
-          a: "No, search demand and user phrasing differ across languages, so Persian /fa/ pages target real Persian queries verified via SEO Signal while English pages target global technical phrasing.",
+          a: "Search demand and phrasing differ across languages, so Persian /fa/ pages target real Persian queries verified via SEO Signal while English pages target global technical phrasing.",
         },
         {
           q: "How does a keyword-to-URL map prevent cannibalization?",
@@ -2294,7 +2350,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     automation: {
       key: "automation",
       pillar: "seo",
-      metaTitle: "SEO Automation with Python, FastAPI & Playwright — Erfan Hita",
+      metaTitle: "SEO Automation | Python & Playwright - Erfan Hita",
       metaDescription:
         "Custom Python SEO pipelines, Search Console reporting automation, headless checks, and the SerpTect FastAPI system.",
       path: "/seo/automation/",
@@ -2351,18 +2407,18 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "Does SerpTect replace Google Search Console or analytics tools?",
-          a: "No, SerpTect ingests real Google Search Console telemetry and pairs it with HTML crawl snapshots so analysis relies on verified first-party numbers.",
+          a: "SerpTect ingests real Google Search Console telemetry and pairs it with HTML crawl snapshots so analysis relies on verified first-party numbers.",
         },
         {
           q: "Are the 332 tests run against production client databases?",
-          a: "No, dedicated test isolation guards block test suites from ever touching production tenant SQLite files and run deterministically on temporary fixtures.",
+          a: "Dedicated test isolation guards block test suites from ever touching production tenant SQLite files and run deterministically on temporary fixtures.",
         },
       ],
     },
     "flutter-cross-platform": {
       key: "flutter-cross-platform",
       pillar: "dev",
-      metaTitle: "Flutter & Kotlin Multiplatform Engineering — Erfan Hita",
+      metaTitle: "Flutter Cross-Platform App Development - Erfan Hita",
       metaDescription:
         "Cross-platform Flutter apps, Kotlin Multiplatform desktop and mobile builds, Jetpack Compose UI, and shipped store releases.",
       path: "/developer/flutter-cross-platform/",
@@ -2414,11 +2470,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "Do your cross-platform apps work cleanly without an active internet connection?",
-          a: "Yes, Rata runs completely offline using Hive boxes and Babri Khan stores all 79 game decks (21,095 cards) locally, while ARZHIVA works locally on device folders from first launch and syncs encrypted cloud files when connected.",
+          a: "Rata runs completely offline using Hive boxes and Babri Khan stores all 79 game decks (21,095 cards) locally, while ARZHIVA works locally on device folders from first launch and syncs encrypted cloud files when connected.",
         },
         {
           q: "Can a single Kotlin Multiplatform project really ship desktop installers too?",
-          a: "Yes, ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and an experimental unsigned CI Apple Silicon macOS (.dmg) package from one 934-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
+          a: "ARZHIVA compiles Android (.apk), Windows (.msi), Linux (.AppImage and .deb), and an experimental unsigned CI Apple Silicon macOS (.dmg) package from one 934-file Kotlin codebase sharing Compose Multiplatform UI and business logic.",
         },
         {
           q: "How do you manage separate Iranian app stores like Cafe Bazaar and Myket?",
@@ -2429,7 +2485,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "architecture-backend-ai": {
       key: "architecture-backend-ai",
       pillar: "dev",
-      metaTitle: "Software Architecture, Encryption & Tooling — Erfan Hita",
+      metaTitle: "Software Architecture | AI & APIs - Erfan Hita",
       metaDescription:
         "Modular software boundaries, client-side AES-256-GCM encryption, Python FastAPI systems, and automated test suites by Erfan Hita.",
       path: "/developer/architecture-backend-ai/",
@@ -2438,7 +2494,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       parentLabel: "Developer",
       crumb: "Architecture & Backend",
       eyebrow: "Architecture · Core Systems",
-      h1: "Software architecture with clear boundaries and tests.",
+      h1: "Software architecture with clear boundaries and AI tooling.",
       lead: "Good software architecture allows transport layers, storage engines, or UI toolkits to evolve without fracturing core logic. Key architectural tradeoffs live inside written ADRs and prove their contracts through deterministic unit and integration suites.",
       primaryCta: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
       secondaryCta: { label: "Inspect SerpTect Engine →", href: "/projects/serptect/" },
@@ -2499,7 +2555,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "technical-audit": {
       key: "technical-audit",
       pillar: "seo",
-      metaTitle: "سئو تکنیکال و آنالیز سئو | چک‌لیست سئو فنی — عرفان هیتا",
+      metaTitle: "سئو تکنیکال | آنالیز سئو و سئو فنی - عرفان هیتا",
       metaDescription:
         "تحلیل عمیق سورس خام و DOM رندرشده، اصلاح زنجیره ریدایرکت‌ها، بهینه‌سازی بودجه کرال و پیاده‌سازی اسکیما توسط عرفان هیتا.",
       path: "/fa/seo/technical-audit/",
@@ -2508,7 +2564,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       parentLabel: "سئو",
       crumb: "سئو تکنیکال",
       eyebrow: "سئو تکنیکال · کرال و ایندکس",
-      h1: "ممیزی سئو تکنیکال؛ کشف خطا از پاسخ سرور تا صفحه رندرشده.",
+      h1: "ممیزی سئو تکنیکال، کشف خطا از پاسخ سرور تا صفحه رندرشده.",
       lead: "یک سایت زیبا ممکن است در کد اولیه دچار خطاهای کنونیکال، لینک‌های نامرئی در HTML و حلقه‌های ریدایرکت باشد. ممیزی فنی هر دو لایه سرور و مرورگر را هم‌زمان می‌سنجد تا مسیر خزش گوگل بدون خطا باقی بماند.",
       primaryCta: { label: "بررسی سیستم سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "درخواست ممیزی سایت", href: "/fa/contact/" },
@@ -2560,14 +2616,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا اصلاح ریدایرکت‌ها به رتبه صفحات فعلی آسیب می‌زند؟",
-          a: "خیر، تمام صفحات دارای ورودی و بک‌لینک معتبر دست‌نخورده می‌مانند و فقط زنجیره‌های چندمرحله‌ای به یک ریدایرکت ۳۰۱ مستقیم به آدرس canonical تبدیل می‌شوند.",
+          a: "تمام صفحات دارای ورودی و بک‌لینک معتبر دست‌نخورده می‌مانند و فقط زنجیره‌های چندمرحله‌ای به یک ریدایرکت ۳۰۱ مستقیم به آدرس canonical تبدیل می‌شوند.",
         },
       ],
     },
     "website-architecture": {
       key: "website-architecture",
       pillar: "seo",
-      metaTitle: "تحقیق کلمات کلیدی و معماری سایت | کیورد ریسرچ — عرفان هیتا",
+      metaTitle: "معماری سایت | تحقیق کلمات کلیدی - عرفان هیتا",
       metaDescription:
         "تحقیق کلمات کلیدی و طراحی معماری چندسطحی سایت، جلوگیری از کنیبالیزیشن و حفظ اعتبار آدرس‌های قدیمی اثر عرفان هیتا.",
       path: "/fa/seo/website-architecture/",
@@ -2576,7 +2632,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       parentLabel: "سئو",
       crumb: "معماری سایت",
       eyebrow: "معماری سایت · کیورد ریسرچ و نیت جستجو",
-      h1: "معماری سایت چندسطحی بر پایه شواهد واقعی گوگل.",
+      h1: "معماری سایت و کیورد ریسرچ بر پایه شواهد واقعی گوگل.",
       lead: "معماری درست هم مسیر کاربر را کوتاه و روشن می‌کند و هم مانع سردرگمی موتور جستجو بین دو صفحه مشابه می‌شود.",
       primaryCta: { label: "بررسی معماری سایت در سرپتکت ←", href: "/fa/projects/serptect/" },
       secondaryCta: { label: "طراحی معماری سایت", href: "/fa/contact/" },
@@ -2624,7 +2680,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا صفحات فارسی دقیقاً ترجمه صفحات انگلیسی طراحی می‌شوند؟",
-          a: "خیر، رفتار جستجوی کاربران فارسی و انگلیسی متفاوت است؛ صفحات /fa/ بر اساس داده‌های SEO Signal بهینه‌سازی می‌شوند و نسخه انگلیسی ساختار بومی خود را دنبال می‌کند.",
+          a: "رفتار جستجوی کاربران فارسی و انگلیسی متفاوت است؛ صفحات /fa/ بر اساس داده‌های SEO Signal بهینه‌سازی می‌شوند و نسخه انگلیسی ساختار بومی خود را دنبال می‌کند.",
         },
         {
           q: "نقشه معماری سایت چطور از کنیبالیزیشن جلوگیری می‌کند؟",
@@ -2635,7 +2691,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     automation: {
       key: "automation",
       pillar: "seo",
-      metaTitle: "ابزار سئو و اتوماسیون سئو | سیستم‌های پایتونی — عرفان هیتا",
+      metaTitle: "ابزار سئو | اتوماسیون سئو با پایتون - عرفان هیتا",
       metaDescription:
         "طراحی ابزارهای سئو و برنامه‌نویسی سئو با پایتون، کرالرهای اختصاصی، گزارش‌های سرچ کنسول، تست‌های رندر و پنل FastAPI سرپتکت اثر عرفان هیتا.",
       path: "/fa/seo/automation/",
@@ -2692,18 +2748,18 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
         },
         {
           q: "آیا سرپتکت جایگزین سرچ کنسول گوگل می‌شود؟",
-          a: "خیر، سرپتکت داده‌های واقعی Google Search Console را می‌خواند و کنار نتایج کرال زنده سایت می‌گذارد تا تحلیل دقیق‌تری شکل بگیرد.",
+          a: "سرپتکت داده‌های واقعی Google Search Console را می‌خواند و کنار نتایج کرال زنده سایت می‌گذارد تا تحلیل دقیق‌تری شکل بگیرد.",
         },
         {
           q: "آیا تست‌های خودکار به داده‌های واقعی پروژه‌ها آسیب می‌زنند؟",
-          a: "خیر، مکانیزم ایزولاسیون دیتابیس اجازه نمی‌دهد اسکریپت‌های تست روی فایل‌های اصلی پروژه‌ها اجرا شوند و همیشه روی داده‌های آزمایشی ایزوله تست می‌شوند.",
+          a: "مکانیزم ایزولاسیون دیتابیس اجازه نمی‌دهد اسکریپت‌های تست روی فایل‌های اصلی پروژه‌ها اجرا شوند و همیشه روی داده‌های آزمایشی ایزوله تست می‌شوند.",
         },
       ],
     },
     "flutter-cross-platform": {
       key: "flutter-cross-platform",
       pillar: "dev",
-      metaTitle: "برنامه‌نویسی فلاتر و اندروید | اپلیکیشن موبایل — عرفان هیتا",
+      metaTitle: "برنامه نویسی فلاتر | اندروید و کاتلین - عرفان هیتا",
       metaDescription:
         "توسعه اپلیکیشن‌های فلاتر با BLoC و Hive، نرم‌افزارهای کاتلین مالتی‌پلتفرم و بازی‌های اندرویدی با Jetpack Compose.",
       path: "/fa/developer/flutter-cross-platform/",
@@ -2756,11 +2812,11 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       faq: [
         {
           q: "آیا اپلیکیشن‌های فلاتر و کاتلین شما بدون اینترنت کار می‌کنند؟",
-          a: "بله، رتا و ببری خان کاملاً آفلاین هستند و آرژیوا نیز از همان لحظه نصب روی فایل‌های دستگاه و جستجوی محلی Room بدون نیاز به اتصال دائم کار می‌کند.",
+          a: "رتا و ببری خان کاملاً آفلاین هستند و آرژیوا نیز از همان لحظه نصب روی فایل‌های دستگاه و جستجوی محلی Room بدون نیاز به اتصال دائم کار می‌کند.",
         },
         {
           q: "آیا یک پروژه Kotlin Multiplatform می‌تواند خروجی دسکتاپ استاندارد هم بدهد؟",
-          a: "بله، پروژه آرژیوا از یک کد مشترک ۹۳۴ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
+          a: "پروژه آرژیوا از یک کد مشترک ۹۳۴ فایلی خروجی اندروید (.apk)، ویندوز (.msi)، لینوکس (.AppImage و .deb) و یک بیلد آزمایشی مک اپل سیلیکون (.dmg) در CI تولید می‌کند (نسخه مک هنوز روی سخت‌افزار واقعی تست نشده است).",
         },
         {
           q: "انتشار هم‌زمان روی کافه‌بازار و مایکت چطور مدیریت می‌شود؟",
@@ -2771,7 +2827,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
     "architecture-backend-ai": {
       key: "architecture-backend-ai",
       pillar: "dev",
-      metaTitle: "معماری نرم‌افزار | بک‌اند، رمزنگاری و تست — عرفان هیتا",
+      metaTitle: "معماری نرم افزار | بک اند و رمزنگاری - عرفان هیتا",
       metaDescription:
         "اصول مهندسی و معماری نرم‌افزار، طراحی دیتابیس، رمزنگاری AES-256-GCM، سرویس‌های FastAPI، مدیریت سرور لینوکس و تست خودکار اثر عرفان هیتا.",
       path: "/fa/developer/architecture-backend-ai/",
@@ -2855,10 +2911,10 @@ export const CASE_STUDIES: Record<
   }
 > = {
   en: {
-    metaTitle: "Technical SEO & Software Case Studies — Erfan Hita",
+    metaTitle: "SEO Case Studies | Software Proof - Erfan Hita",
     metaDescription:
       "Documented engineering and SEO case studies from erfanhita.com: brand SERP audit, 34-page bilingual crawl diff logs, SerpTect & ARZHIVA builds.",
-    h1: "Documented Engineering & SEO Case Studies",
+    h1: "Documented Engineering and SEO Case Studies",
     lead: "Each case study records the starting problem, exact tooling, observed before-and-after outputs, and what remains unproven so engineering claims stay verifiable.",
     items: [
       {
@@ -2945,7 +3001,7 @@ export const CASE_STUDIES: Record<
     ],
   },
   fa: {
-    metaTitle: "نمونه کار سئو و گزارش کار مهندسی نرم‌افزار — عرفان هیتا",
+    metaTitle: "نمونه کار سئو | گزارش کار نرم افزار - عرفان هیتا",
     metaDescription:
       "گزارش کار مستند و نمونه کار سئو و مهندسی نرم‌افزار عرفان هیتا؛ حل تداخل نام در گوگل، لاگ کرال ۳۴ صفحه، سرپتکت و آرژیوا.",
     h1: "گزارش کار و نمونه‌کارهای واقعی سئو و نرم‌افزار",
@@ -3038,10 +3094,10 @@ export const CASE_STUDIES: Record<
 
 export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: string; h1: string; lead: string; slots: ArticleSlot[] }> = {
   en: {
-    metaTitle: "Blog — Technical SEO & Software Engineering Notes — Erfan Hita",
+    metaTitle: "Technical SEO Blog | Engineering Notes - Erfan Hita",
     metaDescription:
       "Upcoming engineering notes and deep technical articles on crawling, site architecture and keyword mapping, Kotlin Multiplatform, and Flutter by Erfan Hita.",
-    h1: "Engineering & SEO Notes",
+    h1: "Engineering and SEO Notes",
     lead: "I publish one deep technical write-up every 4–6 weeks once foundation systems are live—each grounded in crawl telemetry, source files, and measurable engineering tradeoffs.",
     slots: [
       {
@@ -3083,7 +3139,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
     ],
   },
   fa: {
-    metaTitle: "مقالات سئو تکنیکال و مهندسی نرم‌افزار — عرفان هیتا",
+    metaTitle: "مقالات سئو | مهندسی نرم افزار - عرفان هیتا",
     metaDescription:
       "یادداشت‌های فنی عرفان هیتا درباره سئو تکنیکال، معماری سایت و کیورد ریسرچ، کاتلین مالتی‌پلتفرم و تجربه انتشار در بازار و مایکت.",
     h1: "یادداشت‌های فنی سئو و مهندسی نرم‌افزار",
@@ -3143,12 +3199,12 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
 
 export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; lead: string; bioHeading: string; bioBody1: string; bioBody2: string; principlesHeading: string; principles: Array<{ title: string; text: string }>; crossLinks: NavCta[]; faq: FaqEntry[] }> = {
   en: {
-    metaTitle: "About Erfan Hita — Technical SEO & Software Engineer",
+    metaTitle: "About Erfan Hita | SEO & Software Engineer",
     metaDescription:
       "About Erfan Hita: 50% technical SEO architecture and 50% Kotlin Multiplatform & Flutter software engineering with real shipped products.",
     eyebrow: "About · Erfan Hita",
     h1: "Two halves of the same technical craft.",
-    lead: "I work right at the intersection where search architecture meets application engineering—building reliable software for users and clean, crawlable structures for search engines.",
+    lead: "Erfan Hita is an independent Technical SEO Architect and Software Engineer serving product founders, engineering teams, and bilingual Persian/English businesses—shipping open-source systems (SerpTect, ARZHIVA) and live Android apps (Rata, Babri Khan).",
     bioHeading: "How both sides reinforce each other",
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
@@ -3186,17 +3242,17 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "Can we collaborate specifically on either SEO architecture or software engineering?",
-        a: "Yes, each discipline runs as an independent capability—you can collaborate strictly on a technical SEO audit and site architecture plan or on Kotlin Multiplatform, Android, and Flutter development.",
+        a: "Each discipline runs as an independent capability, so collaboration can focus strictly on a technical SEO audit and site architecture plan or on Kotlin Multiplatform, Android, and Flutter development.",
       },
     ],
   },
   fa: {
-    metaTitle: "درباره عرفان هیتا — متخصص سئو تکنیکال و برنامه‌نویس",
+    metaTitle: "درباره عرفان هیتا | متخصص سئو و برنامه نویس",
     metaDescription:
       "آشنایی با عرفان هیتا؛ ترکیب سئو تکنیکال و معماری وب با توسعه اپلیکیشن‌های موبایل و دسکتاپ بر پایه محصولات منتشرشده و کدهای واقعی.",
     eyebrow: "درباره من · عرفان هیتا",
     h1: "مهندسی سئو و توسعه نرم‌افزار در یک مسیر واحد.",
-    lead: "کار من دقیقاً در نقطه اتصال معماری جستجو و مهندسی نرم‌افزار قرار دارد؛ یعنی هم نرم‌افزارهای سریع برای کاربر می‌سازم و هم ساختار وب‌سایت را برای موتورهای جستجو شفاف نگه می‌دارم.",
+    lead: "عرفان هیتا متخصص مستقل سئو تکنیکال و مهندس نرم‌افزار است که برای تیم‌های فنی، صاحبان محصول و کسب‌وکارهای فارسی و انگلیسی کار می‌کند؛ حاصل این مسیر ابزارهای منبع‌باز (سرپتکت، آرژیوا) و اپلیکیشن‌های منتشرشده (رتا، ببری خان) است.",
     bioHeading: "چطور این دو مسیر همدیگر را کامل می‌کنند",
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
@@ -3234,7 +3290,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "آیا می‌توان فقط برای سئو یا فقط برای ساخت نرم‌افزار همکاری کرد؟",
-        a: "بله، هر دو شاخه به‌صورت مستقل ارائه می‌شوند و همکاری می‌تواند صرفاً روی ممیزی و معماری سایت یا طراحی اپلیکیشن کاتلین و فلاتر متمرکز باشد.",
+        a: "هر دو شاخه به‌صورت مستقل ارائه می‌شوند و همکاری می‌تواند صرفاً روی ممیزی و معماری سایت یا طراحی اپلیکیشن کاتلین و فلاتر متمرکز باشد.",
       },
     ],
   },
@@ -3251,7 +3307,7 @@ export interface DirectChannel {
 
 export const CONTACT_COPY: Record<Lang, { metaTitle: string; metaDescription: string; eyebrow: string; h1: string; lead: string; nameLabel: string; emailLabel: string; topicLabel: string; topics: string[]; messageLabel: string; submitLabel: string; directHeading: string; directDesc: string; emailAddress: string; githubUrl: string; linkedinUrl: string; telegramUrl: string; channels: DirectChannel[] }> = {
   en: {
-    metaTitle: "Contact Erfan Hita — Technical SEO & Software Collaboration",
+    metaTitle: "Contact Erfan Hita | SEO & Software Help",
     metaDescription:
       "Contact Erfan Hita for technical SEO audits, website architecture and keyword mapping, Kotlin Multiplatform, or Flutter software engineering.",
     eyebrow: "Contact · Direct",
@@ -3311,7 +3367,7 @@ export const CONTACT_COPY: Record<Lang, { metaTitle: string; metaDescription: st
     ],
   },
   fa: {
-    metaTitle: "تماس با عرفان هیتا — مشاوره سئو تکنیکال و توسعه نرم‌افزار",
+    metaTitle: "تماس با عرفان هیتا | مشاوره سئو و نرم افزار",
     metaDescription:
       "ارتباط مستقیم با عرفان هیتا برای ممیزی سئو تکنیکال، طراحی معماری سایت، توسعه اپلیکیشن کاتلین و فلاتر یا همکاری فنی.",
     eyebrow: "تماس مستقیم",

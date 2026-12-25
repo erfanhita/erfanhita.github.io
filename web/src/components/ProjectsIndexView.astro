@@ -1,12 +1,19 @@
 ---
+import FaqBand from "./FaqBand.astro";
 import { getResponsiveImageAttrs } from "../data/imageDims";
 import { PROJECTS, type Lang } from "../data/siteContent";
 
-interface Props {
-  lang: Lang;
+interface FaqItem {
+  q: string;
+  a: string;
 }
 
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  faq?: FaqItem[];
+}
+
+const { lang, faq = [] } = Astro.props;
 const isFa = lang === "fa";
 const items = PROJECTS[lang];
 
@@ -113,3 +120,5 @@ const lead = isFa
     </div>
   </div>
 </section>
+
+<FaqBand lang={lang} pillar="seo" items={faq} altBand={true} />

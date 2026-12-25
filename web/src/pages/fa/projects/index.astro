@@ -1,15 +1,31 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import ProjectsIndexView from "../../../components/ProjectsIndexView.astro";
+
+const projectsFaq = [
+  {
+    q: "کدام پروژه‌های عرفان هیتا منبع‌باز هستند و کدام‌ها سورس خصوصی دارند؟",
+    a: "سرپتکت (Apache 2.0) و آرژیوا (GNU AGPLv3) به‌صورت کامل روی گیت‌هاب منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا و ببری خان سورس خصوصی دارند.",
+  },
+  {
+    q: "فایل‌های نصبی رسمی محصولات را از کجا باید دانلود کرد؟",
+    a: "نصاب‌های اندروید، ویندوز و لینوکس آرژیوا ۲.۰ از صفحه Releases گیت‌هاب، و رتا و ببری خان به‌صورت رسمی از کافه‌بازار و مایکت دریافت می‌شوند.",
+  },
+  {
+    q: "هر یک از چهار محصول اصلی با چه استک فنی ساخته شده‌اند؟",
+    a: "سرپتکت با Python، FastAPI، SQLite و Playwright؛ آرژیوا با Kotlin Multiplatform و Compose؛ رتا با Flutter (BLoC و Hive)؛ و ببری خان با Kotlin نیتیو و Jetpack Compose پیاده‌سازی شده‌اند.",
+  },
+];
 ---
 
 <BaseLayout
   lang="fa"
-  title="پروژه‌ها و محصولات نرم‌افزاری | اپ و ابزار سئو — عرفان هیتا"
+  title="پروژه های عرفان هیتا | اپ و ابزار سئو"
   description="معرفی چهار محصول اصلی عرفان هیتا شامل ابزار بررسی سئو سرپتکت، فایل منیجر و فضای ابری آرژیوا، اپلیکیشن یادداشت رتا و بازی ببری خان."
   canonicalPath="/fa/projects/"
   altPath="/projects/"
   navActive="projects"
+  faq={projectsFaq}
 >
-  <ProjectsIndexView lang="fa" />
+  <ProjectsIndexView lang="fa" faq={projectsFaq} />
 </BaseLayout>

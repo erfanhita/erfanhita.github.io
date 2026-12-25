@@ -4,6 +4,20 @@ import CaseStudiesView from "../../../components/CaseStudiesView.astro";
 import { CASE_STUDIES } from "../../../data/siteContent";
 
 const data = CASE_STUDIES.fa;
+const caseFaq = [
+  {
+    q: "اعداد داخل این گزارش کارها از چه منبعی گرفته شده‌اند؟",
+    a: "هر عدد مستقیماً از لاگ کرال، شمارش فایل‌های مخزن، اجرای تست‌های خودکار یا خروجی واقعی سرچ کنسول ثبت شده است و هیچ تخمین ساختگی داخل گزارش‌ها نیست.",
+  },
+  {
+    q: "چرا در هر گزارش یک بخش «محدودیت و مرز اثبات» آورده می‌شود؟",
+    a: "ثبت صریح مواردی که هنوز اندازه‌گیری نشده‌اند (مثلاً روند چندماهه رتبه روی دامنه تازه یا تست مک روی سخت‌افزار واقعی) جلوی قاطی‌شدن فرضیه با واقعیت تأییدشده را می‌گیرد.",
+  },
+  {
+    q: "آیا می‌توان بررسی‌های HTML، کنونیکال و اسکیما را دوباره اجرا کرد؟",
+    a: "کد بررسی ساخت استاتیک، تطابق سایت‌مپ و ماژول SchemaGeoAnalyzer سرپتکت روی github.com/erfanhita منتشر شده‌اند تا هر تیم فنی بتواند همان چک‌ها را محلی اجرا کند.",
+  },
+];
 ---
 
 <BaseLayout
@@ -12,6 +26,7 @@ const data = CASE_STUDIES.fa;
   description={data.metaDescription}
   canonicalPath="/fa/case-studies/"
   altPath="/case-studies/"
+  faq={caseFaq}
 >
-  <CaseStudiesView lang="fa" />
+  <CaseStudiesView lang="fa" faq={caseFaq} />
 </BaseLayout>
