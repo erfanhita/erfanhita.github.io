@@ -62,3 +62,58 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  notify-indexnow:
+    needs: deploy
+    if: success()
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Submit live sitemap URLs to IndexNow
+        env:
+          INDEXNOW_KEY: "021fc0d51e68a0bc1fa4e7dc25db79b8"
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request, urllib.error
+
+          host = "erfanhita.com"
+          key = os.environ["INDEXNOW_KEY"]
+          key_url = f"https://{host}/{key}.txt"
+          sitemap_url = f"https://{host}/sitemap-0.xml"
+
+          # Wait briefly for edge cache / Pages propagation of the key file
+          urls = []
+          for attempt in range(1, 4):
+              try:
+                  key_body = urllib.request.urlopen(key_url, timeout=15).read().decode("utf-8").strip()
+                  sm_xml = urllib.request.urlopen(sitemap_url, timeout=15).read().decode("utf-8")
+                  urls = re.findall(r"<loc>(.*?)</loc>", sm_xml)
+                  if key_body == key and urls:
+                      break
+              except Exception as exc:
+                  print(f"Attempt {attempt} waiting for live files: {exc}")
+              time.sleep(10)
+
+          if not urls:
+              raise SystemExit("No URLs loaded from live sitemap-0.xml")
+
+          payload = json.dumps({
+              "host": host,
+              "key": key,
+              "keyLocation": key_url,
+              "urlList": urls,
+          }).encode("utf-8")
+
+          for endpoint in ("https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"):
+              req = urllib.request.Request(
+                  endpoint,
+                  data=payload,
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      print(f"{endpoint} -> HTTP {resp.status} ({len(urls)} URLs)")
+              except urllib.error.HTTPError as err:
+                  print(f"{endpoint} -> HTTP {err.code}: {err.read().decode('utf-8', 'ignore')[:200]}")
+          PY
