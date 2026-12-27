@@ -13,6 +13,10 @@ export interface ArticleSection {
     caption: string;
     code: string;
   };
+  codeBlocks?: Array<{
+    caption: string;
+    code: string;
+  }>;
   table?: {
     caption: string;
     headers: string[];
@@ -440,7 +444,7 @@ export const FULL_ARTICLES: Record<
     altPath: "/fa/blog/",
     metaTitle: "Connect a Local Technical SEO MCP Server Safely",
     metaDescription:
-      "Connect a local-first Python technical SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, read-only SKILL.md, and honest provenance.",
+      "Connect a local-first Python SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, SKILL.md, and honest provenance.",
     breadcrumbLabel: "Local Technical SEO MCP",
     eyebrow: "Technical SEO · MCP & AI Agents",
     h1: "How to Connect a Local Technical SEO MCP Server to Your AI Coding Agent",
@@ -456,7 +460,7 @@ export const FULL_ARTICLES: Record<
       [
         "While developing ",
         { label: "SerpTect", href: "/projects/serptect/" },
-        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
+        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server (94 registered tools as of December 22, 2026) with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
       ],
     ],
     publishedDate: "2026-12-29",
@@ -510,10 +514,16 @@ export const FULL_ARTICLES: Record<
             "Hand-editing JSON paths often breaks Python virtual environment lookup inside MCP clients. Run serptect mcp-config to print the exact command or JSON using your active interpreter and workspace directory. Below is sanitized output from running python -m core.cli mcp-config --client cursor --skills-dir /path/to/my-skills.",
           ],
         ],
-        codeBlock: {
-          caption: "Real sanitized JSON output for Cursor (use --client antigravity or claude-desktop identically)",
-          code: "{\n  \"mcpServers\": {\n    \"serptect\": {\n      \"command\": \"/path/to/venv/bin/python\",\n      \"args\": [\"-m\", \"core.cli\", \"mcp\"],\n      \"env\": {\n        \"SERPTECT_HOME\": \"/path/to/serptect\",\n        \"SERPTECT_GLOBAL_SKILLS_DIR\": \"/path/to/my-skills\"\n      }\n    }\n  }\n}\n\n# Matching command from --client claude-code:\nclaude mcp add serptect \\\n  -e SERPTECT_HOME=\"/path/to/serptect\" \\\n  -e SERPTECT_GLOBAL_SKILLS_DIR=\"/path/to/my-skills\" \\\n  -- \"/path/to/venv/bin/python\" -m core.cli mcp",
-        },
+        codeBlocks: [
+          {
+            caption: "Real sanitized JSON output for Cursor (use --client antigravity or claude-desktop identically)",
+            code: "{\n  \"mcpServers\": {\n    \"serptect\": {\n      \"command\": \"/path/to/venv/bin/python\",\n      \"args\": [\"-m\", \"core.cli\", \"mcp\"],\n      \"env\": {\n        \"SERPTECT_HOME\": \"/path/to/serptect\",\n        \"SERPTECT_GLOBAL_SKILLS_DIR\": \"/path/to/my-skills\"\n      }\n    }\n  }\n}",
+          },
+          {
+            caption: "Matching CLI command from --client claude-code",
+            code: "claude mcp add serptect \\\n  -e SERPTECT_HOME=\"/path/to/serptect\" \\\n  -e SERPTECT_GLOBAL_SKILLS_DIR=\"/path/to/my-skills\" \\\n  -- \"/path/to/venv/bin/python\" -m core.cli mcp",
+          },
+        ],
       },
       {
         id: "skills-discovery",
@@ -614,15 +624,15 @@ export const FULL_ARTICLES: Record<
     faq: [
       {
         q: "Does running a local MCP server keep all data off external servers?",
-        a: "Local MCP keeps SQLite databases and exports on disk instead of uploading them to a third-party SEO SaaS platform; outbound HTTP checks still contact target sites, and cloud AI models receive any tool output pasted into chat.",
+        a: "No. Local MCP keeps SQLite databases and exports on disk instead of uploading them to a third-party SEO SaaS platform; outbound HTTP checks still contact target sites, and cloud AI models receive any tool output pasted into chat.",
       },
       {
         q: "Is local-first technical SEO MCP the same as local business SEO?",
-        a: "Local-first describes where the tool executes (stdio and SQLite on your computer), distinct from local pack rankings for brick-and-mortar businesses.",
+        a: "No. Local-first describes where the tool executes (stdio and SQLite on your computer), distinct from local pack rankings for brick-and-mortar businesses.",
       },
       {
         q: "Do I need Google Cloud OAuth to query Search Console exports via MCP?",
-        a: "Importing exported .csv or .zip reports locally (serptect gsc import) lets the agent inspect stored snapshots via get_gsc_csv_imports with zero OAuth credentials.",
+        a: "No. Importing exported .csv or .zip reports locally (serptect gsc import) lets the agent inspect stored snapshots via get_gsc_csv_imports with zero OAuth credentials.",
       },
     ],
     nextLinks: [

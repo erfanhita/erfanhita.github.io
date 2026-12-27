@@ -185,6 +185,10 @@ const articleSchema: Record<string, unknown> = {
           {sec.codeBlock && (
             <pre class="article-code" aria-label={sec.codeBlock.caption}><code>{sec.codeBlock.code}</code></pre>
           )}
+          {sec.codeBlocks &&
+            sec.codeBlocks.map((block) => (
+              <pre class="article-code" aria-label={block.caption}><code>{block.code}</code></pre>
+            ))}
 
           {sec.table && (
             <div class="spec-table-wrap">
