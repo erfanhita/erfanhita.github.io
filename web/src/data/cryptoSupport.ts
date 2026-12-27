@@ -37,7 +37,7 @@ export const CRYPTO_SUPPORT_COPY: Record<Lang, CryptoSupportCopy> = {
   en: {
     eyebrow: "OPTIONAL OPEN-SOURCE SUPPORT",
     heading: "Support Independent Development",
-    lead: "Open-source tools like ARZHIVA and SerpTect are built and maintained independently, free of ads or paywalls. If they save you time in your workflow, optional USDT contributions help fund ongoing maintenance and cross-platform testing.",
+    lead: "Open-source tools like ARZHIVA, Rata, and SerpTect are built and maintained independently, free of ads or paywalls. If they save you time in your workflow, optional USDT contributions help fund ongoing maintenance and cross-platform testing.",
     currencyLabel: "Cryptocurrency",
     networkLabel: "Network",
     standardLabel: "Standard",
@@ -57,7 +57,7 @@ export const CRYPTO_SUPPORT_COPY: Record<Lang, CryptoSupportCopy> = {
   fa: {
     eyebrow: "حمایت اختیاری از پروژه‌های منبع‌باز",
     heading: "حمایت از توسعه مستقل پروژه‌های منبع‌باز",
-    lead: "ابزارهای منبع‌باز مانند آرژیوا و سرپتکت به‌صورت مستقل، رایگان و بدون تبلیغات توسعه و نگهداری می‌شوند. اگر این ابزارها برای کار شما مفید بوده‌اند، می‌توانید به‌دلخواه با ارسال USDT از ادامه توسعه و تست آن‌ها حمایت کنید.",
+    lead: "ابزارهای منبع‌باز مانند آرژیوا، رتا و سرپتکت به‌صورت مستقل، رایگان و بدون تبلیغات توسعه و نگهداری می‌شوند. اگر این ابزارها برای کار شما مفید بوده‌اند، می‌توانید به‌دلخواه با ارسال USDT از ادامه توسعه و تست آن‌ها حمایت کنید.",
     currencyLabel: "ارز دیجیتال",
     networkLabel: "شبکه انتقال",
     standardLabel: "استاندارد شبکه",

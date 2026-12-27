@@ -17,14 +17,21 @@ export const PROJECT_IMAGE_DIMS: Readonly<Record<string, readonly [number, numbe
   "/images/projects/babrikhan-v13-mix-mode.webp": [720, 1280],
   "/images/projects/babrikhan-v13-results-edit.webp": [720, 1280],
   "/images/projects/babrikhan-v13-rule-modes.webp": [720, 1280],
-  "/images/projects/rata-fa-home.webp": [615, 1280],
-  "/images/projects/rata-fa-pomodoro.webp": [614, 1280],
-  "/images/projects/rata-fa-writer.webp": [612, 1280],
-  "/images/projects/rata-live-1.webp": [780, 1688],
-  "/images/projects/rata-live-2.webp": [780, 1688],
-  "/images/projects/rata-live-editor.webp": [780, 1688],
-  "/images/projects/rata-live-pomodoro.webp": [780, 1688],
   "/images/projects/rata-logo-sm.webp": [128, 128],
+  "/images/projects/rata-v2-desktop-calendar-en.webp": [1360, 860],
+  "/images/projects/rata-v2-desktop-calendar-fa.webp": [1360, 860],
+  "/images/projects/rata-v2-desktop-home-en-sm.webp": [680, 430],
+  "/images/projects/rata-v2-desktop-home-en.webp": [1360, 860],
+  "/images/projects/rata-v2-desktop-home-fa-sm.webp": [680, 430],
+  "/images/projects/rata-v2-desktop-home-fa.webp": [1360, 860],
+  "/images/projects/rata-v2-desktop-writer-en.webp": [1360, 860],
+  "/images/projects/rata-v2-desktop-writer-fa.webp": [1360, 860],
+  "/images/projects/rata-v2-mobile-home-en.webp": [720, 1600],
+  "/images/projects/rata-v2-mobile-home-fa.webp": [720, 1600],
+  "/images/projects/rata-v2-mobile-pomodoro-en.webp": [720, 1600],
+  "/images/projects/rata-v2-mobile-pomodoro-fa.webp": [720, 1600],
+  "/images/projects/rata-v2-mobile-writer-en.webp": [720, 1600],
+  "/images/projects/rata-v2-mobile-writer-fa.webp": [720, 1600],
   "/images/projects/serptect-en-architecture.webp": [1600, 1000],
   "/images/projects/serptect-en-architecture-sm.webp": [800, 500],
   "/images/projects/serptect-en-gsc.webp": [1600, 1000],
@@ -43,15 +50,17 @@ export const PROJECT_IMAGE_DIMS: Readonly<Record<string, readonly [number, numbe
   "/images/projects/serptect-fa-toolkit-sm.webp": [800, 500],
 };
 
-const RESPONSIVE_WEBP_SM: Readonly<Record<string, string>> = {
-  "/images/projects/serptect-en-overview.webp": "/images/projects/serptect-en-overview-sm.webp",
-  "/images/projects/serptect-en-architecture.webp": "/images/projects/serptect-en-architecture-sm.webp",
-  "/images/projects/serptect-en-gsc.webp": "/images/projects/serptect-en-gsc-sm.webp",
-  "/images/projects/serptect-en-toolkit.webp": "/images/projects/serptect-en-toolkit-sm.webp",
-  "/images/projects/serptect-fa-overview.webp": "/images/projects/serptect-fa-overview-sm.webp",
-  "/images/projects/serptect-fa-architecture.webp": "/images/projects/serptect-fa-architecture-sm.webp",
-  "/images/projects/serptect-fa-gsc.webp": "/images/projects/serptect-fa-gsc-sm.webp",
-  "/images/projects/serptect-fa-toolkit.webp": "/images/projects/serptect-fa-toolkit-sm.webp",
+const RESPONSIVE_WEBP_SM: Readonly<Record<string, { src: string; smW: number; lgW: number }>> = {
+  "/images/projects/rata-v2-desktop-home-en.webp": { src: "/images/projects/rata-v2-desktop-home-en-sm.webp", smW: 680, lgW: 1360 },
+  "/images/projects/rata-v2-desktop-home-fa.webp": { src: "/images/projects/rata-v2-desktop-home-fa-sm.webp", smW: 680, lgW: 1360 },
+  "/images/projects/serptect-en-overview.webp": { src: "/images/projects/serptect-en-overview-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-en-architecture.webp": { src: "/images/projects/serptect-en-architecture-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-en-gsc.webp": { src: "/images/projects/serptect-en-gsc-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-en-toolkit.webp": { src: "/images/projects/serptect-en-toolkit-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-fa-overview.webp": { src: "/images/projects/serptect-fa-overview-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-fa-architecture.webp": { src: "/images/projects/serptect-fa-architecture-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-fa-gsc.webp": { src: "/images/projects/serptect-fa-gsc-sm.webp", smW: 800, lgW: 1600 },
+  "/images/projects/serptect-fa-toolkit.webp": { src: "/images/projects/serptect-fa-toolkit-sm.webp", smW: 800, lgW: 1600 },
 };
 
 export function getImageSize(src: string): { width?: number; height?: number } {
@@ -68,7 +77,7 @@ export function getResponsiveImageAttrs(
   if (!sm) return size;
   return {
     ...size,
-    srcset: `${sm} 800w, ${src} 1600w`,
+    srcset: `${sm.src} ${sm.smW}w, ${src} ${sm.lgW}w`,
     sizes,
   };
 }

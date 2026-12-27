@@ -53,7 +53,7 @@ const faqAltBand = !relatedAltBand;
 const PROJECT_UPDATED_DATES: Record<string, string> = {
   serptect: "2026-12-22",
   arzhiva: "2026-12-22",
-  "rata-note": "2026-12-14",
+  rata: "2026-12-27",
   "babri-khan": "2026-12-21",
 };
 const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
@@ -87,9 +87,13 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
             <div class="badges">
               <span class={`badge badge--${project.statusTone}`}>{project.statusLabel}</span>
               <span class={`badge badge--${project.sourceTone}`}>{project.sourceLabel}</span>
-              <span class="mono" style="font-size:11.5px;color:var(--ink-muted);display:inline-flex;align-items:center;">
+              <span class="mono" style="font-size:11.5px;color:var(--ink-muted);display:inline-flex;align-items:center;gap:4px;">
                 <time datetime={updatedDate}>
-                  {isFa ? `به‌روزرسانی ${updatedDate}` : `Updated ${updatedDate}`}
+                  {isFa ? (
+                    <>به‌روزرسانی <bdi dir="ltr">{updatedDate}</bdi></>
+                  ) : (
+                    `Updated ${updatedDate}`
+                  )}
                 </time>
               </span>
             </div>
@@ -108,7 +112,10 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
         <div class="cta-group">
           {project.downloads && project.downloads.length > 0 && (
             <a class={project.pillar === "seo" ? "btn btn-solid" : "btn btn-dev"} href="#downloads">
-              {isFa ? "دانلود مستقیم ویندوز / لینوکس / اندروید ↓" : "Download Win / Linux / Android ↓"}
+              {project.downloadCtaLabel ||
+                (isFa
+                  ? "دانلود مستقیم ویندوز / لینوکس / اندروید ↓"
+                  : "Download Win / Linux / Android ↓")}
             </a>
           )}
           {project.externalLinks.map((lnk, idx) => (
@@ -299,7 +306,7 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
 
 <!-- Direct Download Matrix for Windows, Linux, Android (no GitHub browsing needed) -->
 {project.downloads && project.downloads.length > 0 && (
-  <section id="downloads" class="section-band section-band--alt">
+  <section id="downloads" class="section-band section-band--alt" style="scroll-margin-top:84px;">
     <div class="container">
       <div class="section-head">
         <h2 class="display-type section-title">{downloadsHeading}</h2>
@@ -701,9 +708,9 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
             <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
           </span>
           <div class="editorial-byline-links">
-            <a href={isFa ? (project.slug === "rata-note" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (project.slug === "serptect" ? "/blog/view-source-vs-rendered-dom-audit/" : project.slug === "arzhiva" ? "/blog/lan-file-transfer-with-active-vpn/" : "/blog/")}>
+            <a href={isFa ? (project.slug === "rata" ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/fa/blog/") : (project.slug === "serptect" ? "/blog/view-source-vs-rendered-dom-audit/" : project.slug === "arzhiva" ? "/blog/lan-file-transfer-with-active-vpn/" : "/blog/")}>
               {isFa
-                ? project.slug === "rata-note"
+                ? project.slug === "rata"
                   ? "مقاله مقایسه فلاتر و کاتلین ←"
                   : "یادداشت‌های فنی و مقالات ←"
                 : project.slug === "serptect"
@@ -752,7 +759,7 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
   </div>
 </section>
 
-<!-- Optional Open-Source Support (ARZHIVA & SerpTect only) -->
+<!-- Optional Open-Source Support (ARZHIVA, Rata & SerpTect) -->
 {showSupport && (
   <CryptoSupport
     lang={lang}

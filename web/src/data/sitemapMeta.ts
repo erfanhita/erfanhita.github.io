@@ -17,23 +17,23 @@ export interface SitemapUrlEntry {
 }
 
 const BILINGUAL_ROUTES: ReadonlyArray<{ enPath: string; lastmod: string }> = [
-  { enPath: "/", lastmod: "2026-12-14T18:12:28Z" },
+  { enPath: "/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/seo/", lastmod: "2026-12-14T11:17:29Z" },
   { enPath: "/seo/technical-audit/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/seo/website-architecture/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/seo/automation/", lastmod: "2026-12-13T20:55:12Z" },
-  { enPath: "/developer/", lastmod: "2026-12-14T11:17:29Z" },
-  { enPath: "/developer/flutter-cross-platform/", lastmod: "2026-12-13T20:55:12Z" },
+  { enPath: "/developer/", lastmod: "2026-12-27T02:00:00Z" },
+  { enPath: "/developer/flutter-cross-platform/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/developer/architecture-backend-ai/", lastmod: "2026-12-13T20:55:12Z" },
-  { enPath: "/projects/", lastmod: "2026-12-14T18:12:28Z" },
+  { enPath: "/projects/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/projects/serptect/", lastmod: "2026-12-14T12:23:52Z" },
   { enPath: "/projects/arzhiva/", lastmod: "2026-12-20T18:30:00Z" },
   { enPath: "/projects/arzhiva/privacy/", lastmod: "2026-12-20T18:30:00Z" },
-  { enPath: "/projects/rata-note/", lastmod: "2026-12-14T11:17:29Z" },
+  { enPath: "/projects/rata/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/projects/babri-khan/", lastmod: "2026-12-21T14:40:00Z" },
   { enPath: "/case-studies/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/blog/", lastmod: "2026-12-13T20:55:12Z" },
-  { enPath: "/about/", lastmod: "2026-12-14T12:23:52Z" },
+  { enPath: "/about/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/contact/", lastmod: "2026-12-13T20:55:12Z" },
 ];
 

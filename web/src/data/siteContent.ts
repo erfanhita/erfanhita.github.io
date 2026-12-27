@@ -71,7 +71,7 @@ export interface ProductNearbySpotlight {
 }
 
 export interface ProjectItem {
-  slug: "serptect" | "arzhiva" | "rata-note" | "babri-khan";
+  slug: "serptect" | "arzhiva" | "rata" | "babri-khan";
   name: string;
   brandSubtitle: string;
   inspectLabel: string;
@@ -109,6 +109,7 @@ export interface ProjectItem {
   metrics: ProductMetric[];
   downloadsHeading?: string;
   downloadsSub?: string;
+  downloadCtaLabel?: string;
   featuresHeading?: string;
   featuresSub?: string;
   features?: ProductFeature[];
@@ -777,11 +778,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
     },
     {
-      slug: "rata-note",
+      slug: "rata",
       name: "Rata",
-      brandSubtitle: "Offline Notes, Daily Planner & Pomodoro App",
-      inspectLabel: "See Rata Features →",
-      archHeading: "Behind the App: Flutter BLoC, Local Hive Storage & Document Engines",
+      brandSubtitle: "Open-Source Offline Notes, Daily Planner & Pomodoro",
+      inspectLabel: "Explore Rata v2.0.0 →",
+      archHeading: "Behind the App: 175 Dart Files, Adaptive Flutter Shell & Document Engines",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
         alt: "Rata official icon",
@@ -789,64 +790,97 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       pillar: "dev",
       pillarHref: "/developer/",
       backPillarLabel: "Back to Software Engineering",
-      path: "/projects/rata-note/",
-      altPath: "/fa/projects/rata-note/",
+      path: "/projects/rata/",
+      altPath: "/fa/projects/rata/",
       metaTitle: "Rata | Offline Notes & Daily Planner - Erfan Hita",
       metaDescription:
-        "Offline-first bilingual notes, daily planner, and Pomodoro app for Android with Jalali/Gregorian calendars, Writer Mode, PDF/DOCX/HTML, and voice.",
-      heroTitle: "Rata, Offline Notes, Daily Planner, and Pomodoro App",
+        "Free, open-source (GNU AGPLv3) offline notes, checklists, dual Jalali/Gregorian calendar, Pomodoro timer, and Writer Mode for Android & desktop.",
+      heroTitle: "Rata, Open-Source Offline Notes, Daily Planner, and Pomodoro App",
       heroLead:
-        "Keep your notes, daily tasks, schedules, documents, and focus sessions organized in one fast, private workspace. Rata is an offline-first Android app that combines rich bilingual writing, Jalali and Gregorian planning, Pomodoro productivity analytics, and PDF/DOCX/HTML tools with zero external servers.",
+        "Keep your notes, daily checklists, dual calendar, documents, and focus timer in one quiet offline workspace. Released as 100% free, open-source software under GNU AGPLv3, Rata runs on Android, Windows, Linux, and macOS with 0 ads, 0 accounts, and 0 external servers.",
       oneLiner:
-        "Offline-first Android app for notes, daily planning, to-do lists, Writer Mode, Pomodoro analytics, PDF/DOCX/HTML documents, sketches, and voice memos.",
-      statusLabel: "Released · v1.5.0",
-      statusTone: "rel",
-      sourceLabel: "Closed Source",
-      sourceTone: "priv",
-      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "PDF / DOCX / HTML", "Auto EN / FA"],
+        "Free, open-source (GNU AGPLv3) offline notes, daily checklists, Gregorian/Jalali calendar, Writer Mode, and Pomodoro studio for Android, Windows, Linux, and macOS.",
+      statusLabel: "Open Source · v2.0.0",
+      statusTone: "os",
+      sourceLabel: "GNU AGPLv3",
+      sourceTone: "os",
+      stack: ["Flutter v2.0.0", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "4 OSes · EN / FA"],
       visualKind: "phones",
       cardPreview: {
-        src: "/images/projects/rata-live-1.webp",
-        alt: "Rata English home workspace displaying quick note summary and daily overview",
+        src: "/images/projects/rata-v2-desktop-home-en.webp",
+        alt: "Rata v2.0.0 desktop workspace showing notes, checklists, and sidebar rail",
       },
       metrics: [
-        { value: "v1.5.0", label: "Store Release (+10)" },
-        { value: "100%", label: "Offline On-Device Privacy" },
-        { value: "EN / FA", label: "Jalali & Gregorian Dates" },
-        { value: "PDF / DOCX", label: "Import, Read & Export" },
+        { value: "v2.0.0", label: "GNU AGPLv3 Release" },
+        { value: "4 OSes", label: "Android, Win, Linux, macOS" },
+        { value: "5 Formats", label: "PDF, DOCX, MD, HTML, TXT" },
+        { value: "91 Tests", label: "Passing CI (175 Dart Files)" },
       ],
-      featuresHeading: "What Rata Helps You Organize",
-      featuresSub: "No sign-up · Stored strictly on your device",
+      downloadCtaLabel: "Download Android / Desktop ↓",
+      downloadsHeading: "Download Rata v2.0.0 Directly (Free & Open Source)",
+      downloadsSub: "Direct builds for Android, Windows, Linux, and macOS (ARM32 APK on GitHub Releases)",
+      downloads: [
+        {
+          os: "Android (ARM64)",
+          title: "Android Direct APK",
+          meta: "v2.0.0 · 33.1 MB · Most modern Android phones (EN/Gregorian default, 0 store SDKs)",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-android-arm64.apk",
+          buttonLabel: "Download Android ARM64 .apk ↓",
+        },
+        {
+          os: "Windows x64",
+          title: "Windows Portable (.zip)",
+          meta: "v2.0.0 · 21.1 MB · Unzip and open rata.exe on 64-bit Windows",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-windows-x64.zip",
+          buttonLabel: "Download Windows .zip ↓",
+        },
+        {
+          os: "Linux x64",
+          title: "Linux Archive (.tar.gz)",
+          meta: "v2.0.0 · 18.5 MB · Extract bundle and launch ./rata on 64-bit Linux",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-linux-x64.tar.gz",
+          buttonLabel: "Download Linux .tar.gz ↓",
+        },
+        {
+          os: "macOS",
+          title: "macOS Bundle (.zip)",
+          meta: "v2.0.0 · 40.3 MB · Unzip archive and launch Rata.app",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-macos.zip",
+          buttonLabel: "Download macOS .zip ↓",
+        },
+      ],
+      featuresHeading: "What You Can Do With Rata",
+      featuresSub: "100% free · 0 ads · GNU AGPLv3 open source",
       features: [
         {
-          title: "Multimedia Notes & Chapter Writer Mode",
+          title: "Notes, Checklists, and Bulk Actions",
           detail:
-            "Rich-text editing with folders, fast search, inline images, built-in drawing and sketching, inline voice note recording, and chapter navigation for long-form writing.",
+            "Write notes with photos, freehand sketches, and voice memos. Tick off checklist tasks straight from the Home screen, or long-press cards to pin, favorite, archive, or move multiple items to the 7-day Trash in 1 tap.",
         },
         {
-          title: "To-Do Lists & Automatic Jalali/Gregorian Calendar",
+          title: "Dual Calendar and Smart Reminders",
           detail:
-            "Plan daily schedules, checklists, personal events, and local reminder notifications with automatic Jalali/Gregorian calendar switching by language (or manual override).",
+            "Track tasks, notes, and personal events on a Gregorian calendar in English or a Solar Hijri (Jalali) calendar in Persian. Set exact date-and-time reminders and mark tasks done or mute alerts right from your Android notification shade.",
         },
         {
-          title: "Pomodoro Focus Timer & Productivity Analytics",
+          title: "Writer Mode, PDF Reader, and 5 Export Formats",
           detail:
-            "Run focused study and work intervals with ambient background tracks and review productivity analytics to track daily and weekly progress.",
+            "Draft long articles or study chapters in a full-page editor without clutter. Open and read PDF files with pdfrx, view and edit Word (DOCX) files, and export your writing to 5 formats: PDF, DOCX, Markdown, HTML, and TXT.",
         },
         {
-          title: "Built-In PDF Reader & PDF/DOCX/HTML Export",
+          title: "Pomodoro Focus Studio and Analytics",
           detail:
-            "Open and read PDFs directly inside Rata, read and edit DOCX documents, and export your notes to clean PDF, DOCX, or HTML files.",
+            "Run 25-minute focus blocks with 5-minute short breaks and 15-minute long breaks linked to any note or checklist. Review daily and weekly focus charts plus your active streak, or switch to Zen mode for quiet sessions.",
         },
         {
-          title: "100% Local Privacy + 7-Day Trash & Offline Backups",
+          title: "PIN + Biometric Lock and .ratabackup Archives",
           detail:
-            "Every note, recording, and document stays strictly on your device and is never sent to external servers, paired with a 7-day trash bin and offline JSON backup/restore (Merge or Replace All).",
+            "Protect private notebooks with a 4-digit salted SHA-256 PIN plus fingerprint or face unlock. Export your full notebook into a single local .ratabackup file and restore it offline on another phone or computer.",
         },
         {
-          title: "Clean Mixed-Direction RTL/LTR Typography",
+          title: "Adaptive Mobile & Desktop Layout With 4 Themes",
           detail:
-            "Keeps English terms and code snippets aligned cleanly inside Persian paragraphs across a modern light and dark interface.",
+            "RataAdaptiveShell switches cleanly from a floating mobile bar and Android home widget below 840 px to a collapsible glass sidebar, multi-column note grid, and two-pane calendar on desktop across 4 Light and Dark accent palettes.",
         },
       ],
       quickStartHeading: "Quick Start in 3 Steps",
@@ -854,50 +888,92 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           title: "Install With Zero Sign-Up",
           detail:
-            "Download Rata from Cafe Bazaar or Myket and open straight into your local workspace without creating an account.",
+            "Download the Android, Windows, Linux, or macOS package above (or install from Cafe Bazaar or Myket) and open straight into your local notebook with 0 accounts.",
         },
         {
-          title: "Set Your Calendar & Start Writing",
+          title: "Pick Your Language, Calendar, and Theme",
           detail:
-            "Pick English or Persian (Jalali or Gregorian calendar) and create notes, drawings, voice memos, long-form chapters, or daily to-do checklists.",
+            "Choose English (Gregorian) or Persian (Solar Hijri) anytime in Settings, select Sage, Rose, Blue, or Amber in Light or Dark mode, and create notes or checklists.",
         },
         {
-          title: "Focus, Review Analytics & Export",
+          title: "Focus, Export, and Back Up Offline",
           detail:
-            "Launch a Pomodoro session, review productivity insights, and export PDF, DOCX, or HTML files or save an offline JSON backup anytime.",
+            "For example, start a 25-minute Pomodoro block linked to a project draft, tick off 3 checklist tasks, export the note to PDF or Markdown, and save a local .ratabackup file.",
         },
       ],
-      galleryNote: "Live 2x Retina English UI screens captured directly from Rata",
+      securityHeading: "Security & Privacy Model",
+      securityTable: {
+        headers: ["Layer", "How Rata Protects Your Data"],
+        rows: [
+          [
+            "Zero Servers & Zero Ads",
+            "Every note, voice memo, checklist, and calendar event stays strictly inside local Hive CE storage on your device with 0 accounts and 0 telemetry.",
+          ],
+          [
+            "App Lock & Biometrics",
+            "An optional 4-digit PIN hashes locally with salted SHA-256 and works alongside native fingerprint or face unlock via local_auth.",
+          ],
+          [
+            "Portable .ratabackup Archives",
+            "Export and restore your entire workspace as one offline .ratabackup file when moving between Android, Windows, Linux, and macOS.",
+          ],
+          [
+            "Clean Channel Isolation",
+            "Direct Android and desktop releases ship with 0 store SDKs; Cafe Bazaar and Myket builds isolate per-store billing and manifests at compile time.",
+          ],
+        ],
+      },
+      galleryNote: "Unframed v2.0.0 Desktop windows (1360x860) and Android screens captured directly from Rata",
+      desktopScreenshots: [
+        {
+          src: "/images/projects/rata-v2-desktop-home-en.webp",
+          alt: "Rata v2.0.0 English desktop Home workspace with sidebar navigation and multi-column note cards",
+          caption: "Desktop Home & Multi-Column Workspace (Light Sage)",
+          detail: "Collapsible sidebar rail, direct checklist ticking, active focus streak, and instant local search.",
+        },
+        {
+          src: "/images/projects/rata-v2-desktop-calendar-en.webp",
+          alt: "Rata v2.0.0 English desktop split two-pane Gregorian calendar in Dark Sage mode",
+          caption: "Split Two-Pane Calendar (Dark Sage)",
+          detail: "Monthly Gregorian grid paired side by side with daily notes, progress checklists, and custom events.",
+        },
+        {
+          src: "/images/projects/rata-v2-desktop-writer-en.webp",
+          alt: "Rata v2.0.0 English desktop Writer Mode full-page rich text editor with chapters and toolbar",
+          caption: "Desktop Writer Mode & Document Studio",
+          detail: "Live word and reading-time counters, image/sketch/voice embeds, and 5-format offline export.",
+        },
+      ],
       screenshots: [
         {
-          src: "/images/projects/rata-live-1.webp",
-          alt: "Rata English home screen with quick overview and action controls",
-          caption: "Home & Daily Workspace (EN)",
-          detail: "Clean editorial interface, instant local search, and zero-network launch backed by Hive storage.",
+          src: "/images/projects/rata-v2-mobile-home-en.webp",
+          alt: "Rata v2.0.0 English Android Home screen with floating bottom bar and checklists",
+          caption: "Android Home & Direct Checklists (Light Sage)",
+          detail: "Floating bottom navigation below 840 px, direct task checkboxes, and long-press multi-select.",
         },
         {
-          src: "/images/projects/rata-live-editor.webp",
-          alt: "Rata rich text editor and Writer Mode with formatting toolbar in English",
-          caption: "Writer Mode & Rich Document Editor (EN)",
-          detail: "Chapters, images, sketches, inline voice memos, and single-tap PDF, DOCX, or HTML export on device.",
+          src: "/images/projects/rata-v2-mobile-pomodoro-en.webp",
+          alt: "Rata v2.0.0 English Android 25:00 Pomodoro timer in Dark Amber theme",
+          caption: "Pomodoro Focus Timer (Dark Amber)",
+          detail: "25-minute focus blocks linked to active notes, focus analytics, Zen mode, and optional study tracks.",
         },
         {
-          src: "/images/projects/rata-live-pomodoro.webp",
-          alt: "Rata English 25:00 Pomodoro focus timer with Ambient Study audio controls",
-          caption: "Pomodoro Focus & Productivity Analytics (EN)",
-          detail: "Structured 25:00 work intervals, ambient audio tracks, and session analytics linked to your daily targets.",
+          src: "/images/projects/rata-v2-mobile-writer-en.webp",
+          alt: "Rata v2.0.0 English Android Writer Mode editor with formatting toolbar and chapters",
+          caption: "Mobile Writer Mode & 5-Format Export",
+          detail: "Distraction-free chapter writing with inline sketches, voice notes, PDF reading, and DOCX editing.",
         },
       ],
       sections: [
         {
-          eyebrow: "State & Speed",
-          heading: "Flutter BLoC Isolation Over Local Hive Boxes",
-          body: "Rata launches directly into your notes without sign-up screens or cloud latency. Notes, tasks, calendar schedules, and Pomodoro analytics persist inside local Hive boxes governed by predictable BLoC streams, keeping search responsive across 500+ entries on mid-range Android devices.",
+          eyebrow: "Adaptive Flutter Core",
+          heading: "175 Dart Files, RataAdaptiveShell & 91 Passing Tests",
+          body: "Version 2.0 pairs Flutter, flutter_bloc, go_router, and local Hive CE storage behind RataAdaptiveShell so 1 codebase adapts from a floating mobile bar below 840 px to a desktop sidebar rail, multi-column note grid, and two-pane calendar. State transitions, document I/O, multi-select actions, and backups are covered by 91 passing tests across 15 test suites in Flutter CI.",
         },
         {
-          eyebrow: "On-Device Media & Store Builds",
-          heading: "Custom Quill Embeds, Document I/O & Store Separation",
-          body: "Built on Flutter v1.5.0+10 using flutter_quill extended with a native drawing board, image cropper, and voice embeds (record + just_audio), paired with pdfrx PDF rendering, PDF/DOCX/HTML converters, local reminder notifications, and compile-time --dart-define separation for Cafe Bazaar and Myket (ir.hita.rata).",
+          eyebrow: "Document I/O & Isolated Channels",
+          heading: "Quill Embeds, 5-Format Export & Store Separation",
+          body: "A customized flutter_quill editor adds freehand drawing, image cropping, and inline voice memos (record + just_audio), paired with pdfrx PDF rendering and offline PDF, DOCX, Markdown, HTML, and TXT export. Compile-time --dart-define flags separate direct open-source Android and desktop packages from Cafe Bazaar and Myket releases (ir.hita.rata) cleanly.",
         },
       ],
       relatedLinks: [
@@ -905,35 +981,36 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Software Architecture Principles →", href: "/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "Rata is a commercial closed-source Android application published on Cafe Bazaar and Myket under package ID ir.hita.rata. Source code remains private to protect in-app product infrastructure; install v1.5.0+10 via the stores below.",
+        "From v2.0.0 onward, Rata is free, open-source copyleft software licensed under GNU AGPLv3 on GitHub. Per the repository NOTICE file, the \"Rata\" / \"رتا\" name, official logos, and package ID ir.hita.rata remain reserved for official releases so forks use distinct branding.",
       externalLinks: [
-        { label: "Get Rata on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
-        { label: "Get Rata on Myket ↗", href: "https://myket.ir/app/ir.hita.rata" },
+        { label: "Browse Rata on GitHub (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/rata" },
+        { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
+        { label: "Get on Myket ↗", href: "https://myket.ir/app/ir.hita.rata" },
       ],
       faq: [
         {
-          q: "Are notes or files uploaded to an external server in Rata?",
-          a: "All notes, voice memos, tasks, and documents stay 100% offline inside local Hive storage on your device and never leave the phone.",
+          q: "Does Rata upload my notes or files to an external server?",
+          a: "No. Every note, voice memo, task checklist, and calendar event stays 100% offline inside local Hive CE storage on your device with 0 accounts or cloud servers.",
         },
         {
-          q: "How do I move Rata notes when changing Android phones?",
-          a: "Export an offline JSON backup file inside Rata and import it on your new phone using either Merge or Replace All.",
+          q: "How do I move Rata notes to a new phone or computer?",
+          a: "Open Settings, export a local .ratabackup file, copy it to your new device, and select Restore backup.",
         },
         {
           q: "Which document formats can Rata read and export?",
-          a: "Rata includes a built-in PDF reader, reads and edits Word (DOCX) files, and exports notes directly to PDF, DOCX, and HTML.",
+          a: "Rata includes a built-in PDF reader (pdfrx), reads and edits Word (DOCX) files, and exports notes directly to 5 formats: PDF, DOCX, Markdown, HTML, and TXT.",
         },
         {
-          q: "Where can I install the official Rata Android release?",
-          a: "Version 1.5.0+10 is officially distributed on Cafe Bazaar and Myket under package ID ir.hita.rata; source code remains private.",
+          q: "What is the difference between Cafe Bazaar/Myket and direct GitHub downloads?",
+          a: "All features are 100% free and identical across every build. Cafe Bazaar and Myket releases default to Persian and the Solar Hijri calendar, while direct Android, Windows, Linux, and macOS packages default to English with the Gregorian calendar and contain 0 store links.",
         },
         {
           q: "How does Rata handle mixed Persian and English paragraphs with Jalali dates?",
-          a: "Each paragraph detects and locks its RTL or LTR direction independently, while calendar views switch automatically between Jalali (Shamsi) and Gregorian formats to match the selected language.",
+          a: "Each paragraph detects its own RTL or LTR direction independently so English code and Persian prose stay aligned, while Settings lets you switch language and Gregorian/Jalali calendars anytime.",
         },
         {
-          q: "What happens to a deleted note in Rata?",
-          a: "Deleted entries move into the local recycle bin first so you can restore accidental deletions before permanent removal.",
+          q: "Can I lock private notes or recover deleted items in Rata?",
+          a: "Yes. Protect Rata with a 4-digit salted SHA-256 PIN plus fingerprint or face unlock, and recover accidental deletions from the local 7-day Trash.",
         },
       ],
     },
@@ -1611,11 +1688,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
     },
     {
-      slug: "rata-note",
+      slug: "rata",
       name: "رتا (Rata)",
-      brandSubtitle: "یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
-      inspectLabel: "مشاهده امکانات رتا ←",
-      archHeading: "پشت صحنه فنی: فلاتر BLoC، دیتابیس محلی Hive و ابزارهای سند",
+      brandSubtitle: "دفترچه یادداشت، برنامه‌ریزی روزانه و پومودورو (متن‌باز)",
+      inspectLabel: "مشاهده و دانلود رتا ۲.۰ ←",
+      archHeading: "پشت صحنه فنی: ۱۷۵ فایل دارت، پوسته دسکتاپ/موبایل فلاتر و ابزارهای سند",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
         alt: "لوگوی اپلیکیشن رتا",
@@ -1623,115 +1700,190 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       pillar: "dev",
       pillarHref: "/fa/developer/",
       backPillarLabel: "بازگشت به بخش برنامه‌نویسی",
-      path: "/fa/projects/rata-note/",
-      altPath: "/projects/rata-note/",
-      metaTitle: "رتا | اپلیکیشن برنامه ریزی روزانه و یادداشت - عرفان هیتا",
+      path: "/fa/projects/rata/",
+      altPath: "/projects/rata/",
+      metaTitle: "رتا | دفترچه یادداشت فارسی و برنامه ریزی روزانه - عرفان هیتا",
       metaDescription:
-        "اپلیکیشن یادداشت، برنامه‌ریزی روزانه و مدیریت کارهای رتا؛ تقویم شمسی، حالت نویسندگی، پومودورو، PDF و DOCX، نقاشی و ویس کاملاً آفلاین.",
-      heroTitle: "رتا، اپلیکیشن یادداشت، برنامه‌ریزی روزانه و تایمر پومودورو",
+        "دانلود دفترچه یادداشت فارسی رایگان و رمزدار رتا؛ اپلیکیشن برنامه‌ریزی روزانه، تقویم شمسی، تایمر پومودورو و حالت نویسنده (متن‌باز و آفلاین).",
+      heroTitle: "رتا، دفترچه یادداشت فارسی رایگان، اپلیکیشن برنامه‌ریزی روزانه و تایمر پومودورو",
       heroLead:
-        "یادداشت‌ها، کارهای روزانه، برنامه‌ریزی تقویم، جلسات مطالعه و اسناد خود را در یک محیط ساده، روان و کاملاً آفلاین مدیریت کنید. رتا یک اپلیکیشن یادداشت‌برداری و بهره‌وری برای اندروید است که بدون ثبت‌نام و بدون ارسال اطلاعات به هیچ سروری، نوشته‌های فارسی و انگلیسی، فایل‌های PDF و Word و تایمر پومودوروی شما را یکجا نگه می‌دارد.",
+        "یادداشت‌ها، چک‌لیست‌های روزانه، تقویم شمسی و میلادی، جلسات مطالعه و اسناد خود را در یک محیط آرام و کاملاً آفلاین نگه دارید. رتا از نسخه ۲.۰ به‌صورت ۱۰۰٪ رایگان، بدون تبلیغ و با مجوز منبع‌باز GNU AGPLv3 برای اندروید، ویندوز، لینوکس و مک منتشر شده است و تمام داده‌های شما را بدون نیاز به حساب کاربری روی حافظه دستگاه خودتان حفظ می‌کند.",
       oneLiner:
-        "اپلیکیشن آفلاین یادداشت‌برداری، برنامه‌ریزی روزانه، مدیریت کارها و تایمر پومودورو برای اندروید؛ همراه با حالت نویسندگی، تقویم شمسی و میلادی، PDF/DOCX، نقاشی و ویس.",
-      statusLabel: "منتشرشده · v1.5.0",
-      statusTone: "rel",
-      sourceLabel: "کد اختصاصی (Closed)",
-      sourceTone: "priv",
-      stack: ["Flutter v1.5.0+10", "BLoC", "Hive", "Flutter Quill", "PDF / DOCX / HTML", "دوزبانه EN / FA"],
+        "دفترچه یادداشت فارسی رایگان و متن‌باز (GNU AGPLv3) برای برنامه‌ریزی روزانه، مدیریت کارها، تقویم شمسی و میلادی، حالت نویسنده و برنامه پومودورو؛ ۱۰۰٪ آفلاین برای اندروید و دسکتاپ.",
+      statusLabel: "منبع‌باز · v2.0.0",
+      statusTone: "os",
+      sourceLabel: "GNU AGPLv3",
+      sourceTone: "os",
+      stack: ["Flutter v2.0.0", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "۴ سیستم‌عامل · EN / FA"],
       visualKind: "phones",
       cardPreview: {
-        src: "/images/projects/rata-fa-home.webp",
-        alt: "صفحه اصلی فارسی اپلیکیشن رتا",
+        src: "/images/projects/rata-v2-desktop-home-fa.webp",
+        alt: "نمای دسکتاپ فارسی دفترچه یادداشت رتا نسخه ۲.۰ با چک‌لیست روزانه و سایدبار راست‌به‌چپ",
       },
       metrics: [
-        { value: "v1.5.0", label: "نسخه کافه‌بازار و مایکت" },
-        { value: "۱۰۰٪", label: "آفلاین روی حافظه گوشی" },
-        { value: "FA / EN", label: "تقویم شمسی و میلادی" },
-        { value: "PDF / DOCX", label: "خواندن، ویرایش و خروجی" },
+        { value: "v2.0.0", label: "انتشار متن‌باز (GNU AGPLv3)" },
+        { value: "۴ سیستم‌عامل", label: "اندروید، ویندوز، لینوکس و مک" },
+        { value: "۵ فرمت", label: "خروجی PDF، DOCX، MD، HTML و TXT" },
+        { value: "۹۱ تست", label: "تست خودکار موفق (۱۷۵ فایل دارت)" },
       ],
-      featuresHeading: "امکانات اصلی اپلیکیشن رتا",
-      featuresSub: "بدون ثبت‌نام · ذخیره‌سازی ۱۰۰٪ آفلاین روی گوشی شما",
+      downloadCtaLabel: "دانلود مستقیم اندروید و دسکتاپ ↓",
+      downloadsHeading: "دانلود و نصب دفترچه یادداشت فارسی رتا (نسخه v2.0.0)",
+      downloadsSub: "فایل‌های مستقیم اندروید، ویندوز، لینوکس و مک از گیت‌هاب (نسخه فارسی پیش‌فرض در کافه‌بازار و مایکت)",
+      downloads: [
+        {
+          os: "اندروید مستقیم (ARM64)",
+          title: "فایل APK مستقیم (اکثر گوشی‌ها)",
+          meta: "نسخه v2.0.0 · حدود ۳۳.۱ مگابایت · بدون وابستگی به مارکت (قابل تغییر به فارسی در تنظیمات)",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-android-arm64.apk",
+          buttonLabel: "دانلود APK مستقیم (ARM64) ↓",
+        },
+        {
+          os: "ویندوز ۶۴ بیتی",
+          title: "نسخه ویندوز (.zip)",
+          meta: "نسخه v2.0.0 · حدود ۲۱.۱ مگابایت · فایل زیپ را استخراج و rata.exe را اجرا کنید",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-windows-x64.zip",
+          buttonLabel: "دانلود نسخه ویندوز (.zip) ↓",
+        },
+        {
+          os: "لینوکس ۶۴ بیتی",
+          title: "نسخه لینوکس (.tar.gz)",
+          meta: "نسخه v2.0.0 · حدود ۱۸.۵ مگابایت · آرشیو را استخراج و ./rata را اجرا کنید",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-linux-x64.tar.gz",
+          buttonLabel: "دانلود نسخه لینوکس (.tar.gz) ↓",
+        },
+        {
+          os: "مک (macOS)",
+          title: "نسخه مک (.zip)",
+          meta: "نسخه v2.0.0 · حدود ۴۰.۳ مگابایت · فایل زیپ را باز و Rata.app را اجرا کنید",
+          href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-macos.zip",
+          buttonLabel: "دانلود نسخه مک (.zip) ↓",
+        },
+      ],
+      featuresHeading: "با رتا چه کارهایی می‌توانید انجام دهید",
+      featuresSub: "۱۰۰٪ رایگان · بدون تبلیغ · مجوز منبع‌باز GNU AGPLv3",
       features: [
         {
-          title: "یادداشت چندرسانه‌ای و حالت نویسندگی (Writer Mode)",
+          title: "دفترچه یادداشت اندروید و دسکتاپ با چک‌لیست و انتخاب گروهی",
           detail:
-            "ویرایشگر پیشرفته متن با دسته‌بندی، جستجوی سریع، افزودن تصویر داخل متن، نقاشی و طراحی در یادداشت‌ها، ضبط و پیوست ویس درون متن و ناوبری فصل‌به‌فصل برای نوشته‌های طولانی و کتاب‌نویسی.",
+            "یادداشت‌های روزانه را با تصویر، نقاشی دستی و یادداشت صوتی ثبت کنید و کارهای انجام‌شده را مستقیم از صفحه اصلی تیک بزنید. با نگه داشتن انگشت روی کارت‌ها می‌توانید چند یادداشت یا لیست کار را هم‌زمان پین، محبوب، بایگانی یا به سطل زباله ۷ روزه منتقل کنید.",
         },
         {
-          title: "مدیریت کارها (Todo) و تقویم خودکار شمسی و میلادی",
+          title: "مدیریت کارهای روزانه و تقویم شمسی و میلادی با یادآور دقیق",
           detail:
-            "برنامه‌ریزی روزانه، چک‌لیست کارها، ثبت رویدادهای شخصی و یادآور محلی؛ با تغییر زبان برنامه بین فارسی و انگلیسی تقویم خودکار بین شمسی و میلادی جابه‌جا می‌شود (یا از تنظیمات دستی انتخاب می‌شود).",
+            "کارهای روزانه، یادداشت‌ها و رویدادهای شخصی خود را روی تقویم شمسی با مناسبت‌های ایران (یا تقویم میلادی در زبان انگلیسی) ببینید. برای هر کار یادآور دقیق بگذارید و مستقیم از نوار اعلان گوشی آن را تکمیل یا بی‌صدا کنید.",
         },
         {
-          title: "تایمر پومودورو و تحلیل عملکرد بهره‌وری",
+          title: "حالت نویسنده (Writer Mode)، پی‌دی‌اف خوان و فایل ورد",
           detail:
-            "جلسات تمرکز ۲۵ دقیقه‌ای همراه با صداهای محیطی مطالعه و بخش تحلیل عملکرد و گزارش بهره‌وری برای دنبال کردن میزان تمرکز و پیشرفت روی اهداف روزانه.",
+            "متن‌های طولانی، جزوه‌ها و فصل‌های کتاب را در ویرایشگر آرام و فصل‌به‌فصل بنویسید. فایل‌های PDF را درون برنامه بخوانید، فایل‌های Word (DOCX) را ویرایش کنید و از نوشته‌های خود در ۵ فرمت PDF، DOCX، Markdown، HTML و TXT خروجی بگیرید.",
         },
         {
-          title: "نمایشگر PDF و ورودی و خروجی PDF، DOCX و HTML",
+          title: "برنامه و تایمر پومودورو، حالت ذن و گزارش تمرکز",
           detail:
-            "مطالعه مستقیم فایل‌های PDF درون برنامه، خواندن و ویرایش اسناد Word (DOCX) و ساخت مستقیم خروجی PDF، DOCX و HTML از یادداشت‌ها و فصل‌های نوشته‌شده.",
+            "بازه‌های تمرکز ۲۵ دقیقه‌ای (با استراحت ۵ و ۱۵ دقیقه‌ای) را به هر یادداشت یا لیست کار وصل کنید، روند تمرکز روزانه و هفتگی و زنجیره تداوم (Streak) خود را ببینید و هنگام مطالعه حالت ذن را فعال کنید.",
         },
         {
-          title: "حریم خصوصی ۱۰۰٪ آفلاین روی دستگاه + سطل زباله و بکاپ",
+          title: "دفترچه یادداشت رمزدار با اثرانگشت و بکاپ آفلاین .ratabackup",
           detail:
-            "تمام یادداشت‌ها، ویس‌ها و فایل‌های شما فقط روی حافظه گوشی ذخیره می‌شوند و به هیچ سرور خارجی منتقل نمی‌شوند؛ همراه با سطل زباله ۷ روزه و بکاپ آفلاین JSON برای بازیابی روی گوشی جدید.",
+            "از یادداشت‌های شخصی با رمز ۴ رقمی (ذخیره‌شده با هش نمک‌دار SHA-256) همراه با اثرانگشت یا تشخیص چهره محافظت کنید و هر زمان خواستید از کل اطلاعات فایل پشتیبان .ratabackup بگیرید و روی دستگاه جدید بازیابی کنید.",
         },
         {
-          title: "تراز دقیق متن‌های دوزبانه فارسی و انگلیسی",
+          title: "رابط کاربری واکنش‌گرا برای موبایل و دسکتاپ + ۴ تم رنگی",
           detail:
-            "نوشتن اصطلاح انگلیسی، لینک یا کد وسط پاراگراف فارسی جهت خط و نقطه‌گذاری را به هم نمی‌ریزد و رابط کاربری مدرن آن در حالت روشن و تیره روان اجرا می‌شود.",
+            "چیدمان هوشمند RataAdaptiveShell در گوشی با نوار پایین شناور و ویجت صفحه اصلی، و در دسکتاپ با سایدبار شیشه‌ای، نمای چندستونه یادداشت‌ها و تقویم دوپنله اجرا می‌شود؛ همراه با ۴ تم رنگی (سبز، رز، آبی و کهربایی) در حالت روشن و تاریک.",
         },
       ],
       quickStartHeading: "شروع سریع در ۳ قدم",
       quickStartSteps: [
         {
-          title: "نصب بدون ساخت حساب",
+          title: "نصب رایگان بدون ساخت حساب کاربری",
           detail:
-            "اپلیکیشن رتا را از کافه‌بازار یا مایکت نصب کنید و بدون ثبت‌نام مستقیم وارد محیط کار شوید.",
+            "رتا را از کافه‌بازار یا مایکت (با پیش‌فرض فارسی و تقویم شمسی) یا فایل مستقیم اندروید، ویندوز، لینوکس و مک نصب کنید و بدون ثبت‌نام وارد دفترچه محلی خود شوید.",
         },
         {
-          title: "انتخاب تقویم و ساخت اولین یادداشت",
+          title: "انتخاب زبان، تقویم و تم رنگی",
           detail:
-            "زبان و تقویم دلخواهتان (شمسی یا میلادی) را تنظیم کنید و اولین یادداشت متنی، تصویری، نقاشی، ویس یا لیست کارها را بسازید.",
+            "زبان فارسی یا انگلیسی، تقویم شمسی یا میلادی و یکی از ۴ تم رنگی روشن یا تاریک را انتخاب کنید و اولین یادداشت یا چک‌لیست روزانه را بسازید.",
         },
         {
-          title: "تمرکز با پومودورو و خروجی سند",
+          title: "تمرکز، خروجی سند و بکاپ آفلاین",
           detail:
-            "هنگام مطالعه تایمر پومودورو را روشن کنید، گزارش بهره‌وری خود را ببینید و هر زمان خواستید خروجی PDF، DOCX یا HTML بگیرید یا بکاپ آفلاین ذخیره کنید.",
+            "تایمر پومودورو را به کار روزانه وصل کنید، از نوشته‌ها خروجی PDF، DOCX یا Markdown بگیرید و هر زمان خواستید با فایل .ratabackup نسخه پشتیبان ذخیره کنید.",
         },
       ],
-      galleryNote: "اسکرین‌شات‌های واقعی گرفته‌شده از محیط کاربری فارسی و تمرکز رتا",
+      securityHeading: "مدل امنیتی و حریم خصوصی",
+      securityTable: {
+        headers: ["لایه", "نحوه محافظت رتا از داده‌های شما"],
+        rows: [
+          [
+            "صفر سرور میانی و صفر تبلیغ",
+            "هیچ حساب کاربری، سرور ابری، ردیاب یا تبلیغی در کار نیست؛ تمام یادداشت‌ها، چک‌لیست‌ها و رویدادها ۱۰۰٪ آفلاین روی حافظه دستگاه می‌مانند.",
+          ],
+          [
+            "قفل برنامه و بیومتریک",
+            "رمز ۴ رقمی با هش نمک‌دار SHA-256 ذخیره می‌شود و در کنار اثرانگشت یا تشخیص چهره سیستم‌عامل از دسترسی ناخواسته جلوگیری می‌کند.",
+          ],
+          [
+            "بکاپ و انتقال آفلاین",
+            "کل دفترچه در یک فایل محلی .ratabackup ذخیره می‌شود تا انتقال بین اندروید، ویندوز، لینوکس و مک بدون نیاز به اینترنت و با انتخاب خودتان انجام شود.",
+          ],
+          [
+            "جداسازی کانال‌های انتشار",
+            "نسخه‌های مستقیم اندروید و دسکتاپ هیچ کتابخانه مارکتی ندارند؛ نسخه‌های کافه‌بازار و مایکت نیز با ایزولاسیون دقیق مانیفست جداگانه ساخته می‌شوند.",
+          ],
+        ],
+      },
+      galleryNote: "اسکرین‌شات‌های واقعی و خام نسخه ۲.۰ از محیط دسکتاپ (1360x860) و موبایل فارسی رتا",
+      desktopScreenshots: [
+        {
+          src: "/images/projects/rata-v2-desktop-home-fa.webp",
+          alt: "نمای صفحه اصلی دسکتاپ فارسی رتا نسخه ۲.۰ با سایدبار راست‌به‌چپ و چک‌لیست‌های روزانه",
+          caption: "نمای اصلی دسکتاپ و چک‌لیست‌ها (تم روشن سبز)",
+          detail: "سایدبار جمع‌شونده، چیدمان چندستونه کارت‌ها، تیک مستقیم کارها و زنجیره تمرکز روزانه.",
+        },
+        {
+          src: "/images/projects/rata-v2-desktop-calendar-fa.webp",
+          alt: "تقویم دوپنله شمسی در نسخه دسکتاپ فارسی رتا با تم تاریک سبز",
+          caption: "تقویم دوپنله شمسی و برنامه‌های روز (تم تاریک سبز)",
+          detail: "نمایش هم‌زمان تقویم ماهانه شمسی در کنار یادداشت‌ها، رویدادهای شخصی و پیشرفت چک‌لیست‌های همان روز.",
+        },
+        {
+          src: "/images/projects/rata-v2-desktop-writer-fa.webp",
+          alt: "حالت نویسنده و ویرایشگر پیشرفته متن در نسخه دسکتاپ فارسی رتا",
+          caption: "حالت نویسنده (Writer Mode) در دسکتاپ",
+          detail: "شمارشگر زنده کلمه و زمان مطالعه، پیوست تصویر، نقاشی و یادداشت صوتی همراه با خروجی ۵ فرمت.",
+        },
+      ],
       screenshots: [
         {
-          src: "/images/projects/rata-fa-home.webp",
-          alt: "نمای صفحه اصلی فارسی اپلیکیشن رتا با لیست یادداشت‌ها و دسترسی سریع",
-          caption: "نمای اصلی، برنامه‌ریزی و دسته‌بندی",
-          detail: "محیط ساده و جستجوی آنی در میان یادداشت‌ها و کارهای روزانه بدون نیاز به اینترنت.",
+          src: "/images/projects/rata-v2-mobile-home-fa.webp",
+          alt: "صفحه اصلی فارسی دفترچه یادداشت رتا نسخه ۲.۰ در اندروید با نوار پایین شناور",
+          caption: "صفحه اصلی اندروید و چک‌لیست‌ها (تم روشن سبز)",
+          detail: "نوار پایین شناور، تیک مستقیم کارها از صفحه اصلی و انتخاب گروهی کارت‌ها با نگه داشتن انگشت.",
         },
         {
-          src: "/images/projects/rata-fa-writer.webp",
-          alt: "حالت نویسندگی و ویرایشگر پیشرفته رتا با پشتیبانی کامل از چیدمان راست‌به‌چپ",
-          caption: "حالت نویسندگی، نقاشی، ویس و خروجی سند",
-          detail: "مدیریت فصل‌ها، تصویر، طراحی، ویس و خروجی آماده PDF، DOCX و HTML بدون به‌هم‌ریختگی متن فارسی.",
+          src: "/images/projects/rata-v2-mobile-pomodoro-fa.webp",
+          alt: "تایمر پومودورو فارسی رتا نسخه ۲.۰ در اندروید با تم تاریک کهربایی",
+          caption: "تایمر پومودورو و تحلیل تمرکز (تم تاریک کهربایی)",
+          detail: "بازه‌های تمرکز ۲۵ دقیقه‌ای، اتصال به یادداشت فعال، گزارش روزانه و هفتگی و صداهای آرامش‌بخش مطالعه.",
         },
         {
-          src: "/images/projects/rata-fa-pomodoro.webp",
-          alt: "بخش تایمر تمرکز پومودورو در اپلیکیشن رتا",
-          caption: "تایمر پومودورو و تحلیل بهره‌وری",
-          detail: "جلسات تمرکز ۲۵ دقیقه‌ای، صداهای محیطی مطالعه و گزارش عملکرد روزانه و هفتگی.",
+          src: "/images/projects/rata-v2-mobile-writer-fa.webp",
+          alt: "حالت نویسنده و ویرایشگر فارسی رتا نسخه ۲.۰ در اندروید با چیدمان راست‌به‌چپ",
+          caption: "حالت نویسنده موبایل و خروجی سند",
+          detail: "نوشتن فصل‌به‌فصل، خواندن PDF، ویرایش فایل ورد (DOCX) و خروجی PDF، DOCX، Markdown، HTML و TXT.",
         },
       ],
       sections: [
         {
-          eyebrow: "معماری و سرعت",
-          heading: "فلاتر (v1.5.0+10) با الگوی BLoC و دیتابیس محلی Hive",
-          body: "جداسازی شفاف منطق تجاری و تبدیل تقویم شمسی و میلادی از رابط کاربری باعث می‌شود رتا بدون معطلی شبکه اجرا شود و جستجو میان بیش از ۵۰۰ یادداشت روی گوشی‌های میان‌رده کاملاً روان بماند.",
+          eyebrow: "معماری و مقیاس",
+          heading: "۱۷۵ فایل دارت، RataAdaptiveShell و ۹۱ تست خودکار",
+          body: "در نسخه ۲.۰، ساختار برنامه با Flutter، الگوی BLoC (flutter_bloc)، مسیریابی go_router و دیتابیس محلی Hive CE بازطراحی شده است تا یک کد واحد هم روی گوشی اندروید و هم روی نمایشگرهای عریض ویندوز، لینوکس و مک با سایدبار جمع‌شونده، تقویم دوپنله و چیدمان چندستونه روان کار کند. منطق ذخیره داده، مبدل اسناد، انتخاب گروهی و بکاپ زیر پوشش ۹۱ تست خودکار در ۱۵ مجموعه تست قرار دارند.",
         },
         {
-          eyebrow: "ابزارهای سند، رسانه و مارکت",
-          heading: "ویرایشگر پیشرفته، PDF/DOCX/HTML و بیلد مجزای بازار و مایکت",
-          body: "ویرایشگر flutter_quill همراه با تخته نقاشی، برش تصویر و پیوست ویس (record و just_audio)، نمایشگر pdfrx، تبدیلگر PDF/DOCX/HTML و اعلان‌های محلی زمان‌بندی‌شده کاملاً روی دستگاه اجرا می‌شوند و پرداخت درون‌برنامه‌ای بازار و مایکت با --dart-define از هسته جدا شده است.",
+          eyebrow: "ابزارهای سند و ایزولاسیون انتشار",
+          heading: "ویرایشگر Quill، خروجی ۵ فرمت و بیلدهای مستقل",
+          body: "ویرایشگر flutter_quill همراه با تخته نقاشی، برش تصویر و پیوست صوتی (record و just_audio)، نمایشگر pdfrx، خواندن و ویرایش DOCX و خروجی ۵ فرمت (PDF، DOCX، Markdown، HTML و TXT) کاملاً روی دستگاه اجرا می‌شوند. تفکیک زمان بیلد با --dart-define باعث می‌شود نسخه مستقیم اندروید و دسکتاپ هیچ وابستگی به مارکت‌ها نداشته باشد و نسخه‌های کافه‌بازار و مایکت (ir.hita.rata) نیز با مانیفست مجزا ساخته شوند.",
         },
       ],
       relatedLinks: [
@@ -1739,35 +1891,36 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "معماری داده و مدیریت وضعیت ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "رتا یک محصول تجاری با سورس خصوصی است و با شناسه ir.hita.rata در کافه‌بازار و مایکت منتشر شده است. برای حفظ حقوق محصول و زیرساخت فروش، مخزن کد خصوصی می‌ماند و نسخه رسمی از استورها قابل دریافت است.",
+        "رتا از نسخه ۲.۰.۰ به‌صورت کاملاً رایگان و متن‌باز تحت مجوز GNU AGPLv3 روی گیت‌هاب منتشر می‌شود. طبق فایل NOTICE مخزن، نام برند «رتا / Rata»، لوگو و شناسه رسمی ir.hita.rata برای انتشارهای رسمی محفوظ است و هر نسخه تغییریافته باید با نام و شناسه مستقل منتشر شود.",
       externalLinks: [
-        { label: "دریافت رتا از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
-        { label: "دریافت رتا از مایکت ↗", href: "https://myket.ir/app/ir.hita.rata" },
+        { label: "مشاهده سورس رتا در گیت‌هاب ↗", href: "https://github.com/erfanhita/rata" },
+        { label: "دریافت از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
+        { label: "دریافت از مایکت ↗", href: "https://myket.ir/app/ir.hita.rata" },
       ],
       faq: [
         {
-          q: "آیا یادداشت‌ها و فایل‌های من در رتا روی سرور ذخیره می‌شوند؟",
-          a: "تمام یادداشت‌ها، کارها، ویس‌ها و فایل‌های شما به‌صورت ۱۰۰٪ آفلاین درون حافظه محلی گوشی (Hive) ذخیره می‌شوند و به هیچ سرور خارجی ارسال نمی‌شوند.",
+          q: "آیا یادداشت‌ها و فایل‌های من در رتا به سرور ارسال می‌شوند؟",
+          a: "خیر. تمام یادداشت‌ها، چک‌لیست‌ها، ویس‌ها، رویدادهای تقویم و فایل‌های پشتیبان ۱۰۰٪ آفلاین روی حافظه محلی دستگاه (Hive CE) ذخیره می‌شوند و هیچ حساب کاربری یا سروری وجود ندارد.",
         },
         {
-          q: "اگر گوشی‌ام را عوض کنم چطور یادداشت‌هایم را منتقل کنم؟",
-          a: "از بخش پشتیبان‌گیری یک فایل بکاپ آفلاین JSON ذخیره کنید و روی گوشی جدید با گزینه «ادغام» یا «جایگزینی کامل» بازیابی کنید تا تمام اطلاعاتتان برگردد.",
+          q: "چطور اطلاعاتم را به گوشی یا لپ‌تاپ جدید منتقل کنم؟",
+          a: "در بخش تنظیمات یک فایل پشتیبان .ratabackup تهیه کنید، آن را به گوشی یا کامپیوتر جدید منتقل کنید و گزینه بازیابی نسخه پشتیبان را بزنید.",
         },
         {
-          q: "رتا از چه فرمت‌های سندی برای باز کردن و خروجی گرفتن پشتیبانی می‌کند؟",
-          a: "رتا هم نمایشگر داخلی PDF دارد، هم فایل‌های DOCX را می‌خواند و ویرایش می‌کند و هم از نوشته‌های شما خروجی آماده PDF، DOCX و HTML می‌سازد.",
+          q: "رتا از چه فرمت‌های سندی برای خواندن و خروجی گرفتن پشتیبانی می‌کند؟",
+          a: "رتا نمایشگر داخلی PDF دارد، فایل‌های Word (DOCX) را می‌خواند و ویرایش می‌کند و از یادداشت‌ها در ۵ فرمت PDF، DOCX، Markdown، HTML و TXT خروجی می‌سازد.",
         },
         {
-          q: "اپلیکیشن رتا را از کجا می‌توان نصب کرد؟",
-          a: "نسخه رسمی v1.5.0+10 با نام رتا (Rata) و شناسه ir.hita.rata روی کافه‌بازار و مایکت منتشر شده است و مخزن سورس به دلیل زیرساخت فروش خصوصی است.",
+          q: "تفاوت نسخه کافه‌بازار و مایکت با دانلود مستقیم گیت‌هاب چیست؟",
+          a: "تمامی امکانات در هر دو نسخه کاملاً برابر، رایگان و بدون تبلیغ هستند. نسخه‌های کافه‌بازار و مایکت با زبان پیش‌فرض فارسی و تقویم شمسی باز می‌شوند؛ نسخه‌های مستقیم اندروید، ویندوز، لینوکس و مک با زبان پیش‌فرض انگلیسی و تقویم میلادی اجرا می‌شوند و هیچ وابستگی به مارکت‌ها ندارند (البته در تنظیمات هر زمان قابل تغییرند).",
         },
         {
-          q: "اگر در یک یادداشت فارسی، عبارت انگلیسی یا تاریخ بنویسیم چه می‌شود؟",
-          a: "مثلاً اگر وسط یک پاراگراف فارسی کد یا اصطلاح انگلیسی بنویسید، جهت راست‌به‌چپ یا چپ‌به‌راست هر پاراگراف مستقل تنظیم می‌شود و تقویم همگام با زبان برنامه بین شمسی و میلادی جابه‌جا می‌شود.",
+          q: "اگر وسط پاراگراف فارسی عبارت انگلیسی بنویسم یا تقویم را عوض کنم چه می‌شود؟",
+          a: "جهت چپ‌به‌راست یا راست‌به‌چپ هر پاراگراف به‌طور مستقل تشخیص داده می‌شود تا خط‌ها به هم نریزند و با تغییر زبان بین فارسی و انگلیسی، تقویم نیز بین شمسی و میلادی هماهنگ می‌شود.",
         },
         {
-          q: "اگر یک یادداشت مهم به‌اشتباه پاک شود راه برگشت دارد؟",
-          a: "یادداشت‌های حذف‌شده ابتدا به سطل زباله داخلی می‌روند تا پیش از حذف نهایی بتوانید آن‌ها را با یک لمس بازیابی کنید.",
+          q: "آیا یادداشت‌های حذف‌شده یا شخصی در رتا محافظت می‌شوند؟",
+          a: "یادداشت‌های حذف‌شده ابتدا تا ۷ روز در سطل زباله داخلی می‌مانند تا در صورت نیاز بازیابی شوند و برای حفظ حریم خصوصی نیز می‌توانید قفل ۴ رقمی به همراه اثرانگشت یا تشخیص چهره را فعال کنید.",
         },
       ],
     },
@@ -2062,17 +2215,17 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "Shipping Standard",
       noteTitle: "Real devices, real stores, transparent code status.",
       noteBody:
-        "Open-source systems like ARZHIVA publish 934 Kotlin source files, 421 passing tests, and 5 architecture decision records under GNU AGPLv3. Store releases like Rata and Babri Khan provide direct Bazaar and Myket links while keeping private product code protected.",
+        "Open-source systems like ARZHIVA (934 Kotlin files, 421 passing tests, 5 ADRs) and Rata v2.0.0 (175 Dart files, 91 passing tests across 4 OSes) publish full repositories under GNU AGPLv3 on GitHub. Commercial store games like Babri Khan link straight to official Cafe Bazaar and Myket releases while keeping source code private.",
       bottomCta: { label: "Inspect SerpTect Web Workspace →", href: "/projects/serptect/" },
       otherPillarCta: { label: "Switch to SEO Architecture", href: "/seo/" },
       faq: [
         {
           q: "When do you choose Kotlin Multiplatform over Flutter?",
-          a: "Kotlin Multiplatform works best when an app shares complex cryptographic, file I/O, or native TDLib logic across Android and desktop OS targets (like ARZHIVA across 4 OSes), while Flutter fits mobile-first UI speed (like Rata).",
+          a: "Kotlin Multiplatform works best when an app shares native cryptography, file I/O, or C/TDLib interop across Android and desktop targets (like ARZHIVA), while Flutter shines for fast adaptive bilingual UI and unified rendering across mobile and desktop (like Rata v2.0.0).",
         },
         {
           q: "Which of your software projects are open source vs closed source?",
-          a: "ARZHIVA (GNU AGPLv3) and the sanitized core engine of SerpTect (Apache 2.0) are open source on GitHub, whereas commercial store apps Rata (v1.5.0+10) and Babri Khan (v1.3.0) stay private to protect store infrastructure.",
+          a: "ARZHIVA (GNU AGPLv3), Rata v2.0.0 (GNU AGPLv3), and SerpTect (Apache 2.0) are open source on GitHub, whereas the commercial store game Babri Khan (v1.3.0) stays private to protect store infrastructure.",
         },
         {
           q: "How do you handle bilingual English and Persian interfaces in mobile apps?",
@@ -2185,17 +2338,17 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
       noteEyebrow: "استاندارد انتشار",
       noteTitle: "اجرای واقعی روی گوشی و شفافیت کامل در کد.",
       noteBody:
-        "پروژه‌های منبع‌باز مثل آرژیوا با ۹۳۴ فایل کاتلین، ۴۲۱ تست و ۵ سند معماری زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند. مثلاً در محصولات تجاری مثل رتا و ببری خان، رابط کاربری واقعی را می‌بینید و مستقیماً به کافه‌بازار و مایکت هدایت می‌شوید.",
+        "پروژه‌های منبع‌باز مثل آرژیوا (۹۳۴ فایل کاتلین، ۴۲۱ تست و ۵ سند معماری) و رتا نسخه ۲.۰ (۱۷۵ فایل دارت و ۹۱ تست روی ۴ سیستم‌عامل) زیر مجوز GNU AGPLv3 در گیت‌هاب قرار دارند و بازی تجاری ببری خان نیز مستقیماً در کافه‌بازار و مایکت در دسترس است.",
       bottomCta: { label: "بررسی رابط وب سرپتکت ←", href: "/fa/projects/serptect/" },
       otherPillarCta: { label: "ورود به بخش سئو", href: "/fa/seo/" },
       faq: [
         {
           q: "در پروژه‌های واقعی چه زمانی سراغ Kotlin Multiplatform می‌روید و چه زمانی فلاتر؟",
-          a: "وقتی محصولی مثل آرژیوا نیاز به اشتراک‌گذاری منطق رمزنگاری، کار با فایل یا TDLib هم‌زمان روی اندروید و سه سیستم‌عامل دسکتاپ دارد، KMP انتخاب دقیق‌تری است؛ برای اپلیکیشن‌های موبایلی سریع و دوزبانه مثل رتا، فلاتر سرعت ساخت بالاتری می‌دهد.",
+          a: "وقتی محصولی مثل آرژیوا نیاز به اشتراک‌گذاری منطق رمزنگاری، کار با فایل یا TDLib هم‌زمان روی اندروید و دسکتاپ دارد، KMP انتخاب دقیق‌تری است؛ برای ساخت سریع رابط کاربری یکپارچه و دوزبانه روی موبایل و دسکتاپ مانند رتا نسخه ۲.۰، فلاتر چابکی بالاتری می‌دهد.",
         },
         {
           q: "کدام پروژه‌های شما منبع‌باز هستند و کدام‌ها سورس بسته دارند؟",
-          a: "آرژیوا (GNU AGPLv3) و موتور پاک‌سازی‌شده سرپتکت (Apache 2.0) به‌صورت منبع‌باز در گیت‌هاب منتشر شده‌اند؛ اپلیکیشن‌های تجاری رتا (v1.5.0+10) و ببری خان (v1.3.0) به دلیل زیرساخت فروش و مارکت‌ها سورس خصوصی دارند.",
+          a: "آرژیوا (GNU AGPLv3)، رتا نسخه ۲.۰ (GNU AGPLv3) و سرپتکت (Apache 2.0) به‌صورت منبع‌باز در گیت‌هاب منتشر شده‌اند و فقط بازی تجاری ببری خان (v1.3.0) به دلیل زیرساخت فروش سورس خصوصی دارد.",
         },
         {
           q: "پشتیبانی واقعی از فارسی و انگلیسی در اپ‌های موبایل چطور انجام می‌شود؟",
@@ -2429,14 +2582,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "Mobile & Desktop · Shipped Builds",
       h1: "Flutter and cross-platform apps built for daily trust.",
       lead: "Shared codebases only help users when they feel crisp on every device. Whether shipping Kotlin Multiplatform desktop/Android tools or native Jetpack Compose and Flutter applications, attention stays on responsive UI timing, local storage reliability, and true bilingual RTL/LTR craft.",
-      primaryCta: { label: "See Rata Features →", href: "/projects/rata-note/" },
+      primaryCta: { label: "Explore Rata v2.0.0 →", href: "/projects/rata/" },
       secondaryCta: { label: "View Babri Khan Modes →", href: "/projects/babri-khan/" },
       blocks: [
         {
-          eyebrow: "01 · Shipped Product",
-          heading: "Flutter + BLoC + Hive Offline Precision",
-          body: "Rata (v1.5.0+10 on Cafe Bazaar and Myket) opens straight into local Hive storage with zero mandatory account setup. Predictable BLoC state streams keep filtering across 500+ notes, Pomodoro analytics, rich Quill editing with sketches and voice memos, and PDF/DOCX/HTML export responsive on mid-tier Android phones.",
-          tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "Jalali / Gregorian"],
+          eyebrow: "01 · Open-Source Flutter Product",
+          heading: "Flutter + BLoC + Hive CE Across 4 Operating Systems",
+          body: "Rata v2.0.0 (open source under GNU AGPLv3, 175 Dart files, 91 passing tests) opens straight into local Hive CE storage on Android, Windows, Linux, and macOS with 0 account setup. Predictable BLoC streams keep checklists, dual Gregorian/Jalali calendars, Pomodoro stats, Quill editing, and 5-format document export responsive across phones and desktops.",
+          tags: ["Flutter v2.0.0", "BLoC", "Hive CE", "GNU AGPLv3"],
         },
         {
           eyebrow: "02 · Native & Multiplatform Craft",
@@ -2770,14 +2923,14 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "موبایل و دسکتاپ · محصولات واقعی",
       h1: "برنامه‌نویسی فلاتر و کراس‌پلتفرم برای کار روان و آفلاین.",
       lead: "کد مشترک زمانی ارزش دارد که کاربر روی گوشی و دسکتاپ هیچ افت سرعتی حس نکند. از فلاتر و Jetpack Compose تا Kotlin Multiplatform، تمرکز من روی حس تایپ، ذخیره‌سازی سریع و طراحی بومی دوزبانه است.",
-      primaryCta: { label: "مشاهده امکانات رتا ←", href: "/fa/projects/rata-note/" },
+      primaryCta: { label: "مشاهده و دانلود رتا ۲.۰ ←", href: "/fa/projects/rata/" },
       secondaryCta: { label: "بررسی بازی ببری خان ←", href: "/fa/projects/babri-khan/" },
       blocks: [
         {
-          eyebrow: "۰۱ · محصول منتشرشده",
-          heading: "فلاتر، BLoC و سرعت آفلاین Hive",
-          body: "رتا (نسخه v1.5.0+10 در کافه‌بازار و مایکت) بدون نیاز به اینترنت و ثبت‌نام باز می‌شود و ویرایشگر پیشرفته متن، نقاشی، ویس، خروجی PDF/DOCX/HTML و تحلیل پومودورو را با تقویم شمسی و میلادی ترکیب می‌کند. پیمایش و جستجو میان بیش از ۵۰۰ یادداشت با ذخیره‌سازی محلی Hive و جریان‌های BLoC روی گوشی‌های میان‌رده کاملاً روان اجرا می‌شود.",
-          tags: ["Flutter v1.5.0+10", "BLoC", "Hive", "تقویم شمسی"],
+          eyebrow: "۰۱ · محصول منبع‌باز فلاتر",
+          heading: "فلاتر، BLoC و سرعت آفلاین Hive CE روی ۴ سیستم‌عامل",
+          body: "رتا نسخه ۲.۰ (منبع‌باز تحت GNU AGPLv3 با ۱۷۵ فایل دارت و ۹۱ تست موفق) بدون نیاز به اینترنت و ثبت‌نام روی اندروید، ویندوز، لینوکس و مک اجرا می‌شود و چک‌لیست روزانه، ویرایشگر نویسندگی، خروجی ۵ فرمت، قفل بیومتریک و تحلیل پومودورو را با تقویم شمسی و میلادی ترکیب می‌کند.",
+          tags: ["Flutter v2.0.0", "BLoC", "Hive CE", "GNU AGPLv3"],
         },
         {
           eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
@@ -3204,17 +3357,17 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       "About Erfan Hita: 50% technical SEO architecture and 50% Kotlin Multiplatform & Flutter software engineering with real shipped products.",
     eyebrow: "About · Erfan Hita",
     h1: "Two halves of the same technical craft.",
-    lead: "Erfan Hita is an independent Technical SEO Architect and Software Engineer serving product founders, engineering teams, and bilingual Persian/English businesses—shipping open-source systems (SerpTect, ARZHIVA) and live Android apps (Rata, Babri Khan).",
+    lead: "Erfan Hita is an independent Technical SEO Architect and Software Engineer serving product founders, engineering teams, and bilingual Persian/English businesses—shipping open-source systems (SerpTect, ARZHIVA, Rata) and live Android releases (Babri Khan).",
     bioHeading: "How both sides reinforce each other",
     bioBody1:
       "Understanding compilers, state management, HTTP routing, and browser rendering changes how you audit websites. Instead of handing developers vague SEO checklists, I trace exact bottlenecks in template code, hydration boundaries, canonical rules, and redirect logic.",
     bioBody2:
-      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (170 core modules, 236 Python files) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata in Flutter (v1.5.0+10), and Babri Khan in native Jetpack Compose (v1.3.0).",
+      "Conversely, running SERP analysis and technical audits shapes how I design digital products—from SerpTect (170 core modules, 236 Python files) to ARZHIVA 2.0 (934 Kotlin files across 4 OSes), Rata v2.0.0 in Flutter (175 Dart files across 4 OSes), and Babri Khan in native Jetpack Compose (v1.3.0).",
     principlesHeading: "Operating Standards",
     principles: [
       {
         title: "Honest Status Labels",
-        text: "Every project explicitly states whether it is Open Source (ARZHIVA under GNU AGPLv3 and SerpTect under Apache 2.0) or Released Closed Source on app stores (Rata and Babri Khan).",
+        text: "Every project explicitly states whether it is Open Source (ARZHIVA and Rata under GNU AGPLv3, SerpTect under Apache 2.0) or Released Closed Source on app stores (Babri Khan).",
       },
       {
         title: "Verifiable Code & Real UI",
@@ -3238,7 +3391,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "Where can I verify the projects showcased on erfanhita.com?",
-        a: "ARZHIVA (GNU AGPLv3) and SerpTect (Apache 2.0) expose full open-source repositories on github.com/erfanhita, while Rata and Babri Khan link directly to live official pages on Cafe Bazaar and Myket.",
+        a: "ARZHIVA (GNU AGPLv3), Rata v2.0.0 (GNU AGPLv3), and SerpTect (Apache 2.0) expose full open-source repositories on github.com/erfanhita, while Rata and Babri Khan also link directly to official pages on Cafe Bazaar and Myket.",
       },
       {
         q: "Can we collaborate specifically on either SEO architecture or software engineering?",
@@ -3252,17 +3405,17 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       "آشنایی با عرفان هیتا؛ ترکیب سئو تکنیکال و معماری وب با توسعه اپلیکیشن‌های موبایل و دسکتاپ بر پایه محصولات منتشرشده و کدهای واقعی.",
     eyebrow: "درباره من · عرفان هیتا",
     h1: "مهندسی سئو و توسعه نرم‌افزار در یک مسیر واحد.",
-    lead: "عرفان هیتا متخصص مستقل سئو تکنیکال و مهندس نرم‌افزار است که برای تیم‌های فنی، صاحبان محصول و کسب‌وکارهای فارسی و انگلیسی کار می‌کند؛ حاصل این مسیر ابزارهای منبع‌باز (سرپتکت، آرژیوا) و اپلیکیشن‌های منتشرشده (رتا، ببری خان) است.",
+    lead: "عرفان هیتا متخصص مستقل سئو تکنیکال و مهندس نرم‌افزار است که برای تیم‌های فنی، صاحبان محصول و کسب‌وکارهای فارسی و انگلیسی کار می‌کند؛ حاصل این مسیر ابزارها و اپلیکیشن‌های منبع‌باز (سرپتکت، آرژیوا، رتا) و بازی اندرویدی منتشرشده (ببری خان) است.",
     bioHeading: "چطور این دو مسیر همدیگر را کامل می‌کنند",
     bioBody1:
       "وقتی خودت کد بنویسی، سئو دیگر حدس زدن نیست. به‌جای نوشتن توصیه‌های مبهم، مشکل را مستقیماً در کد قالب، تفاوت سورس اولیه و DOM رندرشده، ساختار کنونیکال و ریدایرکت‌ها پیدا می‌کنم.",
     bioBody2:
-      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، آرژیوا ۲.۰ با ۹۳۴ فایل کاتلین مالتی‌پلتفرم، رتا در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
+      "از طرف دیگر، عادت تحلیل دقیق داده و رفتار کاربر در گوگل کمک کرده محصولاتی مثل سرپتکت با ۱۷۰ ماژول هسته (۲۳۶ فایل پایتون)، آرژیوا ۲.۰ با ۹۳۴ فایل کاتلین مالتی‌پلتفرم، رتا ۲.۰ با ۱۷۵ فایل دارت در فلاتر و بازی ببری خان در Jetpack Compose را مرتب و قابل‌اتکا بسازم.",
     principlesHeading: "اصول کاری من",
     principles: [
       {
         title: "شفافیت کامل در وضعیت پروژه‌ها",
-        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود؛ آرژیوا (GNU AGPLv3) و سرپتکت (Apache 2.0) منبع‌باز هستند و رتا و ببری خان با سورس خصوصی منتشر شده‌اند.",
+        text: "وضعیت هر سیستم دقیقاً ثبت می‌شود؛ آرژیوا و رتا (GNU AGPLv3) و سرپتکت (Apache 2.0) منبع‌باز هستند و بازی ببری خان با سورس خصوصی منتشر شده است.",
       },
       {
         title: "اسکرین‌شات واقعی و آمار مستند",
@@ -3286,7 +3439,7 @@ export const ABOUT_COPY: Record<Lang, { metaTitle: string; metaDescription: stri
       },
       {
         q: "چطور می‌توانم از واقعی بودن پروژه‌های معرفی‌شده مطمئن شوم؟",
-        a: "کد کامل پروژه‌های منبع‌باز آرژیوا (GNU AGPLv3) و سرپتکت (Apache 2.0) در گیت‌هاب قابل مشاهده است و اپلیکیشن‌های رتا و ببری خان مستقیماً به کافه‌بازار و مایکت لینک دارند.",
+        a: "کد کامل پروژه‌های منبع‌باز آرژیوا و رتا (GNU AGPLv3) و سرپتکت (Apache 2.0) در گیت‌هاب قابل مشاهده است و رتا و ببری خان نیز مستقیماً به کافه‌بازار و مایکت لینک دارند.",
       },
       {
         q: "آیا می‌توان فقط برای سئو یا فقط برای ساخت نرم‌افزار همکاری کرد؟",

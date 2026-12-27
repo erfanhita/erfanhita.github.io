@@ -90,13 +90,36 @@ const htmlFiles = walkHtmlFiles(DIST_DIR);
 const distUrls = new Set();
 const allowIndexing = process.env.PUBLIC_ALLOW_INDEXING === "true";
 
+// Static redirect stubs served on GitHub Pages for migrated legacy slugs
+const STATIC_REDIRECTS = new Map([
+  ["/projects/rata-note/", `${ORIGIN}/projects/rata/`],
+  ["/fa/projects/rata-note/", `${ORIGIN}/fa/projects/rata/`],
+]);
+
 for (const file of htmlFiles) {
   const relDir = path.relative(DIST_DIR, path.dirname(file));
   const routePath = relDir === "" ? "/" : `/${relDir.replace(/\\/g, "/")}/`;
   const expectedUrl = `${ORIGIN}${routePath}`;
-  distUrls.add(expectedUrl);
-
   const html = fs.readFileSync(file, "utf8");
+
+  if (STATIC_REDIRECTS.has(routePath)) {
+    const targetUrl = STATIC_REDIRECTS.get(routePath);
+    if (!html.includes(`url=${targetUrl}`)) {
+      errors.push(`${routePath}: static redirect missing meta refresh to ${targetUrl}`);
+    }
+    if (!html.includes(`<link rel="canonical" href="${targetUrl}"`)) {
+      errors.push(`${routePath}: static redirect missing canonical to ${targetUrl}`);
+    }
+    if (!/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(html)) {
+      errors.push(`${routePath}: static redirect missing noindex robots meta`);
+    }
+    if (sitemapEntries.has(expectedUrl)) {
+      errors.push(`${routePath}: legacy redirect URL must not appear in sitemap-0.xml`);
+    }
+    continue;
+  }
+
+  distUrls.add(expectedUrl);
 
   // 1. Canonical check
   const canonicals = [...html.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"/g)].map(
