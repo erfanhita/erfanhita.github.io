@@ -83,20 +83,25 @@ const resolvedOgImagePath =
   ogImage ||
   (canonicalPath.includes("/serptect")
     ? isFa
-      ? "/images/projects/serptect-fa-overview.webp"
-      : "/images/projects/serptect-en-overview.webp"
+      ? "/og/og-serptect-fa.jpg"
+      : "/og/og-serptect-en.jpg"
     : canonicalPath.includes("/arzhiva")
-      ? "/images/projects/arzhiva-ui-1.webp"
+      ? isFa
+        ? "/og/og-arzhiva-fa.jpg"
+        : "/og/og-arzhiva-en.jpg"
       : canonicalPath.includes("/projects/rata")
         ? isFa
-          ? "/images/projects/rata-v2-desktop-home-fa.webp"
-          : "/images/projects/rata-v2-desktop-home-en.webp"
+          ? "/og/og-rata-fa.jpg"
+          : "/og/og-rata-en.jpg"
         : canonicalPath.includes("/babri-khan")
-          ? "/images/projects/babrikhan-v13-hero.webp"
-          : pillar === "dev"
-            ? "/assets/erfan-diptych-dev-hoodie.webp"
-            : "/assets/erfan-diptych-seo-suit.webp");
+          ? isFa
+            ? "/og/og-babrikhan-fa.jpg"
+            : "/og/og-babrikhan-en.jpg"
+          : isFa
+            ? "/og/og-home-fa.jpg"
+            : "/og/og-home-en.jpg");
 const ogImageUrl = `${siteOrigin}${resolvedOgImagePath}`;
+const isStandardOgCard = !ogImage && resolvedOgImagePath.startsWith("/og/") && resolvedOgImagePath.endsWith(".jpg");
 
 const personEntityId = `${siteOrigin}/#person`;
 const websiteEntityId = `${siteOrigin}/#website`;
@@ -479,6 +484,13 @@ const dockItems = isHome
     <meta property="og:locale:alternate" content={isFa ? "en_US" : "fa_IR"} />
   )}
   <meta property="og:image" content={ogImageUrl} />
+  {isStandardOgCard && (
+    <>
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>
+  )}
   <meta property="og:image:alt" content={title} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
