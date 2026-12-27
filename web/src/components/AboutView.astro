@@ -32,7 +32,7 @@ const data = ABOUT_COPY[lang];
       </div>
     </div>
 
-    <div class="thinker-frame" transition:name="erfan-portrait">
+    <div class="thinker-frame thinker-frame--light" transition:name="erfan-portrait">
       <picture>
         <source
           srcset="/assets/erfan-thinker-seo-suit-sm.avif 800w, /assets/erfan-thinker-seo-suit.avif 1600w"
@@ -57,7 +57,7 @@ const data = ABOUT_COPY[lang];
   <div class="container">
     <article class="editorial-split">
       <div>
-        <div class="eyebrow eyebrow--dev">{isFa ? "پشت صحنه کاری" : "Background"}</div>
+        <div class="eyebrow eyebrow--dev">{isFa ? "مسیر کاری" : "Background"}</div>
         <h2 class="display-type spec-title">{data.bioHeading}</h2>
       </div>
       <div>
@@ -125,3 +125,19 @@ const data = ABOUT_COPY[lang];
 <CryptoSupport lang={lang} id="support" altBand={true} pillar="seo" />
 
 <FaqBand lang={lang} pillar="seo" items={data.faq} altBand={false} />
+
+<section class="inner-bridge inner-bridge--seo">
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">{isFa ? "پروژه‌ی بعدی را با هم شروع کنیم" : "Let's build your next project"}</h2>
+      <p>
+        {isFa
+          ? "اگر دنبال طراحی سایت اختصاصی، اصلاح سئو یا ساخت اپلیکیشن هستید، مستقیم پیام بفرستید."
+          : "Need a fast custom website, technical SEO help, or a shipped app? Write directly."}
+      </p>
+    </div>
+    <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+      {isFa ? "شروع پروژه ←" : "Start a Project →"}
+    </a>
+  </div>
+</section>

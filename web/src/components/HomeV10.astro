@@ -1,0 +1,921 @@
+---
+import { SOCIAL_PROFILES, type FaqEntry, type Lang } from "../data/siteContent";
+import { getResponsiveImageAttrs } from "../data/imageDims";
+
+interface Props {
+  lang: Lang;
+  faq: FaqEntry[];
+}
+
+const { lang, faq } = Astro.props;
+const isFa = lang === "fa";
+const arrow = isFa ? "←" : "→";
+
+const copy = isFa
+  ? {
+      avail: "متخصص مستقل · آماده همکاری روی پروژه‌های جدی",
+      h1: "متخصص سئو تکنیکال، طراحی سایت و توسعه نرم‌افزار",
+      lead: "سایت‌های سریع و اختصاصی را از صفر طراحی و کدنویسی می‌کنم، رتبه‌شان را در گوگل با سئو تکنیکال بالا می‌آورم و اپلیکیشن موبایل و دسکتاپ می‌سازم.",
+      seoDoor: {
+        href: "/fa/seo/",
+        tag: "سئو تکنیکال · معماری سایت",
+        title: "سئو و رشد ارگانیک سایت",
+        desc: "عیب‌یابی خطاهای ایندکس و کراول، چیدمان دقیق صفحات بر اساس جستجوی واقعی و معرفی ابزار متن‌باز سرپتکت.",
+        cta: "مشاهده خدمات سئو",
+        peek: "/images/projects/serptect-fa-architecture.webp",
+        peekAlt: "پیش‌نمایش محیط فارسی ابزار سئو سرپتکت",
+        personAlt: "عرفان هیتا — خدمات سئو و رشد سایت",
+      },
+      devDoor: {
+        href: "/fa/developer/",
+        tag: "طراحی سایت · اپلیکیشن",
+        title: "طراحی سایت، اپلیکیشن و نرم‌افزار",
+        desc: "طراحی رابط کاربری و ساخت سایت اختصاصی و سئومحور، به‌همراه اپ اندروید و دسکتاپ مثل آرژیوا، رتا و ببری خان.",
+        cta: "مشاهده نمونه‌کارها و اپ‌ها",
+        peek: "/images/projects/arzhiva-mobile-nearby.webp",
+        peekAlt: "پیش‌نمایش انتقال فایل وای‌فای آرژیوا",
+        personAlt: "عرفان هیتا — طراحی سایت اختصاصی و ساخت اپلیکیشن",
+      },
+      scrollCue: "برای کشف بیشتر اسکرول کنید",
+      manifesto: ["ایده و ساختار دقیق،", "تحویل در یک محصول واقعی."],
+      deck: [
+        {
+          num: "۰۱",
+          mark: "●",
+          title: "یک نفر، هم سئو، هم طراحی، هم کد",
+          desc: "دیگر بین طراح سایت، برنامه‌نویس و سئوکار پاسکاری نمی‌شوید؛ ساختار صفحات، سرعت و کد از روز اول برای گوگل درست ساخته می‌شود.",
+          foot: "هم‌راستایی فنی",
+        },
+        {
+          num: "۰۲",
+          mark: "◆",
+          title: "طراحی و خروجی واقعی، نه قالب آماده",
+          desc: "به‌جای قالب‌های تکراری و گزارش‌های کلیشه‌ای، رابط کاربری اختصاصی، برنامه‌ی اجرایی دقیق و تغییر قابل‌اندازه‌گیری تحویل می‌گیرید.",
+          foot: "نتیجه ملموس",
+        },
+        {
+          num: "۰۳",
+          mark: "▲",
+          title: "بدون لایه آژانس و معطلی",
+          desc: "مستقیم با کسی که کار را می‌سازد در ارتباط هستید؛ تصمیم سریع‌تر، کیفیت بالاتر و شفافیت کامل.",
+          foot: "ارتباط مستقیم",
+        },
+      ],
+      workTitle: "محصولات منتخب",
+      workSub: "همین وب‌سایت نمونه‌ی زنده‌ی سبک طراحی و فرانت‌اند من است؛ در ادامه هم ابزارها و اپلیکیشن‌های واقعی‌ام را با دو نما ببینید.",
+      arzhiva: {
+        href: "/fa/projects/arzhiva/",
+        tags: "اندروید · ویندوز · لینوکس · رایگان",
+        title: "آرژیوا",
+        sub: "ARZHIVA",
+        summary: "انتقال فایل بین گوشی و کامپیوتر بدون کابل حتی با VPN روشن، همراه فضای ابری رمزنگاری‌شده روی تلگرام.",
+        tab1: "ارسال وای‌فای",
+        tab1Alt: "محیط دسکتاپ انتقال فایل وای‌فای آرژیوا",
+        tab2: "مدیریت فایل‌ها",
+        tab2Alt: "مدیریت فایل‌ها و فضای ابری رمزنگاری‌شده آرژیوا",
+        phoneAlt: "اپلیکیشن موبایل انتقال فایل آرژیوا",
+        logoAlt: "لوگوی آرژیوا",
+      },
+      serptect: {
+        href: "/fa/projects/serptect/",
+        tags: "سئو تکنیکال · اتوماسیون · رایگان",
+        title: "سرپتکت",
+        sub: "SerpTect",
+        summary: "مشکلات پنهان ایندکس و معماری سایت را پیدا می‌کند و مستقیم از سرچ کنسول گزارش می‌دهد.",
+        img1: "/images/projects/serptect-fa-architecture.webp",
+        tab1: "معماری صفحات",
+        tab1Alt: "معماری صفحات و کلمات کلیدی در ابزار سئو سرپتکت",
+        img2: "/images/projects/serptect-fa-overview.webp",
+        tab2: "نمای کلی",
+        tab2Alt: "نمای کلی پروژه در ابزار سئو سرپتکت",
+        logoAlt: "لوگوی سرپتکت",
+      },
+      rata: {
+        href: "/fa/projects/rata/",
+        tags: "یادداشت · تقویم شمسی · آفلاین · رایگان",
+        title: "رتا",
+        sub: "Rata",
+        summary: "یادداشت‌ها، کارهای روزانه و تایمر تمرکز روی گوشی و دسکتاپ بدون نیاز به اینترنت.",
+        img1: "/images/projects/rata-v2-desktop-calendar-fa.webp",
+        tab1: "تقویم تاریک",
+        tab1Alt: "تقویم شمسی و حالت تاریک دفترچه یادداشت رتا",
+        img2: "/images/projects/rata-v2-desktop-writer-fa.webp",
+        tab2: "حالت نوشتن",
+        tab2Alt: "حالت نوشتن متمرکز در دفترچه یادداشت رتا",
+        logoAlt: "لوگوی رتا",
+      },
+      babri: {
+        href: "/fa/projects/babri-khan/",
+        tags: "بازی دورهمی · اندروید · رایگان",
+        title: "ببری خان",
+        chip: "آفلاین · بازار و مایکت",
+        summary: "مناسب مهمانی و جمع‌های دوستانه با کنترل حرکتی سر، سبک‌های متنوع گروهی و کارت‌های آماده.",
+        imgAlt: "صفحه بازی دورهمی فارسی ببری خان با حسگر حرکتی",
+        logoAlt: "لوگوی ببری خان",
+      },
+      allProducts: "همه محصولات",
+      allProductsHref: "/fa/projects/",
+      svcTitle: "مسیرهای همکاری",
+      svcSub: "هرجا که رشد ارگانیک یا ساخت نرم‌افزار جدی می‌خواهید.",
+      svcRows: [
+        { href: "/fa/developer/", title: "طراحی سایت اختصاصی و سئومحور", desc: "همین صفحه نمونه‌ای از کار است؛ سایت سریع، واکنش‌گرا و از روز اول آماده برای گوگل." },
+        { href: "/fa/seo/technical-audit/", title: "رفع مشکلات سئو و ایندکس", desc: "وقتی صفحات در گوگل دیده نمی‌شوند یا ورودی سایت افت کرده است." },
+        { href: "/fa/seo/website-architecture/", title: "چیدمان صفحات و نقشه محتوا", desc: "قبل از تولید محتوا مشخص می‌کنیم دقیقاً کدام صفحات ورودی هدفمند می‌آورند." },
+        { href: "/fa/developer/", title: "ساخت اپلیکیشن و ابزار اختصاصی", desc: "از ایده تا نسخه قابل‌نصب اندروید و دسکتاپ با پشتیبانی واقعی فارسی." },
+      ],
+      svcCta: "مشاهده",
+      extraLabel: "مسیرهای تخصصی دیگر:",
+      extraChips: [
+        { href: "/fa/seo/automation/", label: "اتوماسیون سئو" },
+        { href: "/fa/developer/flutter-cross-platform/", label: "اپلیکیشن فلاتر" },
+        { href: "/fa/developer/architecture-backend-ai/", label: "معماری نرم‌افزار و هوش مصنوعی" },
+      ],
+      articlesTitle: "مقالات کاربردی",
+      articlesAll: "همه مقالات",
+      articlesAllHref: "/fa/blog/",
+      articles: [
+        {
+          href: "/fa/blog/what-is-flutter-and-when-to-use-it/",
+          tag: "انتخاب تکنولوژی",
+          title: "فلاتر چیست و کی به‌جای روش‌های دیگر انتخاب بهتری است؟",
+          cta: "خواندن مقاله",
+          ltr: false,
+        },
+        {
+          href: "/fa/blog/what-is-vibe-coding/",
+          tag: "ساخت نرم‌افزار",
+          title: "وایب کدینگ چیست؟ کی به‌درد می‌خورد و کی دردسرساز می‌شود؟",
+          cta: "خواندن مقاله",
+          ltr: false,
+        },
+        {
+          href: "/blog/view-source-vs-rendered-dom-audit/",
+          tag: "سئو تکنیکال (انگلیسی)",
+          title: "View Source vs Rendered DOM: What Google Actually Sees",
+          cta: "مطالعه راهنما",
+          ltr: true,
+        },
+      ],
+      faqTitle: "پرسش‌های پرتکرار",
+      faqSub: "پاسخ کوتاه به سوال‌های رایج پیش از شروع همکاری.",
+      voidEyebrow: "پروژه بعدی شما",
+      voidTitle: "بیایید با هم بسازیمش!",
+      voidSub: "لینک سایت یا توضیح کوتاه پروژه‌تان را بفرستید؛ ظرف یک روز کاری پاسخ می‌دهم.",
+      voidCta: "شروع پروژه",
+      voidContactHref: "/fa/contact/",
+      voidTg: "پیام در تلگرام",
+      copyOk: `ایمیل کپی شد: ${SOCIAL_PROFILES.email}`,
+      sigWords: ["کد", "تمیز،", "طراحی", "روان،", "نتیجه‌ی", "واقعی."],
+      sigHint: "اسکرول کنید ↓",
+      personFinalAlt: "عرفان هیتا",
+      orbit: [
+        { pos: "tl", vec: "-1,1", href: "/fa/projects/arzhiva/", logo: "/images/projects/arzhiva-icon-sm.webp", alt: "لوگوی آرژیوا", label: "ARZHIVA", ltr: true },
+        { pos: "tr", vec: "1,1", href: "/fa/projects/serptect/", logo: "/images/projects/serptect-logo.svg", alt: "لوگوی سرپتکت", label: "سرپتکت", ltr: false },
+        { pos: "bl", vec: "-1,-1", href: "/fa/projects/rata/", logo: "/images/projects/rata-logo-sm.webp", alt: "لوگوی رتا", label: "رتا", ltr: false },
+        { pos: "br", vec: "1,-1", href: "/fa/projects/babri-khan/", logo: "/images/projects/babrikhan-logo-sm.webp", alt: "لوگوی ببری خان", label: "ببری خان", ltr: false },
+      ],
+    }
+  : {
+      avail: "Independent Specialist · Open for Serious Projects",
+      h1: "Technical SEO, Web Design, and Software Engineering",
+      lead: "I design and code fast custom websites, fix technical SEO so pages rank in Google, and build Android and desktop apps people use every day.",
+      seoDoor: {
+        href: "/seo/",
+        tag: "Technical SEO · Site Architecture",
+        title: "Grow your site in Google",
+        desc: "Fix crawl and indexing bugs, map every page to real search demand, and explore my open-source SerpTect tool.",
+        cta: "Explore SEO Services",
+        peek: "/images/projects/serptect-en-architecture.webp",
+        peekAlt: "SerpTect English interface preview",
+        personAlt: "Erfan Hita — Technical SEO services",
+      },
+      devDoor: {
+        href: "/developer/",
+        tag: "Web Design · Apps & Engineering",
+        title: "Web design, apps, and software",
+        desc: "Custom fast websites built for SEO from day one, plus Android and desktop software like ARZHIVA, Rata, and Babri Khan.",
+        cta: "Explore Work & Apps",
+        peek: "/images/projects/arzhiva-mobile-nearby.webp",
+        peekAlt: "ARZHIVA Wi-Fi transfer mobile preview",
+        personAlt: "Erfan Hita — Custom web design and app engineering",
+      },
+      scrollCue: "Scroll to Explore",
+      manifesto: ["Clear Architecture,", "Shipped as Real Software."],
+      deck: [
+        {
+          num: "01",
+          mark: "●",
+          title: "One person for SEO, design, and code",
+          desc: "Stop bouncing between designers, developers, and SEO consultants. Layout, speed, and code ship ready for Google on day one.",
+          foot: "Unified Execution",
+        },
+        {
+          num: "02",
+          mark: "◆",
+          title: "Custom design and real fixes",
+          desc: "No recycled templates or vague slides. Every project delivers tailored UI, clear technical steps, and measurable results.",
+          foot: "Measurable Proof",
+        },
+        {
+          num: "03",
+          mark: "▲",
+          title: "Zero agency overhead",
+          desc: "You talk directly to the person designing and building the work — faster decisions and higher quality.",
+          foot: "Direct Craft",
+        },
+      ],
+      workTitle: "Featured Work",
+      workSub: "This site is a live sample of my design and frontend work. Below are four shipped tools and apps with two views each.",
+      arzhiva: {
+        href: "/projects/arzhiva/",
+        tags: "ANDROID · WINDOWS · LINUX · FREE",
+        title: "ARZHIVA",
+        sub: "",
+        summary: "Local Wi-Fi transfer even with a VPN active, paired with encrypted Telegram cloud storage.",
+        tab1: "Send Nearby",
+        tab1Alt: "ARZHIVA desktop file transfer interface",
+        tab2: "File Vault",
+        tab2Alt: "ARZHIVA encrypted cloud file manager",
+        phoneAlt: "ARZHIVA mobile file transfer screen",
+        logoAlt: "ARZHIVA app icon",
+      },
+      serptect: {
+        href: "/projects/serptect/",
+        tags: "TECHNICAL SEO · AUTOMATION · FREE",
+        title: "SerpTect",
+        sub: "",
+        summary: "Uncovers hidden indexing and structure issues with direct Search Console reporting in one local interface.",
+        img1: "/images/projects/serptect-en-architecture.webp",
+        tab1: "Architecture",
+        tab1Alt: "SerpTect keywords and page architecture workspace",
+        img2: "/images/projects/serptect-en-overview.webp",
+        tab2: "Overview",
+        tab2Alt: "SerpTect project overview dashboard",
+        logoAlt: "SerpTect emblem",
+      },
+      rata: {
+        href: "/projects/rata/",
+        tags: "NOTES · DUAL CALENDAR · OFFLINE · FREE",
+        title: "Rata",
+        sub: "",
+        summary: "Offline notes, tasks, dual Gregorian/Jalali calendars, and focus timers across phone and desktop.",
+        img1: "/images/projects/rata-v2-desktop-calendar-en.webp",
+        tab1: "Calendar",
+        tab1Alt: "Rata dark mode calendar and tasks workspace",
+        img2: "/images/projects/rata-v2-desktop-writer-en.webp",
+        tab2: "Writer",
+        tab2Alt: "Rata distraction-free writing mode",
+        logoAlt: "Rata app icon",
+      },
+      babri: {
+        href: "/projects/babri-khan/",
+        tags: "PARTY GAME · ANDROID · FREE",
+        title: "Babri Khan",
+        chip: "Offline · Bazaar & Myket",
+        summary: "Built for friends and family gatherings with head-tilt motion controls, team modes, and ready card decks.",
+        imgAlt: "Babri Khan party game live gameplay screen",
+        logoAlt: "Babri Khan game emblem",
+      },
+      allProducts: "See All Products",
+      allProductsHref: "/projects/",
+      svcTitle: "Ways We Can Work Together",
+      svcSub: "When you want measurable organic growth or dependable software.",
+      svcRows: [
+        { href: "/developer/", title: "Custom SEO-ready web design", desc: "This site is a live example: fast, responsive pages built to rank in Google from launch." },
+        { href: "/seo/technical-audit/", title: "Fix technical SEO & indexing", desc: "When key pages stay invisible in Google or traffic suddenly drops." },
+        { href: "/seo/website-architecture/", title: "Plan clear site architecture", desc: "Map every page before writing content so URLs never compete with each other." },
+        { href: "/developer/", title: "Build apps & custom software", desc: "From early concept to shippable Android and desktop software built to last." },
+      ],
+      svcCta: "Explore",
+      extraLabel: "More tracks:",
+      extraChips: [
+        { href: "/seo/automation/", label: "SEO Automation" },
+        { href: "/developer/flutter-cross-platform/", label: "Flutter Apps" },
+        { href: "/developer/architecture-backend-ai/", label: "Architecture & AI" },
+      ],
+      articlesTitle: "Practical Guides",
+      articlesAll: "All Articles",
+      articlesAllHref: "/blog/",
+      articles: [
+        {
+          href: "/blog/view-source-vs-rendered-dom-audit/",
+          tag: "Technical SEO",
+          title: "View Source vs Rendered DOM: What Google Actually Sees",
+          cta: "Read Guide",
+          ltr: false,
+        },
+        {
+          href: "/blog/lan-file-transfer-with-active-vpn/",
+          tag: "Networking",
+          title: "Why Active VPNs Break LAN File Transfers",
+          cta: "Read Guide",
+          ltr: false,
+        },
+        {
+          href: "/fa/blog/what-is-flutter-and-when-to-use-it/",
+          tag: "Mobile Engineering (Persian)",
+          title: "What Is Flutter and When to Choose It Over Native Kotlin?",
+          cta: "Open Persian Guide",
+          ltr: false,
+        },
+      ],
+      faqTitle: "Common questions",
+      faqSub: "Direct answers before we start a project.",
+      voidEyebrow: "Your Next Project",
+      voidTitle: "Let's work together!",
+      voidSub: "Share your URL or a quick note about your project. I reply within one business day.",
+      voidCta: "Start a Project",
+      voidContactHref: "/contact/",
+      voidTg: "Telegram",
+      copyOk: `Copied: ${SOCIAL_PROFILES.email}`,
+      sigWords: ["Clean", "code.", "Clear", "design.", "Real", "results."],
+      sigHint: "Scroll down ↓",
+      personFinalAlt: "Erfan Hita",
+      orbit: [
+        { pos: "tl", vec: "-1,1", href: "/projects/arzhiva/", logo: "/images/projects/arzhiva-icon-sm.webp", alt: "ARZHIVA icon", label: "ARZHIVA", ltr: false },
+        { pos: "tr", vec: "1,1", href: "/projects/serptect/", logo: "/images/projects/serptect-logo.svg", alt: "SerpTect emblem", label: "SerpTect", ltr: false },
+        { pos: "bl", vec: "-1,-1", href: "/projects/rata/", logo: "/images/projects/rata-logo-sm.webp", alt: "Rata icon", label: "Rata", ltr: false },
+        { pos: "br", vec: "1,-1", href: "/projects/babri-khan/", logo: "/images/projects/babrikhan-logo-sm.webp", alt: "Babri Khan emblem", label: "Babri Khan", ltr: false },
+      ],
+    };
+---
+
+<section id="top" class="hero">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-top">
+      <span class="avail-pill glass-pill" data-hero-in>
+        <span class="avail-dot" aria-hidden="true"></span>
+        <span>{copy.avail}</span>
+      </span>
+      <h1 class="hero-h1" data-hero-mask><span>{copy.h1}</span></h1>
+      <p class="hero-lead" data-hero-in>{copy.lead}</p>
+      <div class="hero-proof-bar" data-hero-in aria-label={isFa ? "خلاصه سوابق" : "Key proof"}>
+        {isFa ? (
+          <>
+            <span>۴ محصول منتشرشده واقعی</span>
+            <span>هم سئو، هم طراحی، هم کد</span>
+            <span>همکاری مستقیم بدون واسطه</span>
+          </>
+        ) : (
+          <>
+            <span>4 shipped products</span>
+            <span>SEO, Web Design &amp; Code</span>
+            <span>Direct specialist collaboration</span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <div class="doors">
+      <a class="door door--seo" href={copy.seoDoor.href} data-door data-door-side="start" data-glass-press>
+        <span class="door-aura" aria-hidden="true"></span>
+        <div class="door-copy">
+          <div>
+            <span class="micro-label door-tag">{copy.seoDoor.tag}</span>
+            <h2 class="door-title">{copy.seoDoor.title}</h2>
+            <p class="door-desc">{copy.seoDoor.desc}</p>
+          </div>
+          <span class="door-cta">
+            <span class="cta-dot" aria-hidden="true"></span>
+            <span>{copy.seoDoor.cta}</span>
+            <span class="arrow-shift" aria-hidden="true">{arrow}</span>
+          </span>
+        </div>
+        <div class="door-media">
+          <img
+            class="door-peek"
+            src={copy.seoDoor.peek}
+            alt={copy.seoDoor.peekAlt}
+            {...getResponsiveImageAttrs(copy.seoDoor.peek, "(max-width:520px) 220px, 280px")}
+            loading="eager"
+          />
+          <div class="portrait-frame">
+            <picture>
+              <source
+                srcset="/assets/erfan-thinker-seo-suit-sm.avif 800w, /assets/erfan-thinker-seo-suit.avif 1600w"
+                sizes="(max-width:520px) 224px, 274px"
+                type="image/avif"
+              />
+              <img
+                class="door-person"
+                src="/assets/erfan-thinker-seo-suit-sm.webp"
+                srcset="/assets/erfan-thinker-seo-suit-sm.webp 800w, /assets/erfan-thinker-seo-suit.webp 1600w"
+                sizes="(max-width:520px) 224px, 274px"
+                alt={copy.seoDoor.personAlt}
+                width="800"
+                height="1000"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+        </div>
+      </a>
+
+      <a class="door door--dev" href={copy.devDoor.href} data-door data-door-side="end" data-glass-press>
+        <span class="door-aura" aria-hidden="true"></span>
+        <div class="door-copy">
+          <div>
+            <span class="micro-label door-tag">{copy.devDoor.tag}</span>
+            <h2 class="door-title">{copy.devDoor.title}</h2>
+            <p class="door-desc">{copy.devDoor.desc}</p>
+          </div>
+          <span class="door-cta">
+            <span class="cta-dot" aria-hidden="true"></span>
+            <span>{copy.devDoor.cta}</span>
+            <span class="arrow-shift" aria-hidden="true">{arrow}</span>
+          </span>
+        </div>
+        <div class="door-media">
+          <img
+            class="door-peek"
+            src={copy.devDoor.peek}
+            alt={copy.devDoor.peekAlt}
+            width="412"
+            height="915"
+            loading="eager"
+          />
+          <div class="portrait-frame">
+            <picture>
+              <source
+                srcset="/assets/erfan-thinker-dev-hoodie-sm.avif 800w, /assets/erfan-thinker-dev-hoodie.avif 1600w"
+                sizes="(max-width:520px) 224px, 274px"
+                type="image/avif"
+              />
+              <img
+                class="door-person"
+                src="/assets/erfan-thinker-dev-hoodie-sm.webp"
+                srcset="/assets/erfan-thinker-dev-hoodie-sm.webp 800w, /assets/erfan-thinker-dev-hoodie.webp 1600w"
+                sizes="(max-width:520px) 224px, 274px"
+                alt={copy.devDoor.personAlt}
+                width="800"
+                height="1000"
+                fetchpriority="high"
+              />
+            </picture>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="crosshair-rail" aria-hidden="true">
+      <span class="crosshair">+</span>
+      <span class="crosshair">+</span>
+      <span class="scroll-cue">{copy.scrollCue}</span>
+      <span class="crosshair">+</span>
+      <span class="crosshair">+</span>
+    </div>
+  </div>
+</section>
+
+<!-- Homepage-Only Continuous Painterly Brush Ribbon -->
+<div class="ribbon-scope" data-ribbon-scope>
+  <svg class="scroll-ribbon" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#6BB5D1" />
+        <stop offset="28%" stop-color="#3E92B5" />
+        <stop offset="62%" stop-color="#7FC2DA" />
+        <stop offset="100%" stop-color="#2D7899" />
+      </linearGradient>
+      <linearGradient id="bristleTipGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D8B372" />
+        <stop offset="55%" stop-color="#7FC2DA" />
+        <stop offset="100%" stop-color="#2D7899" />
+      </linearGradient>
+    </defs>
+    <path class="ribbon-bristle-a" fill="none" stroke="url(#ribbonGrad)" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="ribbon-bristle-b" fill="none" stroke="url(#ribbonGrad)" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="ribbon-thread" fill="none" stroke="url(#ribbonGrad)" stroke-linecap="round" stroke-linejoin="round" />
+    <path class="ribbon-path" fill="none" stroke="url(#ribbonGrad)" stroke-linecap="round" stroke-linejoin="round" />
+    <g class="ribbon-nib" transform="translate(-120,-120)">
+      <g transform="translate(-18,-18)">
+        <path d="M 18 18 C 12 16, 7 11, 6 5 C 12 4, 17 9, 18 18 Z" fill="url(#bristleTipGrad)" />
+        <path d="M 16 14 C 12 12, 9 9, 8 6" fill="none" stroke="#F6F6F3" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+        <path d="M 1 0 L 7 6 L 4 9 L -2 3 Z" fill="#C9CED6" />
+        <path d="M -28 -25 C -23 -27, -14 -16, 1 -1 L -3 3 C -18 -12, -30 -20, -28 -25 Z" fill="#6D4C3D" />
+        <path d="M -26 -24 C -22 -24, -14 -15, -1 -2" fill="none" stroke="#A67C64" stroke-width="1.4" stroke-linecap="round" opacity="0.65" />
+      </g>
+    </g>
+  </svg>
+
+  <section id="why" class="section section--manifesto">
+    <div class="container">
+      <div class="manifesto-head">
+        <h2 class="display-xl">{copy.manifesto[0]}<br />{copy.manifesto[1]}</h2>
+      </div>
+
+      <div class="deck-grid">
+        {copy.deck.map((card, i) => (
+          <article class="play-card" data-deck={String(i)}>
+            <div class="play-card-top">
+              <span class="play-num">{card.num}</span>
+              <span class="play-mark" aria-hidden="true">{card.mark}</span>
+            </div>
+            <h3>{card.title}</h3>
+            <p>{card.desc}</p>
+            <div class="play-card-foot" aria-hidden="true">
+              <span>{card.num}</span>
+              <span>{card.foot}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section section--work">
+    <div class="container">
+      <div class="crosshair-rail crosshair-rail--five" aria-hidden="true">
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+        <span class="crosshair">+</span>
+      </div>
+
+      <div class="work-header">
+        <h2 class="display-xl">{copy.workTitle}</h2>
+        <p class="work-micro">{copy.workSub}</p>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card" data-work="start" data-switcher-root>
+          <div class="work-mat work-mat--arzhiva">
+            <div class="mat-stage-arzhiva">
+              <div class="mat-device mat-device--desktop">
+                <img
+                  class="switch-img"
+                  data-switch-target
+                  src="/images/projects/arzhiva-desktop-nearby-dark.webp"
+                  alt={copy.arzhiva.tab1Alt}
+                  {...getResponsiveImageAttrs("/images/projects/arzhiva-desktop-nearby-dark.webp", "(max-width:767px) 100vw, 480px")}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="mat-device mat-device--phone">
+                <img
+                  src="/images/projects/arzhiva-mobile-nearby-dark.webp"
+                  alt={copy.arzhiva.phoneAlt}
+                  width="412"
+                  height="915"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="seg-control seg-control--dark glass-pill-dark" role="tablist" aria-label={isFa ? "نمای آرژیوا" : "ARZHIVA screen"}>
+              <button
+                type="button"
+                class="seg-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-src="/images/projects/arzhiva-desktop-nearby-dark.webp"
+                data-alt={copy.arzhiva.tab1Alt}
+                data-glass-press
+              >
+                {copy.arzhiva.tab1}
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                role="tab"
+                aria-selected="false"
+                data-src="/images/projects/arzhiva-desktop-vault-dark.webp"
+                data-alt={copy.arzhiva.tab2Alt}
+                data-glass-press
+              >
+                {copy.arzhiva.tab2}
+              </button>
+            </div>
+          </div>
+          <a class="work-meta" href={copy.arzhiva.href}>
+            <span class="work-tags">{copy.arzhiva.tags}</span>
+            <div class="work-title-row">
+              <span class="work-hover-arrow" aria-hidden="true">{arrow}</span>
+              <h3>
+                {copy.arzhiva.title}
+                {copy.arzhiva.sub && <> (<bdi dir="ltr">{copy.arzhiva.sub}</bdi>)</>}
+              </h3>
+              <img class="w-logo" src="/images/projects/arzhiva-icon-sm.webp" alt={copy.arzhiva.logoAlt} width="72" height="72" loading="lazy" />
+            </div>
+            <p class="work-summary">{copy.arzhiva.summary}</p>
+          </a>
+        </article>
+
+        <article class="work-card" data-work="end" data-switcher-root>
+          <div class="work-mat work-mat--serptect">
+            <a class="mat-frame mat-frame--white" href={copy.serptect.href}>
+              <img
+                class="switch-img"
+                data-switch-target
+                src={copy.serptect.img1}
+                alt={copy.serptect.tab1Alt}
+                {...getResponsiveImageAttrs(copy.serptect.img1, "(max-width:767px) 100vw, 560px")}
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <div class="seg-control glass-pill" role="tablist" aria-label={isFa ? "نمای سرپتکت" : "SerpTect screen"}>
+              <button
+                type="button"
+                class="seg-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-src={copy.serptect.img1}
+                data-alt={copy.serptect.tab1Alt}
+                data-glass-press
+              >
+                {copy.serptect.tab1}
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                role="tab"
+                aria-selected="false"
+                data-src={copy.serptect.img2}
+                data-alt={copy.serptect.tab2Alt}
+                data-glass-press
+              >
+                {copy.serptect.tab2}
+              </button>
+            </div>
+          </div>
+          <a class="work-meta" href={copy.serptect.href}>
+            <span class="work-tags">{copy.serptect.tags}</span>
+            <div class="work-title-row">
+              <span class="work-hover-arrow" aria-hidden="true">{arrow}</span>
+              <h3>
+                {copy.serptect.title}
+                {copy.serptect.sub && <> (<bdi dir="ltr">{copy.serptect.sub}</bdi>)</>}
+              </h3>
+              <img class="w-logo" src="/images/projects/serptect-logo.svg" alt={copy.serptect.logoAlt} width="36" height="36" loading="lazy" />
+            </div>
+            <p class="work-summary">{copy.serptect.summary}</p>
+          </a>
+        </article>
+
+        <article class="work-card" data-work="start" data-switcher-root data-adaptive-mat>
+          <div class="work-mat work-mat--rata" data-mat-mode="dark">
+            <a class="mat-frame mat-frame--rata" href={copy.rata.href}>
+              <img
+                class="switch-img"
+                data-switch-target
+                src={copy.rata.img1}
+                alt={copy.rata.tab1Alt}
+                width="1360"
+                height="860"
+                loading="lazy"
+              />
+            </a>
+            <div class="seg-control seg-control--adaptive" role="tablist" aria-label={isFa ? "نمای رتا" : "Rata screen"}>
+              <button
+                type="button"
+                class="seg-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-src={copy.rata.img1}
+                data-alt={copy.rata.tab1Alt}
+                data-mat="dark"
+                data-glass-press
+              >
+                {copy.rata.tab1}
+              </button>
+              <button
+                type="button"
+                class="seg-btn"
+                role="tab"
+                aria-selected="false"
+                data-src={copy.rata.img2}
+                data-alt={copy.rata.tab2Alt}
+                data-mat="light"
+                data-glass-press
+              >
+                {copy.rata.tab2}
+              </button>
+            </div>
+          </div>
+          <a class="work-meta" href={copy.rata.href}>
+            <span class="work-tags">{copy.rata.tags}</span>
+            <div class="work-title-row">
+              <span class="work-hover-arrow" aria-hidden="true">{arrow}</span>
+              <h3>
+                {copy.rata.title}
+                {copy.rata.sub && <> (<bdi dir="ltr">{copy.rata.sub}</bdi>)</>}
+              </h3>
+              <img class="w-logo" src="/images/projects/rata-logo-sm.webp" alt={copy.rata.logoAlt} width="72" height="72" loading="lazy" />
+            </div>
+            <p class="work-summary">{copy.rata.summary}</p>
+          </a>
+        </article>
+
+        <article class="work-card" data-work="end">
+          <div class="work-mat work-mat--babri">
+            <a class="mat-frame mat-frame--game" href={copy.babri.href}>
+              <img
+                src="/images/projects/babrikhan-v13-gameplay.webp"
+                alt={copy.babri.imgAlt}
+                width="1280"
+                height="720"
+                loading="lazy"
+              />
+            </a>
+            <span class="work-chip-static glass-pill">{copy.babri.chip}</span>
+          </div>
+          <a class="work-meta" href={copy.babri.href}>
+            <span class="work-tags">{copy.babri.tags}</span>
+            <div class="work-title-row">
+              <span class="work-hover-arrow" aria-hidden="true">{arrow}</span>
+              <h3>{copy.babri.title}</h3>
+              <img class="w-logo" src="/images/projects/babrikhan-logo-sm.webp" alt={copy.babri.logoAlt} width="72" height="72" loading="lazy" />
+            </div>
+            <p class="work-summary">{copy.babri.summary}</p>
+          </a>
+        </article>
+      </div>
+
+      <div class="work-more">
+        <a class="outline-pill" href={copy.allProductsHref} data-glass-press>
+          <span class="cta-dot cta-dot--dark" aria-hidden="true"></span>
+          <span>{copy.allProducts}</span>
+          <span class="arrow-shift" aria-hidden="true">{arrow}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section section--white">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="sec-title">{copy.svcTitle}</h2>
+        <p class="sec-sub">{copy.svcSub}</p>
+      </div>
+
+      <div class="service-rows">
+        {copy.svcRows.map((row) => (
+          <a class="service-row" href={row.href}>
+            <strong>{row.title}</strong>
+            <span>{row.desc}</span>
+            <span class="service-row-cta">{copy.svcCta} <span class="arrow-shift" aria-hidden="true">{arrow}</span></span>
+            <span class="row-rule" aria-hidden="true"></span>
+          </a>
+        ))}
+      </div>
+
+      <div class="extra-chips">
+        <span>{copy.extraLabel}</span>
+        {copy.extraChips.map((chip) => (
+          <a href={chip.href} data-glass-press>{chip.label}</a>
+        ))}
+      </div>
+
+      <div id="articles" class="articles-block">
+        <div class="sec-head">
+          <h2 class="sec-title">{copy.articlesTitle}</h2>
+          <a class="link-arrow" href={copy.articlesAllHref}>
+            {copy.articlesAll} <span class="arrow-shift" aria-hidden="true">{arrow}</span>
+          </a>
+        </div>
+        <div class="notes-grid">
+          {copy.articles.map((art) => (
+            <a class="note-card" href={art.href}>
+              <span class="micro-label">{art.tag}</span>
+              <h3>{art.ltr ? <bdi dir="ltr">{art.title}</bdi> : art.title}</h3>
+              <span class="note-cta">{art.cta} <span class="arrow-shift" aria-hidden="true">{arrow}</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div id="faq" class="faq-block">
+        <div class="sec-head">
+          <h2 class="sec-title">{copy.faqTitle}</h2>
+          <p class="sec-sub">{copy.faqSub}</p>
+        </div>
+        <div class="faq-list">
+          {faq.map((item) => (
+            <details class="faq-item">
+              <summary>
+                <h3>{item.q}</h3>
+                <span class="faq-plus" aria-hidden="true">+</span>
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Homepage-Only Sticky Zero-CLS Word-by-Word Paintbrush Signature -->
+<div id="contact" class="void-pin-track" data-void-pin-track>
+  <section class="void-stage" data-void-pin>
+    <svg class="void-brush-svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="voidBrushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7FC2DA" />
+          <stop offset="38%" stop-color="#2D7899" />
+          <stop offset="68%" stop-color="#D8B372" />
+          <stop offset="100%" stop-color="#E5C78E" />
+        </linearGradient>
+        <linearGradient
+          id="voidWordGrad"
+          x1={isFa ? "100%" : "0%"}
+          y1="0%"
+          x2={isFa ? "0%" : "100%"}
+          y2="0%"
+        >
+          <stop offset="0%" stop-color="#7FC2DA" />
+          <stop offset="52%" stop-color="#D8B372" />
+          <stop offset="100%" stop-color="#E5C78E" />
+        </linearGradient>
+      </defs>
+      <path class="vb-bristle-a" fill="none" stroke="url(#voidBrushGrad)" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="vb-bristle-b" fill="none" stroke="url(#voidBrushGrad)" stroke-linecap="round" stroke-linejoin="round" />
+      <path class="vb-core" fill="none" stroke="url(#voidBrushGrad)" stroke-linecap="round" stroke-linejoin="round" />
+      <g class="vb-word-strokes"></g>
+    </svg>
+    <svg class="void-nib-svg" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="voidTipGradNib" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#D8B372" />
+          <stop offset="55%" stop-color="#7FC2DA" />
+          <stop offset="100%" stop-color="#2D7899" />
+        </linearGradient>
+      </defs>
+      <g class="vb-nib" transform="translate(-160,-160)">
+        <g transform="translate(-18,-18)">
+          <path d="M 18 18 C 12 16, 7 11, 6 5 C 12 4, 17 9, 18 18 Z" fill="url(#voidTipGradNib)" />
+          <path d="M 16 14 C 12 12, 9 9, 8 6" fill="none" stroke="#F6F6F3" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+          <path d="M 1 0 L 7 6 L 4 9 L -2 3 Z" fill="#C9CED6" />
+          <path d="M -28 -25 C -23 -27, -14 -16, 1 -1 L -3 3 C -18 -12, -30 -20, -28 -25 Z" fill="#6D4C3D" />
+          <path d="M -26 -24 C -22 -24, -14 -15, -1 -2" fill="none" stroke="#A67C64" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+        </g>
+      </g>
+    </svg>
+
+    <div class="container void-inner">
+      <div class="void-scene">
+        <div class="void-halo" aria-hidden="true"></div>
+        {copy.orbit.map((orb) => (
+          <a class={`orbit-chip orbit-chip--${orb.pos}`} href={orb.href} data-orbit={orb.vec}>
+            <img src={orb.logo} alt={orb.alt} width="72" height="72" loading="lazy" />
+            <span>{orb.ltr ? <bdi dir="ltr">{orb.label}</bdi> : orb.label}</span>
+          </a>
+        ))}
+        <div class="void-portrait-wrap">
+          <img
+            class="void-person"
+            src="/assets/erfan-thinker-seo-suit-sm.webp"
+            alt={copy.personFinalAlt}
+            width="800"
+            height="1000"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="void-copy">
+        <span class="micro-label closing-eyebrow">{copy.voidEyebrow}</span>
+        <h2 class="display-xl closing-title">{copy.voidTitle}</h2>
+        <p class="closing-sub">{copy.voidSub}</p>
+        <div class="closing-actions">
+          <a class="btn-white-pill" href={copy.voidContactHref} data-glass-press>
+            {copy.voidCta} <span class="arrow-shift" aria-hidden="true">{arrow}</span>
+          </a>
+          <a
+            class="btn-ghost-pill"
+            href={SOCIAL_PROFILES.telegram}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-glass-press
+          >
+            {copy.voidTg}
+          </a>
+          <button
+            type="button"
+            id="copy-email"
+            class="btn-ghost-pill"
+            data-copy-trigger
+            data-email={SOCIAL_PROFILES.email}
+            data-ok={copy.copyOk}
+            data-glass-press
+          >
+            <bdi dir="ltr">{SOCIAL_PROFILES.email}</bdi>
+          </button>
+        </div>
+        <div id="copy-msg" class="copy-msg" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="void-signature" data-brush-sign>
+        <p class="sig-text" data-sig-words>
+          {copy.sigWords.map((w, idx) => (
+            <><span class="sig-word">{w}</span>{idx < copy.sigWords.length - 1 ? " " : ""}</>
+          ))}
+        </p>
+        <span class="sig-hint" aria-hidden="true">{copy.sigHint}</span>
+      </div>
+    </div>
+  </section>
+</div>

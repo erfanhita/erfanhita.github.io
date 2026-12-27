@@ -1,8 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import SplitDiptych from "../../components/SplitDiptych.astro";
-import SelectedSystems from "../../components/SelectedSystems.astro";
-import { HOME_COPY, PERSON_JSONLD_FA, PROJECTS } from "../../data/siteContent";
+import HomeV10 from "../../components/HomeV10.astro";
+import { HOME_COPY, PERSON_JSONLD_FA } from "../../data/siteContent";
 
 const copy = HOME_COPY.fa;
 ---
@@ -13,13 +12,9 @@ const copy = HOME_COPY.fa;
   description={copy.metaDescription}
   canonicalPath="/fa/"
   altPath="/"
+  pageMotion="home"
+  faq={[...copy.faq]}
   jsonLd={PERSON_JSONLD_FA}
 >
-  <SplitDiptych lang="fa" />
-  <SelectedSystems
-    lang="fa"
-    heading={copy.ledgerHeading}
-    subtitle={copy.ledgerSub}
-    projects={PROJECTS.fa}
-  />
+  <HomeV10 lang="fa" faq={[...copy.faq]} />
 </BaseLayout>

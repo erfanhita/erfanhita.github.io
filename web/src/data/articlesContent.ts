@@ -82,7 +82,7 @@ export const FULL_ARTICLES: Record<
       "View Source reflects exact HTTP response bytes returned at status 200 before any JavaScript runs.",
       "Rendered DOM shows the final Chromium tree after hydration scripts, router effects, and API calls complete.",
       "Delayed canonical tags, click-only cards missing <a href> attributes, and mismatched alternates break crawling quietly.",
-      "SerpTect compares both layers across 170 core Python modules (236 files) and catches 585 px title overflows before publishing.",
+      "SerpTect compares both layers in Python and catches title overflows before publishing.",
     ],
     sections: [
       {
@@ -145,7 +145,7 @@ export const FULL_ARTICLES: Record<
           [
             "Inside the ",
             { label: "SerpTect Crawling & Architecture Engine", href: "/projects/serptect/" },
-            " spanning 170 core Python modules, Scrapy fetches raw status codes, 301 and 302 redirect hops, self-canonical tags, and raw word counts. Alongside Scrapy, a Playwright worker renders pages in headless Chromium to check visual overflow, visible copy, and computed heading widths.",
+            " spanning Python crawling modules, Scrapy fetches raw status codes, 301 and 302 redirect hops, self-canonical tags, and raw word counts. Alongside Scrapy, a Playwright worker renders pages in headless Chromium to check visual overflow, visible copy, and computed heading widths.",
           ],
           [
             "Before deploying erfanhita.com, that exact check audited all 34 paired routes defined in our ",
@@ -385,7 +385,7 @@ export const FULL_ARTICLES: Record<
         heading: "What Is Verified in Code Today",
         paragraphs: [
           [
-            "Instead of citing unlogged manual tests, the matrix below lists strictly what is verified inside the ARZHIVA repository and Gradle test suite today. You can inspect the full cross-platform architecture (934 Kotlin files across Android, Windows, Linux, and experimental macOS) inside our ",
+            "Instead of citing unlogged manual tests, the matrix below lists strictly what is verified inside the ARZHIVA repository and Gradle test suite today. You can inspect the full cross-platform architecture (across Android, Windows, Linux, and experimental macOS) inside our ",
             { label: "Kotlin Multiplatform and Flutter engineering overview", href: "/developer/flutter-cross-platform/" },
             " and ",
             { label: "software architecture notes", href: "/developer/architecture-backend-ai/" },
@@ -396,7 +396,7 @@ export const FULL_ARTICLES: Record<
           caption: "FIRST_PARTY_MEASURED status verified in ARZHIVA v2.0.0 source and unit tests",
           headers: ["Component", "Verified Status", "Scope / Caveat"],
           rows: [
-            ["VPN tunnel & fake-IP filtering", "Unit-tested in LocalSendProtocolTest (421 passing tests across 124 Gradle suites)", "Filters tun0, wg0, 198.18.0.0/15, and 100.64.x.x"],
+            ["VPN tunnel & fake-IP filtering", "Unit-tested in LocalSendProtocolTest inside Gradle CI", "Filters tun0, wg0, 198.18.0.0/15, and 100.64.x.x"],
             ["Android 17 ACCESS_LOCAL_NETWORK", "Declared in AndroidManifest.xml with targetSdk = 37 and SDK >= 37 mapping", "Must be granted on Android 17 devices"],
             ["Non-bypassable VPN detection", "Checks VpnTransportInfo.isBypassable == false + SecurityException / EPERM fallback", "Depends on VPN app setting lockdown flags"],
             ["Private-IP vs. subnet routing", "Uses isPrivateOrLinkLocalLanIp today with prefixLength tracked per interface", "Corporate 10.x.x.x VPNs need stricter subnet matching"],
@@ -456,7 +456,7 @@ export const FULL_ARTICLES: Record<
       [
         "While developing ",
         { label: "SerpTect", href: "/projects/serptect/" },
-        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server (94 registered tools as of December 22, 2026) with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
+        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
       ],
     ],
     publishedDate: "2026-12-29",
@@ -642,7 +642,7 @@ export const FULL_ARTICLES: Record<
       "فلاتر چیست؟ بررسی معماری BLoC و Hive در ساخت اپلیکیشن‌های آفلاین، مقایسه صادقانه با Kotlin Multiplatform و نکات اجرایی.",
     breadcrumbLabel: "فلاتر چیست",
     eyebrow: "توسعه نرم‌افزار · فلاتر و کراس‌پلتفرم",
-    h1: "فلاتر چیست و کجا واقعاً از کاتلین مالتی‌پلتفرم بهتر عمل می‌کند؟",
+    h1: "فلاتر چیست و کجا از کاتلین مالتی‌پلتفرم بهتر است؟",
     lead: "فلاتر (Flutter) یک فریم‌ورک متن‌باز از گوگل است که با زبان دارت (Dart) کار می‌کند و به توسعه‌دهنده اجازه می‌دهد از یک کد مشترک برای ساخت رابط کاربری اندروید، آی‌اواس، وب و دسکتاپ خروجی بگیرد. برای پاسخ دقیق به اینکه فلاتر کجا انتخاب درستی است، معماری آن را مستقیم کنار سه پروژه واقعی خود یعنی رتا، آرژیوا و ببری خان مقایسه می‌کنم.",
     publishedDate: "2026-12-12",
     updatedDate: "2026-12-27",
@@ -650,8 +650,8 @@ export const FULL_ARTICLES: Record<
     tldrHeading: "پاسخ کوتاه و کاربردی",
     tldrPoints: [
       "فلاتر تمام رابط کاربری را مستقیم با موتور گرافیکی Impeller و Skia رسم می‌کند و ظاهر برنامه در گوشی‌های قدیمی و جدید اندروید یکسان می‌ماند.",
-      "در اپلیکیشن دوزبانه و منبع‌باز رتا (v2.0.0 تحت GNU AGPLv3)، ترکیب فلاتر با الگوی BLoC و دیتابیس محلی Hive CE امکان ثبت فوری و آفلاین یادداشت‌ها را با تقویم شمسی و میلادی روی موبایل و دسکتاپ فراهم کرده است.",
-      "وقتی هدف پروژه اشتراک‌گذاری منطق رمزنگاری، فایل سیستم یا دسکتاپ روی ویندوز، لینوکس و مک باشد، کاتلین مالتی‌پلتفرم (Kotlin Multiplatform) مانند ساختار ۹۳۴ فایلی آرژیوا انعطاف بیشتری می‌دهد.",
+      "در اپلیکیشن دوزبانه و متن‌باز رتا (v2.0.0 با مجوز GNU AGPLv3)، ترکیب فلاتر با الگوی BLoC و دیتابیس محلی Hive CE امکان ثبت فوری و آفلاین یادداشت‌ها را با تقویم شمسی و میلادی روی موبایل و دسکتاپ ممکن کرده است.",
+      "وقتی هدف پروژه اشتراک‌گذاری منطق رمزنگاری، فایل سیستم یا دسکتاپ روی ویندوز، لینوکس و مک باشد، کاتلین مالتی‌پلتفرم (Kotlin Multiplatform) مانند ساختار آرژیوا انعطاف بیشتری می‌دهد.",
     ],
     sections: [
       {
@@ -673,8 +673,8 @@ export const FULL_ARTICLES: Record<
           [
             "انتخاب ابزار نباید بر اساس تعصب یا تبلیغات انجام شود. در کدهای واقعی خود برای هر محصول، مسیر متفاوتی بر اساس نیاز سخت‌افزاری و پلتفرم انتخاب کرده‌ام. این انتخاب در ",
             { label: "تجربه واقعی ساخت رتا با فلاتر", href: "/fa/projects/rata/" },
-            " با نسخه منبع‌باز v2.0.0، در ",
-            { label: "پروژه منبع‌باز آرژیوا (ARZHIVA)", href: "/fa/projects/arzhiva/" },
+            " با نسخه متن‌باز v2.0.0، در ",
+            { label: "پروژه متن‌باز آرژیوا (ARZHIVA)", href: "/fa/projects/arzhiva/" },
             " با کاتلین مالتی‌پلتفرم (Kotlin Multiplatform) و در ",
             { label: "بازی اندرویدی ببری خان", href: "/fa/projects/babri-khan/" },
             " با کاتلین بومی و Jetpack Compose نسخه v1.3.0 آزموده شده است. مقایسه فنی این سه ساختار به این صورت است:",
@@ -708,7 +708,7 @@ export const FULL_ARTICLES: Record<
         bullets: [
           "جدا ماندن منطق تجاری و تاریخ‌گذاری شمسی و میلادی از کدهای صفحه نمایش",
           "ذخیره‌سازی آفلاین یادداشت‌ها، فهرست کارها و خروجی PDF روی حافظه دستگاه بدون نیاز به سرور",
-          "تغییر آنی جهت راست‌به‌چپ و چپ‌به‌راست هنگام جابه‌جایی زبان کاربر بین فارسی و انگلیسی",
+          "تغییر خودکار جهت راست‌به‌چپ و چپ‌به‌راست هنگام جابه‌جایی زبان بین فارسی و انگلیسی",
           "امکان تست مستقل منطق حالت‌ها پیش از بیلد نسخه نهایی کافه‌بازار و مایکت",
         ],
       },

@@ -50,8 +50,8 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
 <section class="section-band">
   <div class="container">
     {data.blocks.map((blk) => (
-      <article class="editorial-split">
-        <div>
+      <article class="editorial-split" style="border-bottom:0;">
+        <div class="spec-sticky-col">
           <div class={`eyebrow eyebrow--${data.pillar}`}>{blk.eyebrow}</div>
           <h2 class="display-type spec-title">{blk.heading}</h2>
         </div>
@@ -65,6 +65,7 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
             </ul>
           )}
         </div>
+        <span class="chapter-rule" aria-hidden="true"></span>
       </article>
     ))}
 
@@ -128,3 +129,19 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
 </section>
 
 <FaqBand lang={lang} pillar={data.pillar} items={data.faq} altBand={false} />
+
+<section class={`inner-bridge ${data.pillar === "seo" ? "inner-bridge--seo" : ""}`}>
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">{isFa ? "روی این بخش همکاری کنیم" : "Let's discuss this track"}</h2>
+      <p>
+        {isFa
+          ? "آدرس سایت یا توضیح کوتاه نیازتان را بفرستید؛ مستقیم پاسخ می‌دهم."
+          : "Send your URL or project scope and I will reply directly within one business day."}
+      </p>
+    </div>
+    <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+      {isFa ? "شروع گفتگو ←" : "Start a Project →"}
+    </a>
+  </div>
+</section>

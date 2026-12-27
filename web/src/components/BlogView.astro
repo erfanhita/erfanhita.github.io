@@ -65,6 +65,16 @@ const plannedSlots = data.slots.filter((s) => !s.href.includes("/blog/"));
 </section>
 
 <!-- Band 1: Ready-to-Read Published Blog Articles -->
+<div class="container">
+  <div class="crosshair-rail crosshair-rail--five" style="margin-bottom:0;" aria-hidden="true">
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+  </div>
+</div>
+
 <section class="section-band">
   <div class="container">
     <div class="section-head">
@@ -76,29 +86,31 @@ const plannedSlots = data.slots.filter((s) => !s.href.includes("/blog/"));
       </span>
     </div>
 
-    {publishedSlots.map((slot) => (
-      <article class={`article-featured-card ${slot.pillar === "dev" ? "article-featured-card--dev" : ""}`}>
-        <div>
-          <div class="article-featured-meta">
-            <span class="badge badge--rel">{slot.status}</span>
-            <span class={`eyebrow eyebrow--${slot.pillar}`} style="margin:0;">{slot.eyebrow}</span>
+    <div class="article-featured-grid">
+      {publishedSlots.map((slot) => (
+        <article class={`article-featured-card ${slot.pillar === "dev" ? "article-featured-card--dev" : ""}`}>
+          <div class="article-featured-body">
+            <div class="article-featured-meta">
+              <span class="badge badge--rel">{slot.status}</span>
+              <span class={`eyebrow eyebrow--${slot.pillar}`} style="margin:0;">{slot.eyebrow}</span>
+            </div>
+            <h3 class="display-type article-card-title">
+              <a href={slot.href}>{slot.title}</a>
+            </h3>
+            <p class="spec-body">{slot.summary}</p>
           </div>
-          <h3 class="display-type article-card-title">
-            <a href={slot.href}>{slot.title}</a>
-          </h3>
-          <p class="spec-body">{slot.summary}</p>
-        </div>
 
-        <div class="article-card-rail">
-          <a class={slot.pillar === "dev" ? "btn btn-dev" : "btn btn-solid"} href={slot.href}>
-            {slot.linkLabel}
-          </a>
-          <a class="ed-link--secondary" href={slot.secondaryHref}>
-            {slot.secondaryLabel}
-          </a>
-        </div>
-      </article>
-    ))}
+          <div class="article-card-rail">
+            <a class={slot.pillar === "dev" ? "btn btn-dev" : "btn btn-solid"} href={slot.href}>
+              {slot.linkLabel}
+            </a>
+            <a class="ed-link--secondary" href={slot.secondaryHref}>
+              {slot.secondaryLabel}
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -141,6 +153,29 @@ const plannedSlots = data.slots.filter((s) => !s.href.includes("/blog/"));
         <a href={isFa ? "/fa/projects/" : "/projects/"}>{isFa ? "فهرست محصولات ←" : "Products →"}</a>
         <a href={isFa ? "/fa/contact/" : "/contact/"}>{isFa ? "تماس ←" : "Contact →"}</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="inner-bridge inner-bridge--seo">
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">
+        {isFa ? "سوال فنی یا پروژه جدیدی دارید؟" : "Working on a site or app?"}
+      </h2>
+      <p>
+        {isFa
+          ? "از عیب‌یابی ایندکس و طراحی سایت تا ساخت اپلیکیشن کراس‌پلتفرم، مستقیم در ارتباط هستیم."
+          : "Reach out directly for technical SEO audits, custom web design, or cross-platform apps."}
+      </p>
+    </div>
+    <div class="cta-group">
+      <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+        {isFa ? "شروع پروژه ←" : "Start a Project →"}
+      </a>
+      <a class="btn-ghost-pill" href={isFa ? "/fa/projects/" : "/projects/"} data-glass-press>
+        {isFa ? "محصولات منتشرشده" : "Shipped Products"}
+      </a>
     </div>
   </div>
 </section>

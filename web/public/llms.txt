@@ -1,6 +1,6 @@
 # Erfan Hita (عرفان هیتا)
 
-> Official bilingual portfolio, technical SEO architecture workspace, and software engineering index of Erfan Hita (50% Technical SEO & Architecture, 50% Multi-Platform Software Engineering).
+> Official bilingual portfolio of Erfan Hita covering Technical SEO & Site Architecture, Custom SEO-Ready Web Design, and Multi-Platform Software Engineering.
 
 Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.com/fa/ (Persian RTL)
 
@@ -10,27 +10,27 @@ Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.
 - [Technical SEO Audit](https://erfanhita.com/seo/technical-audit/): View-Source vs Playwright DOM rendering diffs, redirect chain resolution, indexability, and canonical governance.
 - [Website Architecture & Keyword Mapping](https://erfanhita.com/seo/website-architecture/): SERP-evidence-first parent-child hierarchies, cannibalization prevention, URL migration, and bilingual hreflang design.
 - [SEO Automation](https://erfanhita.com/seo/automation/): Custom Python, FastAPI, SQLite, and Playwright crawlers & Google Search Console diagnostics.
-- [Software Engineering Pillar](https://erfanhita.com/developer/): Cross-platform Kotlin Multiplatform, native Android, and offline-first Flutter engineering overview.
+- [Web Design & Software Engineering Pillar](https://erfanhita.com/developer/): Custom SEO-ready website design, Kotlin Multiplatform, native Android, and offline-first Flutter engineering.
 - [Flutter & Cross-Platform Engineering](https://erfanhita.com/developer/flutter-cross-platform/): Flutter with BLoC and Hive, Kotlin Multiplatform (Compose Multiplatform), and Jetpack Compose applications.
 - [Software Architecture & Tooling](https://erfanhita.com/developer/architecture-backend-ai/): Modular KMP and Python system boundaries, client-side AES-256-GCM encryption, Room DB, FastAPI APIs, and automated testing.
 
 ## Flagship Products & Open Source
 
-- [SerpTect](https://erfanhita.com/projects/serptect/): v1.2.0, open-source (Apache 2.0) multi-tenant Python SEO automation engine (170 core modules, 236 Python files, 101 FastAPI routes, 94 MCP tools, EN/FA Web UI, 332 passing pytest checks) for site architecture & keyword mapping on https://github.com/erfanhita/serptect.
-- [ARZHIVA](https://erfanhita.com/projects/arzhiva/): Open-source (GNU AGPLv3, v2.0.0) local-first file manager and multi-cloud hub (including encrypted unlimited Telegram cloud and Google Drive OAuth 2.0 PKCE) for Android, Windows, and Linux built with Kotlin Multiplatform and Compose Multiplatform (934 Kotlin files, 421 unit/UI tests across 124 Gradle suites, 5 ADRs, 7 storage backends: Local, Google Drive, Telegram, S3, WebDAV, SMB/NAS, SFTP) featuring a built-in yt-dlp/multi-connection HTTP downloader and Send Nearby (LocalSend v2 over Wi-Fi/Hotspot on port 53317 with active-VPN internet isolation, Cloud-to-Device streaming, direct Receive-to-Cloud saving, and Reverse-Pull firewall fallback) on https://github.com/erfanhita/arzhiva.
-- [Rata](https://erfanhita.com/projects/rata/): Open-source (GNU AGPLv3, v2.0.0, ir.hita.rata, 175 Dart files, 91 passing Flutter tests) bilingual EN/FA offline-first Flutter app for notes, daily checklists, dual Gregorian/Jalali calendar, Pomodoro focus studio, Writer Mode (PDF reader, DOCX editing, and PDF/DOCX/Markdown/HTML/TXT export), 4-digit salted SHA-256 PIN + biometric lock, and .ratabackup local backups for Android (Cafe Bazaar, Myket & direct APKs), Windows, Linux, and macOS on https://github.com/erfanhita/rata.
-- [Babri Khan](https://erfanhita.com/projects/babri-khan/): Released (Cafe Bazaar and Myket, Closed Source, v1.3.0, ~6.8 MB arm64 APK) Persian Heads Up, charades, and forehead word-guessing party game for Android built with native Kotlin and Jetpack Compose featuring 79 themed decks, 21,095 Persian cards (4 free starter decks, 12 discounted bundles, including Classic Persian Proverbs with 87 proverbs), 5 play modes (Classic, Mime, Sound, One-Word, 5-Second), Mix Mode (2–5 decks), 2–4 team rounds with pass limits, one-tap Correct/Pass result editing, gyroscope tilt controls, and low-latency AudioTrack SFX.
+- [SerpTect](https://erfanhita.com/projects/serptect/): v1.2.0, open-source (Apache 2.0) local Python SEO crawler, MCP server, and bilingual EN/FA FastAPI workspace for site architecture & keyword mapping on https://github.com/erfanhita/serptect.
+- [ARZHIVA](https://erfanhita.com/projects/arzhiva/): Open-source (GNU AGPLv3, v2.0.0) local-first file manager and multi-cloud hub (including encrypted unlimited Telegram cloud and Google Drive OAuth 2.0 PKCE) for Android, Windows, and Linux built with Kotlin Multiplatform and Compose Multiplatform (7 storage backends: Local, Google Drive, Telegram, S3, WebDAV, SMB/NAS, SFTP) featuring a built-in media downloader and Send Nearby (LocalSend v2 over Wi-Fi/Hotspot with active-VPN internet isolation, Cloud-to-Device streaming, direct Receive-to-Cloud saving, and Reverse-Pull firewall fallback) on https://github.com/erfanhita/arzhiva.
+- [Rata](https://erfanhita.com/projects/rata/): Open-source (GNU AGPLv3, v2.0.0, ir.hita.rata) bilingual EN/FA offline-first Flutter app for notes, daily checklists, dual Gregorian/Jalali calendar, Pomodoro focus studio, Writer Mode (PDF reader, DOCX editing, and PDF/DOCX/Markdown/HTML/TXT export), PIN + biometric lock, and .ratabackup local backups for Android (Cafe Bazaar, Myket & direct APKs), Windows, Linux, and macOS on https://github.com/erfanhita/rata.
+- [Babri Khan](https://erfanhita.com/projects/babri-khan/): Released (Cafe Bazaar and Myket, Closed Source, v1.3.0, ~6.8 MB arm64 APK) Persian Heads Up, charades, and forehead word-guessing party game for Android built with native Kotlin and Jetpack Compose featuring 79 themed decks, 21,095 Persian cards, 5 play modes, Mix Mode (2–5 decks), 2–4 team rounds, one-tap Correct/Pass result editing, gyroscope tilt controls, and low-latency AudioTrack SFX.
 
 ## Articles & Case Studies
 
 - [Why VPNs Break Local File Transfers and How to Keep Them Working](https://erfanhita.com/blog/lan-file-transfer-with-active-vpn/): Kotlin Multiplatform engineering guide from ARZHIVA v2.0.0 covering physical Wi-Fi socket binding, fake-IP filtering, Android 17 ACCESS_LOCAL_NETWORK permission checks, and RFC1918 vs. subnet tradeoffs.
 - [View Source vs. Rendered DOM in Technical SEO Audits](https://erfanhita.com/blog/view-source-vs-rendered-dom-audit/): Engineering guide comparing HTTP raw HTML against Playwright rendered DOM, canonical traps, and static Astro builds.
 - [فلاتر چیست و چه زمانی انتخاب درستی است؟](https://erfanhita.com/fa/blog/what-is-flutter-and-when-to-use-it/): Persian engineering breakdown comparing Flutter (Rata) against Kotlin Multiplatform (ARZHIVA) and Jetpack Compose (Babri Khan).
-- [وایب کدینگ چیست؟ آینده برنامه نویسی با هوش مصنوعی](https://erfanhita.com/fa/blog/what-is-vibe-coding/): Persian analytical essay on Vibe Coding vs. Agentic Engineering, 2025–2026 research data (Stack Overflow, METR, Veracode, DORA), and real building experience across Rata, Babri Khan, and ARZHIVA.
+- [وایب کدینگ چیست؟ آینده برنامه نویسی با هوش مصنوعی](https://erfanhita.com/fa/blog/what-is-vibe-coding/): Persian analytical essay on Vibe Coding vs. Agentic Engineering, 2025–2026 research data, and real building experience across Rata, Babri Khan, and ARZHIVA.
 - [Case Studies](https://erfanhita.com/case-studies/): Real engineering and SERP architecture case studies with reproducible crawl metrics.
 
 ## Author, About & Contact
 
 - [About Erfan Hita](https://erfanhita.com/about/): Background, operating standards, and author entity profile (https://erfanhita.com/fa/about/).
-- [Contact Erfan Hita](https://erfanhita.com/contact/): Collaboration inquiries, GitHub (https://github.com/erfanhita), LinkedIn (https://www.linkedin.com/in/erfan-hita/), Telegram (https://t.me/Erfan_Hita), and email (erfan.hita@gmail.com).
+- [Contact Erfan Hita](https://erfanhita.com/contact/): Inquiries for SEO audits, custom web design, and software builds via GitHub (https://github.com/erfanhita), LinkedIn (https://www.linkedin.com/in/erfan-hita/), Telegram (https://t.me/Erfan_Hita), and email (erfan.hita@gmail.com).
 - [ARZHIVA Privacy Policy](https://erfanhita.com/projects/arzhiva/privacy/): Local files, Google Drive (drive.file) OAuth scope, encryption, and zero tracking servers (https://erfanhita.com/fa/projects/arzhiva/privacy/).

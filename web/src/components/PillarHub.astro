@@ -46,14 +46,14 @@ const articleLabel = isFa
 const checklistItems = isFa
   ? isSeo
     ? [
-        "تحلیل سورس خام HTML در برابر خروجی رندرشده مرورگر",
-        "طراحی معماری سایت و کیورد ریسرچ بدون تداخل کلمات کلیدی میان صفحات",
+        "مقایسه سورس خام HTML با خروجی رندرشده مرورگر",
+        "طراحی معماری سایت و کیورد ریسرچ بدون هم‌پوشانی کلمات کلیدی میان صفحات",
         "بررسی پیاده‌سازی Schema.org، hreflang دوزبانه و فایل llms.txt",
       ]
     : [
-        "کدبیس تمیز با جداسازی کامل لایه‌های نمایش، منطق و ذخیره داده",
+        "کد تمیز با جداسازی کامل لایه‌های نمایش، منطق و ذخیره داده",
         "پشتیبانی بومی از چیدمان RTL فارسی، تقویم جلالی و فونت یکپارچه",
-        "انتشار قابل‌راستی‌آزمایی روی گیت‌هاب (منبع‌باز) و کافه‌بازار و مایکت",
+        "انتشار قابل‌راستی‌آزمایی روی گیت‌هاب (متن‌باز) و کافه‌بازار و مایکت",
       ]
   : isSeo
     ? [
@@ -69,43 +69,54 @@ const checklistItems = isFa
 ---
 
 <section class="pillar-hero">
-  <div class="container pillar-grid">
-    <div class="pillar-copy">
-      <div class={`eyebrow eyebrow--${data.pillar}`}>
-        <span class="eyebrow-rule" aria-hidden="true"></span>
-        <span>{data.eyebrow}</span>
-      </div>
-      <h1 class="display-type pillar-h1">{data.h1}</h1>
-      <p class="pillar-lead">{data.lead}</p>
-      <!-- Zero outbound GitHub links in Hero: internal product & consultation funnel only -->
-      <div class="cta-group">
-        <a class={primaryBtnClass} href={data.primaryCta.href}>{data.primaryCta.label}</a>
-        <a class="btn btn-outline" href={data.secondaryCta.href}>{data.secondaryCta.label}</a>
+  <div class="container">
+    <div class={`pillar-stage ${isSeo ? "pillar-stage--seo" : "pillar-stage--dev"}`}>
+      <div class="pillar-grid">
+        <div class="pillar-copy">
+          <div class={`eyebrow eyebrow--${data.pillar}`}>
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span>{data.eyebrow}</span>
+          </div>
+          <h1 class="display-type pillar-h1">{data.h1}</h1>
+          <p class="pillar-lead">{data.lead}</p>
+          <div class="cta-group">
+            <a class={primaryBtnClass} href={data.primaryCta.href} data-glass-press>{data.primaryCta.label}</a>
+            <a class="btn btn-outline" href={data.secondaryCta.href} data-glass-press>{data.secondaryCta.label}</a>
+          </div>
+        </div>
+
+        <div class="thinker-frame" transition:name="erfan-portrait">
+          <picture>
+            <source
+              srcset={`${portraitAvifSm} 800w, ${portraitAvif} 1600w`}
+              sizes="(max-width:860px) 256px, 340px"
+              type="image/avif"
+            />
+            <img
+              src={portraitWebpSm}
+              srcset={`${portraitWebpSm} 800w, ${portraitWebp} 1600w`}
+              sizes="(max-width:860px) 256px, 340px"
+              alt={data.portraitAlt}
+              width="800"
+              height="1000"
+              fetchpriority="high"
+            />
+          </picture>
+        </div>
       </div>
     </div>
 
-    <div class="thinker-frame" transition:name="erfan-portrait">
-      <picture>
-        <source
-          srcset={`${portraitAvifSm} 800w, ${portraitAvif} 1600w`}
-          sizes="(max-width:860px) 265px, 390px"
-          type="image/avif"
-        />
-        <img
-          src={portraitWebpSm}
-          srcset={`${portraitWebpSm} 800w, ${portraitWebp} 1600w`}
-          sizes="(max-width:860px) 265px, 390px"
-          alt={data.portraitAlt}
-          width="800"
-          height="1000"
-          fetchpriority="high"
-        />
-      </picture>
+    <div class="crosshair-rail crosshair-rail--compact" aria-hidden="true">
+      <span class="crosshair">+</span>
+      <span class="crosshair">+</span>
+      <span class="scroll-cue">{isFa ? "ابزارها و مسیرهای تخصصی" : "Products & Specializations"}</span>
+      <span class="crosshair">+</span>
+      <span class="crosshair">+</span>
     </div>
   </div>
 </section>
 
-<!-- Flagship Product Showcase Band (Internal Product Funnel with Real UI Previews) -->
+<!-- Flagship Product Showcase Band (Nested Mats) -->
 <section class="section-band">
   <div class="container">
     <div class="section-head">
@@ -116,14 +127,13 @@ const checklistItems = isFa
     <div class="showcase-grid">
       {featuredProjects.map((proj) => (
         <article class={`showcase-card ${featuredProjects.length === 1 ? "showcase-card--featured" : ""}`}>
-          <div class="showcase-media">
+          <div class={`showcase-media showcase-media--${proj.slug}`}>
             {proj.cardPreview ? (
               <img
                 src={proj.cardPreview.src}
                 alt={proj.cardPreview.alt}
                 {...getResponsiveImageAttrs(proj.cardPreview.src, "(max-width:767px) 100vw, 560px")}
                 loading="lazy"
-                style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
               />
             ) : null}
           </div>
@@ -160,7 +170,7 @@ const checklistItems = isFa
 
     <div>
       {data.specializations.map((spec) => (
-        <article class="editorial-split">
+        <article class="editorial-split" style="border-bottom:0;">
           <div>
             <div class={`eyebrow eyebrow--${data.pillar}`}>{spec.tag}</div>
             <h3 class="display-type spec-title">
@@ -169,7 +179,7 @@ const checklistItems = isFa
           </div>
           <div>
             <p class="spec-body">{spec.summary}</p>
-            <div class="tag-list">
+            <div class="tag-list" style="margin-top:12px;">
               {spec.tags.map((t) => (
                 <span class="tag">{t}</span>
               ))}
@@ -178,6 +188,7 @@ const checklistItems = isFa
               <a class="ed-link" href={spec.href}>{spec.ctaLabel}</a>
             </div>
           </div>
+          <span class="chapter-rule" aria-hidden="true"></span>
         </article>
       ))}
     </div>
@@ -210,7 +221,7 @@ const checklistItems = isFa
           </span>
           <div class="editorial-byline-links">
             <a href={articleHref}>{articleLabel}</a>
-            <a href={projectsHref}>{isFa ? "همه محصولات ←" : "All 4 Projects →"}</a>
+            <a href={projectsHref}>{isFa ? "همه محصولات ←" : "All Products →"}</a>
           </div>
         </div>
       </div>
@@ -219,3 +230,24 @@ const checklistItems = isFa
 </section>
 
 <FaqBand lang={lang} pillar={data.pillar} items={data.faq} altBand={true} />
+
+<section class={`inner-bridge ${isSeo ? "inner-bridge--seo" : ""}`}>
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">{isFa ? "آماده‌اید پروژه را شروع کنیم؟" : "Ready to start your project?"}</h2>
+      <p>
+        {isFa
+          ? "لینک سایت یا توضیح کوتاه هدف را بفرستید؛ ظرف یک روز کاری پاسخ می‌دهم."
+          : "Share your URL or a quick note about your goal. I reply within one business day."}
+      </p>
+    </div>
+    <div class="cta-group">
+      <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+        {isFa ? "شروع گفتگو ←" : "Start a Project →"}
+      </a>
+      <a class="btn-ghost-pill" href={data.otherPillarCta.href} data-glass-press>
+        {data.otherPillarCta.label}
+      </a>
+    </div>
+  </div>
+</section>

@@ -16,7 +16,7 @@ interface Props {
 const { lang, pillar = "seo", eyebrow, heading, items, altBand = false } = Astro.props;
 const isFa = lang === "fa";
 const resolvedEyebrow = eyebrow || (isFa ? "سوالات متداول" : "Common Questions");
-const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صریح" : "Direct Technical Answers");
+const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صریح" : "Direct Answers");
 ---
 
 {items && items.length > 0 && (
@@ -31,10 +31,13 @@ const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صر
 
       <div class="faq-list">
         {items.map((item) => (
-          <article class="faq-item">
-            <h3 class="display-type faq-q">{item.q}</h3>
-            <p class="faq-a">{item.a}</p>
-          </article>
+          <details class="faq-item">
+            <summary>
+              <h3>{item.q}</h3>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <p>{item.a}</p>
+          </details>
         ))}
       </div>
     </div>

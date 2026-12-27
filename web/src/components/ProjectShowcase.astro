@@ -37,7 +37,7 @@ const quickStartHeading =
   project.quickStartHeading ||
   (isFa ? "شروع سریع در ۳ قدم" : "Quick Start in 3 Steps");
 const layerTwoEyebrow = isFa
-  ? "لایه دوم · پشت صحنه فنی و معماری"
+  ? "جزئیات فنی و معماری"
   : "LAYER 2 · ENGINEERING & ARCHITECTURE";
 const hasSecurity = Boolean(project.securityTable && project.securityTable.rows.length > 0);
 const hasNearbySpotlight = Boolean(project.nearbySpotlight);
@@ -205,23 +205,23 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
             <!-- Architectural Zero-Knowledge Data-Flow Diagram -->
             <div class="diagram-box" style="padding:16px;">
               <svg viewBox="0 0 560 120" width="560" height="120" style="width:100%;height:auto;display:block;" role="img" aria-label={isFa ? "معماری رمزنگاری ARZHIVA" : "ARZHIVA client-side encryption pipeline"}>
-                <rect x="6" y="28" width="140" height="64" rx="4" fill="#FCFBF8" stroke="#1E4656" stroke-width="1.4" />
-                <text x="76" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">Local File</text>
-                <text x="76" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Chunk + AES-256</text>
+                <rect x="6" y="28" width="140" height="64" rx="10" fill="#FFFFFF" stroke="#0E2632" stroke-width="1.5" />
+                <text x="76" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0D0E10">Local File</text>
+                <text x="76" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#404247">Chunk + AES-256</text>
 
-                <line x1="146" y1="60" x2="204" y2="60" stroke="#1E4656" stroke-width="1.4" />
-                <polygon points="204,55 214,60 204,65" fill="#1E4656" />
+                <line x1="146" y1="60" x2="204" y2="60" stroke="#0E2632" stroke-width="1.6" />
+                <polygon points="204,55 214,60 204,65" fill="#0E2632" />
 
-                <rect x="214" y="28" width="144" height="64" rx="4" fill="#F2F4F7" stroke="#1E4656" stroke-width="1.4" />
-                <text x="286" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">TDLib Private</text>
-                <text x="286" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Telegram Channel</text>
+                <rect x="214" y="28" width="144" height="64" rx="10" fill="#E8EEF5" stroke="#0E2632" stroke-width="1.5" />
+                <text x="286" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0D0E10">Private Channel</text>
+                <text x="286" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#404247">Encrypted Blocks</text>
 
-                <line x1="358" y1="60" x2="408" y2="60" stroke="#1E4656" stroke-width="1.4" />
-                <polygon points="408,55 418,60 408,65" fill="#1E4656" />
+                <line x1="358" y1="60" x2="408" y2="60" stroke="#0E2632" stroke-width="1.6" />
+                <polygon points="408,55 418,60 408,65" fill="#0E2632" />
 
-                <rect x="418" y="28" width="136" height="64" rx="4" fill="#FCFBF8" stroke="#1E4656" stroke-width="1.4" />
-                <text x="486" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">Room + WebDAV</text>
-                <text x="486" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#52504A">Android & Desktop</text>
+                <rect x="418" y="28" width="136" height="64" rx="10" fill="#FFFFFF" stroke="#0E2632" stroke-width="1.5" />
+                <text x="486" y="55" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#0D0E10">Local &amp; WebDAV</text>
+                <text x="486" y="73" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#404247">Android &amp; Desktop</text>
               </svg>
             </div>
 
@@ -507,9 +507,9 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
               <img
                 src={project.landscapeShowcase.src}
                 alt={project.landscapeShowcase.alt}
-                width="1280"
-                height="720"
+                {...getResponsiveImageAttrs(project.landscapeShowcase.src, "(max-width:767px) 100vw, 1200px")}
                 loading="lazy"
+                decoding="async"
               />
               <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
             </button>
@@ -538,7 +538,7 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
                   data-zoom-caption={shot.caption}
                   aria-label={isFa ? `بزرگ‌نمایی تصویر: ${shot.caption}` : `Enlarge screenshot: ${shot.caption}`}
                 >
-                  <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                  <img src={shot.src} alt={shot.alt} {...getResponsiveImageAttrs(shot.src, "(max-width:720px) 100vw, (max-width:960px) 50vw, 33vw")} loading="lazy" decoding="async" />
                   <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
                 </button>
               </div>
@@ -593,7 +593,7 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
                     data-zoom-caption={shot.caption}
                     aria-label={isFa ? `بزرگ‌نمایی تصویر: ${shot.caption}` : `Enlarge screenshot: ${shot.caption}`}
                   >
-                    <img src={shot.src} alt={shot.alt} {...getImageSize(shot.src)} loading="lazy" />
+                    <img src={shot.src} alt={shot.alt} {...getResponsiveImageAttrs(shot.src, "(max-width:720px) 100vw, (max-width:960px) 50vw, 33vw")} loading="lazy" decoding="async" />
                     <span class="shot-zoom-hint" aria-hidden="true">⤢</span>
                   </button>
                 </div>
@@ -719,7 +719,7 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
                     ? "Why VPNs Break LAN Transfers Guide →"
                     : "Technical Notes →"}
             </a>
-            <a href={projectsHref}>{isFa ? "فهرست کامل پروژه‌ها ←" : "All 4 Projects →"}</a>
+            <a href={projectsHref}>{isFa ? "فهرست کامل محصولات ←" : "All Products →"}</a>
           </div>
         </div>
       </div>
@@ -797,6 +797,27 @@ const updatedDate = PROJECT_UPDATED_DATES[project.slug] || "2026-12-22";
 </section>
 
 <FaqBand lang={lang} pillar={project.pillar} items={project.faq} altBand={faqAltBand} />
+
+<section class={`inner-bridge ${project.pillar === "seo" ? "inner-bridge--seo" : ""}`}>
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">{isFa ? "پروژه‌ی مشابهی در ذهن دارید؟" : "Planning something similar?"}</h2>
+      <p>
+        {isFa
+          ? "از طراحی سایت اختصاصی و سئو تا ساخت اپلیکیشن موبایل و دسکتاپ، مستقیم با هم هماهنگ می‌کنیم."
+          : "From custom SEO-ready websites to Android and desktop software, reach out directly."}
+      </p>
+    </div>
+    <div class="cta-group">
+      <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+        {isFa ? "شروع گفتگو ←" : "Start a Project →"}
+      </a>
+      <a class="btn-ghost-pill" href={projectsHref} data-glass-press>
+        {isFa ? "همه محصولات" : "All Products"}
+      </a>
+    </div>
+  </div>
+</section>
 
 <dialog class="shot-lightbox" data-shot-lightbox aria-label={isFa ? "پیش‌نمایش بزرگ تصویر" : "Enlarged screenshot preview"}>
   <div class="shot-lightbox-bar">

@@ -47,7 +47,7 @@ const labels = isFa
       </strong>
       <ul>
         <li>{isFa ? "ممیزی ۳۴ مسیر کرال‌شده و ۳۶ آدرس سایت‌مپ (۲۰۲۶-۱۲-۱۲)" : "34 crawled routes & 36 sitemap URLs audited (2026-12-12)"}</li>
-        <li>{isFa ? "لاگ واقعی کرال، تست‌های واحد و محدودیت‌های باز" : "First-party crawl logs, repo tests, and explicit limits"}</li>
+        <li>{isFa ? "خروجی واقعی کرال، تست‌های خودکار و محدودیت‌های اعلام‌شده" : "First-party crawl logs, repo tests, and explicit limits"}</li>
       </ul>
     </div>
   </div>
@@ -56,8 +56,8 @@ const labels = isFa
 <section class="section-band">
   <div class="container">
     {data.items.map((item) => (
-      <article class="editorial-split">
-        <div>
+      <article class="editorial-split" style="border-bottom:0;">
+        <div class="spec-sticky-col">
           <div class={`eyebrow eyebrow--${item.pillar}`}>{item.eyebrow}</div>
           <h2 class="display-type spec-title">{item.title}</h2>
           <div class="mono case-meta-stamp">{item.dateAndSource}</div>
@@ -98,6 +98,7 @@ const labels = isFa
             )}
           </div>
         </div>
+        <span class="chapter-rule" aria-hidden="true"></span>
       </article>
     ))}
   </div>
@@ -149,3 +150,26 @@ const labels = isFa
 </section>
 
 <FaqBand lang={lang} pillar="seo" items={faq} altBand={false} />
+
+<section class="inner-bridge inner-bridge--seo">
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">
+        {isFa ? "همین سطح دقت را برای پروژه خودتان می‌خواهید؟" : "Want this level of rigor on your project?"}
+      </h2>
+      <p>
+        {isFa
+          ? "آدرس سایت یا توضیح کوتاه پروژه را بفرستید؛ بررسی اولیه را شفاف انجام می‌دهم."
+          : "Share your URL or product scope for a clear, honest technical plan."}
+      </p>
+    </div>
+    <div class="cta-group">
+      <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+        {isFa ? "شروع گفتگو ←" : "Start a Project →"}
+      </a>
+      <a class="btn-ghost-pill" href={isFa ? "/fa/projects/" : "/projects/"} data-glass-press>
+        {isFa ? "همه محصولات" : "All Products"}
+      </a>
+    </div>
+  </div>
+</section>

@@ -82,11 +82,22 @@ const data = CONTACT_COPY[lang];
           <div class="eyebrow eyebrow--dev">{data.directHeading}</div>
           <p style="margin:0 0 12px;color:var(--ink-secondary);font-size:14.5px;">{data.directDesc}</p>
           <ul class="spec-checklist" style="font-size:13.5px;">
-            <li>{isFa ? "آدرس وب‌سایت یا محدوده پروژه نرم‌افزاری" : "Target website URL or application scope"}</li>
+            <li>{isFa ? "آدرس وب‌سایت یا توضیح کوتاه پروژه طراحی / نرم‌افزار" : "Target website URL, web design, or app scope"}</li>
             <li>{isFa ? "اولویت‌های فنی، پلتفرم‌ها و زمان‌بندی مدنظر" : "Target platforms, constraints, and desired timeline"}</li>
-            <li>{isFa ? "هماهنگی و پاسخ مستقیم توسط عرفان هیتا" : "Direct reply from author Erfan Hita via About / Email"}</li>
+            <li>{isFa ? "پاسخ مستقیم از خود عرفان هیتا، بدون واسطه" : "Direct reply from Erfan Hita within one business day"}</li>
           </ul>
         </div>
+        <button
+          type="button"
+          class="btn btn-outline"
+          data-copy-trigger
+          data-email={data.emailAddress}
+          data-ok={isFa ? `کپی شد: ${data.emailAddress}` : `Copied: ${data.emailAddress}`}
+          data-glass-press
+        >
+          <bdi dir="ltr">{data.emailAddress}</bdi> — {isFa ? "کپی ایمیل" : "Copy Email"}
+        </button>
+        <div id="copy-msg" class="copy-msg" role="status" aria-live="polite" style="color:var(--badge-freeInk);min-height:18px;"></div>
 
         <div class="channel-list">
           {data.channels.map((ch) => (

@@ -1,6 +1,5 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import SocialIcon from "../components/SocialIcon.astro";
 import { SOCIAL_PROFILES } from "../data/siteContent";
 import "../styles/tokens.css";
 import "../styles/site.css";
@@ -18,6 +17,7 @@ interface Props {
   altPath: string;
   pillar?: "" | "seo" | "dev";
   navActive?: string;
+  pageMotion?: "home" | "pillar" | "project" | "spec" | "archive" | "article" | "about" | "contact" | "privacy";
   ogImage?: string;
   disableHreflang?: boolean;
   faq?: FaqSchemaEntry[];
@@ -32,6 +32,7 @@ const {
   altPath,
   pillar = "",
   navActive = "",
+  pageMotion,
   ogImage,
   disableHreflang = false,
   faq = [],
@@ -44,6 +45,39 @@ const siteOrigin = "https://erfanhita.com";
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const enUrl = isFa ? `${siteOrigin}${altPath}` : canonicalUrl;
 const faUrl = isFa ? canonicalUrl : `${siteOrigin}${altPath}`;
+
+const isHome = canonicalPath === "/" || canonicalPath === "/fa/";
+const isAbout = canonicalPath === "/about/" || canonicalPath === "/fa/about/";
+const isContact = canonicalPath === "/contact/" || canonicalPath === "/fa/contact/";
+const isBlog = canonicalPath === "/blog/" || canonicalPath === "/fa/blog/";
+const isCollection =
+  canonicalPath === "/projects/" ||
+  canonicalPath === "/fa/projects/" ||
+  canonicalPath === "/case-studies/" ||
+  canonicalPath === "/fa/case-studies/";
+
+const resolvedMotion =
+  pageMotion ||
+  (isHome
+    ? "home"
+    : isAbout
+      ? "about"
+      : isContact
+        ? "contact"
+        : canonicalPath.includes("/privacy/")
+          ? "privacy"
+          : canonicalPath.includes("/blog/") && !isBlog
+            ? "article"
+            : isCollection || isBlog
+              ? "archive"
+              : canonicalPath.includes("/projects/")
+                ? "project"
+                : canonicalPath === "/seo/" ||
+                    canonicalPath === "/fa/seo/" ||
+                    canonicalPath === "/developer/" ||
+                    canonicalPath === "/fa/developer/"
+                  ? "pillar"
+                  : "spec");
 
 const resolvedOgImagePath =
   ogImage ||
@@ -72,7 +106,7 @@ const SEGMENT_LABELS: Record<string, { en: string; fa: string }> = {
   "technical-audit": { en: "Technical SEO Audit", fa: "ممیزی سئو تکنیکال" },
   "website-architecture": { en: "Website Architecture", fa: "معماری سایت" },
   automation: { en: "SEO Automation", fa: "اتوماسیون سئو" },
-  developer: { en: "Software Engineering", fa: "برنامه‌نویسی" },
+  developer: { en: "Web Design & Software", fa: "طراحی سایت و برنامه‌نویسی" },
   "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "فلاتر و کراس‌پلتفرم" },
   "architecture-backend-ai": { en: "Software Architecture", fa: "معماری نرم‌افزار" },
   projects: { en: "Projects", fa: "پروژه‌ها" },
@@ -124,11 +158,13 @@ const routeGraph: Array<Record<string, unknown>> = [
     image: `${siteOrigin}/assets/erfan-thinker-seo-suit.webp`,
     email: `mailto:${SOCIAL_PROFILES.email}`,
     jobTitle: isFa
-      ? "متخصص سئو تکنیکال و مهندس نرم‌افزار"
-      : "Technical SEO Specialist & Software Engineer",
+      ? "متخصص سئو تکنیکال، طراح سایت و مهندس نرم‌افزار"
+      : "Technical SEO Specialist, Web Designer & Software Engineer",
     knowsAbout: [
       "Technical SEO",
-      "Website Architecture",
+      "Web Design",
+      "SEO-First Website Architecture",
+      "Interactive Frontend Engineering",
       "Python SEO Automation",
       "Kotlin Multiplatform",
       "Jetpack Compose",
@@ -147,7 +183,9 @@ const routeGraph: Array<Record<string, unknown>> = [
     "@type": "WebSite",
     "@id": websiteEntityId,
     url: `${siteOrigin}/`,
-    name: isFa ? "عرفان هیتا | سئو و توسعه نرم‌افزار" : "Erfan Hita | Technical SEO & Software Engineering",
+    name: isFa
+      ? "عرفان هیتا | سئو، طراحی سایت و توسعه نرم‌افزار"
+      : "Erfan Hita | Technical SEO, Web Design & Software",
     inLanguage: ["en", "fa"],
     publisher: { "@id": personEntityId },
   },
@@ -170,16 +208,6 @@ const routeGraph: Array<Record<string, unknown>> = [
     itemListElement: breadcrumbItems,
   },
 ];
-
-const isHome = canonicalPath === "/" || canonicalPath === "/fa/";
-const isAbout = canonicalPath === "/about/" || canonicalPath === "/fa/about/";
-const isContact = canonicalPath === "/contact/" || canonicalPath === "/fa/contact/";
-const isBlog = canonicalPath === "/blog/" || canonicalPath === "/fa/blog/";
-const isCollection =
-  canonicalPath === "/projects/" ||
-  canonicalPath === "/fa/projects/" ||
-  canonicalPath === "/case-studies/" ||
-  canonicalPath === "/fa/case-studies/";
 
 const pageType = isHome || isAbout
   ? "ProfilePage"
@@ -215,8 +243,8 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
         ? "سئو تکنیکال و معماری وب‌سایت"
         : "Technical SEO & Website Architecture"
       : isFa
-        ? "مهندسی نرم‌افزار کراس‌پلتفرم و اندروید"
-        : "Cross-Platform & Android Software Engineering",
+        ? "طراحی سایت و مهندسی نرم‌افزار کراس‌پلتفرم"
+        : "Custom Web Design & Cross-Platform Software Engineering",
     description,
     url: canonicalUrl,
     provider: { "@id": personEntityId },
@@ -310,7 +338,10 @@ if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
     softwareVersion: "1.3.0",
     fileSize: "6.8 MB",
     offers: { "@type": "Offer", price: "0", priceCurrency: "IRR" },
-    installUrl: ["https://cafebazaar.ir/app/com.babrikhan.app.bazaar", "https://myket.ir/app/com.babrikhan.app.myket"],
+    installUrl: [
+      "https://cafebazaar.ir/app/com.babrikhan.app.bazaar",
+      "https://myket.ir/app/com.babrikhan.app.myket",
+    ],
     author: { "@id": personEntityId },
   });
 }
@@ -343,58 +374,59 @@ const fullJsonLd = {
   "@graph": routeGraph,
 };
 
-// Search Indexing Gate: unlocked cleanly when PUBLIC_ALLOW_INDEXING === "true"
 const allowIndexing = import.meta.env.PUBLIC_ALLOW_INDEXING === "true";
 
 const brand = isFa ? "عرفان هیتا" : "Erfan Hita";
 const homeHref = isFa ? "/fa/" : "/";
+const contactHref = isFa ? "/fa/contact/" : "/contact/";
 const altLabel = isFa ? "EN" : "FA";
-const menuLabel = isFa ? "منو" : "Menu";
-const closeLabel = isFa ? "بستن منو" : "Close menu";
+const arrowGlyph = isFa ? "←" : "→";
 
-const navItems = isFa
+const drawerLinks = isFa
   ? [
-      { key: "seo", label: "سئو", href: "/fa/seo/" },
-      { key: "dev", label: "برنامه‌نویسی", href: "/fa/developer/" },
-      { key: "projects", label: "پروژه‌ها", href: "/fa/projects/" },
+      { key: "home", label: "خانه", href: "/fa/" },
+      { key: "seo", label: "سئو و رشد سایت", href: "/fa/seo/" },
+      { key: "dev", label: "طراحی سایت و اپلیکیشن", href: "/fa/developer/" },
+      { key: "projects", label: "محصولات منتخب", href: "/fa/projects/" },
+      { key: "blog", label: "مقالات کاربردی", href: "/fa/blog/" },
       { key: "about", label: "درباره من", href: "/fa/about/" },
-      { key: "contact", label: "تماس", href: "/fa/contact/" },
     ]
   : [
-      { key: "seo", label: "SEO", href: "/seo/" },
-      { key: "dev", label: "Developer", href: "/developer/" },
-      { key: "projects", label: "Projects", href: "/projects/" },
+      { key: "home", label: "Home", href: "/" },
+      { key: "seo", label: "SEO & Growth", href: "/seo/" },
+      { key: "dev", label: "Web Design & Apps", href: "/developer/" },
+      { key: "projects", label: "Featured Work", href: "/projects/" },
+      { key: "blog", label: "Articles", href: "/blog/" },
       { key: "about", label: "About", href: "/about/" },
-      { key: "contact", label: "Contact", href: "/contact/" },
     ];
 
-const footerInternalLinks = isFa
-  ? [
-      { label: "گزارش کار و نمونه‌کار", href: "/fa/case-studies/" },
-      { label: "مقالات", href: "/fa/blog/" },
-      { label: "تماس", href: "/fa/contact/" },
-    ]
-  : [
-      { label: "Case Studies", href: "/case-studies/" },
-      { label: "Blog", href: "/blog/" },
-      { label: "Contact", href: "/contact/" },
-    ];
-
-const footerSocialLinks: Array<{
-  icon: "linkedin" | "telegram" | "github";
-  label: string;
-  href: string;
-}> = isFa
-  ? [
-      { icon: "telegram", label: "تلگرام", href: SOCIAL_PROFILES.telegram },
-      { icon: "linkedin", label: "لینکدین", href: SOCIAL_PROFILES.linkedin },
-      { icon: "github", label: "گیت‌هاب", href: SOCIAL_PROFILES.github },
-    ]
-  : [
-      { icon: "linkedin", label: "LinkedIn", href: SOCIAL_PROFILES.linkedin },
-      { icon: "telegram", label: "Telegram", href: SOCIAL_PROFILES.telegram },
-      { icon: "github", label: "GitHub", href: SOCIAL_PROFILES.github },
-    ];
+const dockItems = isHome
+  ? isFa
+    ? [
+        { target: "top", label: "خانه", href: "#top", active: true },
+        { target: "work", label: "محصولات", href: "#work", active: false },
+        { target: "why", label: "مزایا", href: "#why", active: false },
+        { target: "contact", label: "تماس", href: "#contact", active: false },
+      ]
+    : [
+        { target: "top", label: "Home", href: "#top", active: true },
+        { target: "work", label: "Apps", href: "#work", active: false },
+        { target: "why", label: "Why", href: "#why", active: false },
+        { target: "contact", label: "Contact", href: "#contact", active: false },
+      ]
+  : isFa
+    ? [
+        { target: "home", label: "خانه", href: "/fa/", active: false },
+        { target: "seo", label: "سئو", href: "/fa/seo/", active: navActive === "seo" },
+        { target: "projects", label: "محصولات", href: "/fa/projects/", active: navActive === "projects" },
+        { target: "contact", label: "تماس", href: "/fa/contact/", active: isContact },
+      ]
+    : [
+        { target: "home", label: "Home", href: "/", active: false },
+        { target: "seo", label: "SEO", href: "/seo/", active: navActive === "seo" },
+        { target: "projects", label: "Apps", href: "/projects/", active: navActive === "projects" },
+        { target: "contact", label: "Contact", href: "/contact/", active: isContact },
+      ];
 ---
 
 <!DOCTYPE html>
@@ -419,7 +451,9 @@ const footerSocialLinks: Array<{
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#F4F2EC" />
+  <meta name="theme-color" content="#F6F6F3" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="description" content={description} />
   {!allowIndexing && (
     <>
@@ -454,192 +488,194 @@ const footerSocialLinks: Array<{
   <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-wordmark" href={homeHref}>{brand}</a>
-      <nav class="nav-desktop" aria-label={isFa ? "منوی اصلی" : "Primary Navigation"}>
-        {navItems.map((item) => (
-          <a
-            class="nav-link"
-            href={item.href}
-            aria-current={item.key === navActive ? "page" : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-      <div class="header-actions">
+  <a class="skip-link" href="#main-content">
+    {isFa ? "پرش به محتوای اصلی" : "Skip to main content"}
+  </a>
+  <div class="mobile-progress" aria-hidden="true"><span class="mobile-progress-bar"></span></div>
+  <div class="edge-track" aria-hidden="true"><span class="edge-thumb"></span></div>
+  {resolvedMotion === "article" && (
+    <div class="article-reading-progress" aria-hidden="true"><span></span></div>
+  )}
+
+  <!-- Minimal 3-Control Liquid Glass Header -->
+  <header class="lusion-header">
+    <div class="container header-row">
+      <a class="brand-pill glass-pill" href={isHome ? "#top" : homeHref} data-glass-press>
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>{brand}</span>
+      </a>
+      <div class="header-cluster">
         <a
-          class="lang-switch"
+          class="circle-pill glass-pill"
           href={altPath}
           aria-label={isFa ? "EN — Switch to English" : "FA — تغییر زبان به فارسی"}
+          data-glass-press
         >
           {altLabel}
         </a>
+        <a class="talk-pill" href={contactHref} data-glass-press>
+          <span class="talk-arrow" aria-hidden="true">{arrowGlyph}</span>
+          <span class="talk-label">{isFa ? "شروع پروژه" : "Let's Talk"}</span>
+          <span class="talk-dot" aria-hidden="true"></span>
+        </a>
         <button
           type="button"
-          class="menu-toggle"
-          data-drawer-open
+          class="menu-pill glass-pill"
+          data-menu-open
           aria-expanded="false"
-          aria-controls="mobile-drawer"
+          aria-controls="lusion-drawer"
+          data-glass-press
         >
-          {menuLabel}
+          <span>{isFa ? "منو" : "Menu"}</span>
+          <span class="menu-dots" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
     </div>
   </header>
 
+  <!-- 3-Card Stacked Floating Drawer -->
   <div id="drawer-backdrop" class="drawer-backdrop"></div>
-  <div
-    id="mobile-drawer"
-    class="mobile-drawer"
+  <aside
+    id="lusion-drawer"
+    class="lusion-drawer"
     role="dialog"
     aria-modal="true"
     aria-hidden="true"
-    aria-label={isFa ? "منوی موبایل" : "Mobile Navigation"}
+    aria-label={isFa ? "منوی اصلی" : "Primary menu"}
   >
-    <div class="drawer-header">
-      <span class="brand-wordmark">{brand}</span>
-      <button type="button" class="drawer-close" data-drawer-close aria-label={closeLabel}>✕</button>
+    <div class="drawer-card drawer-card--nav">
+      <div class="drawer-head">
+        <strong>{brand}</strong>
+        <button
+          type="button"
+          class="drawer-close"
+          data-menu-close
+          aria-label={isFa ? "بستن منو" : "Close menu"}
+          data-glass-press
+        >
+          <span>{isFa ? "بستن" : "Close"}</span>
+          <span class="close-dots" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label={isFa ? "پیوندهای منو" : "Menu links"}>
+        {drawerLinks.map((lnk) => {
+          const isCur = (isHome && lnk.key === "home") || lnk.key === navActive;
+          return (
+            <a href={lnk.href} aria-current={isCur ? "page" : undefined}>
+              <span>{lnk.label}</span>
+              {isCur ? (
+                <span class="drawer-dot" aria-hidden="true"></span>
+              ) : (
+                <span class="arrow-shift" aria-hidden="true">{arrowGlyph}</span>
+              )}
+            </a>
+          );
+        })}
+      </nav>
     </div>
-    <nav aria-label={isFa ? "مسیرهای موبایل" : "Mobile Routes"}>
-      {navItems.map((item) => (
-        <a class="drawer-link" href={item.href}>{item.label}</a>
-      ))}
-    </nav>
-  </div>
 
-  <main>
+    <div class="drawer-card drawer-card--contact">
+      <span class="micro-label">{isFa ? "شروع سریع همکاری" : "Direct Inquiry"}</span>
+      <p>
+        {isFa
+          ? "توضیح کوتاه پروژه‌تان را بفرستید؛ ظرف یک روز کاری پاسخ می‌دهم."
+          : "Share a quick note about your project. I reply within one business day."}
+      </p>
+      <div class="drawer-actions">
+        <a
+          class="drawer-inline-link"
+          href={SOCIAL_PROFILES.telegram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {isFa ? "پیام در تلگرام" : "Telegram"} <span aria-hidden="true">{arrowGlyph}</span>
+        </a>
+        <button
+          type="button"
+          class="drawer-copy-btn"
+          data-copy-trigger
+          data-email={SOCIAL_PROFILES.email}
+          data-ok={isFa ? `کپی شد: ${SOCIAL_PROFILES.email}` : `Copied: ${SOCIAL_PROFILES.email}`}
+        >
+          <bdi dir="ltr">{SOCIAL_PROFILES.email}</bdi>
+        </button>
+      </div>
+    </div>
+
+    <a
+      class="drawer-card drawer-card--dark"
+      href={SOCIAL_PROFILES.github}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span class="micro-label">{isFa ? "پروژه‌های متن‌باز" : "Open Source Builds"}</span>
+      <div class="drawer-dark-row">
+        <strong><bdi dir="ltr">GitHub</bdi></strong>
+        <span aria-hidden="true">↗</span>
+      </div>
+    </a>
+  </aside>
+
+  <main id="main-content" tabindex="-1" data-page-motion={resolvedMotion}>
     <slot />
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div style="font-size:13.5px;color:var(--ink-secondary);">
-        {isFa
-          ? "عرفان هیتا — مهندسی نرم‌افزار کراس‌پلتفرم و معماری سئو تکنیکال."
-          : "Erfan Hita — Technical SEO Architecture & Multi-Platform Software Engineering."}
-      </div>
-      <div class="footer-links">
-        <div class="footer-group">
-          {footerInternalLinks.map((lnk) => (
-            <a href={lnk.href}>{lnk.label}</a>
-          ))}
+    <div class="container">
+      <div class="footer-bar">
+        <div class="footer-id">
+          <strong>{brand}</strong>
+          <span>
+            {isFa
+              ? "سئو تکنیکال، طراحی سایت و توسعه نرم‌افزار"
+              : "Technical SEO, Web Design & Software Engineering"}
+          </span>
         </div>
-        <span class="footer-sep" aria-hidden="true"></span>
-        <div class="footer-group">
-          {footerSocialLinks.map((lnk) => (
-            <a
-              class="footer-social-link"
-              href={lnk.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <SocialIcon name={lnk.icon} size={15} />
-              <span>{lnk.label}</span>
-            </a>
-          ))}
-        </div>
+        <nav class="footer-nav" aria-label={isFa ? "لینک‌های فوتر" : "Footer links"}>
+          <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "درباره من" : "About"}</a>
+          <a href={isFa ? "/fa/case-studies/" : "/case-studies/"}>{isFa ? "نمونه‌کارها" : "Case Studies"}</a>
+          <a href={isFa ? "/fa/projects/" : "/projects/"}>{isFa ? "محصولات" : "Products"}</a>
+          <a href={isFa ? "/fa/blog/" : "/blog/"}>{isFa ? "مقالات" : "Articles"}</a>
+          <a href={SOCIAL_PROFILES.linkedin} target="_blank" rel="noopener noreferrer">
+            {isFa ? "لینکدین" : "LinkedIn"}
+          </a>
+          <a href={SOCIAL_PROFILES.github} target="_blank" rel="noopener noreferrer">
+            {isFa ? "گیت‌هاب" : "GitHub"}
+          </a>
+        </nav>
+        <button
+          type="button"
+          class="to-top-btn"
+          data-scroll-top
+          aria-label={isFa ? "بازگشت به بالای صفحه" : "Back to top"}
+          data-glass-press
+        >
+          ↑
+        </button>
       </div>
     </div>
   </footer>
 
+  <!-- Mobile-Only Floating Liquid Glass Thumb Dock -->
+  <nav class="mobile-dock-wrap is-hidden-top" aria-label={isFa ? "ناوبری سریع موبایل" : "Quick navigation"}>
+    <div class="mobile-dock glass-pill">
+      {dockItems.map((item) => (
+        <a
+          class={`dock-item ${item.active ? "is-active" : ""}`}
+          href={item.href}
+          data-dock-target={item.target}
+          data-glass-press
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+
   <script>
-    let cleanupDrawer: (() => void) | null = null;
-
-    function bindDrawer() {
-      if (cleanupDrawer) {
-        cleanupDrawer();
-        cleanupDrawer = null;
-      }
-
-      const openBtn = document.querySelector<HTMLElement>("[data-drawer-open]");
-      const closeBtn = document.querySelector<HTMLElement>("[data-drawer-close]");
-      const drawer = document.getElementById("mobile-drawer");
-      const backdrop = document.getElementById("drawer-backdrop");
-      const siteHeader = document.querySelector<HTMLElement>(".site-header");
-      const siteMain = document.querySelector<HTMLElement>("main");
-      const siteFooter = document.querySelector<HTMLElement>(".site-footer");
-      if (!openBtn || !drawer || !backdrop) return;
-
-      const outsideRegions = [siteHeader, siteMain, siteFooter].filter(
-        (el): el is HTMLElement => el !== null
-      );
-      const ac = new AbortController();
-      const { signal } = ac;
-
-      const setOpen = (isOpen: boolean, restoreFocus = false) => {
-        const wasOpen = drawer.classList.contains("open");
-        drawer.classList.toggle("open", isOpen);
-        backdrop.classList.toggle("open", isOpen);
-        drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
-        openBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        outsideRegions.forEach((el) => {
-          el.inert = isOpen;
-        });
-
-        if (isOpen && closeBtn) {
-          closeBtn.focus();
-        } else if (!isOpen && wasOpen && restoreFocus) {
-          openBtn.focus();
-        }
-      };
-
-      const getFocusables = () =>
-        Array.from(
-          drawer.querySelectorAll<HTMLElement>(
-            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          )
-        );
-
-      openBtn.addEventListener("click", () => setOpen(true), { signal });
-      closeBtn?.addEventListener("click", () => setOpen(false, true), { signal });
-      backdrop.addEventListener("click", () => setOpen(false, true), { signal });
-      drawer.querySelectorAll("a[href]").forEach((lnk) => {
-        lnk.addEventListener("click", () => setOpen(false, false), { signal });
-      });
-
-      document.addEventListener(
-        "keydown",
-        (e) => {
-          if (!drawer.classList.contains("open")) return;
-          if (e.key === "Escape") {
-            e.preventDefault();
-            setOpen(false, true);
-            return;
-          }
-          if (e.key === "Tab") {
-            const focusables = getFocusables();
-            if (focusables.length === 0) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-              e.preventDefault();
-              last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-              e.preventDefault();
-              first.focus();
-            }
-          }
-        },
-        { signal }
-      );
-
-      cleanupDrawer = () => {
-        ac.abort();
-        outsideRegions.forEach((el) => {
-          el.inert = false;
-        });
-      };
-    }
-
-    document.addEventListener("astro:page-load", bindDrawer);
-    document.addEventListener("astro:before-swap", () => {
-      if (cleanupDrawer) {
-        cleanupDrawer();
-        cleanupDrawer = null;
-      }
-    });
+    import { initPageMotion, destroyPageMotion } from "../scripts/siteMotion";
+    document.addEventListener("astro:page-load", initPageMotion);
+    document.addEventListener("astro:before-swap", destroyPageMotion);
   </script>
 </body>
 </html>

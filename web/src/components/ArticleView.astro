@@ -80,7 +80,11 @@ const articleSchema: Record<string, unknown> = {
             </span>
             <span aria-hidden="true">·</span>
             <time datetime={article.updatedDate}>
-              {isFa ? `به‌روزرسانی: ${article.updatedDate}` : `Updated: ${article.updatedDate}`}
+              {isFa ? (
+                <>به‌روزرسانی: <bdi dir="ltr">{article.updatedDate}</bdi></>
+              ) : (
+                `Updated: ${article.updatedDate}`
+              )}
             </time>
             <span aria-hidden="true">·</span>
             <span>{article.readingTime}</span>
@@ -99,20 +103,27 @@ const articleSchema: Record<string, unknown> = {
     </div>
   </section>
 
-  <section class="section-band">
+  <section class="section-band section-band--article">
     <div class="container article-body-grid">
-      <nav class="article-toc" aria-label={isFa ? "سرفصل‌های مقاله" : "On this page"}>
-        <div class="article-toc-title">{isFa ? "فهرست بخش‌ها" : "Sections"}</div>
-        <ul>
-          {article.sections.map((sec) => (
-            <li>
-              <a href={`#${sec.id}`}>{sec.heading}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <aside class="article-sidebar">
+        <nav class="article-toc" aria-label={isFa ? "سرفصل‌های مقاله" : "On this page"}>
+          <div class="article-toc-title">{isFa ? "فهرست بخش‌ها" : "Sections"}</div>
+          <ul>
+            {article.sections.map((sec) => (
+              <li>
+                <a href={`#${sec.id}`}>{sec.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div class="article-author-mini">
+          <strong>{isFa ? "عرفان هیتا" : "Erfan Hita"}</strong>
+          <p>{isFa ? "سئو تکنیکال، طراحی سایت و توسعه نرم‌افزار." : "Technical SEO, web design & software."}</p>
+          <a href={contactHref} class="ed-link">{isFa ? "گفتگو درباره پروژه ←" : "Start a Project →"}</a>
+        </div>
+      </aside>
 
-      <div class="article-layout article-prose">
+      <div class="article-layout article-prose" style="min-width:0;max-width:100%;">
       {article.introParagraphs && article.introParagraphs.length > 0 && (
         <div class="article-section">
           {article.introParagraphs.map((para) => (
@@ -282,4 +293,27 @@ const articleSchema: Record<string, unknown> = {
   </section>
 
   <FaqBand lang={article.lang} pillar={article.pillar} items={article.faq} altBand={true} />
+
+  <section class={`inner-bridge ${article.pillar === "seo" ? "inner-bridge--seo" : ""}`}>
+    <div class="container inner-bridge-row">
+      <div>
+        <h2 class="display-type">
+          {isFa ? "برای سایت یا محصولتان به کمک فنی نیاز دارید؟" : "Need hands-on SEO or engineering help?"}
+        </h2>
+        <p>
+          {isFa
+            ? "طراحی سایت سریع، عیب‌یابی سئو یا ساخت اپلیکیشن اختصاصی — لینک یا توضیح کوتاهتان را بفرستید."
+            : "Custom websites, technical SEO audits, or shipped apps — send your URL or project goal."}
+        </p>
+      </div>
+      <div class="cta-group">
+        <a class="btn-white-pill" href={contactHref} data-glass-press>
+          {isFa ? "شروع گفتگو ←" : "Start a Project →"}
+        </a>
+        <a class="btn-ghost-pill" href={isFa ? "/fa/projects/" : "/projects/"} data-glass-press>
+          {isFa ? "مشاهده محصولات" : "See Products"}
+        </a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

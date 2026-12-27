@@ -20,9 +20,9 @@ const items = PROJECTS[lang];
 const eyebrow = isFa ? "فهرست محصولات و ابزارها" : "Products & Systems";
 const h1 = isFa
   ? "سیستم‌های سئو و اپلیکیشن‌های منتشرشده"
-  : "Four systems built cleanly from requirements to release.";
+  : "Shipped SEO tools and cross-platform software.";
 const lead = isFa
-  ? "هر پروژه صفحه اختصاصی خود را دارد که تصاویر واقعی رابط کاربری، ساختار فنی و وضعیت دقیق منبع‌باز یا خصوصی بودن آن را نشان می‌دهد."
+  ? "هر پروژه صفحه اختصاصی خود را دارد که تصاویر واقعی رابط کاربری، ساختار فنی و وضعیت دقیق متن‌باز یا خصوصی بودن آن را نشان می‌دهد."
   : "Each project has a dedicated breakdown page with real interface screenshots, architectural notes, and an honest statement of its license and store status.";
 ---
 
@@ -41,26 +41,35 @@ const lead = isFa
         {isFa ? "تفکیک دسترسی محصولات" : "Repository & Store Split"}
       </strong>
       <ul>
-        <li>{isFa ? "پروژه‌های منبع‌باز (GNU AGPLv3 و Apache 2.0): آرژیوا، رتا و سرپتکت" : "Open Source (GNU AGPLv3 & Apache 2.0): ARZHIVA, Rata & SerpTect"}</li>
-        <li>{isFa ? "نسخه‌های کافه‌بازار و مایکت: رتا (منبع‌باز) و ببری خان (سورس خصوصی)" : "Cafe Bazaar & Myket Releases: Rata (Open Source) & Babri Khan (Private Source)"}</li>
+        <li>{isFa ? "پروژه‌های متن‌باز (GNU AGPLv3 و Apache 2.0): آرژیوا، رتا و سرپتکت" : "Open Source (GNU AGPLv3 & Apache 2.0): ARZHIVA, Rata & SerpTect"}</li>
+        <li>{isFa ? "نسخه‌های کافه‌بازار و مایکت: رتا (متن‌باز) و ببری خان (سورس خصوصی)" : "Cafe Bazaar & Myket Releases: Rata (Open Source) & Babri Khan (Private Source)"}</li>
       </ul>
     </div>
   </div>
 </section>
+
+<div class="container">
+  <div class="crosshair-rail crosshair-rail--five" style="margin-bottom:0;" aria-hidden="true">
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+    <span class="crosshair">+</span>
+  </div>
+</div>
 
 <section class="section-band">
   <div class="container">
     <div class="showcase-grid showcase-grid--2x2" style="margin-top:0;">
       {items.map((proj) => (
         <article class="showcase-card">
-          <div class="showcase-media">
+          <div class={`showcase-media showcase-media--${proj.slug}`}>
             {proj.cardPreview && (
               <img
                 src={proj.cardPreview.src}
                 alt={proj.cardPreview.alt}
                 {...getResponsiveImageAttrs(proj.cardPreview.src, "(max-width:767px) 100vw, 560px")}
                 loading="lazy"
-                style={proj.cardPreview.contain ? "object-fit:contain;padding:24px;background:var(--bg-dev);" : undefined}
               />
             )}
           </div>
@@ -122,3 +131,19 @@ const lead = isFa
 </section>
 
 <FaqBand lang={lang} pillar="seo" items={faq} altBand={true} />
+
+<section class="inner-bridge">
+  <div class="container inner-bridge-row">
+    <div>
+      <h2 class="display-type">{isFa ? "نیاز به طراحی سایت یا اپلیکیشن اختصاصی دارید؟" : "Need a custom website or software product?"}</h2>
+      <p>
+        {isFa
+          ? "توضیح کوتاه ایده‌تان را بفرستید؛ ظرف یک روز کاری با مسیر روشن پاسخ می‌دهم."
+          : "Share a brief outline of what you want to build. I reply within one business day."}
+      </p>
+    </div>
+    <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+      {isFa ? "شروع پروژه ←" : "Start a Project →"}
+    </a>
+  </div>
+</section>
