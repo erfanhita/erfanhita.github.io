@@ -372,12 +372,17 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
     midY: number;
     underY: number;
     lineKey: number;
-    wash?: SVGPathElement;
+  }
+  interface LineStrokeItem {
+    firstIdx: number;
+    lastIdx: number;
+    wash: SVGPathElement;
     washLen: number;
-    stroke?: SVGPathElement;
+    stroke: SVGPathElement;
     strokeLen: number;
   }
   let wordData: WordItem[] = [];
+  let lineStrokes: LineStrokeItem[] = [];
 
   function placeNib(x: number, y: number, angDeg: number, scaleVal = 1): void {
     const s = (isMobile ? 0.85 : 1.1) * scaleVal;
@@ -415,8 +420,10 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
       wordData.forEach((wd) => {
         wd.el.style.clipPath = isRtl ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
         wd.el.classList.remove("is-wet");
-        if (wd.stroke) wd.stroke.style.strokeDashoffset = `${wd.strokeLen}`;
-        if (wd.wash) wd.wash.style.strokeDashoffset = `${wd.washLen}`;
+      });
+      lineStrokes.forEach((ls) => {
+        ls.stroke.style.strokeDashoffset = `${ls.strokeLen}`;
+        ls.wash.style.strokeDashoffset = `${ls.washLen}`;
       });
       if (flourishPath) flourishPath.style.strokeDashoffset = `${flourishLen}`;
     } else {
@@ -427,13 +434,9 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
         if (local <= 0) {
           wd.el.style.clipPath = isRtl ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
           wd.el.classList.remove("is-wet");
-          if (wd.stroke) wd.stroke.style.strokeDashoffset = `${wd.strokeLen}`;
-          if (wd.wash) wd.wash.style.strokeDashoffset = `${wd.washLen}`;
         } else if (local >= 1) {
           wd.el.style.clipPath = "inset(0 0 0 0)";
           wd.el.classList.remove("is-wet");
-          if (wd.stroke) wd.stroke.style.strokeDashoffset = "0";
-          if (wd.wash) wd.wash.style.strokeDashoffset = "0";
         } else {
           const hopEnd = k === 0 ? 0.08 : 0.18;
           if (local < hopEnd && k > 0) {
@@ -445,21 +448,25 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
             activeNib = [hx, hy, isRtl ? 140 : -38, 1.06 + Math.sin(ht * Math.PI) * 0.12];
             wd.el.style.clipPath = isRtl ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
             wd.el.classList.remove("is-wet");
-            if (wd.stroke) wd.stroke.style.strokeDashoffset = `${wd.strokeLen}`;
-            if (wd.wash) wd.wash.style.strokeDashoffset = `${wd.washLen}`;
           } else {
             const pt = Math.max(0, Math.min(1, (local - hopEnd) / (1 - hopEnd)));
             const pct = ((1 - pt) * 100).toFixed(2);
             wd.el.style.clipPath = isRtl ? `inset(0 0 0 ${pct}%)` : `inset(0 ${pct}% 0 0)`;
             wd.el.classList.add("is-wet");
-            if (wd.stroke) wd.stroke.style.strokeDashoffset = `${wd.strokeLen * (1 - pt)}`;
-            if (wd.wash) wd.wash.style.strokeDashoffset = `${wd.washLen * (1 - Math.max(0, pt - 0.06))}`;
             const bx = wd.startX + (wd.endX - wd.startX) * pt;
             const by = wd.midY + Math.sin(pt * Math.PI * 2.5) * (isMobile ? 4.5 : 6.5);
             const ang = (isRtl ? 132 : -48) + Math.cos(pt * Math.PI * 2.5) * 12;
             activeNib = [bx, by, ang, 1.02];
           }
         }
+      });
+
+      lineStrokes.forEach((ls) => {
+        const lStart = APP_END + ls.firstIdx * span;
+        const lEnd = APP_END + (ls.lastIdx + 1) * span;
+        const lp = Math.max(0, Math.min(1, (clamped - lStart) / Math.max(0.001, lEnd - lStart)));
+        ls.stroke.style.strokeDashoffset = `${ls.strokeLen * (1 - lp)}`;
+        ls.wash.style.strokeDashoffset = `${ls.washLen * (1 - Math.max(0, lp - 0.03))}`;
       });
 
       if (clamped >= WORDS_END && flourishPath) {
@@ -529,15 +536,22 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
         startX: isRtl ? right : left,
         endX: isRtl ? left : right,
         midY: top + r.height * 0.56,
-        underY: bottom - 2,
+        underY: bottom + 1,
         lineKey: Math.round(top / 16),
-        washLen: 0,
-        strokeLen: 0,
       };
     });
 
     const first = wordData[0];
+    const lastWord = wordData[wordData.length - 1];
     const dir = isRtl ? -1 : 1;
+    const wordGrad = svg!.querySelector<SVGLinearGradientElement>("#voidWordGrad");
+    if (wordGrad && first && lastWord) {
+      wordGrad.setAttribute("gradientUnits", "userSpaceOnUse");
+      wordGrad.setAttribute("x1", first.startX.toFixed(1));
+      wordGrad.setAttribute("y1", first.underY.toFixed(1));
+      wordGrad.setAttribute("x2", lastWord.endX.toFixed(1));
+      wordGrad.setAttribute("y2", lastWord.underY.toFixed(1));
+    }
     let approachPts: Array<[number, number]>;
     if (isMobile) {
       const openMidX = isRtl ? pB.right + (W - pB.right) * 0.52 : pB.left * 0.48;
@@ -587,46 +601,59 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
     if (bB) bB.style.strokeDasharray = `${appLenB}`;
 
     strokesGroup!.innerHTML = "";
+    lineStrokes = [];
+    const groups: Array<{ firstIdx: number; lastIdx: number }> = [];
     wordData.forEach((wd, i) => {
-      const sx = wd.startX - dir * 2;
-      const ex = wd.endX + dir * 2;
-      const mx1 = sx + (ex - sx) * 0.35;
-      const mx2 = sx + (ex - sx) * 0.7;
-      const wave = (i % 2 === 0 ? -1 : 1) * (isMobile ? 2.4 : 3.5);
-      const dUnder = `M ${sx.toFixed(1)} ${(wd.underY + 1).toFixed(1)} C ${mx1.toFixed(1)} ${(wd.underY + wave).toFixed(1)}, ${mx2.toFixed(1)} ${(wd.underY - wave * 0.6).toFixed(1)}, ${ex.toFixed(1)} ${(wd.underY + 0.5).toFixed(1)}`;
+      const prev = groups[groups.length - 1];
+      if (!prev || wordData[prev.lastIdx].lineKey !== wd.lineKey) {
+        groups.push({ firstIdx: i, lastIdx: i });
+      } else {
+        prev.lastIdx = i;
+      }
+    });
+    groups.forEach((grp, gi) => {
+      const fw = wordData[grp.firstIdx];
+      const lw = wordData[grp.lastIdx];
+      const sx = fw.startX;
+      const ex = lw.endX;
+      const y = Math.max(fw.underY, lw.underY) + 1;
+      const mx1 = sx + (ex - sx) * 0.34;
+      const mx2 = sx + (ex - sx) * 0.68;
+      const wave = (gi % 2 === 0 ? -1 : 1) * (isMobile ? 1.8 : 2.8);
+      const dLine = `M ${sx.toFixed(1)} ${y.toFixed(1)} C ${mx1.toFixed(1)} ${(y + wave).toFixed(1)}, ${mx2.toFixed(1)} ${(y - wave * 0.7).toFixed(1)}, ${ex.toFixed(1)} ${(y + 0.4).toFixed(1)}`;
 
       const wash = document.createElementNS(SVG_NS, "path");
       wash.setAttribute("class", "vb-word-wash");
-      wash.setAttribute("d", dUnder);
-      wash.setAttribute("stroke-width", isMobile ? "11" : "15");
+      wash.setAttribute("d", dLine);
+      wash.setAttribute("stroke-width", isMobile ? "9" : "12");
       strokesGroup!.appendChild(wash);
 
       const stroke = document.createElementNS(SVG_NS, "path");
       stroke.setAttribute("class", "vb-word-stroke");
-      stroke.setAttribute("d", dUnder);
-      stroke.setAttribute("stroke-width", isMobile ? "3.2" : "4.2");
+      stroke.setAttribute("d", dLine);
+      stroke.setAttribute("stroke-width", isMobile ? "2.8" : "3.6");
       strokesGroup!.appendChild(stroke);
 
-      wd.wash = wash;
-      wd.washLen = wash.getTotalLength();
-      wash.style.strokeDasharray = `${wd.washLen}`;
-      wd.stroke = stroke;
-      wd.strokeLen = stroke.getTotalLength();
-      stroke.style.strokeDasharray = `${wd.strokeLen}`;
+      const washLen = wash.getTotalLength();
+      const strokeLen = stroke.getTotalLength();
+      wash.style.strokeDasharray = `${washLen}`;
+      stroke.style.strokeDasharray = `${strokeLen}`;
+      lineStrokes.push({ firstIdx: grp.firstIdx, lastIdx: grp.lastIdx, wash, washLen, stroke, strokeLen });
     });
 
     const last = wordData[wordData.length - 1];
-    const clampFX = (x: number) => Math.max(14, Math.min(W - 14, x));
+    const clampFX = (x: number) => Math.max(12, Math.min(W - 12, x));
+    const fy = last.underY + 1.4;
     const fPts: Array<[number, number]> = [
-      [clampFX(last.endX + dir * 2), last.underY + 1],
-      [clampFX(last.endX + dir * (isMobile ? 12 : 34)), last.underY - 3],
-      [clampFX(last.endX + dir * (isMobile ? 18 : 54)), last.underY + 6],
-      [clampFX(last.endX + dir * (isMobile ? 8 : 30)), last.underY + 14],
+      [clampFX(last.endX), fy],
+      [clampFX(last.endX + dir * (isMobile ? 10 : 28)), fy - 2.5],
+      [clampFX(last.endX + dir * (isMobile ? 15 : 46)), fy + 5],
+      [clampFX(last.endX + dir * (isMobile ? 6 : 24)), fy + 12],
     ];
     flourishPath = document.createElementNS(SVG_NS, "path");
     flourishPath.setAttribute("class", "vb-word-stroke");
     flourishPath.setAttribute("d", catmullRomToPath(fPts, 0.6));
-    flourishPath.setAttribute("stroke-width", isMobile ? "3" : "4");
+    flourishPath.setAttribute("stroke-width", isMobile ? "2.6" : "3.4");
     strokesGroup!.appendChild(flourishPath);
     flourishLen = flourishPath.getTotalLength();
     flourishPath.style.strokeDasharray = `${flourishLen}`;
