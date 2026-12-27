@@ -746,18 +746,48 @@ export function initPageMotion(): void {
         }
       }
 
-      /* Paintbrush Ribbon + Sticky Word-by-Word Signature (Lazy chunk — Homepage ONLY!) */
+      /* Paintbrush Ribbon + Sticky Word-by-Word Signature (Deferred until scroll/near-viewport!) */
       let homeCancelled = false;
+      let homeLoaded = false;
       const homeCleanups: Array<() => void> = [];
+      let homeIo: IntersectionObserver | null = null;
+      const loadHomeMotion = () => {
+        if (homeLoaded || homeCancelled || signal.aborted) return;
+        homeLoaded = true;
+        if (homeIo) {
+          homeIo.disconnect();
+          homeIo = null;
+        }
+        void import("./homeMotion").then(({ initHomePaintbrushRibbon, initHomeStickySignature }) => {
+          if (homeCancelled || signal.aborted) return;
+          homeCleanups.push(initHomePaintbrushRibbon(isRtl, signal));
+          homeCleanups.push(initHomeStickySignature(isRtl));
+        });
+      };
       registerCleanup(() => {
         homeCancelled = true;
+        if (homeIo) {
+          homeIo.disconnect();
+          homeIo = null;
+        }
         homeCleanups.forEach((fn) => fn());
       });
-      void import("./homeMotion").then(({ initHomePaintbrushRibbon, initHomeStickySignature }) => {
-        if (homeCancelled || signal.aborted) return;
-        homeCleanups.push(initHomePaintbrushRibbon(isRtl, signal));
-        homeCleanups.push(initHomeStickySignature(isRtl));
-      });
+      if (window.scrollY > 40) {
+        loadHomeMotion();
+      } else {
+        window.addEventListener("scroll", loadHomeMotion, { passive: true, once: true, signal });
+        window.addEventListener("touchmove", loadHomeMotion, { passive: true, once: true, signal });
+        const ribScope = document.querySelector<HTMLElement>("[data-ribbon-scope]");
+        if (ribScope && "IntersectionObserver" in window) {
+          homeIo = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) loadHomeMotion();
+            },
+            { rootMargin: "220px 0px" }
+          );
+          homeIo.observe(ribScope);
+        }
+      }
     }
 
     /* ======================================================================

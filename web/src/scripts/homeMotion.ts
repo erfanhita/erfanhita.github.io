@@ -263,7 +263,7 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     bLenB = bristleB ? bristleB.getTotalLength() : 0;
     threadLen = threadPath!.getTotalLength();
 
-    const N = 360;
+    const N = 180;
     samples = [];
     let maxY = -Infinity;
     for (let i = 0; i <= N; i++) {

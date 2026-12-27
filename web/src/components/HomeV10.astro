@@ -393,18 +393,18 @@ const copy = isFa
           <div class="portrait-frame">
             <picture>
               <source
-                srcset="/assets/erfan-thinker-seo-suit-sm.avif 800w, /assets/erfan-thinker-seo-suit.avif 1600w"
+                srcset="/assets/erfan-thinker-seo-suit-xs.avif 480w, /assets/erfan-thinker-seo-suit-sm.avif 800w, /assets/erfan-thinker-seo-suit.avif 1600w"
                 sizes="(max-width:520px) 224px, 274px"
                 type="image/avif"
               />
               <img
                 class="door-person"
-                src="/assets/erfan-thinker-seo-suit-sm.webp"
-                srcset="/assets/erfan-thinker-seo-suit-sm.webp 800w, /assets/erfan-thinker-seo-suit.webp 1600w"
+                src="/assets/erfan-thinker-seo-suit-xs.webp"
+                srcset="/assets/erfan-thinker-seo-suit-xs.webp 480w, /assets/erfan-thinker-seo-suit-sm.webp 800w, /assets/erfan-thinker-seo-suit.webp 1600w"
                 sizes="(max-width:520px) 224px, 274px"
                 alt={copy.seoDoor.personAlt}
-                width="800"
-                height="1000"
+                width="480"
+                height="600"
                 fetchpriority="high"
               />
             </picture>
@@ -431,25 +431,24 @@ const copy = isFa
             class="door-peek"
             src={copy.devDoor.peek}
             alt={copy.devDoor.peekAlt}
-            width="412"
-            height="915"
+            {...getResponsiveImageAttrs(copy.devDoor.peek, "(max-width:520px) 130px, 180px")}
             loading="eager"
           />
           <div class="portrait-frame">
             <picture>
               <source
-                srcset="/assets/erfan-thinker-dev-hoodie-sm.avif 800w, /assets/erfan-thinker-dev-hoodie.avif 1600w"
+                srcset="/assets/erfan-thinker-dev-hoodie-xs.avif 480w, /assets/erfan-thinker-dev-hoodie-sm.avif 800w, /assets/erfan-thinker-dev-hoodie.avif 1600w"
                 sizes="(max-width:520px) 224px, 274px"
                 type="image/avif"
               />
               <img
                 class="door-person"
-                src="/assets/erfan-thinker-dev-hoodie-sm.webp"
-                srcset="/assets/erfan-thinker-dev-hoodie-sm.webp 800w, /assets/erfan-thinker-dev-hoodie.webp 1600w"
+                src="/assets/erfan-thinker-dev-hoodie-xs.webp"
+                srcset="/assets/erfan-thinker-dev-hoodie-xs.webp 480w, /assets/erfan-thinker-dev-hoodie-sm.webp 800w, /assets/erfan-thinker-dev-hoodie.webp 1600w"
                 sizes="(max-width:520px) 224px, 274px"
                 alt={copy.devDoor.personAlt}
-                width="800"
-                height="1000"
+                width="480"
+                height="600"
                 fetchpriority="high"
               />
             </picture>
@@ -549,7 +548,7 @@ const copy = isFa
                   data-switch-target
                   src="/images/projects/arzhiva-desktop-nearby-dark.webp"
                   alt={copy.arzhiva.tab1Alt}
-                  {...getResponsiveImageAttrs("/images/projects/arzhiva-desktop-nearby-dark.webp", "(max-width:767px) 100vw, 480px")}
+                  {...getResponsiveImageAttrs("/images/projects/arzhiva-desktop-nearby-dark.webp", "(max-width:767px) calc(100vw - 64px), 480px")}
                   loading="lazy"
                   decoding="async"
                 />
@@ -611,7 +610,7 @@ const copy = isFa
                 data-switch-target
                 src={copy.serptect.img1}
                 alt={copy.serptect.tab1Alt}
-                {...getResponsiveImageAttrs(copy.serptect.img1, "(max-width:767px) 100vw, 560px")}
+                {...getResponsiveImageAttrs(copy.serptect.img1, "(max-width:767px) calc(100vw - 64px), 560px")}
                 loading="lazy"
                 decoding="async"
               />
