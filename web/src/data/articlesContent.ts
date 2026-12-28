@@ -442,9 +442,9 @@ export const FULL_ARTICLES: Record<
     pillar: "seo",
     path: "/blog/connect-local-seo-mcp-server/",
     altPath: "/fa/blog/",
-    metaTitle: "Connect a Local Technical SEO MCP Server Safely",
+    metaTitle: "Connect a Local SEO MCP Server Safely (Python Guide)",
     metaDescription:
-      "Connect a local-first Python SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, SKILL.md, and honest provenance.",
+      "Connect a local Python SEO MCP server to Claude Code, Cursor, or Antigravity with per-site SQLite, SKILL.md rules, and honest provenance.",
     breadcrumbLabel: "Local Technical SEO MCP",
     eyebrow: "Technical SEO · MCP & AI Agents",
     h1: "How to Connect a Local Technical SEO MCP Server to Your AI Coding Agent",
@@ -460,11 +460,11 @@ export const FULL_ARTICLES: Record<
       [
         "While developing ",
         { label: "SerpTect", href: "/projects/serptect/" },
-        " (v1.2.0, Apache 2.0), I wired a Python technical SEO engine to a local stdio MCP server (94 registered tools as of December 22, 2026) with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect it cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
+        " (v1.2.0, Apache 2.0), I built a Python SEO MCP server (94 registered tools as of December 22, 2026) that runs over stdio with per-site SQLite workspaces, read-only SKILL.md checklists, and explicit provenance labels. Below is how the architecture works and how to connect this SEO MCP server cleanly to Claude Code, Cursor, Claude Desktop, or Google Antigravity.",
       ],
     ],
-    publishedDate: "2026-12-29",
-    updatedDate: "2026-12-29",
+    publishedDate: "2026-12-28",
+    updatedDate: "2026-12-28",
     readingTime: "7 min read",
     tldrHeading: "Direct Summary",
     tldrPoints: [
@@ -484,8 +484,8 @@ export const FULL_ARTICLES: Record<
           ],
         ],
         codeBlock: {
-          caption: "Conceptual local MCP architecture (stdio transport + controlled outbound requests)",
-          code: "[AI Coding Agent: Claude Code / Cursor / Antigravity / Claude Desktop]\n                     |\n                     |  MCP over stdio (local process)\n                     v\n[Local SerpTect MCP Server (Python 3.11+, v1.2.0)]\n   |---> SQLite DBs (tenants/<slug>/data/tenant_seo.db)\n   |---> Skills (skills/<slug>/SKILL.md + SERPTECT_GLOBAL_SKILLS_DIR)\n   |---> Guards (SSRFGuard + redirect hop checks + confirm=True gates)\n   |---> Controlled Outbound HTTP ---> Target websites / optional APIs",
+          caption: "Local vs. outbound data boundaries in a stdio SEO MCP server",
+          code: "=== STAYS LOCAL ON DISK ===\n[Local SerpTect MCP Server (Python 3.11+, v1.2.0, 94 tools)]\n   |---> SQLite DBs  (tenants/<slug>/data/tenant_seo.db)\n   |---> Skills      (skills/<slug>/SKILL.md + SERPTECT_GLOBAL_SKILLS_DIR)\n   |---> Guards      (SSRFGuard + redirect checks + confirm=True software gate)\n          ^\n          |  MCP over stdio (local process, no open port)\n          v\n[AI Coding Agent: Claude Code / Cursor / Antigravity / Claude Desktop]\n          |\n=== LEAVES THE MACHINE ===\n   |---> Tool outputs sent into chat  ---> Cloud LLM provider\n   |---> Controlled outbound HTTP     ---> Target websites\n   |---> Optional API calls           ---> PageSpeed Insights / GSC (when configured)",
         },
       },
       {
@@ -493,7 +493,7 @@ export const FULL_ARTICLES: Record<
         heading: "Step 1: Install the Base Package (Without Browser Binaries)",
         paragraphs: [
           [
-            "SerpTect separates its base Python package from heavier optional extras (Playwright, Scrapy, WeasyPrint, and ML clustering packages). Note that the base package still installs data libraries listed in pyproject.toml (pandas, numpy, networkx, and openpyxl), so install time depends on your system and network speed.",
+            "Prerequisites: Python 3.11+, Git, and an MCP client (Claude Code, Cursor, Claude Desktop, or Google Antigravity). SerpTect separates its base Python package from heavier optional extras (Playwright, Scrapy, WeasyPrint, and ML clustering packages). Installing the base package does not download Chromium; Playwright requires an optional extra. Note that the base package still installs data libraries listed in pyproject.toml (pandas, numpy, networkx, and openpyxl), so install time depends on your system and network speed.",
           ],
         ],
         codeBlock: {
@@ -530,7 +530,7 @@ export const FULL_ARTICLES: Record<
         heading: "Step 3: Load Project Rules vs. External Read-Only Skills",
         paragraphs: [
           [
-            "Generic SEO prompts forget your guardrails between sessions. Say you enforce a 580 px title width limit or forbid changing live indexed URLs without human sign-off. SerpTect discovers SKILL.md checklists from two separate places.",
+            "Generic SEO prompts forget your guardrails between sessions. Say you enforce a 580 px title width limit or forbid changing live indexed URLs without human sign-off. Pairing an MCP server with a Claude Code SEO skill or reusable SKILL.md checklist keeps those rules consistent across chats. SerpTect discovers SKILL.md checklists from two separate places.",
           ],
         ],
         bullets: [
@@ -607,10 +607,12 @@ export const FULL_ARTICLES: Record<
           ],
         ],
         bullets: [
-          [{ bold: "Blocked IP ranges: " }, "0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16 (cloud metadata), 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 240.0.0.0/4, ::/128, ::1/128, fc00::/7, and fe80::/10, plus reserved domains (.local, .test, .invalid, example.com)."],
+          [{ bold: "13 blocked IP networks: " }, "0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16 (cloud metadata), 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 240.0.0.0/4, 255.255.255.255/32, ::/128, ::1/128, fc00::/7, and fe80::/10, plus reserved domains and TLDs (localhost, .local, .test, .invalid, example.com, example.org, example.net)."],
           [{ bold: "Redirect re-validation: " }, "core/cli.py re-runs SSRFGuard checks on every HTTP redirect hop."],
           [{ bold: "Local Web UI default: " }, "run_web.py and serptect web default to --host 127.0.0.1, avoiding accidental public binding on Wi-Fi."],
-          [{ bold: "Honest limitations: " }, "SSRFGuard caches DNS lookups in memory (_DNS_CACHE) and does not pin resolved IP addresses across the actual socket connection, which means it cannot guarantee complete DNS-rebinding immunity by itself. Its current blocklist also does not explicitly list CGNAT/Tailscale (100.64.0.0/10) or IPv4-mapped IPv6 forms (::ffff:127.0.0.1)."],
+          [{ bold: "Delete confirmation boundary: " }, "confirm=True on delete_project acts as a software gate and does not prove a human approved the deletion. Actual safety depends on your MCP client's permission prompts and agent policy."],
+          [{ bold: "External traffic scope: " }, "Local SQLite storage does not disable outbound traffic. Besides target websites and cloud LLM prompts, optional tools such as PageSpeed Insights contact external Google APIs when configured."],
+          [{ bold: "DNS and IPv6 limitations: " }, "SSRFGuard caches DNS lookups in memory (_DNS_CACHE) and validates the IP before outbound requests run through urllib by hostname. Without socket-level DNS pinning, _DNS_CACHE alone cannot guarantee immunity from DNS rebinding. The blocklist also omits CGNAT/Tailscale (100.64.0.0/10) and IPv4-mapped IPv6 forms (::ffff:127.0.0.1)."],
         ],
         closingParagraphs: [
           [

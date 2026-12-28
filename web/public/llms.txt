@@ -23,6 +23,7 @@ Canonical website: https://erfanhita.com/ (English default) | https://erfanhita.
 
 ## Articles & Case Studies
 
+- [How to Connect a Local Technical SEO MCP Server to Your AI Coding Agent](https://erfanhita.com/blog/connect-local-seo-mcp-server/): Python stdio SEO MCP server guide from SerpTect v1.2.0 covering per-site SQLite, Claude Code / Cursor / Antigravity config, read-only SKILL.md checklists, 5 provenance labels, and honest SSRFGuard boundaries.
 - [Why VPNs Break Local File Transfers and How to Keep Them Working](https://erfanhita.com/blog/lan-file-transfer-with-active-vpn/): Kotlin Multiplatform engineering guide from ARZHIVA v2.0.0 covering physical Wi-Fi socket binding, fake-IP filtering, Android 17 ACCESS_LOCAL_NETWORK permission checks, and RFC1918 vs. subnet tradeoffs.
 - [View Source vs. Rendered DOM in Technical SEO Audits](https://erfanhita.com/blog/view-source-vs-rendered-dom-audit/): Engineering guide comparing HTTP raw HTML against Playwright rendered DOM, canonical traps, and static Astro builds.
 - [فلاتر چیست و چه زمانی انتخاب درستی است؟](https://erfanhita.com/fa/blog/what-is-flutter-and-when-to-use-it/): Persian engineering breakdown comparing Flutter (Rata) against Kotlin Multiplatform (ARZHIVA) and Jetpack Compose (Babri Khan).
