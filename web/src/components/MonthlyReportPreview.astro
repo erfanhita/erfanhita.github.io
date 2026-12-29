@@ -1,0 +1,142 @@
+---
+interface Props {
+  lang?: "fa" | "en";
+}
+
+const { lang = "fa" } = Astro.props;
+const isFa = lang === "fa";
+
+const monthlyRows = [
+  {
+    code: "۰۱",
+    task: "اصلاح عنوان گوگل و متن صفحه اصلی خدمات برای عبارت‌های خریدارمحور",
+    target: "صفحه خدمات اصلی",
+    status: "انجام و تایید شد",
+    tone: "done",
+  },
+  {
+    code: "۰۲",
+    task: "شناسایی و ارسال فهرست ۱۲ لینک خراب و خطای سرعت موبایل به برنامه‌نویس",
+    target: "گزارش فنی ماه اول",
+    status: "ارسال به تیم فنی",
+    tone: "handoff",
+  },
+  {
+    code: "۰۳",
+    task: "طراحی نقشه صفحات جدید بدون تداخل و تحویل راهنمای نوشتن متن به نویسنده",
+    target: "۶ صفحه خدماتی جدید",
+    status: "تایید کارفرما",
+    tone: "done",
+  },
+  {
+    code: "۰۴",
+    task: "بررسی دوباره اصلاحات انجام‌شده توسط برنامه‌نویس و کنترل دیده‌شدن در گوگل",
+    target: "بازبینی نهایی ماه اول",
+    status: "تایید نهایی",
+    tone: "verified",
+  },
+];
+
+const periodicChecks = [
+  {
+    period: "پایان ماه ۳",
+    title: "روند شناخت صفحات و بهبود جایگاه کلمات هدف",
+    detail: "بررسی تعداد صفحات ثبت‌شده بدون خطا در گوگل، میزان دیده‌شدن عبارت‌های اصلی کسب‌وکار و شناسایی صفحاتی که نزدیک ورود به صفحه اول هستند.",
+  },
+  {
+    period: "پایان ماه ۶",
+    title: "روند ورود مشتریان و مقایسه بازه ۳‌ماهه با قبل",
+    detail: "مقایسه شفاف ورودی‌های واقعی از جستجوی طبیعی گوگل، صفحات پربازدیدتر، و تنظیم اولویت فصل بعدی برای افزایش تماس و سفارش.",
+  },
+];
+---
+
+<div class="report-proof" data-report-proof>
+  <div class="report-proof-tabs" role="tablist" aria-label={isFa ? "انتخاب نمای نمونه گزارش" : "Select report preview"}>
+    <button
+      type="button"
+      class="report-tab is-active"
+      role="tab"
+      aria-selected="true"
+      data-report-tab="monthly-log"
+      data-glass-press
+    >
+      {isFa ? "گزارش کار هر ماه" : "Monthly Work-Log"}
+    </button>
+    <button
+      type="button"
+      class="report-tab"
+      role="tab"
+      aria-selected="false"
+      data-report-tab="gsc-periodic"
+      data-glass-press
+    >
+      {isFa ? "روند رشد گوگل (دوره‌ای)" : "Periodic Google Review (3–6m)"}
+    </button>
+  </div>
+
+  <!-- Tab 1 (Default): Plain-Persian Monthly Work-Log Sample -->
+  <div class="report-panel is-active" data-report-panel="monthly-log">
+    <div class="report-doc">
+      <div class="report-doc-head">
+        <div>
+          <span class="report-doc-eyebrow">نمونه نمایشی فایل تحویلی پایان هر ماه</span>
+          <h3 class="display-type">فهرست شفاف اقدامات · ماه اول پروژه سئو</h3>
+        </div>
+        <span class="report-doc-pill">PDF + اکسل (پایان ماه)</span>
+      </div>
+
+      <div class="report-doc-rows">
+        {monthlyRows.map((row) => (
+          <div class="report-doc-row">
+            <span class="mono report-doc-num">{row.code}</span>
+            <div class="report-doc-main">
+              <strong>{row.task}</strong>
+              <span>بخش هدف: {row.target}</span>
+            </div>
+            <span class={`report-doc-status report-doc-status--${row.tone}`}>
+              {row.status}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <div class="report-doc-note">
+        <strong>چرا تحویل فهرست اقدامات پایان هر ماه مهم است؟</strong>
+        <span>
+          حتی در ماه‌های ابتدایی که گوگل هنوز در حال ارزیابی تغییرات است، دقیقاً می‌بینید در هر ماه چه کارهای واقعی و قابل راستی‌آزمایی روی سایت شما انجام شده است.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Clean Plain-Persian 3–6 Month Google Growth Review Structure (Zero Internal Tool Clutter!) -->
+  <div class="report-panel" data-report-panel="gsc-periodic">
+    <div class="report-doc">
+      <div class="report-doc-head">
+        <div>
+          <span class="report-doc-eyebrow">نمونه نمایشی · بر پایه آمار رسمی سرچ کنسول</span>
+          <h3 class="display-type">گزارش دوره‌ای روند رشد (بازه‌های ۳ تا ۶ ماهه)</h3>
+        </div>
+        <span class="report-doc-pill">آمار رسمی و قابل راستی‌آزمایی</span>
+      </div>
+
+      <div class="report-periodic-grid">
+        {periodicChecks.map((item) => (
+          <div class="report-periodic-card">
+            <span class="report-periodic-badge">{item.period}</span>
+            <h4>{item.title}</h4>
+            <p>{item.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="report-doc-note">
+        <strong>چرا گزارش نتیجه در بازه ۳ تا ۶ ماهه داده می‌شود؟</strong>
+        <span>
+          سئو زمان‌بر است و تغییر جایگاه واقعی در گوگل معمولاً طی سه تا شش ماه تثبیت می‌شود؛ بنابراین هر ماه فایل کامل کارهای انجام‌شده را می‌گیرید و نتیجه رشد را در بازه‌های واقعی از روی آمار رسمی گوگل مرور می‌کنیم.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,118 @@
+---
+interface Props {
+  lang?: "fa" | "en";
+  ctaHref: string;
+  ctaExternal?: boolean;
+}
+
+const { lang = "fa", ctaHref, ctaExternal = false } = Astro.props;
+const isFa = lang === "fa";
+
+const models = [
+  {
+    id: "corporate",
+    tone: "warm",
+    badge: "۰۱ · شرکتی و خدماتی",
+    shortLabel: "شرکتی",
+    title: "سایت شرکتی و خدماتی",
+    examples: "کلینیک، شرکت مهندسی، خدمات فنی و مشاوره",
+    problem: "خدمات مهم صفحه مجزا ندارند یا عنوان صفحات طوری نوشته شده که مشتری در گوگل جستجو نمی‌کند.",
+    focus: "ساخت و بهینه‌سازی صفحه اختصاصی برای هر خدمت پول‌ساز، شفاف‌سازی مسیر اعتماد و راهنمای تماس سریع.",
+    outcome: "افزایش تماس‌های هدفمند، پیام تلگرام و درخواست مشاوره از مشتریانی که دقیقاً دنبال خدمت شما هستند.",
+  },
+  {
+    id: "ecommerce",
+    tone: "emerald",
+    badge: "۰۲ · فروشگاه اینترنتی",
+    shortLabel: "فروشگاهی",
+    title: "فروشگاه اینترنتی",
+    examples: "فروشگاه تخصصی کالا، تجهیزات، پوشاک و محصولات مصرفی",
+    problem: "دسته‌بندی محصولات نامرتب است، صفحات فیلتر سایت را سنگین کرده‌اند و خریداران سراغ رقبا می‌روند.",
+    focus: "چیدمان دقیق صفحه‌های دسته‌بندی و محصول روی کلمات خرید، سرعت روان روی موبایل و ساده‌سازی مسیر ثبت سفارش.",
+    outcome: "جذب خریداران آماده پرداخت مستقیم روی صفحات دسته و محصول بدون تداخل صفحات فروشگاهی.",
+  },
+  {
+    id: "bilingual",
+    tone: "teal",
+    badge: "۰۳ · دوزبانه و صادراتی",
+    shortLabel: "دوزبانه",
+    title: "سایت دوزبانه (فارسی و انگلیسی)",
+    examples: "شرکت‌های صادراتی، استارتاپ‌ها و خدمات بین‌المللی",
+    problem: "نسخه انگلیسی فقط ترجمه لفظی فارسی است و گوگل مخاطب هر زبان را به صفحه اشتباه هدایت می‌کند.",
+    focus: "بررسی جداگانه جستجوی مشتریان واقعی در هر زبان و تنظیم دقیق جداسازی نسخه فارسی و انگلیسی سایت.",
+    outcome: "دیده شدن هم‌زمان در بازار ایران و مشتریان انگلیسی‌زبان با ساختار حرفه‌ای و بدون تداخل زبان‌ها.",
+  },
+];
+---
+
+<div class="biz-showcase" data-biz-showcase data-biz-active="corporate">
+  <div class="biz-tabs" role="tablist" aria-label={isFa ? "انتخاب نوع کسب‌وکار" : "Select business type"}>
+    {models.map((m, idx) => (
+      <button
+        type="button"
+        class={`biz-tab biz-tab--${m.tone} ${idx === 0 ? "is-active" : ""}`}
+        role="tab"
+        aria-selected={idx === 0 ? "true" : "false"}
+        data-biz-tab={m.id}
+        data-glass-press
+      >
+        <span class="biz-tab-num">{m.badge}</span>
+        <strong class="biz-tab-full">{m.title}</strong>
+        <strong class="biz-tab-short">{m.shortLabel}</strong>
+      </button>
+    ))}
+  </div>
+
+  <div class="biz-panels">
+    {models.map((m, idx) => (
+      <article
+        class={`biz-panel biz-panel--${m.tone} ${idx === 0 ? "is-active" : ""}`}
+        data-biz-panel={m.id}
+      >
+        <div class="biz-panel-head">
+          <div>
+            <span class="biz-panel-badge">{m.badge}</span>
+            <h3 class="display-type">{m.title}</h3>
+          </div>
+          <span class="biz-panel-ex">{m.examples}</span>
+        </div>
+
+        <div class="biz-flow-grid">
+          <div class="biz-box biz-box--problem">
+            <span class="biz-box-label">
+              <i aria-hidden="true"></i>
+              مشکل رایج در گوگل
+            </span>
+            <p>{m.problem}</p>
+          </div>
+
+          <div class="biz-box biz-box--focus">
+            <span class="biz-box-label">
+              <i aria-hidden="true"></i>
+              تمرکز ما در خدمات سئو
+            </span>
+            <p>{m.focus}</p>
+          </div>
+
+          <div class="biz-box biz-box--outcome">
+            <span class="biz-box-label">
+              <i aria-hidden="true"></i>
+              نتیجه برای کسب‌وکار شما
+            </span>
+            <p>{m.outcome}</p>
+          </div>
+        </div>
+
+        <div class="biz-panel-foot">
+          <span>کسب‌وکار شما در این دسته است؟ آدرس سایت را بفرستید تا برنامه و هزینه را مشخص کنم.</span>
+          <a
+            class="biz-cta-link"
+            href="#quick-audit"
+          >
+            محاسبه هزینه برای سایت من ←
+          </a>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

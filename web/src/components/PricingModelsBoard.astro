@@ -1,0 +1,172 @@
+---
+interface Props {
+  lang?: "fa" | "en";
+}
+
+const { lang = "fa" } = Astro.props;
+const isFa = lang === "fa";
+
+const scopeMatrix = isFa
+  ? [
+      { item: "تحقیق کلمات کلیدی و نیاز مشتری", status: "شامل قرارداد عادی", tone: "in" },
+      { item: "نقشه صفحات و پیوند داخلی", status: "شامل قرارداد عادی", tone: "in" },
+      { item: "تحلیل تکنیکال و سند اصلاحات", status: "شامل قرارداد عادی", tone: "in" },
+      { item: "کنترل و تأیید اصلاحات فنی", status: "شامل قرارداد عادی", tone: "in" },
+      { item: "اصلاح متن و تیتر صفحات فعلی", status: "طبق توافق پروژه", tone: "agree" },
+      { item: "تولید محتوای صفحات جدید", status: "تعیین حجم و توافق", tone: "agree" },
+      { item: "کدنویسی و تغییرات قالب سایت", status: "جداگانه", tone: "sep" },
+      { item: "هزینه خرید و انتشار رپورتاژ", status: "جداگانه", tone: "sep" },
+    ]
+  : [
+      { item: "Keyword research & buyer intent", status: "Included", tone: "in" },
+      { item: "Page architecture & internal links", status: "Included", tone: "in" },
+      { item: "Technical audit & dev-ready specs", status: "Included", tone: "in" },
+      { item: "QA verification of dev fixes", status: "Included", tone: "in" },
+      { item: "Existing page copy & title updates", status: "Per agreement", tone: "agree" },
+      { item: "New landing page copywriting", status: "Scoped separately", tone: "agree" },
+      { item: "Coding & theme template edits", status: "Separate", tone: "sep" },
+      { item: "PR / sponsored article placement", status: "Separate", tone: "sep" },
+    ];
+---
+
+<div class="pricing-board">
+  <div class="pricing-cards">
+    <!-- Model 1: Full SEO Execution (with transparent starting floor!) -->
+    <article class="pricing-card pricing-card--primary">
+      <div class="pricing-card-head">
+        <span class="pricing-badge pricing-badge--seo">
+          {isFa ? "مدل ۱ · تحویل کامل پروژه سئو" : "Track 1 · Full SEO Project"}
+        </span>
+        <h3 class="display-type">
+          {isFa ? "اجرای کامل خدمات سئو" : "Full SEO Execution"}
+        </h3>
+        <p class="pricing-sub">
+          {isFa
+            ? "مناسب کسب‌وکارهایی که می‌خواهند کل مسیر برنامه‌ریزی و اجرای سئوی سایت را مستقیم بسپارند."
+            : "For businesses that want direct end-to-end SEO planning and execution."}
+        </p>
+      </div>
+
+      <div class="pricing-floor-box">
+        <span class="pricing-floor-label">{isFa ? "شروع هزینه ماهانه قرارداد" : "Starting monthly range"}</span>
+        <strong class="pricing-floor-value">
+          {isFa ? (
+            <>
+              از ۲۵ میلیون تومان <span class="pricing-floor-unit">/ در ماه</span>
+            </>
+          ) : (
+            "Custom scope"
+          )}
+        </strong>
+        <span class="pricing-floor-note">
+          {isFa
+            ? "این مبلغ به‌صورت ماهانه محاسبه می‌شود (نه هزینه کل پروژه). رقم نهایی پس از بررسی اندازه سایت، رقابت بازار و حجم کار اعلام می‌شود."
+            : "Monthly retainer, not a one-time total. Final quote depends on site size, competition, and scope."}
+        </span>
+      </div>
+
+      <ul class="pricing-list">
+        <li>{isFa ? "تحقیق کلمات مشتریان و طراحی کامل نقشه صفحات سایت" : "Full keyword research & page architecture"}</li>
+        <li>{isFa ? "اصلاح تیترها، متن صفحات فروش و پیوند داخلی صفحات" : "On-page optimization, titles & internal linking"}</li>
+        <li>{isFa ? "تهیه سند دقیق اصلاحات فنی برای برنامه‌نویس و کنترل اجرا" : "Developer-ready technical specs & QA verification"}</li>
+        <li>{isFa ? "تحویل فایل شفاف اقدامات در پایان هر ماه + مرور دوره‌ای آمار گوگل" : "Monthly transparent work-log + periodic GSC review"}</li>
+      </ul>
+      <div class="pricing-card-foot">
+        <span>{isFa ? "اعلام مبلغ نهایی و کتبی پیش از امضای قرارداد" : "Written proposal before contract"}</span>
+        <a class="pricing-link" href="#quick-audit">
+          {isFa ? "ارسال آدرس سایت ←" : "Send Your URL →"}
+        </a>
+      </div>
+    </article>
+
+    <!-- Model 2: Consulting & Supervision -->
+    <article class="pricing-card pricing-card--secondary">
+      <div class="pricing-card-head">
+        <span class="pricing-badge pricing-badge--dev">
+          {isFa ? "مدل ۲ · ویژه تیم‌های دارای نیروی داخلی" : "Track 2 · For In-House Teams"}
+        </span>
+        <h3 class="display-type">
+          {isFa ? "مشاوره و نظارت ماهانه سئو" : "SEO Consulting & Supervision"}
+        </h3>
+        <p class="pricing-sub">
+          {isFa
+            ? "مناسب مجموعه‌هایی که نیروی محتوا یا کارشناس سئو دارند و فقط عارضه‌یابی، نقشه راه و کنترل دقیق می‌خواهند."
+            : "For teams with internal content/SEO staff who need auditing, strategy, and monthly QA."}
+        </p>
+      </div>
+
+      <div class="pricing-floor-box pricing-floor-box--cool">
+        <span class="pricing-floor-label">{isFa ? "نحوه تعریف همکاری" : "Engagement format"}</span>
+        <strong class="pricing-floor-value pricing-floor-value--sm">{isFa ? "بر پایه جلسات و دامنه نظارت" : "Session or retainer based"}</strong>
+        <span class="pricing-floor-note">
+          {isFa
+            ? "بررسی عمیق ایرادها و ارائه فهرست مشکلات سایت به‌صورت جداگانه در قالب مشاوره انجام می‌شود."
+            : "In-depth diagnostic audits are delivered as a dedicated consulting engagement."}
+        </span>
+      </div>
+
+      <ul class="pricing-list">
+        <li>{isFa ? "بررسی تخصصی وضعیت سایت و تدوین نقشه راه چندماهه" : "In-depth audit & multi-month roadmap"}</li>
+        <li>{isFa ? "تعیین اولویت‌های هر ماه برای تیم محتوا و تیم فنی مجموعه شما" : "Monthly priorities for your content & dev team"}</li>
+        <li>{isFa ? "بازبینی و کنترل کیفیت کارهای اجراشده پیش از انتشار" : "Pre-publish QA & architecture review"}</li>
+        <li>{isFa ? "جلسه مرور دوره‌ای + گزارش شفاف وضعیت پیشرفت کارها" : "Monthly review session & transparent status log"}</li>
+      </ul>
+      <div class="pricing-card-foot">
+        <span>{isFa ? "مناسب وقتی تیم اجرا داخل شرکت دارید" : "Best when execution stays in-house"}</span>
+        <a class="pricing-link pricing-link--outline" href={isFa ? "/fa/seo/consulting/" : "#quick-audit"}>
+          {isFa ? "جزئیات مشاوره آنلاین سئو ←" : "Scope Consulting →"}
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <!-- 3 Transparent Pricing Factors Strip -->
+  <div class="pricing-factors">
+    <div class="pricing-factors-head">
+      <strong>{isFa ? "مبلغ نهایی هر پروژه بر اساس ۳ معیار واقعی محاسبه می‌شود:" : "How your final quote is calculated:"}</strong>
+      <span class="pricing-scope-pill">
+        <i aria-hidden="true"></i>
+        {isFa ? "تعیین هزینه بر پایه بررسی واقعی دامنه و رقبا" : "Scope review for accurate project quoting"}
+      </span>
+    </div>
+    <div class="pricing-factors-grid">
+      <div class="pricing-factor">
+        <span class="mono">۰۱</span>
+        <div>
+          <strong>{isFa ? "اندازه و وضعیت فنی سایت" : "Site Size & Technical State"}</strong>
+          <p>{isFa ? "تعداد صفحات، پیچیدگی ساختار و میزان تغییرات فنی لازم" : "Page count, complexity, and technical workload"}</p>
+        </div>
+      </div>
+      <div class="pricing-factor">
+        <span class="mono">۰۲</span>
+        <div>
+          <strong>{isFa ? "قدرت رقبای صفحه اول" : "Page-One Competition"}</strong>
+          <p>{isFa ? "میزان رقابت واقعی در کلمات پول‌ساز حوزه کاری شما" : "Real SERP strength on your revenue keywords"}</p>
+        </div>
+      </div>
+      <div class="pricing-factor">
+        <span class="mono">۰۳</span>
+        <div>
+          <strong>{isFa ? "حجم محتوا و صفحات جدید" : "Content & Page Volume"}</strong>
+          <p>{isFa ? "نیاز به ساخت صفحات خدماتی جدید، محتوا یا رپورتاژ" : "Scope of new landing pages, copy, or PR"}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8-Row Contract Scope Matrix -->
+  <div class="pricing-scope-matrix" aria-label={isFa ? "محدوده دقیق قرارداد عادی سئو" : "Standard SEO contract scope matrix"}>
+    <div class="pricing-scope-matrix-head">
+      <strong>{isFa ? "در قرارداد عادی سئو دقیقاً چه چیزهایی شامل می‌شود؟" : "What is included in a standard SEO contract?"}</strong>
+      <span>{isFa ? "برای جلوگیری از ابهام قبل از شروع همکاری" : "Clear boundaries before kickoff"}</span>
+    </div>
+    <ul class="pricing-scope-list">
+      {scopeMatrix.map((row) => (
+        <li>
+          <span class="psm-item">{row.item}</span>
+          <span class={`psm-badge psm-badge--${row.tone}`}>{row.status}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

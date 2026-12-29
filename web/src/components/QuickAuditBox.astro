@@ -1,0 +1,101 @@
+---
+import { SOCIAL_PROFILES } from "../data/siteContent";
+
+interface Props {
+  lang?: "fa" | "en";
+  pillar?: "seo" | "dev";
+}
+
+const { lang = "fa", pillar = "seo" } = Astro.props;
+const isFa = lang === "fa";
+const email = SOCIAL_PROFILES.email;
+
+const siteTypes = [
+  "فروشگاه اینترنتی",
+  "شرکتی و خدماتی",
+  "کلینیک و پزشکی",
+  "آموزشی و دوره",
+  "مجله و محتوایی",
+  "دوزبانه",
+  "تازه‌تأسیس",
+  "سایر",
+];
+---
+
+<aside
+  id="quick-audit"
+  class={`svc-mid-cta svc-mid-cta--${pillar} svc-audit-box`}
+  data-quick-audit
+  data-email={email}
+  aria-labelledby="quick-audit-heading"
+>
+  <div class="svc-audit-copy">
+    <span class="svc-mid-eyebrow">
+      {isFa ? "گام اول شروع پروژه · پیشنهاد کتبی و زمان‌بندی" : "Step 1 · Project Scope & Quote"}
+    </span>
+    <h2 id="quick-audit-heading" class="display-type">
+      {isFa
+        ? "آدرس سایتتان را برای تعیین هزینه و برنامه اجرا بفرستید"
+        : "Share your URL for a project scope and written quote"}
+    </h2>
+    <p>
+      {isFa
+        ? "پس از ارسال آدرس سایت، اندازه دامنه و رقابت حوزه شما را بررسی می‌کنم و برآورد هزینه و پیشنهاد همکاری را ظرف ۱ روز کاری مستقیم اعلام می‌کنم."
+        : "Share your URL and I will review site size and competition to prepare a clear project scope and quote within one business day."}
+    </p>
+    <ul class="svc-audit-perks">
+      <li>{isFa ? "ارسال مستقیم در تلگرام یا از طریق ایمیل" : "Direct via Telegram or email"}</li>
+      <li>{isFa ? "پاسخ مستقیم خودم (عرفان هیتا)، بدون لایه فروشنده" : "Direct reply from Erfan Hita"}</li>
+    </ul>
+  </div>
+
+  <form class="svc-audit-form" data-qa-form novalidate>
+    <div class="svc-audit-field">
+      <label for="qa-site-url">{isFa ? "آدرس وب‌سایت شما" : "Your Website URL"}</label>
+      <input
+        id="qa-site-url"
+        name="siteUrl"
+        type="url"
+        dir="ltr"
+        inputmode="url"
+        autocomplete="url"
+        placeholder="example.ir"
+        required
+      />
+    </div>
+
+    <div class="svc-audit-field">
+      <span class="svc-audit-label" id="qa-type-label">{isFa ? "نوع سایت شما (اختیاری)" : "Site type (optional)"}</span>
+      <div class="svc-audit-chips" role="group" aria-labelledby="qa-type-label">
+        {siteTypes.map((st) => (
+          <button type="button" class="qa-chip" data-qa-type={st} aria-pressed="false">
+            {st}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p class="svc-audit-status" data-qa-status role="status" aria-live="polite"></p>
+
+    <div class="svc-audit-actions">
+      <button type="submit" class="btn-white-pill svc-audit-submit" data-qa-action="telegram" data-glass-press>
+        {isFa ? "ارسال در تلگرام ←" : "Send via Telegram →"}
+      </button>
+      <button type="button" class="btn-ghost-pill svc-audit-sec" data-qa-action="email" data-glass-press>
+        {isFa ? "ارسال با ایمیل" : "Send via Email"}
+      </button>
+    </div>
+
+    <div class="svc-audit-fallback">
+      <a class="svc-audit-email-link" dir="ltr" href={`mailto:${email}`}>
+        {email}
+      </a>
+      <button type="button" class="svc-audit-copy-btn" data-qa-action="copy">
+        {isFa ? "کپی متن آماده" : "Copy ready message"}
+      </button>
+      <a class="svc-audit-contact-link" href={isFa ? "/fa/contact/" : "/contact/"}>
+        {isFa ? "فرم کامل تماس ↗" : "Full Contact Page ↗"}
+      </a>
+    </div>
+  </form>
+</aside>

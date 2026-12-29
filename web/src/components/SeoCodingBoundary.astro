@@ -1,0 +1,104 @@
+---
+interface Props {
+  lang?: "fa" | "en";
+}
+
+const { lang = "fa" } = Astro.props;
+const isFa = lang === "fa";
+---
+
+<div class="boundary-board" data-boundary-board data-dev-state="has-dev">
+  <div class="boundary-grid">
+    <!-- Lane 1: Standard SEO Contract (Warm Travertine World) -->
+    <div class="boundary-lane boundary-lane--seo">
+      <div class="boundary-lane-head">
+        <span class="eyebrow eyebrow--seo" style="margin:0;">
+          {isFa ? "۰۱ · داخل قرارداد عادی سئو" : "01 · Standard SEO Scope"}
+        </span>
+        <h3 class="display-type">
+          {isFa ? "مسئولیت مستقیم من" : "My Direct Responsibility"}
+        </h3>
+      </div>
+
+      <ul class="boundary-list">
+        <li>
+          <span class="boundary-tick" aria-hidden="true">✓</span>
+          <span>پیدا کردن کلمات واقعی مشتریان و طراحی نقشه صفحات</span>
+        </li>
+        <li>
+          <span class="boundary-tick" aria-hidden="true">✓</span>
+          <span>بهبود تیترها، متن صفحات فروش و مسیر رسیدن به تماس</span>
+        </li>
+        <li>
+          <span class="boundary-tick" aria-hidden="true">✓</span>
+          <span>شناسایی خطاهای فنی و تحویل فهرست دقیق اصلاحات به تیم شما</span>
+        </li>
+        <li>
+          <span class="boundary-tick" aria-hidden="true">✓</span>
+          <span>کنترل صحت اصلاحات و تحویل ماهانه فایل‌های شفاف گزارش کار</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Center Animated Handoff Connector -->
+    <div class="boundary-bridge" aria-hidden="true">
+      <span class="boundary-bridge-pill">سند آماده اجرا</span>
+      <div class="boundary-beam">
+        <span class="boundary-beam-pulse"></span>
+      </div>
+      <span class="boundary-bridge-sub">کنترل پس از پیاده‌سازی</span>
+    </div>
+
+    <!-- Lane 2: Coding & Technical Changes (Cool Slate World + Interactive Selector) -->
+    <div class="boundary-lane boundary-lane--dev">
+      <div class="boundary-lane-head">
+        <span class="eyebrow eyebrow--dev" style="margin:0;">
+          {isFa ? "۰۲ · کدنویسی سایت (جدا از قرارداد سئو)" : "02 · Code Implementation (Separate)"}
+        </span>
+        <h3 class="display-type">
+          {isFa ? "شرایط شما کدام است؟" : "Which Setup Matches Yours?"}
+        </h3>
+      </div>
+
+      <div class="boundary-tabs" role="tablist" aria-label="انتخاب وضعیت برنامه‌نویس کارفرما">
+        <button
+          type="button"
+          class="boundary-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-boundary-tab="has-dev"
+          data-glass-press
+        >
+          برنامه‌نویس دارم
+        </button>
+        <button
+          type="button"
+          class="boundary-tab"
+          role="tab"
+          aria-selected="false"
+          data-boundary-tab="no-dev"
+          data-glass-press
+        >
+          برنامه‌نویس ندارم
+        </button>
+      </div>
+
+      <div class="boundary-panel is-active" data-boundary-panel="has-dev">
+        <h4>همکاری روان با تیم فنی خودتان</h4>
+        <p>
+          در قرارداد سئو وارد کد سایت شما نمی‌شوم. هر خطای فنی را با نشانی دقیق و راهنمای واضح به برنامه‌نویس شما تحویل می‌دهم تا بدون سردرگمی اصلاح کند و بعد دوباره کنترل می‌کنم.
+        </p>
+      </div>
+
+      <div class="boundary-panel" data-boundary-panel="no-dev">
+        <h4>تعریف جداگانه در بخش توسعه نرم‌افزار</h4>
+        <p>
+          کدنویسی با قرارداد سئو قاطی نمی‌شود. اگر برنامه‌نویس در اختیار ندارید یا مایلید تغییرات فنی سایت را هم به من بسپارید، آن بخش به‌صورت یک خدمت جداگانه تعریف می‌شود.
+        </p>
+        <a class="btn btn-dev boundary-dev-cta" href="/fa/developer/" data-glass-press>
+          مشاهده بخش توسعه نرم‌افزار ←
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

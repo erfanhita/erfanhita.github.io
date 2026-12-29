@@ -2,6 +2,7 @@
 import FaqBand from "./FaqBand.astro";
 import { getResponsiveImageAttrs } from "../data/imageDims";
 import type { PillarPageData, ProjectItem } from "../data/siteContent";
+import { getHubScopeItems } from "../data/serviceRegistry";
 
 interface Props {
   lang: "en" | "fa";
@@ -12,6 +13,10 @@ interface Props {
 const { lang, data, featuredProjects } = Astro.props;
 const isFa = lang === "fa";
 const isSeo = data.pillar === "seo";
+const hubScopeItems = getHubScopeItems(lang, data.pillar);
+const publishedScopeItems = hubScopeItems.filter((item) => item.status === "published");
+const plannedScopeItems = hubScopeItems.filter((item) => item.status !== "published");
+const publishedScopeCount = publishedScopeItems.length;
 
 const portraitAvifSm = isSeo
   ? "/assets/erfan-thinker-seo-suit-sm.avif"
@@ -29,6 +34,7 @@ const portraitWebp = isSeo
 const primaryBtnClass = isSeo ? "btn btn-solid" : "btn btn-dev";
 const aboutHref = isFa ? "/fa/about/" : "/about/";
 const projectsHref = isFa ? "/fa/projects/" : "/projects/";
+const contactHref = isFa ? "/fa/contact/" : "/contact/";
 const articleHref = isFa
   ? isSeo
     ? "/fa/blog/"
@@ -43,6 +49,31 @@ const articleLabel = isFa
   : isSeo
     ? "View Source vs Rendered DOM Guide →"
     : "Why VPNs Break LAN Transfers Guide →";
+
+const scopeHeading = isFa
+  ? isSeo
+    ? "حوزه‌های همکاری و خدمات سئو"
+    : "حوزه‌های طراحی سایت، اپلیکیشن و کدنویسی"
+  : isSeo
+    ? "Core SEO Services & Advisory Scope"
+    : "Web Design, Apps & Engineering Scope";
+
+const scopeSub = isFa
+  ? publishedScopeCount > 0
+    ? "مسیرهای اختصاصی و حوزه‌های قابل اجرا"
+    : "در هر حوزه می‌توانید مستقیم برای بررسی پروژه پیام بفرستید"
+  : publishedScopeCount > 0
+    ? "Dedicated service tracks and active engineering areas"
+    : "Direct specialist execution across each focus area";
+
+const scopeFootNote = isFa
+  ? isSeo
+    ? "برای بررسی وضعیت فعلی سایت، انتخاب مدل همکاری (مشاوره یا اجرا) و برآورد شفاف، آدرس سایت را در صفحه تماس بفرستید."
+    : "برای طراحی سایت اختصاصی، ساخت اپلیکیشن یا همکاری فنی، توضیح کوتاه هدف پروژه را در صفحه تماس بفرستید."
+  : isSeo
+    ? "Share your site URL via the contact page to review crawl health, scope consulting vs execution, and map next steps."
+    : "Share your website, app, or engineering brief via the contact page for direct technical feedback.";
+
 const checklistItems = isFa
   ? isSeo
     ? [
@@ -109,19 +140,87 @@ const checklistItems = isFa
     <div class="crosshair-rail crosshair-rail--compact" aria-hidden="true">
       <span class="crosshair">+</span>
       <span class="crosshair">+</span>
-      <span class="scroll-cue">{isFa ? "ابزارها و مسیرهای تخصصی" : "Products & Specializations"}</span>
+      <span class="scroll-cue">{isFa ? "حوزه‌های همکاری و مسیرهای تخصصی" : "Services, Products & Specializations"}</span>
       <span class="crosshair">+</span>
       <span class="crosshair">+</span>
     </div>
   </div>
 </section>
 
+{isSeo && hubScopeItems.length > 0 && (
+  <!-- Scalable Core SEO Services & Advisory Scope Band -->
+  <section class="section-band">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{scopeHeading}</h2>
+        <span class="mono hub-section-sub">{scopeSub}</span>
+      </div>
+
+      <div class="hub-live-grid">
+        {publishedScopeItems.map((item) => (
+          <article class={`hub-scope-card hub-scope-card--linked hub-scope-card--featured ${item.id === "FA-22" ? "hub-scope-card--cool" : "hub-scope-card--warm"}`}>
+            <div class="hub-scope-head">
+              <span class={`hub-live-pill ${item.id === "FA-22" ? "hub-live-pill--cool" : ""}`}>
+                {item.id === "FA-22" ? "مشاوره و گزارش" : "اجرای کامل"}
+              </span>
+              <h3 class="display-type">
+                <a href={item.path}>{item.anchor}</a>
+              </h3>
+            </div>
+            <p class="hub-scope-desc">{item.summary}</p>
+            <div class="tag-list">
+              {item.tags.map((t) => (
+                <span class="tag">{t}</span>
+              ))}
+            </div>
+            <div class="hub-scope-cta">
+              <a class={item.id === "FA-22" ? "btn btn-outline" : primaryBtnClass} href={item.path} data-glass-press>
+                {item.ctaLabel || item.anchor}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {plannedScopeItems.length > 0 && (
+        <div class="hub-planned-block">
+          <div class="hub-planned-label">
+            {isFa ? "سایر محورهای تخصصی قابل سفارش در همین همکاری:" : "Additional SEO focus areas covered inside engagements:"}
+          </div>
+          <div class="hub-planned-grid">
+            {plannedScopeItems.map((item) => (
+              <div class="hub-planned-item">
+                <strong>{item.anchor}</strong>
+                <p>{item.summary}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="hub-scope-foot">
+        <p>{scopeFootNote}</p>
+        <div class="cta-group">
+          <a class={primaryBtnClass} href={isFa ? "/fa/seo/consulting/#consult-book" : contactHref} data-glass-press>
+            {isFa ? "رزرو مشاوره آنلاین ←" : "Request a Site Review →"}
+          </a>
+          {isFa && (
+            <a class="btn btn-outline" href="/fa/seo/services/" data-glass-press>
+              خدمات سئو سایت
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
 <!-- Flagship Product Showcase Band (Nested Mats) -->
-<section class="section-band">
+<section class={`section-band ${isSeo ? "section-band--alt" : ""}`}>
   <div class="container">
     <div class="section-head">
       <h2 class="display-type section-title">{data.productsHeading}</h2>
-      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{data.productsSub}</span>
+      <span class="mono hub-section-sub">{data.productsSub}</span>
     </div>
 
     <div class="showcase-grid">
@@ -160,15 +259,69 @@ const checklistItems = isFa
   </div>
 </section>
 
+{!isSeo && hubScopeItems.length > 0 && (
+  <!-- Scalable Developer & Web Design Scope Band -->
+  <section class="section-band section-band--alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="display-type section-title">{scopeHeading}</h2>
+        <span class="mono hub-section-sub">{scopeSub}</span>
+      </div>
+
+      <div class="hub-scope-grid hub-scope-grid--two">
+        {hubScopeItems.map((item) =>
+          item.status === "published" ? (
+            <article class="hub-scope-card hub-scope-card--linked">
+              <div class="hub-scope-head">
+                <h3 class="display-type">
+                  <a href={item.path}>{item.anchor}</a>
+                </h3>
+              </div>
+              <p class="hub-scope-desc">{item.summary}</p>
+              <div class="tag-list">
+                {item.tags.map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+              <div class="hub-scope-cta">
+                <a class="ed-link" href={item.path}>{item.ctaLabel || item.anchor}</a>
+              </div>
+            </article>
+          ) : (
+            <article class="hub-scope-card">
+              <div class="hub-scope-head">
+                <h3 class="display-type">{item.anchor}</h3>
+              </div>
+              <p class="hub-scope-desc">{item.summary}</p>
+              <div class="tag-list">
+                {item.tags.map((t) => (
+                  <span class="tag">{t}</span>
+                ))}
+              </div>
+            </article>
+          )
+        )}
+      </div>
+
+      <div class="hub-scope-foot">
+        <p>{scopeFootNote}</p>
+        <a class={primaryBtnClass} href={contactHref} data-glass-press>
+          {isFa ? "گفتگو درباره پروژه ←" : "Discuss Your Project →"}
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
 <!-- Level 3 Specializations Band -->
-<section class="section-band section-band--alt">
+<section class={`section-band ${isSeo ? "" : ""}`}>
   <div class="container">
     <div class="section-head">
       <h2 class="display-type section-title">{data.specializationsHeading}</h2>
-      <span class="mono" style="font-size:12px;color:var(--ink-muted);">{data.specializationsSub}</span>
+      <span class="mono hub-section-sub">{data.specializationsSub}</span>
     </div>
 
-    <div>
+    <div class="hub-spec-list">
       {data.specializations.map((spec) => (
         <article class="editorial-split" style="border-bottom:0;">
           <div>
@@ -196,7 +349,7 @@ const checklistItems = isFa
 </section>
 
 <!-- Working Principles Band -->
-<section class="section-band">
+<section class="section-band section-band--alt">
   <div class="container">
     <div class="editorial-split editorial-split--plain" style="border-bottom:0;padding-block:0;">
       <div>
@@ -229,7 +382,7 @@ const checklistItems = isFa
   </div>
 </section>
 
-<FaqBand lang={lang} pillar={data.pillar} items={data.faq} altBand={true} />
+<FaqBand lang={lang} pillar={data.pillar} items={data.faq} altBand={false} />
 
 <section class={`inner-bridge ${isSeo ? "inner-bridge--seo" : ""}`}>
   <div class="container inner-bridge-row">
@@ -242,7 +395,7 @@ const checklistItems = isFa
       </p>
     </div>
     <div class="cta-group">
-      <a class="btn-white-pill" href={isFa ? "/fa/contact/" : "/contact/"} data-glass-press>
+      <a class="btn-white-pill" href={contactHref} data-glass-press>
         {isFa ? "شروع گفتگو ←" : "Start a Project →"}
       </a>
       <a class="btn-ghost-pill" href={data.otherPillarCta.href} data-glass-press>

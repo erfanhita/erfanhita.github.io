@@ -108,6 +108,8 @@ const data = ABOUT_COPY[lang];
         ))}
       </ul>
       <div class="inline-crosslinks" style="margin-top:24px;">
+        {isFa && <a href="/fa/seo/services/">خدمات سئو سایت ←</a>}
+        {isFa && <a href="/fa/seo/consulting/">مشاوره آنلاین سئو ←</a>}
         {data.crossLinks.map((lnk) => (
           <a href={lnk.href}>{lnk.label}</a>
         ))}

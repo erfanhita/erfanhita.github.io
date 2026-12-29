@@ -139,6 +139,8 @@ const labels = isFa
         <a href={isFa ? "/fa/about/" : "/about/"}>{isFa ? "عرفان هیتا" : "Erfan Hita"}</a>
       </span>
       <div class="editorial-byline-links">
+        {isFa && <a href="/fa/seo/services/">خدمات سئو سایت ←</a>}
+        {isFa && <a href="/fa/seo/consulting/">مشاوره آنلاین سئو ←</a>}
         <a href={isFa ? "/fa/blog/what-is-flutter-and-when-to-use-it/" : "/blog/view-source-vs-rendered-dom-audit/"}>
           {isFa ? "مقاله مقایسه فلاتر ←" : "View Source vs DOM Article →"}
         </a>

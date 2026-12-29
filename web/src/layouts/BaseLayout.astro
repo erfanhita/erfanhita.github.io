@@ -1,12 +1,35 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import { SOCIAL_PROFILES } from "../data/siteContent";
+import {
+  EXPANSION_SEGMENT_LABELS,
+  isServiceRoutePublished,
+} from "../data/serviceRegistry";
 import "../styles/tokens.css";
 import "../styles/site.css";
 
 interface FaqSchemaEntry {
   q: string;
   a: string;
+}
+
+interface DockCtaConfig {
+  primaryLabel: string;
+  primaryHref: string;
+  primaryExternal?: boolean;
+  secondaryLabel: string;
+  secondaryHref: string;
+}
+
+interface HeaderCtaConfig {
+  label: string;
+  href: string;
+}
+
+interface ServiceSchemaConfig {
+  serviceType?: string;
+  areaServed?: string;
+  minPriceIrr?: number;
 }
 
 interface Props {
@@ -22,6 +45,9 @@ interface Props {
   disableHreflang?: boolean;
   faq?: FaqSchemaEntry[];
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  dockCta?: DockCtaConfig;
+  headerCta?: HeaderCtaConfig;
+  serviceSchema?: ServiceSchemaConfig;
 }
 
 const {
@@ -37,6 +63,9 @@ const {
   disableHreflang = false,
   faq = [],
   jsonLd,
+  dockCta,
+  headerCta,
+  serviceSchema,
 } = Astro.props;
 
 const isFa = lang === "fa";
@@ -75,7 +104,9 @@ const resolvedMotion =
                 : canonicalPath === "/seo/" ||
                     canonicalPath === "/fa/seo/" ||
                     canonicalPath === "/developer/" ||
-                    canonicalPath === "/fa/developer/"
+                    canonicalPath === "/fa/developer/" ||
+                    canonicalPath === "/web-design/" ||
+                    canonicalPath === "/fa/web-design/"
                   ? "pillar"
                   : "spec");
 
@@ -106,13 +137,18 @@ const isStandardOgCard = !ogImage && resolvedOgImagePath.startsWith("/og/") && r
 const personEntityId = `${siteOrigin}/#person`;
 const websiteEntityId = `${siteOrigin}/#website`;
 
+const hasDedicatedWebDesign = isServiceRoutePublished(isFa ? "/fa/web-design/" : "/web-design/");
+
 const SEGMENT_LABELS: Record<string, { en: string; fa: string }> = {
+  ...EXPANSION_SEGMENT_LABELS,
   seo: { en: "Technical SEO", fa: "سئو" },
   "technical-audit": { en: "Technical SEO Audit", fa: "ممیزی سئو تکنیکال" },
   "website-architecture": { en: "Website Architecture", fa: "معماری سایت" },
   automation: { en: "SEO Automation", fa: "اتوماسیون سئو" },
-  developer: { en: "Web Design & Software", fa: "طراحی سایت و برنامه‌نویسی" },
-  "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "فلاتر و کراس‌پلتفرم" },
+  developer: hasDedicatedWebDesign
+    ? { en: "Software Engineering", fa: "توسعه نرم‌افزار" }
+    : { en: "Web Design & Software", fa: "طراحی سایت و برنامه‌نویسی" },
+  "flutter-cross-platform": { en: "Flutter & Cross-Platform", fa: "برنامه‌نویسی فلاتر" },
   "architecture-backend-ai": { en: "Software Architecture", fa: "معماری نرم‌افزار" },
   projects: { en: "Projects", fa: "پروژه‌ها" },
   serptect: { en: "SerpTect", fa: "سرپتکت" },
@@ -237,23 +273,50 @@ routeGraph.push({
   breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` },
 });
 
-if (canonicalPath.includes("/seo/") || canonicalPath.includes("/developer/")) {
+if (
+  canonicalPath.includes("/seo/") ||
+  canonicalPath.includes("/developer/") ||
+  canonicalPath.includes("/web-design/")
+) {
   const isSeoPath = canonicalPath.includes("/seo/");
+  const isWebDesignPath = canonicalPath.includes("/web-design/");
   routeGraph.push({
     "@type": "Service",
     "@id": `${canonicalUrl}#service`,
     name: title,
-    serviceType: isSeoPath
-      ? isFa
-        ? "سئو تکنیکال و معماری وب‌سایت"
-        : "Technical SEO & Website Architecture"
-      : isFa
-        ? "طراحی سایت و مهندسی نرم‌افزار کراس‌پلتفرم"
-        : "Custom Web Design & Cross-Platform Software Engineering",
+    serviceType:
+      serviceSchema?.serviceType ||
+      (isSeoPath
+        ? isFa
+          ? "سئو تکنیکال، مشاوره و خدمات سئو"
+          : "Technical SEO, Consulting & Website Architecture"
+        : isWebDesignPath
+          ? isFa
+            ? "طراحی سایت اختصاصی و سئومحور"
+            : "Custom SEO-First Web Design"
+          : isFa
+            ? "توسعه نرم‌افزار و اپلیکیشن کراس‌پلتفرم"
+            : "Cross-Platform Software & App Engineering"),
     description,
     url: canonicalUrl,
     provider: { "@id": personEntityId },
-    availableLanguage: ["en", "fa"],
+    ...(serviceSchema?.areaServed
+      ? { areaServed: { "@type": "Country", name: serviceSchema.areaServed } }
+      : {}),
+    ...(typeof serviceSchema?.minPriceIrr === "number"
+      ? {
+          offers: {
+            "@type": "Offer",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              minPrice: serviceSchema.minPriceIrr,
+              priceCurrency: "IRR",
+              valueAddedTaxIncluded: false,
+            },
+          },
+        }
+      : {}),
+    availableLanguage: disableHreflang ? [lang] : ["en", "fa"],
   });
 } else if (
   canonicalPath === "/projects/serptect/" ||
@@ -391,7 +454,12 @@ const drawerLinks = isFa
   ? [
       { key: "home", label: "خانه", href: "/fa/" },
       { key: "seo", label: "سئو و رشد سایت", href: "/fa/seo/" },
-      { key: "dev", label: "طراحی سایت و اپلیکیشن", href: "/fa/developer/" },
+      ...(hasDedicatedWebDesign ? [{ key: "web-design", label: "طراحی سایت", href: "/fa/web-design/" }] : []),
+      {
+        key: "dev",
+        label: hasDedicatedWebDesign ? "توسعه نرم‌افزار و اپلیکیشن" : "طراحی سایت و اپلیکیشن",
+        href: "/fa/developer/",
+      },
       { key: "projects", label: "محصولات منتخب", href: "/fa/projects/" },
       { key: "blog", label: "مقالات کاربردی", href: "/fa/blog/" },
       { key: "about", label: "درباره من", href: "/fa/about/" },
@@ -399,7 +467,12 @@ const drawerLinks = isFa
   : [
       { key: "home", label: "Home", href: "/" },
       { key: "seo", label: "SEO & Growth", href: "/seo/" },
-      { key: "dev", label: "Web Design & Apps", href: "/developer/" },
+      ...(hasDedicatedWebDesign ? [{ key: "web-design", label: "Web Design", href: "/web-design/" }] : []),
+      {
+        key: "dev",
+        label: hasDedicatedWebDesign ? "Software & Apps" : "Web Design & Apps",
+        href: "/developer/",
+      },
       { key: "projects", label: "Featured Work", href: "/projects/" },
       { key: "blog", label: "Articles", href: "/blog/" },
       { key: "about", label: "About", href: "/about/" },
@@ -525,9 +598,9 @@ const dockItems = isHome
         >
           {altLabel}
         </a>
-        <a class="talk-pill" href={contactHref} data-glass-press>
+        <a class="talk-pill" href={headerCta?.href || contactHref} data-glass-press>
           <span class="talk-arrow" aria-hidden="true">{arrowGlyph}</span>
-          <span class="talk-label">{isFa ? "شروع پروژه" : "Let's Talk"}</span>
+          <span class="talk-label">{headerCta?.label || (isFa ? "شروع پروژه" : "Let's Talk")}</span>
           <span class="talk-dot" aria-hidden="true"></span>
         </a>
         <button
@@ -668,20 +741,48 @@ const dockItems = isHome
     </div>
   </footer>
 
-  <!-- Mobile-Only Floating Liquid Glass Thumb Dock -->
-  <nav class="mobile-dock-wrap is-hidden-top" aria-label={isFa ? "ناوبری سریع موبایل" : "Quick navigation"}>
-    <div class="mobile-dock glass-pill">
-      {dockItems.map((item) => (
+  <!-- Mobile-Only Floating Liquid Glass Thumb Dock (Upgrades to Conversion Dock on Service Pages!) -->
+  <nav
+    class={`mobile-dock-wrap is-hidden-top ${dockCta ? "mobile-dock-wrap--cta" : ""}`}
+    aria-label={
+      dockCta
+        ? isFa
+          ? "دسترسی سریع سفارش و ارتباط"
+          : "Quick inquiry actions"
+        : isFa
+          ? "ناوبری سریع موبایل"
+          : "Quick navigation"
+    }
+  >
+    {dockCta ? (
+      <div class="mobile-dock mobile-dock--cta glass-pill">
         <a
-          class={`dock-item ${item.active ? "is-active" : ""}`}
-          href={item.href}
-          data-dock-target={item.target}
+          class="dock-item dock-item--primary is-active"
+          href={dockCta.primaryHref}
+          target={dockCta.primaryExternal ? "_blank" : undefined}
+          rel={dockCta.primaryExternal ? "noopener noreferrer" : undefined}
           data-glass-press
         >
-          {item.label}
+          {dockCta.primaryLabel}
         </a>
-      ))}
-    </div>
+        <a class="dock-item" href={dockCta.secondaryHref} data-glass-press>
+          {dockCta.secondaryLabel}
+        </a>
+      </div>
+    ) : (
+      <div class="mobile-dock glass-pill">
+        {dockItems.map((item) => (
+          <a
+            class={`dock-item ${item.active ? "is-active" : ""}`}
+            href={item.href}
+            data-dock-target={item.target}
+            data-glass-press
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    )}
   </nav>
 
   <script>

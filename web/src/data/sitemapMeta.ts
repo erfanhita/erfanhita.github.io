@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { FULL_ARTICLES, isArticlePublished } from "./articlesContent";
+import { getPublishedExpansionRoutes, hasPublishedPair } from "./serviceRegistry";
 
 export const ORIGIN = "https://erfanhita.com";
 
@@ -18,12 +19,12 @@ export interface SitemapUrlEntry {
 
 const BILINGUAL_ROUTES: ReadonlyArray<{ enPath: string; lastmod: string }> = [
   { enPath: "/", lastmod: "2026-12-27T02:00:00Z" },
-  { enPath: "/seo/", lastmod: "2026-12-14T11:17:29Z" },
+  { enPath: "/seo/", lastmod: "2026-12-29T10:30:00Z" },
   { enPath: "/seo/technical-audit/", lastmod: "2026-12-13T20:55:12Z" },
-  { enPath: "/seo/website-architecture/", lastmod: "2026-12-13T20:55:12Z" },
+  { enPath: "/seo/website-architecture/", lastmod: "2026-12-29T10:30:00Z" },
   { enPath: "/seo/automation/", lastmod: "2026-12-13T20:55:12Z" },
-  { enPath: "/developer/", lastmod: "2026-12-27T02:00:00Z" },
-  { enPath: "/developer/flutter-cross-platform/", lastmod: "2026-12-27T02:00:00Z" },
+  { enPath: "/developer/", lastmod: "2026-12-29T10:30:00Z" },
+  { enPath: "/developer/flutter-cross-platform/", lastmod: "2026-12-29T10:30:00Z" },
   { enPath: "/developer/architecture-backend-ai/", lastmod: "2026-12-13T20:55:12Z" },
   { enPath: "/projects/", lastmod: "2026-12-27T02:00:00Z" },
   { enPath: "/projects/serptect/", lastmod: "2026-12-14T12:23:52Z" },
@@ -103,6 +104,23 @@ export function getSitemapEntries(): SitemapUrlEntry[] {
       lastmod: resolveRouteLastmod(faPath, lastmod),
       alternates,
     });
+  }
+
+  // Phased expansion service pages: single-language (no alternates) until both EN & FA counterparts publish
+  for (const route of getPublishedExpansionRoutes()) {
+    const loc = `${ORIGIN}${route.path}`;
+    const lastmod = toUtcIsoSeconds(route.lastmod || "2026-12-29T10:30:00Z") ?? "2026-12-29T10:30:00Z";
+    if (hasPublishedPair(route.path) && route.pairPath) {
+      const enUrl = route.lang === "en" ? loc : `${ORIGIN}${route.pairPath}`;
+      const faUrl = route.lang === "fa" ? loc : `${ORIGIN}${route.pairPath}`;
+      entries.push({
+        loc,
+        lastmod,
+        alternates: { en: enUrl, fa: faUrl, "x-default": enUrl },
+      });
+    } else {
+      entries.push({ loc, lastmod });
+    }
   }
 
   for (const article of Object.values(FULL_ARTICLES).filter(isArticlePublished)) {

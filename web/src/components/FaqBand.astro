@@ -11,16 +11,34 @@ interface Props {
   heading?: string;
   items: FaqItem[];
   altBand?: boolean;
+  id?: string;
+  initialVisible?: number;
 }
 
-const { lang, pillar = "seo", eyebrow, heading, items, altBand = false } = Astro.props;
+const {
+  lang,
+  pillar = "seo",
+  eyebrow,
+  heading,
+  items,
+  altBand = false,
+  id,
+  initialVisible = 0,
+} = Astro.props;
 const isFa = lang === "fa";
 const resolvedEyebrow = eyebrow || (isFa ? "سوالات متداول" : "Common Questions");
 const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صریح" : "Direct Answers");
+const hasFold = initialVisible > 0 && items.length > initialVisible;
+const hiddenCount = hasFold ? items.length - initialVisible : 0;
+const faNum = (n: number) =>
+  String(n).replace(/[0-9]/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)] || d);
+const moreLabel = isFa
+  ? `مشاهده ${faNum(hiddenCount)} پرسش دیگر (مجموع ${faNum(items.length)} پرسش)`
+  : `Show ${hiddenCount} more questions (${items.length} total)`;
 ---
 
 {items && items.length > 0 && (
-  <section class={`section-band ${altBand ? "section-band--alt" : ""}`} aria-labelledby="faq-band-heading">
+  <section id={id} class={`section-band ${altBand ? "section-band--alt" : ""}`} aria-labelledby="faq-band-heading">
     <div class="container">
       <div class="section-head">
         <div>
@@ -29,9 +47,9 @@ const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صر
         </div>
       </div>
 
-      <div class="faq-list">
-        {items.map((item) => (
-          <details class="faq-item">
+      <div class="faq-list" data-faq-group data-expanded={hasFold ? "0" : "1"}>
+        {items.map((item, idx) => (
+          <details class={`faq-item ${hasFold && idx >= initialVisible ? "is-faq-folded" : ""}`}>
             <summary>
               <h3>{item.q}</h3>
               <span class="faq-plus" aria-hidden="true">+</span>
@@ -40,6 +58,22 @@ const resolvedHeading = heading || (isFa ? "پاسخ‌های کوتاه و صر
           </details>
         ))}
       </div>
+
+      {hasFold && (
+        <div class="faq-more-wrap">
+          <button
+            type="button"
+            class="btn btn-outline faq-more-btn"
+            data-faq-toggle
+            aria-expanded="false"
+            data-label-more={moreLabel}
+            data-label-less={isFa ? "بستن پرسش‌های تکمیلی" : "Show fewer questions"}
+            data-glass-press
+          >
+            {moreLabel}
+          </button>
+        </div>
+      )}
     </div>
   </section>
 )}

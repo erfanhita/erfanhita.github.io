@@ -1,0 +1,742 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqBand from "./FaqBand.astro";
+import { CONSULTING_PAGE } from "../data/consultingPage";
+import { SOCIAL_PROFILES } from "../data/siteContent";
+import "../styles/consulting.css";
+
+const p = CONSULTING_PAGE;
+const email = SOCIAL_PROFILES.email;
+const defaultTgHref = `${p.telegramBase}?text=${encodeURIComponent(
+  "سلام عرفان، برای دریافت مشاوره سئو و هماهنگی جلسه پیام می‌دم."
+)}`;
+const formatChips = [
+  "جلسه Google Meet (۳.۵ م)",
+  "گزارش کامل (از ۸ م)",
+  "نظارت تیم داخلی",
+  "هنوز مطمئن نیستم",
+];
+const teamChips = [
+  "تیم محتوا داریم",
+  "برنامه‌نویس داریم",
+  "هر دو را داریم",
+  "تنها هستم",
+];
+---
+
+<BaseLayout
+  lang="fa"
+  title={p.metaTitle}
+  description={p.metaDescription}
+  canonicalPath={p.path}
+  altPath={p.altPath}
+  disableHreflang={true}
+  pillar="seo"
+  navActive="seo"
+  pageMotion="spec"
+  faq={p.faq}
+  serviceSchema={p.serviceSchema}
+  headerCta={{
+    label: "درخواست مشاوره",
+    href: "#consult-book",
+  }}
+  dockCta={{
+    primaryLabel: "درخواست مشاوره ←",
+    primaryHref: "#consult-book",
+    primaryExternal: false,
+    secondaryLabel: "تلگرام",
+    secondaryHref: defaultTgHref,
+  }}
+>
+  <!-- HERO: Diagnostic Desk Split (Distinct from FA-21 SERP Hero!) -->
+  <section class="cs-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="مسیر صفحه">
+        <a href="/fa/">خانه</a>
+        <span aria-hidden="true">/</span>
+        <a href={p.parentHref}>{p.parentLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" style="color:var(--ink-primary);">{p.crumb}</span>
+      </nav>
+
+      <div class="cs-hero-grid">
+        <div class="cs-hero-copy">
+          <span class="cs-eyebrow-pill">
+            <i aria-hidden="true"></i>
+            {p.eyebrow}
+          </span>
+          <h1 class="display-type cs-h1">{p.h1}</h1>
+          <p class="cs-lead">{p.lead}</p>
+
+          <div class="cs-hero-actions">
+            <a class="cs-btn-primary" href="#consult-book" data-glass-press>
+              درخواست مشاوره و اعلام هزینه ←
+            </a>
+            <a
+              class="cs-btn-secondary"
+              href={defaultTgHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-glass-press
+            >
+              پیام مستقیم در تلگرام
+            </a>
+          </div>
+
+          <ul class="cs-hero-facts" aria-label="اصول همکاری در مشاوره">
+            {p.heroFacts.map((fact) => (
+              <li>{fact}</li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Tactile Editorial Session Dossier Card -->
+        <aside class="cs-dossier-card" aria-label="ساختار یک جلسه مشاوره سئو">
+          <div class="cs-dossier-clip" aria-hidden="true"></div>
+          <div class="cs-dossier-head">
+            <div class="cs-dossier-person">
+              <img
+                src={p.avatarWebp}
+                alt={p.avatarAlt}
+                width="52"
+                height="52"
+                loading="eager"
+                decoding="async"
+              />
+              <div>
+                <strong>عرفان هیتا</strong>
+                <span>مشاور سئو · بررسی مستقیم</span>
+              </div>
+            </div>
+            <span class="cs-dossier-tag">آنلاین · مکتوب</span>
+          </div>
+
+          <div class="cs-dossier-title">پرونده یک جلسه مشاوره استاندارد</div>
+          <ol class="cs-dossier-steps">
+            {p.dossierSteps.map((st) => (
+              <li>
+                <span class="mono cs-step-num">{st.num}</span>
+                <div>
+                  <strong>{st.title}</strong>
+                  <span>{st.sub}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          <div class="cs-dossier-foot">
+            <span>خروجی نهایی: سند اولویت‌ها و تصمیم‌های روشن</span>
+            <a href="#consult-outputs">دیدن نمونه خروجی ←</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Quiet 5-Item Jump Strip -->
+      <nav class="cs-jump-strip" aria-label="پرش سریع به بخش‌های صفحه">
+        <span class="cs-jump-label">دسترسی سریع:</span>
+        <a href="#consult-triage">وضعیت سایت شما</a>
+        <a href="#consult-formats">مدل‌ها و هزینه</a>
+        <a href="#consult-outputs">نمونه خروجی</a>
+        <a href="#consult-compare">تفاوت با اجرای کامل</a>
+        <a href="#consult-faq">سوالات متداول</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- BAND 1: Interactive Diagnostic Triage Finder -->
+  <section id="consult-triage" class="cs-band cs-band--canvas">
+    <div class="container">
+      <div class="cs-section-head">
+        <span class="cs-kicker">۰۱ · تشخیص نیاز شما</span>
+        <h2 class="display-type cs-h2">الان سایت شما دقیقاً در چه وضعیتی است؟</h2>
+        <p class="cs-sub">
+          وضعیتی که به شرایط فعلی کسب‌وکارتان نزدیک‌تر است را انتخاب کنید تا ببینید در جلسه مشاوره دقیقاً روی چه چیزی تمرکز می‌کنیم:
+        </p>
+      </div>
+
+      <div class="cs-triage-shell" data-cs-triage>
+        <div class="cs-triage-tabs" role="tablist" aria-label="انتخاب وضعیت فعلی سایت">
+          {p.triageItems.map((item, idx) => (
+            <button
+              type="button"
+              class={`cs-triage-tab ${idx === 0 ? "is-active" : ""}`}
+              role="tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              data-triage-btn={item.id}
+              data-glass-press
+            >
+              {item.tabLabel}
+            </button>
+          ))}
+        </div>
+
+        <div class="cs-triage-panels">
+          {p.triageItems.map((item, idx) => (
+            <div
+              class={`cs-triage-panel ${idx === 0 ? "is-active" : ""}`}
+              role="tabpanel"
+              data-triage-panel={item.id}
+            >
+              <div class="cs-triage-main">
+                <span class="cs-triage-badge">{item.badge}</span>
+                <h3 class="display-type">{item.title}</h3>
+                <p class="cs-triage-symptom">{item.symptom}</p>
+                {item.altPath && (
+                  <a class="cs-inline-note-link" href={item.altPath.href}>
+                    {item.altPath.label}
+                  </a>
+                )}
+              </div>
+
+              <div class="cs-triage-plan">
+                <div class="cs-triage-plan-title">تمرکز اصلی ما در این حالت:</div>
+                <ul>
+                  {item.focus.map((f) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+                <div class="cs-triage-out">
+                  <strong>خروجی شما:</strong> {item.deliverable}
+                </div>
+                <a
+                  class="cs-triage-cta"
+                  href="#consult-book"
+                  data-select-format={item.recommendedFormat}
+                >
+                  هماهنگی این جلسه ←
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 2: Editorial Swiss Ledger (3 Formats + Transparent Pricing Factors) -->
+  <section id="consult-formats" class="cs-band cs-band--soft">
+    <div class="container">
+      <div class="cs-section-head">
+        <span class="cs-kicker">۰۲ · خدمات مشاوره سئو و نحوه محاسبه هزینه</span>
+        <h2 class="display-type cs-h2">سه مدل مشاوره سئو و تعیین هزینه جلسه</h2>
+        <p class="cs-sub">
+          هر کسب‌وکاری به نظارت طولانی یا سند سنگین نیاز ندارد. بر اساس نیاز واقعی تیم خودتان، یکی از سه مسیر زیر انتخاب می‌شود:
+        </p>
+      </div>
+
+      <div class="cs-ledger" role="list">
+        {p.formats.map((fmt) => (
+          <article class="cs-ledger-row" role="listitem">
+            <div class="cs-ledger-id">
+              <span class="mono cs-ledger-num">{fmt.num}</span>
+              <span class="cs-ledger-duration">{fmt.duration}</span>
+            </div>
+
+            <div class="cs-ledger-body">
+              <h3 class="display-type">{fmt.title}</h3>
+              <p class="cs-ledger-aud"><strong>مناسب:</strong> {fmt.audience}</p>
+              <p class="cs-ledger-sum">{fmt.summary}</p>
+              <ul class="cs-ledger-outs">
+                {fmt.outputs.map((o) => (
+                  <li>{o}</li>
+                ))}
+              </ul>
+              {fmt.auditHighlights && (
+                <div class="cs-audit-box">
+                  <span class="cs-audit-box-title">دقیقاً چه چیزهایی به زبان ساده بررسی می‌شود؟</span>
+                  <ul class="cs-audit-highlights">
+                    {fmt.auditHighlights.map((ah) => (
+                      <li>{ah}</li>
+                    ))}
+                  </ul>
+                  <p class="cs-audit-scope">
+                    <strong>مبنای تعیین هزینه بررسی کامل:</strong> تعداد URLهای قابل کرال · پیچیدگی ساختار و فیلترها · تعداد زبان‌ها · حجم داده‌های سرچ کنسول. (کرال فنی تمام آدرس‌های در دسترس انجام می‌شود و تحلیل دستی روی صفحات کلیدی متمرکز است.)
+                  </p>
+                </div>
+              )}
+              <p class="cs-ledger-not"><strong>شامل نیست:</strong> {fmt.notIncluded}</p>
+            </div>
+
+            <div class="cs-ledger-action">
+              <div class="cs-ledger-price-box">
+                <strong class="cs-ledger-price">{fmt.priceLabel}</strong>
+                <span class="cs-ledger-pnote">{fmt.priceNote}</span>
+              </div>
+              <a
+                class="cs-ledger-btn"
+                href="#consult-book"
+                data-select-format={
+                  fmt.id === "single-session"
+                    ? "جلسه Google Meet (۳.۵ م)"
+                    : fmt.id === "audit-roadmap"
+                      ? "گزارش کامل (از ۸ م)"
+                      : "نظارت تیم داخلی"
+                }
+                data-glass-press
+              >
+                {fmt.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Transparent Cost & Paid-Session Policy Strip -->
+      <div class="cs-pricing-strip">
+        <div class="cs-pricing-head">
+          <div>
+            <strong class="cs-pricing-title">قیمت مشاوره سئو و هزینه جلسه چطور مشخص می‌شود؟</strong>
+            <p class="cs-pricing-note">
+              بررسی تخصصی، عارضه‌یابی و ارائه راهکار به‌صورت پولی و با خروجی کتبی انجام می‌شود (نه تماس فروش رایگان). رقم دقیق پیش از پرداخت و پس از دیدن آدرس سایت شما بر پایه سه عامل زیر کتبی اعلام می‌شود:
+            </p>
+          </div>
+          <span class="cs-pricing-badge">اعلام مبلغ شفاف پیش از جلسه</span>
+        </div>
+        <div class="cs-pricing-factors">
+          {p.pricingFactors.map((pf) => (
+            <div class="cs-pf-item">
+              <span class="mono">{pf.num}</span>
+              <div>
+                <strong>{pf.title}</strong>
+                <p>{pf.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="cs-credit-callout">
+          <strong>مزیت شروع مطمئن:</strong> {p.creditNote}
+        </p>
+      </div>
+
+      <!-- 10-Second Side-by-Side Comparison of the 3 Consulting Tiers -->
+      <div class="cs-tier-wrap" role="region" aria-label="مقایسه دقیق سه گزینه مشاوره سئو">
+        <h3 class="display-type cs-tier-heading">مقایسه ۱۰ ثانیه‌ای: دقیقاً چه فرقی با هم دارند؟</h3>
+        <table class="cs-compare-table cs-tier-table">
+          <thead>
+            <tr>
+              <th>مورد</th>
+              <th>جلسه Meet <small>(۳.۵ میلیون)</small></th>
+              <th class="is-focus">بررسی کامل <small>(از ۸ میلیون)</small></th>
+              <th>نظارت تیم داخلی <small>(۱۰–۱۵ میلیون ماهانه)</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.tierCompareRows.map((row) => (
+              <tr>
+                <td class="cs-cmp-label">{row.label}</td>
+                <td data-label="جلسه Meet (۳.۵ میلیون)">{row.t1}</td>
+                <td class="is-focus" data-label="بررسی کامل (از ۸ میلیون)">{row.t2}</td>
+                <td data-label="نظارت تیم داخلی (۱۰–۱۵ میلیون)">{row.t3}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 3: Tactile Paper Folder Preview ("What You Walk Away With") -->
+  <section id="consult-outputs" class="cs-band cs-band--canvas">
+    <div class="container">
+      <div class="cs-section-head">
+        <span class="cs-kicker">۰۳ · نمونه ملموس خروجی</span>
+        <h2 class="display-type cs-h2">بعد از جلسه مشاوره دقیقاً چه فایلی دست شما را می‌گیرد؟</h2>
+        <p class="cs-sub">
+          به‌جای توضیحات کلی و اصطلاحات پیچیده، تصمیم‌ها در قالب یک سند روشن و قابل اجرا برای مدیر، نویسنده یا برنامه‌نویس تحویل داده می‌شوند:
+        </p>
+      </div>
+
+      <div class="cs-folder" data-cs-folder>
+        <div class="cs-folder-tabs" role="tablist" aria-label="بخش‌های نمونه سند مشاوره">
+          <button type="button" class="cs-folder-tab is-active" role="tab" aria-selected="true" data-folder-btn="issues">
+            فهرست اولویت‌بندی مشکلات
+          </button>
+          <button type="button" class="cs-folder-tab" role="tab" aria-selected="false" data-folder-btn="roadmap">
+            برنامه اقدام ۳ ماهه
+          </button>
+          <button type="button" class="cs-folder-tab" role="tab" aria-selected="false" data-folder-btn="decisions">
+            پاسخ به سؤال‌های کلیدی
+          </button>
+        </div>
+
+        <div class="cs-folder-body">
+          <!-- Tab 1: Prioritized Issue Sheet -->
+          <div class="cs-folder-panel is-active" role="tabpanel" data-folder-panel="issues">
+            <div class="cs-sheet-meta">
+              <span>نمونه نمایشی / ساختاری · فهرست واقعی پس از بررسی سایت شما تکمیل می‌شود</span>
+              <span class="cs-sheet-chip">مرتب‌شده بر پایه اثر روی فروش</span>
+            </div>
+            <div class="cs-issue-list">
+              {p.sampleIssues.map((row) => (
+                <div class="cs-issue-row">
+                  <span class={`cs-prio cs-prio--${row.priority}`}>{row.priorityLabel}</span>
+                  <div class="cs-issue-main">
+                    <strong>{row.problem}</strong>
+                    <span>اثر تجاری: {row.impact}</span>
+                  </div>
+                  <span class="cs-issue-owner">{row.owner}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tab 2: 3-Month Team Roadmap -->
+          <div class="cs-folder-panel" role="tabpanel" data-folder-panel="roadmap">
+            <div class="cs-sheet-meta">
+              <span>نمونه نمایشی / ساختاری · متناسب با ظرفیت تیم محتوا و فنی شما</span>
+              <span class="cs-sheet-chip">بازه اجرایی ۹۰ روزه</span>
+            </div>
+            <div class="cs-roadmap-list">
+              {p.sampleRoadmap.map((rm) => (
+                <div class="cs-rm-row">
+                  <div class="cs-rm-head">
+                    <span class="cs-rm-month">{rm.month}</span>
+                    <strong>{rm.title}</strong>
+                  </div>
+                  <div class="cs-rm-track" aria-hidden="true">
+                    <span style={`inline-size: ${rm.widthPct}%;`}></span>
+                  </div>
+                  <ul class="cs-rm-items">
+                    {rm.items.map((it) => (
+                      <li>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tab 3: Written Key Decisions -->
+          <div class="cs-folder-panel" role="tabpanel" data-folder-panel="decisions">
+            <div class="cs-sheet-meta">
+              <span>نمونه نمایشی / ساختاری · قابل ارجاع در تیم مدیر و مجری</span>
+              <span class="cs-sheet-chip">روشن و بدون ابهام</span>
+            </div>
+            <div class="cs-decision-grid">
+              {p.sampleDecisions.map((d) => (
+                <div class="cs-decision-item">
+                  <span class="cs-dec-q">{d.q}</span>
+                  <strong class="cs-dec-a">تصمیم پیشنهادی: {d.decision}</strong>
+                  <p>{d.why}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 4: Clean 3-Column Comparison Ledger (Consulting vs Execution vs Coding) -->
+  <section id="consult-compare" class="cs-band cs-band--soft">
+    <div class="container">
+      <div class="cs-section-head">
+        <span class="cs-kicker">۰۴ · انتخاب درست مسیر</span>
+        <h2 class="display-type cs-h2">تفاوت مشاوره سئو، اجرای کامل و برنامه‌نویسی</h2>
+        <p class="cs-sub">
+          برای اینکه دقیقاً همان خدمتی را انتخاب کنید که الان نیاز دارید، مرز این سه همکاری را ساده و کنار هم ببینید:
+        </p>
+      </div>
+
+      <div class="cs-compare-wrap" role="region" aria-label="جدول مقایسه مشاوره سئو، اجرای کامل و برنامه‌نویسی">
+        <table class="cs-compare-table">
+          <thead>
+            <tr>
+              <th>معیار</th>
+              <th class="is-focus">مشاوره سئو <small>(همین صفحه)</small></th>
+              <th><a href="/fa/seo/services/">خدمات سئو سایت ←</a></th>
+              <th><a href="/fa/developer/">توسعه نرم‌افزار ←</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.compareRows.map((row) => (
+              <tr>
+                <td class="cs-cmp-label">{row.label}</td>
+                <td class="is-focus" data-label="مشاوره سئو (همین صفحه)">{row.consult}</td>
+                <td data-label="خدمات سئو سایت">{row.exec}</td>
+                <td data-label="توسعه نرم‌افزار">{row.dev}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cs-crosslinks">
+        <span>مسیرهای تخصصی مرتبط:</span>
+        <a href="/fa/seo/">صفحه سئو ←</a>
+        <a href="/fa/seo/technical-audit/">سئو تکنیکال ←</a>
+        <a href="/fa/seo/website-architecture/">معماری سایت ←</a>
+        <a href="/fa/seo/automation/">ابزار سئو و اتوماسیون ←</a>
+        <a href="/fa/case-studies/">نمونه کار سئو ←</a>
+        <a href="/fa/about/">درباره عرفان هیتا ←</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 5: Calm Light-Surface Session Request Card (Distinct from FA-21 Dark Box!) -->
+  <section id="consult-book" class="cs-band cs-band--canvas">
+    <div class="container">
+      <aside class="cs-book-card" data-cs-book data-email={email} aria-labelledby="cs-book-heading">
+        <div class="cs-book-intro">
+          <span class="cs-kicker">۰۵ · درخواست مشاوره و اعلام هزینه</span>
+          <h2 id="cs-book-heading" class="display-type cs-h2">آدرس سایت و نیازتان را برای اعلام هزینه جلسه بفرستید</h2>
+          <p class="cs-sub">
+            پس از دریافت پیام، آدرس سایت را می‌بینم و ظرف ۱ روز کاری مستقیم به شما اطلاع می‌دهم کدام مدل مشاوره مناسب‌تر است و هزینه دقیقش چقدر می‌شود.
+          </p>
+          <ol class="cs-workflow-steps" aria-label="روند پس از ارسال درخواست">
+            {p.bookingSteps.map((bs) => (
+              <li>
+                <span class="cs-wf-num">{bs.num}</span>
+                <div>
+                  <strong>{bs.title}</strong>
+                  <span>{bs.sub}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="cs-book-author">
+            <img src={p.avatarWebp} alt={p.avatarAlt} width="44" height="44" loading="lazy" />
+            <div>
+              <strong>عرفان هیتا</strong>
+              <span>متخصص و مشاور سئو · پاسخ ظرف ۱ روز کاری</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="cs-book-form" data-cs-form novalidate>
+          <div class="cs-field">
+            <label for="cs-site-url">آدرس وب‌سایت شما</label>
+            <input
+              id="cs-site-url"
+              name="siteUrl"
+              type="url"
+              dir="ltr"
+              inputmode="url"
+              autocomplete="url"
+              placeholder="example.ir"
+              required
+            />
+          </div>
+
+          <div class="cs-field">
+            <span class="cs-field-label" id="cs-format-label">هدف اصلی از مشاوره</span>
+            <div class="cs-chips" role="group" aria-labelledby="cs-format-label">
+              {formatChips.map((fc) => (
+                <button type="button" class="cs-chip" data-cs-format={fc} aria-pressed="false">
+                  {fc}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="cs-field">
+            <span class="cs-field-label" id="cs-team-label">وضعیت تیم فعلی (اختیاری)</span>
+            <div class="cs-chips" role="group" aria-labelledby="cs-team-label">
+              {teamChips.map((tc) => (
+                <button type="button" class="cs-chip" data-cs-team={tc} aria-pressed="false">
+                  {tc}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <p class="cs-status" data-cs-status role="status" aria-live="polite"></p>
+
+          <div class="cs-form-actions">
+            <button type="submit" class="cs-btn-primary cs-submit-btn" data-cs-action="telegram" data-glass-press>
+              ارسال درخواست در تلگرام ←
+            </button>
+            <button type="button" class="cs-btn-secondary cs-sec-btn" data-cs-action="email" data-glass-press>
+              ارسال با ایمیل
+            </button>
+          </div>
+
+          <div class="cs-form-fallback">
+            <a class="cs-email-direct" dir="ltr" href={`mailto:${email}`}>{email}</a>
+            <button type="button" class="cs-copy-btn" data-cs-action="copy">کپی متن آماده</button>
+            <a class="cs-contact-link" href="/fa/contact/">فرم کامل تماس ↗</a>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- BAND 6: Progressive Disclosure FAQ (5 + 5, Zero Overlap with FA-21!) -->
+  <FaqBand
+    id="consult-faq"
+    lang="fa"
+    pillar="seo"
+    items={p.faq}
+    altBand={true}
+    initialVisible={5}
+  />
+
+  <!-- Calm Slate Closing Bridge -->
+  <section class="cs-closing">
+    <div class="container cs-closing-row">
+      <div>
+        <h2 class="display-type">هنوز مطمئن نیستید مشاوره لازم دارید یا اجرای کامل؟</h2>
+        <p>آدرس سایت و وضعیت فعلی تیم را کوتاه بفرستید تا صادقانه بگویم کدام مسیر هزینه کمتری برایتان دارد.</p>
+      </div>
+      <div class="cs-closing-actions">
+        <a class="cs-btn-light" href="#consult-book" data-glass-press>درخواست مشاوره ←</a>
+        <a class="cs-btn-outline-light" href="/fa/seo/services/" data-glass-press>دیدن خدمات سئو سایت</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  function initConsultingPage() {
+    // 1. Triage switcher
+    document.querySelectorAll<HTMLElement>("[data-cs-triage]").forEach((root) => {
+      if (root.dataset.csBound === "1") return;
+      root.dataset.csBound = "1";
+      const btns = root.querySelectorAll<HTMLButtonElement>("[data-triage-btn]");
+      const panels = root.querySelectorAll<HTMLElement>("[data-triage-panel]");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.triageBtn || "";
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach((pn) => {
+            pn.classList.toggle("is-active", pn.dataset.triagePanel === target);
+          });
+        });
+      });
+    });
+
+    // 2. Output paper folder tabs
+    document.querySelectorAll<HTMLElement>("[data-cs-folder]").forEach((root) => {
+      if (root.dataset.csBound === "1") return;
+      root.dataset.csBound = "1";
+      const btns = root.querySelectorAll<HTMLButtonElement>("[data-folder-btn]");
+      const panels = root.querySelectorAll<HTMLElement>("[data-folder-panel]");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.folderBtn || "";
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach((pn) => {
+            pn.classList.toggle("is-active", pn.dataset.folderPanel === target);
+          });
+        });
+      });
+    });
+
+    // 3. Session request box + pre-selection links from ledger/triage
+    const bookRoot = document.querySelector<HTMLElement>("[data-cs-book]");
+    if (!bookRoot || bookRoot.dataset.csBound === "1") return;
+    bookRoot.dataset.csBound = "1";
+
+    const email = bookRoot.dataset.email || "erfan.hita@gmail.com";
+    const form = bookRoot.querySelector<HTMLFormElement>("[data-cs-form]");
+    const urlInput = bookRoot.querySelector<HTMLInputElement>("#cs-site-url");
+    const statusEl = bookRoot.querySelector<HTMLElement>("[data-cs-status]");
+    const formatBtns = bookRoot.querySelectorAll<HTMLButtonElement>("[data-cs-format]");
+    const teamBtns = bookRoot.querySelectorAll<HTMLButtonElement>("[data-cs-team]");
+    if (!form || !statusEl) return;
+
+    let selectedFormat = "";
+    let selectedTeam = "";
+
+    const syncChipGroup = (group: NodeListOf<HTMLButtonElement>, key: "csFormat" | "csTeam", value: string) => {
+      group.forEach((b) => {
+        const active = b.dataset[key] === value && value !== "";
+        b.classList.toggle("is-selected", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    };
+
+    formatBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.csFormat || "";
+        selectedFormat = selectedFormat === val ? "" : val;
+        syncChipGroup(formatBtns, "csFormat", selectedFormat);
+      });
+    });
+
+    teamBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.dataset.csTeam || "";
+        selectedTeam = selectedTeam === val ? "" : val;
+        syncChipGroup(teamBtns, "csTeam", selectedTeam);
+      });
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-select-format]").forEach((lnk) => {
+      lnk.addEventListener("click", () => {
+        const val = lnk.dataset.selectFormat || "";
+        if (!val) return;
+        selectedFormat =
+          val.includes("عارضه") || val.includes("Meet (۳.۵")
+            ? "جلسه Google Meet (۳.۵ م)"
+            : val.includes("نقشه") || val.includes("گزارش کامل")
+              ? "گزارش کامل (از ۸ م)"
+              : val.includes("نظارت")
+                ? "نظارت تیم داخلی"
+                : val;
+        syncChipGroup(formatBtns, "csFormat", selectedFormat);
+      });
+    });
+
+    const buildMessage = () => {
+      const lines = ["سلام عرفان، برای دریافت مشاوره سئو و اطلاع از هزینه جلسه پیام می‌دم."];
+      const site = (urlInput?.value || "").trim();
+      if (site) lines.push(`آدرس سایت: ${site}`);
+      if (selectedFormat) lines.push(`مدل مد نظر: ${selectedFormat}`);
+      if (selectedTeam) lines.push(`وضعیت تیم: ${selectedTeam}`);
+      return lines.join("\n");
+    };
+
+    const setStatus = (msg: string, tone: "ok" | "err") => {
+      statusEl.textContent = msg;
+      statusEl.className = `cs-status is-${tone}`;
+    };
+
+    const requireSite = () => {
+      const site = (urlInput?.value || "").trim();
+      if (!site || !site.includes(".")) {
+        setStatus("لطفاً آدرس وب‌سایت را وارد کنید (مثلاً example.ir) تا بتوانم هزینه دقیق را اعلام کنم.", "err");
+        urlInput?.focus();
+        return null;
+      }
+      return site;
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!requireSite()) return;
+      const msg = buildMessage();
+      window.open(`https://t.me/Erfan_Hita?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      setStatus("درخواست آماده شد؛ پس از ارسال، هزینه و هماهنگی پرداخت ظرف ۱ روز کاری ارسال می‌شود.", "ok");
+    });
+
+    form.querySelector<HTMLButtonElement>('[data-cs-action="email"]')?.addEventListener("click", () => {
+      if (!requireSite()) return;
+      const msg = buildMessage();
+      const subject = encodeURIComponent("درخواست مشاوره سئو و ارسال آدرس سایت");
+      window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(msg)}`;
+      setStatus("برنامه ایمیل با متن آماده باز می‌شود.", "ok");
+    });
+
+    form.querySelector<HTMLButtonElement>('[data-cs-action="copy"]')?.addEventListener("click", async () => {
+      const msg = `${buildMessage()}\nایمیل: ${email}`;
+      try {
+        await navigator.clipboard.writeText(msg);
+        setStatus("متن درخواست و آدرس ایمیل کپی شد.", "ok");
+      } catch {
+        setStatus(`امکان کپی خودکار نبود؛ می‌توانید مستقیم به ${email} پیام بدهید.`, "err");
+      }
+    });
+  }
+
+  initConsultingPage();
+  document.addEventListener("astro:page-load", initConsultingPage);
+</script>

@@ -193,6 +193,458 @@ export function initPageMotion(): void {
     });
   });
 
+  /* 5b. Interactive Service Page Widgets (Business-Type Showcase + SEO/Coding Boundary) */
+  document.querySelectorAll<HTMLElement>("[data-biz-showcase]").forEach((showcase) => {
+    const tabs = Array.from(showcase.querySelectorAll<HTMLButtonElement>("[data-biz-tab]"));
+    const panels = Array.from(showcase.querySelectorAll<HTMLElement>("[data-biz-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        "click",
+        () => {
+          const target = tab.dataset.bizTab || "corporate";
+          showcase.dataset.bizActive = target;
+          tabs.forEach((b) => {
+            const on = b === tab;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("is-active", p.dataset.bizPanel === target);
+          });
+        },
+        { signal }
+      );
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-boundary-board]").forEach((board) => {
+    const tabs = Array.from(board.querySelectorAll<HTMLButtonElement>("[data-boundary-tab]"));
+    const panels = Array.from(board.querySelectorAll<HTMLElement>("[data-boundary-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        "click",
+        () => {
+          const target = tab.dataset.boundaryTab || "has-dev";
+          board.dataset.devState = target;
+          tabs.forEach((b) => {
+            const on = b === tab;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("is-active", p.dataset.boundaryPanel === target);
+          });
+        },
+        { signal }
+      );
+    });
+  });
+
+  /* 5c. Plain-Persian Monthly Report & SerpTect 3-Tab Proof Switcher */
+  document.querySelectorAll<HTMLElement>("[data-report-proof]").forEach((proof) => {
+    const tabs = Array.from(proof.querySelectorAll<HTMLButtonElement>("[data-report-tab]"));
+    const panels = Array.from(proof.querySelectorAll<HTMLElement>("[data-report-panel]"));
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        "click",
+        () => {
+          const target = tab.dataset.reportTab || "monthly-log";
+          tabs.forEach((b) => {
+            const on = b === tab;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle("is-active", p.dataset.reportPanel === target);
+          });
+          ScrollTrigger.refresh();
+        },
+        { signal }
+      );
+    });
+  });
+
+  /* 5d. Zero-Friction In-Page Quick Audit Form (Telegram + No-VPN Email + 1-Click Copy) */
+  document.querySelectorAll<HTMLElement>("[data-quick-audit]").forEach((box) => {
+    const form = box.querySelector<HTMLFormElement>("[data-qa-form]");
+    const urlInput = box.querySelector<HTMLInputElement>('input[name="siteUrl"]');
+    const chips = Array.from(box.querySelectorAll<HTMLButtonElement>("[data-qa-type]"));
+    const status = box.querySelector<HTMLElement>("[data-qa-status]");
+    const email = box.dataset.email || "erfan.hita@gmail.com";
+    if (!form || !urlInput) return;
+
+    let selectedType = "";
+
+    chips.forEach((chip) => {
+      chip.addEventListener(
+        "click",
+        () => {
+          const next = chip.dataset.qaType || "";
+          const isSame = selectedType === next;
+          selectedType = isSame ? "" : next;
+          chips.forEach((c) => {
+            const on = !isSame && c === chip;
+            c.classList.toggle("is-selected", on);
+            c.setAttribute("aria-pressed", String(on));
+          });
+        },
+        { signal }
+      );
+    });
+
+    urlInput.addEventListener(
+      "input",
+      () => {
+        urlInput.removeAttribute("aria-invalid");
+        if (status) {
+          status.textContent = "";
+          status.classList.remove("is-err", "is-ok");
+        }
+      },
+      { signal }
+    );
+
+    const setStatus = (msg: string, isErr: boolean) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.toggle("is-err", isErr);
+      status.classList.toggle("is-ok", !isErr);
+    };
+
+    const getValidatedUrl = (): string | null => {
+      const raw = urlInput.value.trim();
+      const cleaned = raw.replace(/\s+/g, "");
+      if (!cleaned || cleaned.length < 4 || !cleaned.includes(".")) {
+        urlInput.setAttribute("aria-invalid", "true");
+        urlInput.focus();
+        setStatus("لطفاً آدرس دامنه سایت خود را وارد کنید (مثلاً example.ir).", true);
+        return null;
+      }
+      return cleaned;
+    };
+
+    const buildMessage = (site: string) => {
+      const base = `سلام عرفان، درخواست برآورد هزینه و سفارش خدمات سئو دارم.\nآدرس سایتم: ${site}`;
+      return selectedType ? `${base}\nنوع سایت: ${selectedType}` : base;
+    };
+
+    const handleAction = async (action: string) => {
+      const site = getValidatedUrl();
+      if (!site) return;
+      const msg = buildMessage(site);
+
+      if (action === "telegram") {
+        const tgUrl = `https://t.me/Erfan_Hita?text=${encodeURIComponent(msg)}`;
+        setStatus("در حال باز کردن پیام آماده شما در تلگرام...", false);
+        window.open(tgUrl, "_blank", "noopener,noreferrer");
+      } else if (action === "email") {
+        const subj = encodeURIComponent(`درخواست برآورد هزینه سئو — ${site}`);
+        const body = encodeURIComponent(msg);
+        setStatus(`در حال باز کردن پیش‌نویس ایمیل به ${email}...`, false);
+        window.location.href = `mailto:${email}?subject=${subj}&body=${body}`;
+      } else if (action === "copy") {
+        const copyText = `ایمیل: ${email}\n\n${msg}`;
+        try {
+          await navigator.clipboard.writeText(copyText);
+          setStatus(`متن آماده و ایمیل (${email}) کپی شد.`, false);
+        } catch {
+          setStatus(`ایمیل مستقیم: ${email} — می‌توانید متن را مستقیم ارسال کنید.`, false);
+        }
+      }
+    };
+
+    form.addEventListener(
+      "submit",
+      (e) => {
+        e.preventDefault();
+        void handleAction("telegram");
+      },
+      { signal }
+    );
+
+    box.querySelectorAll<HTMLButtonElement>("[data-qa-action]").forEach((btn) => {
+      const act = btn.dataset.qaAction || "";
+      if (act === "telegram") return;
+      btn.addEventListener(
+        "click",
+        () => {
+          void handleAction(act);
+        },
+        { signal }
+      );
+    });
+  });
+
+  /* 5e. Progressive Disclosure FAQ Toggle */
+  document.querySelectorAll<HTMLButtonElement>("[data-faq-toggle]").forEach((btn) => {
+    const band = btn.closest("section");
+    const group = band?.querySelector<HTMLElement>("[data-faq-group]");
+    if (!group) return;
+    btn.addEventListener(
+      "click",
+      () => {
+        const nextExpanded = group.dataset.expanded !== "1";
+        group.dataset.expanded = nextExpanded ? "1" : "0";
+        btn.setAttribute("aria-expanded", String(nextExpanded));
+        btn.textContent = nextExpanded
+          ? btn.dataset.labelLess || "بستن پرسش‌های تکمیلی"
+          : btn.dataset.labelMore || "مشاهده پرسش‌های بیشتر";
+        ScrollTrigger.refresh();
+      },
+      { signal }
+    );
+  });
+
+  /* 5f. Interactive 2-Tab Live-Painted Comparison (Google Ads | SEO) */
+  const SIM_SCENARIOS: Record<
+    string,
+    {
+      primaryD: string;
+      washD: string;
+      secondaryD: string;
+      secondaryStroke: string;
+      secondaryDash: string;
+      secondaryOpacity: string;
+      primaryStroke: string;
+      washFill: string;
+      riskOpacity: string;
+      cutoffStroke: string;
+      cutoffOpacity: string;
+      midDot: { cx: string; cy: string; fill: string; stroke: string; sw: string };
+      endDot: { cx: string; cy: string; fill: string; pulseFill: string };
+      legPrimary: string;
+      legPrimarySwatch: string;
+      legSec: string;
+      legSecSwatch: string;
+      callout: string;
+      calloutTone: string;
+    }
+  > = {
+    "ads-only": {
+      primaryD: "M 80 194 L 118 76 L 460 76 L 484 196 L 784 198",
+      washD: "M 80 194 L 118 76 L 460 76 L 484 196 L 784 198 L 784 206 L 80 206 Z",
+      secondaryD: "M 80 196 L 468 190 L 784 188",
+      secondaryStroke: "#FCA5A5",
+      secondaryDash: "4 6",
+      secondaryOpacity: "0.52",
+      primaryStroke: "url(#simWarnGrad)",
+      washFill: "url(#simWarnWash)",
+      riskOpacity: "1",
+      cutoffStroke: "rgba(248,113,113,0.78)",
+      cutoffOpacity: "1",
+      midDot: { cx: "468", cy: "76", fill: "#F87171", stroke: "#151310", sw: "2" },
+      endDot: { cx: "784", cy: "198", fill: "#EF4444", pulseFill: "rgba(248,113,113,0.36)" },
+      legPrimary: "ورودی وابسته به پرداخت مداوم",
+      legPrimarySwatch: "linear-gradient(90deg, #7fc2da 52%, #f87171 58%, #ef4444 100%)",
+      legSec: "پایه ضعیف سئو (بدون جایگاه طبیعی)",
+      legSecSwatch: "#fca5a5",
+      callout: "ماه ۴: قطع بودجه ← احتمال سقوط آمار",
+      calloutTone: "warn",
+    },
+    seo: {
+      primaryD: "M 80 196 C 180 192, 270 176, 360 142 C 460 104, 600 58, 784 34",
+      washD:
+        "M 80 196 C 180 192, 270 176, 360 142 C 460 104, 600 58, 784 34 L 784 206 L 80 206 Z",
+      secondaryD: "M 80 204 L 784 204",
+      secondaryStroke: "rgba(245,223,176,0.36)",
+      secondaryDash: "3 7",
+      secondaryOpacity: "0.48",
+      primaryStroke: "url(#simGoldGrad)",
+      washFill: "url(#simGoldWash)",
+      riskOpacity: "0",
+      cutoffStroke: "rgba(216,179,114,0.34)",
+      cutoffOpacity: "0.55",
+      midDot: { cx: "468", cy: "102", fill: "#151310", stroke: "#D8B372", sw: "3" },
+      endDot: { cx: "784", cy: "34", fill: "#F5DFB0", pulseFill: "rgba(216,179,114,0.34)" },
+      legPrimary: "ورودی مستقل و کم‌هزینه‌تر سئو",
+      legPrimarySwatch: "linear-gradient(90deg, #a88442, #f5dfb0)",
+      legSec: "هزینه بابت هر کلیک: صفر",
+      legSecSwatch: "rgba(245,223,176,0.48)",
+      callout: "ماه ۳ تا ۶: هزینه جذب مشتری کاهشی و پایدار",
+      calloutTone: "gold",
+    },
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-sim-stage]").forEach((stage) => {
+    const tabs = Array.from(stage.querySelectorAll<HTMLButtonElement>("[data-sim-tab]"));
+    const panels = Array.from(stage.querySelectorAll<HTMLElement>("[data-sim-panel]"));
+    const primary = stage.querySelector<SVGPathElement>("[data-sim-primary]");
+    const primaryGlow = stage.querySelector<SVGPathElement>("[data-sim-primary-glow]");
+    const wash = stage.querySelector<SVGPathElement>("[data-sim-wash]");
+    const secondary = stage.querySelector<SVGPathElement>("[data-sim-secondary]");
+    const riskZone = stage.querySelector<SVGRectElement>("[data-sim-risk-zone]");
+    const cutoff = stage.querySelector<SVGLineElement>("[data-sim-cutoff]");
+    const midDot = stage.querySelector<SVGCircleElement>("[data-sim-mid-dot]");
+    const endDot = stage.querySelector<SVGCircleElement>("[data-sim-end-dot]");
+    const endPulse = stage.querySelector<SVGCircleElement>("[data-sim-end-pulse]");
+    const nib = stage.querySelector<SVGGElement>("[data-sim-nib]");
+    const legPrimary = stage.querySelector<HTMLElement>("[data-sim-leg-primary]");
+    const legSec = stage.querySelector<HTMLElement>("[data-sim-leg-sec]");
+    const swatchPrimary = stage.querySelector<HTMLElement>("[data-sim-swatch-primary]");
+    const swatchSec = stage.querySelector<HTMLElement>("[data-sim-swatch-sec]");
+    const callout = stage.querySelector<HTMLElement>("[data-sim-callout]");
+    if (!primary || !primaryGlow || !wash || !secondary || !nib) return;
+
+    let currentId = stage.dataset.simScenario || "ads-only";
+    let rafId = 0;
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const placeNib = (x: number, y: number, ang: number, sc = 1) => {
+      const base = window.innerWidth <= 760 ? 1.06 : 1.22;
+      nib.setAttribute(
+        "transform",
+        `translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${(base * sc).toFixed(3)})`
+      );
+      nib.classList.add("is-visible");
+    };
+
+    const runPaint = (durationMs: number) => {
+      cancelAnimationFrame(rafId);
+      const len = primary.getTotalLength();
+      const glowLen = primaryGlow.getTotalLength();
+      primary.style.strokeDasharray = `${len}`;
+      primaryGlow.style.strokeDasharray = `${glowLen}`;
+
+      if (reduced || durationMs <= 0) {
+        primary.style.strokeDashoffset = "0";
+        primaryGlow.style.strokeDashoffset = "0";
+        wash.style.opacity = "1";
+        if (midDot) midDot.style.opacity = "1";
+        if (endDot) endDot.style.opacity = "1";
+        if (endPulse) endPulse.style.opacity = "1";
+        nib.classList.remove("is-visible");
+        return;
+      }
+
+      primary.style.strokeDashoffset = `${len}`;
+      primaryGlow.style.strokeDashoffset = `${glowLen}`;
+      wash.style.opacity = "0";
+      if (midDot) midDot.style.opacity = "0";
+      if (endDot) endDot.style.opacity = "0";
+      if (endPulse) endPulse.style.opacity = "0";
+
+      const start = performance.now();
+      const step = (now: number) => {
+        const raw = Math.min(1, (now - start) / durationMs);
+        const p = easeInOutCubic(raw);
+        primary.style.strokeDashoffset = `${len * (1 - p)}`;
+        primaryGlow.style.strokeDashoffset = `${glowLen * (1 - p)}`;
+        wash.style.opacity = `${Math.max(0, Math.min(1, (p - 0.14) / 0.72)).toFixed(3)}`;
+        if (midDot) midDot.style.opacity = p > 0.56 ? "1" : "0";
+        if (endDot) endDot.style.opacity = p > 0.94 ? "1" : "0";
+        if (endPulse) endPulse.style.opacity = p > 0.94 ? "1" : "0";
+
+        if (raw > 0.01 && raw < 0.985) {
+          const dist = p * len;
+          const pt = primary.getPointAtLength(dist);
+          const ah = primary.getPointAtLength(Math.min(len, dist + 6));
+          const ang = (Math.atan2(ah.y - pt.y, ah.x - pt.x) * 180) / Math.PI - 45;
+          placeNib(pt.x, pt.y, ang, raw > 0.9 ? 1 - (raw - 0.9) * 2.5 : 1);
+        } else {
+          nib.classList.remove("is-visible");
+        }
+
+        if (raw < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          nib.classList.remove("is-visible");
+        }
+      };
+      rafId = requestAnimationFrame(step);
+    };
+
+    const applyScenario = (id: string, animate: boolean, durationMs = 1050) => {
+      const cfg = SIM_SCENARIOS[id] || SIM_SCENARIOS["ads-only"];
+      currentId = id in SIM_SCENARIOS ? id : "ads-only";
+      stage.dataset.simScenario = currentId;
+
+      tabs.forEach((b) => {
+        const on = b.dataset.simTab === currentId;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", String(on));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle("is-active", p.dataset.simPanel === currentId);
+      });
+
+      primary.setAttribute("d", cfg.primaryD);
+      primary.setAttribute("stroke", cfg.primaryStroke);
+      primaryGlow.setAttribute("d", cfg.primaryD);
+      primaryGlow.setAttribute("stroke", cfg.primaryStroke);
+      wash.setAttribute("d", cfg.washD);
+      wash.setAttribute("fill", cfg.washFill);
+
+      secondary.setAttribute("d", cfg.secondaryD);
+      secondary.setAttribute("stroke", cfg.secondaryStroke);
+      secondary.setAttribute("stroke-dasharray", cfg.secondaryDash);
+      secondary.style.opacity = cfg.secondaryOpacity;
+
+      if (riskZone) riskZone.style.opacity = cfg.riskOpacity;
+      if (cutoff) {
+        cutoff.setAttribute("stroke", cfg.cutoffStroke);
+        cutoff.style.opacity = cfg.cutoffOpacity;
+      }
+      if (midDot) {
+        midDot.setAttribute("cx", cfg.midDot.cx);
+        midDot.setAttribute("cy", cfg.midDot.cy);
+        midDot.setAttribute("fill", cfg.midDot.fill);
+        midDot.setAttribute("stroke", cfg.midDot.stroke);
+        midDot.setAttribute("stroke-width", cfg.midDot.sw);
+      }
+      if (endDot) {
+        endDot.setAttribute("cx", cfg.endDot.cx);
+        endDot.setAttribute("cy", cfg.endDot.cy);
+        endDot.setAttribute("fill", cfg.endDot.fill);
+      }
+      if (endPulse) {
+        endPulse.setAttribute("cx", cfg.endDot.cx);
+        endPulse.setAttribute("cy", cfg.endDot.cy);
+        endPulse.setAttribute("fill", cfg.endDot.pulseFill);
+      }
+      if (legPrimary) legPrimary.textContent = cfg.legPrimary;
+      if (swatchPrimary) swatchPrimary.style.background = cfg.legPrimarySwatch;
+      if (legSec) legSec.textContent = cfg.legSec;
+      if (swatchSec) swatchSec.style.background = cfg.legSecSwatch;
+      if (callout) {
+        callout.textContent = cfg.callout;
+        callout.dataset.tone = cfg.calloutTone;
+      }
+
+      runPaint(animate ? durationMs : 0);
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener(
+        "click",
+        () => applyScenario(tab.dataset.simTab || "ads-only", true, 1000),
+        { signal }
+      );
+    });
+
+    applyScenario(currentId, false);
+
+    let io: IntersectionObserver | null = null;
+    if (!reduced && "IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io?.disconnect();
+            applyScenario(currentId, true, 1550);
+          }
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(stage);
+    }
+
+    registerCleanup(() => {
+      cancelAnimationFrame(rafId);
+      io?.disconnect();
+    });
+  });
+
   /* 6. Mobile Floating Liquid Glass Thumb Dock visibility & sync */
   const dockWrap = document.querySelector<HTMLElement>(".mobile-dock-wrap");
   if (dockWrap) {
@@ -205,9 +657,24 @@ export function initPageMotion(): void {
       : [];
 
     let ticking = false;
+    const innerBridge = document.querySelector<HTMLElement>(".inner-bridge");
+    const midCta = document.querySelector<HTMLElement>(".svc-mid-cta");
+    const paintTrack = document.querySelector<HTMLElement>("[data-paint-track]");
+    const isCtaDock = dockWrap.classList.contains("mobile-dock-wrap--cta");
     const syncDock = () => {
       const y = window.scrollY;
-      dockWrap.classList.toggle("is-hidden-top", y < 110);
+      const vh = window.innerHeight;
+      const bridgeInView = innerBridge
+        ? innerBridge.getBoundingClientRect().top < vh - 40
+        : false;
+      const midInView = midCta
+        ? midCta.getBoundingClientRect().top < vh - 60 && midCta.getBoundingClientRect().bottom > 80
+        : false;
+      const paintInView = paintTrack
+        ? paintTrack.getBoundingClientRect().top < 40 && paintTrack.getBoundingClientRect().bottom > vh - 40
+        : false;
+      const hideTop = isCtaDock ? y < 320 || bridgeInView || midInView || paintInView : y < 110;
+      dockWrap.classList.toggle("is-hidden-top", hideTop);
       if (isHomeDock && sectionEls.length) {
         const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 140;
         let cur = "top";
@@ -812,25 +1279,38 @@ export function initPageMotion(): void {
         );
       }
 
+      const isNarrowPillar = window.innerWidth <= 880;
+
+      document.querySelectorAll<HTMLElement>(".hub-scope-card").forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 28 },
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: card, start: "top 97%", end: "top 58%", scrub: 1.0 },
+          }
+        );
+      });
+
       document.querySelectorAll<HTMLElement>(".showcase-card").forEach((card, idx) => {
         const img = card.querySelector(".showcase-media img");
         gsap.fromTo(
           card,
-          { y: 82, scale: 0.94 },
+          { y: 56 },
           {
             y: 0,
-            scale: 1,
             ease: "none",
-            scrollTrigger: { trigger: card, start: "top 97%", end: "top 40%", scrub: 1.15 },
+            scrollTrigger: { trigger: card, start: "top 97%", end: "top 44%", scrub: 1.1 },
           }
         );
         if (img) {
           gsap.fromTo(
             img,
-            { scale: 1.09, y: idx % 2 === 0 ? 34 : -30 },
+            { scale: 1.06, y: idx % 2 === 0 ? 28 : -24 },
             {
               scale: 1,
-              y: idx % 2 === 0 ? -34 : 30,
+              y: idx % 2 === 0 ? -28 : 24,
               ease: "none",
               scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 1.2 },
             }
@@ -853,24 +1333,20 @@ export function initPageMotion(): void {
         }
         gsap.fromTo(
           row,
-          { x: dirSign * (idx % 2 === 0 ? -1 : 1) * (window.innerWidth <= 880 ? 24 : 58) },
-          {
-            x: 0,
-            ease: "none",
-            scrollTrigger: { trigger: row, start: "top 97%", end: "top 46%", scrub: 1.1 },
-          }
+          isNarrowPillar
+            ? { y: 24 }
+            : { x: dirSign * (idx % 2 === 0 ? -1 : 1) * 52 },
+          isNarrowPillar ? { y: 0, ease: "none", scrollTrigger: { trigger: row, start: "top 97%", end: "top 54%", scrub: 1.0 } } : { x: 0, ease: "none", scrollTrigger: { trigger: row, start: "top 97%", end: "top 46%", scrub: 1.1 } }
         );
       });
 
       document.querySelectorAll<HTMLElement>(".spec-checklist li").forEach((li) => {
         gsap.fromTo(
           li,
-          { x: dirSign * -44 },
-          {
-            x: 0,
-            ease: "none",
-            scrollTrigger: { trigger: li, start: "top 97%", end: "top 54%", scrub: 0.95 },
-          }
+          isNarrowPillar ? { y: 18 } : { x: dirSign * -36 },
+          isNarrowPillar
+            ? { y: 0, ease: "none", scrollTrigger: { trigger: li, start: "top 97%", end: "top 60%", scrub: 0.95 } }
+            : { x: 0, ease: "none", scrollTrigger: { trigger: li, start: "top 97%", end: "top 54%", scrub: 0.95 } }
         );
       });
     }
@@ -1038,10 +1514,171 @@ export function initPageMotion(): void {
        Editorial chapter rules draw horizontally + crisp deliverable tick glide
        ====================================================================== */
     if (mode === "spec") {
+      const heroStage = document.querySelector<HTMLElement>("[data-svc-stage]");
+      const heroPortrait = document.querySelector<HTMLElement>(".svc-hero-portrait");
+      if (heroStage) {
+        gsap.from(heroStage, { y: 22, scale: 0.985, duration: 0.65, ease: "power3.out", clearProps: "transform" });
+        if (fine) {
+          heroStage.addEventListener(
+            "pointermove",
+            (e) => {
+              const r = heroStage.getBoundingClientRect();
+              heroStage.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+              heroStage.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+            },
+            { signal }
+          );
+        }
+      }
+      if (heroPortrait && heroStage) {
+        gsap.fromTo(
+          heroPortrait,
+          { y: -18 },
+          {
+            y: 48,
+            ease: "none",
+            scrollTrigger: { trigger: heroStage, start: "top 18%", end: "bottom top", scrub: 1.1 },
+          }
+        );
+      }
+
       const heroCopy = document.querySelector(".product-hero .archive-hero-grid > div");
       if (heroCopy) {
         gsap.from(heroCopy, { y: 30, duration: 0.78, ease: "power3.out", clearProps: "transform" });
       }
+
+      /* Playing-Card Service Deck Staggered Scroll Entrance */
+      document.querySelectorAll<HTMLElement>(".svc-deck-card").forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 34 },
+          {
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: card, start: "top 97%", end: "top 58%", scrub: 0.95 },
+          }
+        );
+      });
+
+      /* Subtle Parallax on Editorial Studio Photo inside Mat */
+      document.querySelectorAll<HTMLElement>(".service-photo-mat img").forEach((img) => {
+        gsap.fromTo(
+          img,
+          { scale: 1.05, y: 16 },
+          {
+            scale: 1,
+            y: -16,
+            ease: "none",
+            scrollTrigger: { trigger: img.closest(".service-photo-mat"), start: "top bottom", end: "bottom top", scrub: 1.15 },
+          }
+        );
+      });
+
+      /* Scroll-Filling Process Timeline Bronze Line */
+      document.querySelectorAll<HTMLElement>("[data-svc-timeline]").forEach((tlWrap) => {
+        const fill = tlWrap.querySelector<HTMLElement>(".svc-timeline-fill");
+        if (fill) {
+          gsap.fromTo(
+            fill,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: "none",
+              scrollTrigger: { trigger: tlWrap, start: "top 72%", end: "bottom 62%", scrub: 0.6 },
+            }
+          );
+        }
+      });
+
+      /* FA-22 Consulting Desk: Lightweight 60fps GPU Scroll Choreography */
+      const csHero = document.querySelector<HTMLElement>(".cs-hero");
+      if (csHero) {
+        const csCopy = csHero.querySelector<HTMLElement>(".cs-hero-copy");
+        const csDossier = csHero.querySelector<HTMLElement>(".cs-dossier-card");
+        const csSteps = csHero.querySelectorAll<HTMLElement>(".cs-dossier-steps > li");
+
+        if (csCopy) {
+          gsap.from(csCopy, { y: 18, duration: 0.55, ease: "power3.out", clearProps: "transform" });
+        }
+        if (csSteps.length) {
+          gsap.from(csSteps, {
+            x: -dirSign * 14,
+            duration: 0.48,
+            stagger: 0.07,
+            ease: "power3.out",
+            clearProps: "transform",
+          });
+        }
+        if (csDossier) {
+          gsap.fromTo(
+            csDossier,
+            { y: -10, rotation: dirSign * -0.6 },
+            {
+              y: 34,
+              rotation: dirSign * 1.2,
+              ease: "none",
+              scrollTrigger: { trigger: csHero, start: "top top", end: "bottom top", scrub: 0.9 },
+            }
+          );
+        }
+
+        // Scroll-reactive depth lift on main consulting surfaces (y-only -> crisp text, >=44px controls, 60fps GPU)
+        document.querySelectorAll<HTMLElement>(".cs-triage-shell, .cs-folder, .cs-pricing-strip, .cs-tier-wrap, .cs-compare-wrap, .cs-book-card").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { y: 28 },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: { trigger: el, start: "top 96%", end: "top 60%", scrub: 0.75 },
+            }
+          );
+        });
+
+        // Swiss Ledger rows slide + subtle parallax drift on ۰۱ / ۰۲ / ۰۳ numerals
+        document.querySelectorAll<HTMLElement>(".cs-ledger-row").forEach((row) => {
+          gsap.fromTo(
+            row,
+            { y: 26 },
+            {
+              y: 0,
+              ease: "none",
+              scrollTrigger: { trigger: row, start: "top 96%", end: "top 64%", scrub: 0.75 },
+            }
+          );
+          const num = row.querySelector<HTMLElement>(".cs-ledger-num");
+          if (num) {
+            gsap.fromTo(
+              num,
+              { y: 14 },
+              {
+                y: -14,
+                ease: "none",
+                scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.9 },
+              }
+            );
+          }
+        });
+
+        // Scroll-spy active state for .cs-jump-strip
+        const csJumpLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".cs-jump-strip a"));
+        const csSections = csJumpLinks
+          .map((a) => document.querySelector<HTMLElement>(a.getAttribute("href") || ""))
+          .filter((s): s is HTMLElement => Boolean(s));
+        csSections.forEach((sec) => {
+          ScrollTrigger.create({
+            trigger: sec,
+            start: "top 40%",
+            end: "bottom 40%",
+            onToggle: (self) => {
+              if (!self.isActive) return;
+              const target = `#${sec.id}`;
+              csJumpLinks.forEach((lnk) => lnk.classList.toggle("is-active", lnk.getAttribute("href") === target));
+            },
+          });
+        });
+      }
+
       document.querySelectorAll<HTMLElement>(".editorial-split").forEach((row) => {
         const rule = row.querySelector(".chapter-rule");
         if (rule) {
@@ -1068,15 +1705,22 @@ export function initPageMotion(): void {
           );
         }
       });
+      const isNarrowSpec = window.innerWidth <= 880;
       document.querySelectorAll<HTMLElement>(".spec-checklist li").forEach((li) => {
         gsap.fromTo(
           li,
-          { x: dirSign * -46 },
-          {
-            x: 0,
-            ease: "none",
-            scrollTrigger: { trigger: li, start: "top 97%", end: "top 54%", scrub: 0.95 },
-          }
+          isNarrowSpec ? { y: 18 } : { x: dirSign * -46 },
+          isNarrowSpec
+            ? {
+                y: 0,
+                ease: "none",
+                scrollTrigger: { trigger: li, start: "top 97%", end: "top 60%", scrub: 0.95 },
+              }
+            : {
+                x: 0,
+                ease: "none",
+                scrollTrigger: { trigger: li, start: "top 97%", end: "top 54%", scrub: 0.95 },
+              }
         );
       });
     }

@@ -1,6 +1,7 @@
 ---
 import { SOCIAL_PROFILES, type FaqEntry, type Lang } from "../data/siteContent";
 import { getResponsiveImageAttrs } from "../data/imageDims";
+import { resolveSafeHref } from "../data/serviceRegistry";
 
 interface Props {
   lang: Lang;
@@ -18,13 +19,13 @@ const copy = isFa
       lead: "سایت‌های سریع و اختصاصی را از صفر طراحی و کدنویسی می‌کنم، رتبه‌شان را در گوگل با سئو تکنیکال بالا می‌آورم و اپلیکیشن موبایل و دسکتاپ می‌سازم.",
       seoDoor: {
         href: "/fa/seo/",
-        tag: "سئو تکنیکال · معماری سایت",
+        tag: "متخصص سئو · مشاوره و سئو تکنیکال",
         title: "سئو و رشد ارگانیک سایت",
-        desc: "عیب‌یابی خطاهای ایندکس و کراول، چیدمان دقیق صفحات بر اساس جستجوی واقعی و معرفی ابزار متن‌باز سرپتکت.",
-        cta: "مشاهده خدمات سئو",
+        desc: "خدمات سئو، مشاوره راهبردی، ممیزی فنی ایندکس و کراول، معماری صفحات و معرفی ابزار متن‌باز سرپتکت.",
+        cta: "ورود به بخش سئو",
         peek: "/images/projects/serptect-fa-architecture.webp",
         peekAlt: "پیش‌نمایش محیط فارسی ابزار سئو سرپتکت",
-        personAlt: "عرفان هیتا — خدمات سئو و رشد سایت",
+        personAlt: "عرفان هیتا — متخصص سئو و رشد سایت",
       },
       devDoor: {
         href: "/fa/developer/",
@@ -118,10 +119,10 @@ const copy = isFa
       svcTitle: "مسیرهای همکاری",
       svcSub: "هرجا که رشد ارگانیک یا ساخت نرم‌افزار جدی می‌خواهید.",
       svcRows: [
-        { href: "/fa/developer/", title: "طراحی سایت اختصاصی و سئومحور", desc: "همین صفحه نمونه‌ای از کار است؛ سایت سریع، واکنش‌گرا و از روز اول آماده برای گوگل." },
-        { href: "/fa/seo/technical-audit/", title: "رفع مشکلات سئو و ایندکس", desc: "وقتی صفحات در گوگل دیده نمی‌شوند یا ورودی سایت افت کرده است." },
-        { href: "/fa/seo/website-architecture/", title: "چیدمان صفحات و نقشه محتوا", desc: "قبل از تولید محتوا مشخص می‌کنیم دقیقاً کدام صفحات ورودی هدفمند می‌آورند." },
-        { href: "/fa/developer/", title: "ساخت اپلیکیشن و ابزار اختصاصی", desc: "از ایده تا نسخه قابل‌نصب اندروید و دسکتاپ با پشتیبانی واقعی فارسی." },
+        { href: resolveSafeHref("/fa/web-design/", "/fa/developer/"), title: "طراحی سایت اختصاصی و سئومحور", desc: "همین صفحه نمونه‌ای از کار است؛ سایت سریع، واکنش‌گرا و از روز اول آماده برای گوگل." },
+        { href: resolveSafeHref("/fa/seo/services/", "/fa/seo/technical-audit/"), title: "خدمات سئو و رفع خطاهای فنی", desc: "وقتی صفحات در گوگل دیده نمی‌شوند یا نیاز به نقشه رشد پایدار دارید." },
+        { href: resolveSafeHref("/fa/seo/consulting/", "/fa/seo/website-architecture/"), title: "مشاوره آنلاین سئو", desc: "جلسه گوگل میت، کرال کامل سایت و گزارش مکتوب اولویت‌ها روی آمار واقعی." },
+        { href: resolveSafeHref("/fa/developer/app-development/", "/fa/developer/"), title: "ساخت اپلیکیشن و نرم‌افزار اختصاصی", desc: "از ایده تا نسخه قابل‌نصب اندروید و دسکتاپ با پشتیبانی واقعی فارسی." },
       ],
       svcCta: "مشاهده",
       extraLabel: "مسیرهای تخصصی دیگر:",
@@ -281,10 +282,10 @@ const copy = isFa
       svcTitle: "Ways We Can Work Together",
       svcSub: "When you want measurable organic growth or dependable software.",
       svcRows: [
-        { href: "/developer/", title: "Custom SEO-ready web design", desc: "This site is a live example: fast, responsive pages built to rank in Google from launch." },
-        { href: "/seo/technical-audit/", title: "Fix technical SEO & indexing", desc: "When key pages stay invisible in Google or traffic suddenly drops." },
-        { href: "/seo/website-architecture/", title: "Plan clear site architecture", desc: "Map every page before writing content so URLs never compete with each other." },
-        { href: "/developer/", title: "Build apps & custom software", desc: "From early concept to shippable Android and desktop software built to last." },
+        { href: resolveSafeHref("/web-design/", "/developer/"), title: "Custom SEO-ready web design", desc: "This site is a live example: fast, responsive pages built to rank in Google from launch." },
+        { href: resolveSafeHref("/seo/services/", "/seo/technical-audit/"), title: "Technical SEO services & indexing fixes", desc: "When key pages stay invisible in Google or traffic suddenly drops." },
+        { href: resolveSafeHref("/seo/consulting/", "/seo/website-architecture/"), title: "SEO consulting & site architecture", desc: "Map every page before writing content so URLs never compete with each other." },
+        { href: resolveSafeHref("/developer/app-development/", "/developer/"), title: "Build apps & custom software", desc: "From early concept to shippable Android and desktop software built to last." },
       ],
       svcCta: "Explore",
       extraLabel: "More tracks:",

@@ -1,6 +1,7 @@
 ---
 import FaqBand from "./FaqBand.astro";
 import type { SpecializationPageData } from "../data/siteContent";
+import { getPublishedSiblingLinks } from "../data/serviceRegistry";
 
 interface Props {
   lang: "en" | "fa";
@@ -12,6 +13,14 @@ const isFa = lang === "fa";
 const homeHref = isFa ? "/fa/" : "/";
 const homeLabel = isFa ? "خانه" : "Home";
 const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
+
+// Auto-merge newly published sibling service routes (exact-keyword anchors) without duplicating existing links
+const autoSiblings = getPublishedSiblingLinks(lang, data.pillar, data.path);
+const existingHrefs = new Set((data.relatedLinks || []).map((l) => l.href));
+const mergedRelatedLinks = [
+  ...autoSiblings.filter((l) => !existingHrefs.has(l.href)),
+  ...(data.relatedLinks || []),
+];
 ---
 
 <section class="product-hero">
@@ -98,9 +107,9 @@ const btnClass = data.pillar === "seo" ? "btn btn-solid" : "btn btn-dev";
           <a class={btnClass} href={data.relatedPrimary.href}>{data.relatedPrimary.label}</a>
           <a class="btn btn-outline" href={data.parentHref}>{data.backLabel}</a>
         </div>
-        {data.relatedLinks && data.relatedLinks.length > 0 && (
+        {mergedRelatedLinks.length > 0 && (
           <div class="inline-crosslinks">
-            {data.relatedLinks.map((lnk) => (
+            {mergedRelatedLinks.map((lnk) => (
               <a href={lnk.href}>{lnk.label}</a>
             ))}
           </div>

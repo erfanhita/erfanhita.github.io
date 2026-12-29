@@ -1,0 +1,15 @@
+---
+import ServicePageView from "../../components/ServicePageView.astro";
+import { getPublishedExpansionPages } from "../../data/expansionPages";
+
+export function getStaticPaths() {
+  return getPublishedExpansionPages("en", "developer").map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<ServicePageView page={page} />

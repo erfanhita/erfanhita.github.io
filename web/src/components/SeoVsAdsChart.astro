@@ -1,0 +1,239 @@
+---
+interface Props {
+  lang?: "fa" | "en";
+}
+
+const { lang = "fa" } = Astro.props;
+const isFa = lang === "fa";
+
+const scenarios = [
+  {
+    id: "ads-only",
+    tone: "warn",
+    label: "گوگل ادز",
+    title: "سرعت بالا، اما وابسته به بودجه",
+    summary:
+      "گوگل ادز سریع بازدید و داده می‌آورد؛ اما اگر زیربنای فنی سئو ضعیف باشد، با کم شدن یا قطع بودجه ممکن است آمار و تماس‌ها افت کند.",
+    metrics: [
+      { label: "هزینه جذب", val: "پرداخت دائمی", tone: "warn" },
+      { label: "قطع بودجه", val: "احتمال سقوط آمار", tone: "warn" },
+      { label: "دارایی سایت", val: "جایگاه ندارد", tone: "warn" },
+    ],
+  },
+  {
+    id: "seo",
+    tone: "gold",
+    label: "سئو",
+    title: "کمترین هزینه جذب در بلندمدت",
+    summary:
+      "بابت هر کلیک هزینه جداگانه نمی‌دهید و با تثبیت جایگاه در ماه ۳ تا ۶، ورودی سایت پایدار می‌ماند.",
+    metrics: [
+      { label: "هزینه جذب", val: "کمترین هزینه", tone: "good" },
+      { label: "ماندگاری", val: "پایدار (۳ تا ۶ ماه+)", tone: "gold" },
+      { label: "وابستگی بودجه", val: "ندارد", tone: "good" },
+    ],
+  },
+];
+---
+
+<div
+  id="seo-ads-chart"
+  class="sim-stage sim-stage--compact"
+  data-sim-stage
+  data-sim-scenario="ads-only"
+  aria-label={isFa ? "مقایسه سریع سئو و گوگل ادز" : "Quick SEO vs Google Ads comparison"}
+>
+  <div class="sim-top-row">
+    <span class="svc-paint-eyebrow">
+      <i aria-hidden="true"></i>
+      {isFa ? "مقایسه سریع سئو و گوگل ادز" : "Quick SEO vs Google Ads"}
+    </span>
+
+    <div class="sim-tabs sim-tabs--2" role="tablist" aria-label={isFa ? "انتخاب حالت مقایسه" : "Choose scenario"}>
+      {scenarios.map((sc) => (
+        <button
+          type="button"
+          class={`sim-tab sim-tab--${sc.tone} ${sc.id === "ads-only" ? "is-active" : ""}`}
+          role="tab"
+          aria-selected={sc.id === "ads-only" ? "true" : "false"}
+          data-sim-tab={sc.id}
+          data-glass-press
+        >
+          {sc.label}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Compact 2-Column Editorial Split: Chart Canvas + Concise Key Takeaways -->
+  <div class="sim-body-grid">
+    <div class="sim-canvas-box">
+      <div class="sim-canvas-bar">
+        <div class="sim-legend" aria-hidden="true">
+          <span class="paint-leg sim-leg--primary">
+            <i class="paint-leg-swatch sim-swatch--primary" data-sim-swatch-primary></i>
+            <span data-sim-leg-primary>ورودی وابسته به پرداخت مداوم</span>
+          </span>
+          <span class="paint-leg sim-leg--secondary">
+            <i class="paint-leg-swatch sim-swatch--secondary" data-sim-swatch-sec></i>
+            <span data-sim-leg-sec>پایه ضعیف سئو (بدون جایگاه طبیعی)</span>
+          </span>
+        </div>
+        <span class="sim-canvas-callout" data-sim-callout data-tone="warn">
+          ماه ۴: قطع بودجه ← احتمال سقوط آمار
+        </span>
+      </div>
+
+      <svg
+        class="svc-paint-svg sim-svg"
+        viewBox="0 0 840 248"
+        role="img"
+        aria-label="نمودار مقایسه سریع سئو و گوگل ادز: گوگل ادز در شروع سریع است ولی با ضعف سئو پس از قطع بودجه افت می‌کند؛ سئو در ماه ۳ تا ۶ هزینه کمتر و ورودی پایدار می‌سازد."
+        dir="ltr"
+      >
+        <defs>
+          <linearGradient id="simGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#A88442" />
+            <stop offset="50%" stop-color="#D8B372" />
+            <stop offset="100%" stop-color="#F5DFB0" />
+          </linearGradient>
+          <linearGradient id="simGoldWash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D8B372" stop-opacity="0.30" />
+            <stop offset="100%" stop-color="#D8B372" stop-opacity="0.01" />
+          </linearGradient>
+          <linearGradient id="simWarnGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7FC2DA" />
+            <stop offset="54%" stop-color="#7FC2DA" />
+            <stop offset="58%" stop-color="#F87171" />
+            <stop offset="100%" stop-color="#EF4444" />
+          </linearGradient>
+          <linearGradient id="simWarnWash" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F87171" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#F87171" stop-opacity="0.01" />
+          </linearGradient>
+          <linearGradient id="simTipGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F5DFB0" />
+            <stop offset="55%" stop-color="#D8B372" />
+            <stop offset="100%" stop-color="#7FC2DA" />
+          </linearGradient>
+        </defs>
+
+        <line x1="56" y1="28" x2="804" y2="28" stroke="rgba(246,246,243,0.08)" stroke-width="1" />
+        <line x1="56" y1="88" x2="804" y2="88" stroke="rgba(246,246,243,0.08)" stroke-width="1" />
+        <line x1="56" y1="148" x2="804" y2="148" stroke="rgba(246,246,243,0.08)" stroke-width="1" />
+        <line x1="56" y1="206" x2="804" y2="206" stroke="rgba(246,246,243,0.28)" stroke-width="1.6" stroke-linecap="round" />
+
+        <text x="46" y="32" text-anchor="end" font-size="13" font-weight="600" fill="#B3B5BA">زیاد</text>
+        <text x="46" y="120" text-anchor="end" font-size="13" font-weight="600" fill="#B3B5BA">متوسط</text>
+        <text x="46" y="210" text-anchor="end" font-size="13" font-weight="600" fill="#B3B5BA">کم</text>
+
+        <rect
+          data-sim-risk-zone
+          x="468"
+          y="28"
+          width="336"
+          height="178"
+          rx="8"
+          fill="rgba(248,113,113,0.10)"
+          opacity="1"
+        />
+
+        <line
+          data-sim-cutoff
+          x1="468"
+          y1="28"
+          x2="468"
+          y2="206"
+          stroke="rgba(248,113,113,0.78)"
+          stroke-width="1.5"
+          stroke-dasharray="5 5"
+          opacity="1"
+        />
+
+        <path
+          data-sim-wash
+          d="M 80 194 L 118 76 L 460 76 L 484 196 L 784 198 L 784 206 L 80 206 Z"
+          fill="url(#simWarnWash)"
+        />
+
+        <path
+          data-sim-secondary
+          d="M 80 196 L 468 190 L 784 188"
+          fill="none"
+          stroke="#FCA5A5"
+          stroke-width="2.4"
+          stroke-dasharray="4 6"
+          stroke-linecap="round"
+          opacity="0.52"
+        />
+
+        <path
+          data-sim-primary-glow
+          d="M 80 194 L 118 76 L 460 76 L 484 196 L 784 198"
+          fill="none"
+          stroke="url(#simWarnGrad)"
+          stroke-width="11"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          opacity="0.22"
+        />
+        <path
+          data-sim-primary
+          d="M 80 194 L 118 76 L 460 76 L 484 196 L 784 198"
+          fill="none"
+          stroke="url(#simWarnGrad)"
+          stroke-width="5.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <circle class="brush-dot-pulse" data-sim-end-pulse cx="784" cy="198" r="14" fill="rgba(248,113,113,0.36)" />
+        <circle data-sim-end-dot cx="784" cy="198" r="6.5" fill="#EF4444" />
+        <circle data-sim-mid-dot cx="468" cy="76" r="5.5" fill="#F87171" stroke="#151310" stroke-width="2" />
+
+        <g class="paint-nib" data-sim-nib transform="translate(-140,-140)">
+          <g transform="translate(-18,-18)">
+            <path d="M 18 18 C 12 16, 7 11, 6 5 C 12 4, 17 9, 18 18 Z" fill="url(#simTipGrad)" />
+            <path d="M 16 14 C 12 12, 9 9, 8 6" fill="none" stroke="#F6F6F3" stroke-width="1" stroke-linecap="round" opacity="0.72" />
+            <path d="M 1 0 L 7 6 L 4 9 L -2 3 Z" fill="#D5DAE2" />
+            <path d="M -28 -25 C -23 -27, -14 -16, 1 -1 L -3 3 C -18 -12, -30 -20, -28 -25 Z" fill="#8C624D" />
+            <path d="M -26 -24 C -22 -24, -14 -15, -1 -2" fill="none" stroke="#C79A80" stroke-width="1.4" stroke-linecap="round" opacity="0.72" />
+          </g>
+        </g>
+
+        <text x="80" y="236" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B3B5BA">ماه ۱</text>
+        <text x="220" y="236" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B3B5BA">ماه ۲</text>
+        <text x="360" y="236" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B3B5BA">ماه ۳</text>
+        <text x="468" y="236" text-anchor="middle" font-size="13.5" font-weight="700" fill="#F6F6F3">ماه ۴</text>
+        <text x="640" y="236" text-anchor="middle" font-size="13.5" font-weight="600" fill="#B3B5BA">ماه ۵</text>
+        <text x="778" y="236" text-anchor="middle" font-size="13.5" font-weight="700" fill="#F5DFB0">ماه ۶+</text>
+      </svg>
+    </div>
+
+    <div class="sim-side-panels">
+      {scenarios.map((sc) => (
+        <article
+          class={`sim-panel sim-panel--${sc.tone} ${sc.id === "ads-only" ? "is-active" : ""}`}
+          data-sim-panel={sc.id}
+        >
+          <h3 class="sim-panel-title">{sc.title}</h3>
+          <p class="sim-panel-desc">{sc.summary}</p>
+          <dl class="sim-metrics-list">
+            {sc.metrics.map((mt) => (
+              <div class={`sim-metric-row sim-metric--${mt.tone}`}>
+                <dt>{mt.label}</dt>
+                <dd>{mt.val}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <p class="sim-footnote">
+    {isFa
+      ? "نکته: گوگل ادز در کنار سئو اصولی می‌تواند با آوردن بازدید و داده سریع‌تر، به رشد بیشتر کسب‌وکار کمک کند."
+      : "Note: Google Ads alongside sound SEO can accelerate traffic, customer insight, and growth."}
+  </p>
+</div>
