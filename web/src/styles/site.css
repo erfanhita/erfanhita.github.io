@@ -3061,6 +3061,12 @@ html[dir="rtl"] .article-reading-progress > span { transform-origin: right cente
   .svc-bright-grid {
     min-height: 578px;
   }
+  .svc-bright-h1 {
+    min-height: 186px;
+  }
+  .svc-bright-lead {
+    min-height: 128px;
+  }
 }
 @media (min-width: 961px) {
   .svc-serp-mat {
