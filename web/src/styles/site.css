@@ -3057,6 +3057,19 @@ html[dir="rtl"] .article-reading-progress > span { transform-origin: right cente
   align-items: start;
   gap: clamp(24px, 3.6vw, 48px);
 }
+@media (min-width: 1200px) {
+  .svc-bright-grid {
+    min-height: 578px;
+  }
+}
+@media (min-width: 961px) {
+  .svc-serp-mat {
+    min-height: 504px;
+  }
+  .svc-serp-winner {
+    min-height: 222px;
+  }
+}
 @media (max-width: 960px) {
   .svc-bright-grid {
     grid-template-columns: minmax(0, 1fr);
