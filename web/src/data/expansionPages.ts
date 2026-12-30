@@ -157,7 +157,7 @@ export const EXPANSION_PAGES: ReadonlyArray<ExpansionServicePage> = [
         "وقتی مشتری دقیقاً دنبال خدمت یا محصول شماست، سایت شما پیش چشم او قرار می‌گیرد و مستقیم تماس یا سفارش می‌گیرید.",
       resultTags: ["ورودی هدفمند مشتری", "مستندات شفاف اجرا", "تکیه‌گاه پایدار رشد"],
       specialistLine: "پاسخ مستقیم خودم (عرفان هیتا) ظرف ۱ روز کاری",
-      avatarWebp: "/assets/erfan-thinker-seo-suit-xs.webp",
+      avatarWebp: "/assets/erfan-avatar-seo-128.webp",
       avatarAlt: "عرفان هیتا، متخصص سئو",
       trustPoints: [
         "بررسی دامنه و رقبا برای اعلام شفاف هزینه و نقشه اجرا پیش از قرارداد",

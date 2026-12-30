@@ -514,13 +514,13 @@ const dockItems = isHome
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   {isFa ? (
     <>
-      <link rel="preload" as="font" type="font/woff2" href="/fonts/estedad-arabic-wght-normal.woff2" crossorigin />
-      <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/estedad-arabic-wght-normal.woff2" crossorigin fetchpriority="high" />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/vazirmatn-arabic-wght-normal.woff2" crossorigin fetchpriority="high" />
     </>
   ) : (
     <>
-      <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin />
-      <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-latin-wght-normal.woff2" crossorigin fetchpriority="high" />
+      <link rel="preload" as="font" type="font/woff2" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" crossorigin fetchpriority="high" />
     </>
   )}
   <title>{title}</title>

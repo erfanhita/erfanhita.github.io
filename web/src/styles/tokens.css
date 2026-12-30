@@ -57,11 +57,47 @@
 }
 
 @font-face {
+  font-family: "Estedad Fallback";
+  src: local("Noto Sans Arabic"), local("Noto Sans Arabic Bold"), local("Noto Sans Arabic Regular");
+  size-adjust: 102.7%;
+  ascent-override: 100%;
+  descent-override: 49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Estedad Fallback DejaVu";
+  src: local("DejaVu Sans");
+  size-adjust: 82.3%;
+  ascent-override: 124.5%;
+  descent-override: 60.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
   font-family: "Vazirmatn";
   src: url("/fonts/vazirmatn-arabic-wght-normal.woff2") format("woff2-variations");
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: "Vazirmatn Fallback";
+  src: local("Noto Sans Arabic"), local("Noto Sans Arabic Regular");
+  size-adjust: 101.2%;
+  ascent-override: 101.3%;
+  descent-override: 53.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Vazirmatn Fallback DejaVu";
+  src: local("DejaVu Sans");
+  size-adjust: 93.8%;
+  ascent-override: 109.3%;
+  descent-override: 57.3%;
+  line-gap-override: 0%;
 }
 
 /* Erfan Hita v10 Unified Semantic Tokens */
@@ -130,8 +166,8 @@
   /* Fonts (v10 + legacy aliases) */
   --font-displayEn: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sansEn: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-displayFa: "Estedad", "Vazirmatn", Tahoma, sans-serif;
-  --font-sansFa: "Vazirmatn", "Estedad", Tahoma, sans-serif;
+  --font-displayFa: "Estedad", "Estedad Fallback", "Estedad Fallback DejaVu", "Vazirmatn", "Vazirmatn Fallback", Tahoma, sans-serif;
+  --font-sansFa: "Vazirmatn", "Vazirmatn Fallback", "Vazirmatn Fallback DejaVu", "Estedad", "Estedad Fallback", Tahoma, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --font-display-en: var(--font-displayEn);
