@@ -335,6 +335,7 @@ html[lang="en"] .micro-label {
   cursor: pointer;
   transition: transform 160ms var(--ease-spring), background-color 180ms var(--ease-out);
 }
+html[lang="fa"] .menu-pill { min-width: 86px; }
 
 .menu-dots, .close-dots {
   display: inline-flex;
@@ -2742,9 +2743,14 @@ html[lang="fa"] .article-hero-grid .pillar-h1 {
   line-height: 1.32;
 }
 @media (min-width: 901px) {
-  html[lang="fa"] .article-hero-grid { min-height: 360px; }
+  html[lang="fa"] .article-hero-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    min-height: 424px;
+  }
   html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 108px; }
   html[lang="fa"] .article-hero-grid .pillar-lead { max-width: 39rem; min-height: 156px; }
+  html[lang="fa"] .article-tldr { min-height: 420px; padding: 18px 20px; }
+  html[lang="fa"] .article-tldr ul { font-size: 13.5px; line-height: 1.62; gap: 7px; }
   html[lang="fa"] .article-prose > .article-section:first-child > .article-p:first-child { min-height: 60px; }
 }
 @media (max-width: 900px) {
