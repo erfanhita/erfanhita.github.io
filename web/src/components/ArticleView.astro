@@ -186,6 +186,8 @@ const articleSchema: Record<string, unknown> = {
             <figure class="article-figure">
               <img
                 src={sec.image.src}
+                srcset={sec.image.srcSet}
+                sizes={sec.image.sizes}
                 alt={sec.image.alt}
                 width={sec.image.width}
                 height={sec.image.height}
