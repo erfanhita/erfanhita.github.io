@@ -62,11 +62,12 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
   const nib = scope.querySelector<SVGGElement>(".ribbon-nib");
   if (!svg || !mainPath || !threadPath || !nib) return () => {};
 
-  let samples: Array<{ y: number; s: number }> = [];
+  let samples: Array<{ y: number; s: number; x: number; px: number; py: number; ang: number }> = [];
   let totalLen = 0;
   let bLenA = 0;
   let bLenB = 0;
   let threadLen = 0;
+  let scopeTopDoc = 0;
   let lastW = 0;
   let lastH = 0;
   let curDrawn = 0;
@@ -74,6 +75,14 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
   let rafId: number | null = null;
   let resizeTimer: number | undefined;
   let alive = true;
+  let cachedNibScale = 1.05;
+  let nibVisible = false;
+
+  const setNibVis = (on: boolean) => {
+    if (nibVisible === on) return;
+    nibVisible = on;
+    nib!.classList.toggle("is-visible", on);
+  };
 
   const rel = (sel: string) => layoutBoxRelativeTo(document.querySelector<HTMLElement>(sel), scope);
 
@@ -96,32 +105,36 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     return a.s + (b.s - a.s) * t;
   }
 
+  let lastAppliedDrawn = -1;
   function applyDraw(drawn: number): void {
     const clamped = Math.max(0, Math.min(totalLen, drawn));
+    if (lastAppliedDrawn >= 0 && Math.abs(clamped - lastAppliedDrawn) < 2) return;
+    lastAppliedDrawn = clamped;
     mainPath!.style.strokeDashoffset = `${totalLen - clamped}`;
     const ratio = totalLen > 0 ? clamped / totalLen : 0;
     if (bristleA) bristleA.style.strokeDashoffset = `${bLenA * (1 - Math.max(0, ratio - 0.004))}`;
     if (bristleB) bristleB.style.strokeDashoffset = `${bLenB * (1 - Math.max(0, ratio - 0.008))}`;
     threadPath!.style.strokeDashoffset = `${threadLen * (1 - Math.max(0, ratio - 0.025))}`;
 
-    if (clamped > 6 && clamped < totalLen - 16) {
-      const pt = mainPath!.getPointAtLength(clamped);
-      const ahead = mainPath!.getPointAtLength(Math.min(totalLen, clamped + 8));
-      const ang = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI - 45;
-      const sc = window.innerWidth <= 880 ? 0.78 : 1.05;
-      nib!.setAttribute(
-        "transform",
-        `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${sc})`
-      );
-      nib!.classList.add("is-visible");
+    if (clamped > 6 && clamped < totalLen - 16 && samples.length > 1) {
+      const idxFloat = ratio * (samples.length - 1);
+      const i0 = Math.min(samples.length - 2, Math.floor(idxFloat));
+      const frac = idxFloat - i0;
+      const p0 = samples[i0];
+      const p1 = samples[i0 + 1];
+      const px = p0.px + (p1.px - p0.px) * frac;
+      const py = p0.py + (p1.py - p0.py) * frac;
+      const ang = p0.ang + (p1.ang - p0.ang) * frac;
+      nib!.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${ang.toFixed(1)}deg) scale(${cachedNibScale})`;
+      setNibVis(true);
     } else {
-      nib!.classList.remove("is-visible");
+      setNibVis(false);
     }
   }
 
   function updateTarget(): void {
-    const rect = scope!.getBoundingClientRect();
-    targetDrawn = lenForY(window.innerHeight * 0.64 - rect.top);
+    const yInScope = window.scrollY + window.innerHeight * 0.64 - scopeTopDoc;
+    targetDrawn = lenForY(yInScope);
   }
 
   function buildGeometry(): void {
@@ -263,15 +276,24 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     bLenB = bristleB ? bristleB.getTotalLength() : 0;
     threadLen = threadPath!.getTotalLength();
 
-    const N = 180;
+    const N = 220;
     samples = [];
     let maxY = -Infinity;
+    const rawPts: Array<{ x: number; y: number; s: number }> = [];
     for (let i = 0; i <= N; i++) {
       const s = (i / N) * totalLen;
       const pt = mainPath!.getPointAtLength(s);
-      if (pt.y > maxY) maxY = pt.y;
-      samples.push({ y: maxY, s });
+      rawPts.push({ x: pt.x, y: pt.y, s });
     }
+    for (let i = 0; i <= N; i++) {
+      const cur = rawPts[i];
+      const nxt = rawPts[Math.min(N, i + 1)];
+      if (cur.y > maxY) maxY = cur.y;
+      const ang = (Math.atan2(nxt.y - cur.y, nxt.x - cur.x) * 180) / Math.PI - 45;
+      samples.push({ y: maxY, s: cur.s, x: cur.x, px: cur.x, py: cur.y, ang });
+    }
+    scopeTopDoc = scope!.getBoundingClientRect().top + window.scrollY;
+    cachedNibScale = window.innerWidth <= 880 ? 0.78 : 1.05;
 
     mainPath!.style.strokeDasharray = `${totalLen}`;
     if (bristleA) bristleA.style.strokeDasharray = `${bLenA}`;
@@ -288,13 +310,13 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
   function tick(): void {
     if (!alive) return;
     const diff = targetDrawn - curDrawn;
-    if (Math.abs(diff) < 0.6) {
+    if (Math.abs(diff) < 1.2) {
       curDrawn = targetDrawn;
       applyDraw(curDrawn);
       rafId = null;
       return;
     }
-    curDrawn += diff * 0.095;
+    curDrawn += diff * 0.24;
     applyDraw(curDrawn);
     rafId = window.requestAnimationFrame(tick);
   }
@@ -666,7 +688,7 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
     trigger: track,
     start: "top top",
     end: "bottom bottom",
-    scrub: 0.85,
+    scrub: 0.22,
     invalidateOnRefresh: true,
     onRefresh: () => measureAndBuild(),
     onUpdate: (self) => renderProgress(self.progress),

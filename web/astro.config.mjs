@@ -4,9 +4,13 @@ export default defineConfig({
   site: "https://erfanhita.com",
   output: "static",
   trailingSlash: "always",
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "hover",
+  },
   build: {
     format: "directory",
-    inlineStylesheets: "always",
+    inlineStylesheets: "auto",
   },
   compressHTML: true,
 });
