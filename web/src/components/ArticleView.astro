@@ -70,7 +70,7 @@ const articleSchema: Record<string, unknown> = {
             <span>{article.eyebrow}</span>
           </div>
 
-          <h1 class="display-type pillar-h1" style="max-width:26ch;">{article.h1}</h1>
+          <h1 class="display-type pillar-h1" style={isFa ? undefined : "max-width:26ch;"}>{article.h1}</h1>
           <p class="pillar-lead">{article.lead}</p>
 
           <div class="article-meta-bar">
