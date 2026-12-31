@@ -229,6 +229,13 @@ export interface ArticleSlot {
   secondaryLabel: string;
 }
 
+export const APP_VERSIONS = {
+  serptect: "1.2.0",
+  arzhiva: "2.0.0",
+  rata: "2.0.0",
+  babriKhan: "1.3.0",
+} as const;
+
 export const SOCIAL_PROFILES = {
   github: "https://github.com/erfanhita",
   linkedin: "https://www.linkedin.com/in/erfan-hita/",
@@ -353,19 +360,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Skip expensive annual crawler subscriptions and messy spreadsheets. Connect SerpTect directly to Claude Code, Cursor, or Antigravity via MCP—or run it from the terminal—for HTML vs browser audits, Search Console CSV imports, speed checks, disavow screening, and AI/GEO readiness.",
       oneLiner:
         "Free open-source local SEO crawler and MCP server with raw vs Playwright DOM diffs, keyword mapping, GSC CSV import, and a bilingual EN/FA interface.",
-      statusLabel: "v1.2.0 Open Source",
+      statusLabel: "Open Source",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
       stack: ["Python 3.11+", "FastAPI Web UI", "MCP Server", "SQLite Local DB", "Scrapy + Playwright", "Docker"],
       visualKind: "browser",
-      browserLabel: "localhost:8000/?lang=en — SerpTect v1.2.0 Web UI (EN)",
+      browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
         src: "/images/projects/serptect-en-architecture.webp",
         alt: "SerpTect English FastAPI Web UI displaying imported keywords CSV and site architecture keyword-mapping table",
       },
       metrics: [
-        { value: "v1.2.0", label: "Open-Source Release" },
+        { value: `v${APP_VERSIONS.serptect}`, label: "Current Release" },
         { value: "Apache 2.0", label: "Public License" },
         { value: "EN / FA", label: "Bilingual Web UI" },
         { value: "Local DB", label: "Isolated per Website" },
@@ -422,7 +429,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Run serptect demo && serptect web (or docker compose up --build) on 127.0.0.1:8000, inspect DemoTech Store, and click Delete Demo whenever you add your own sites.",
         },
       ],
-      galleryNote: "Live English LTR captures from SerpTect v1.2.0 running on isolated synthetic DemoTech Store sample data",
+      galleryNote: "Live English LTR captures from SerpTect running on isolated synthetic DemoTech Store sample data",
       screenshots: [
         {
           src: "/images/projects/serptect-en-overview.webp",
@@ -476,10 +483,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Python SEO Automation →", href: "/seo/automation/" },
       ],
       licensingNote:
-        "SerpTect v1.2.0 is open-source software licensed under Apache 2.0 on GitHub. If it saves you time on technical SEO audits or AI agent workflows, leaving a Star on GitHub helps other engineers and SEOs find the project.",
+        "SerpTect is open-source software licensed under Apache 2.0 on GitHub. If it saves you time on technical SEO audits or AI agent workflows, leaving a Star on GitHub helps other engineers and SEOs find the project.",
       externalLinks: [
         { label: "Star & Inspect SerpTect on GitHub ↗", href: "https://github.com/erfanhita/serptect" },
-        { label: "View v1.2.0 Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.2.0" },
+        { label: "View GitHub Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/latest" },
       ],
       faq: [
         {
@@ -531,7 +538,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Running out of phone or laptop storage and tired of monthly cloud subscriptions? ARZHIVA is an open-source file manager and ad-free LocalSend alternative for Android, Windows, and Linux that encrypts and uploads photos, videos, and large files to unlimited Telegram cloud storage (or S3, WebDAV, SMB, and SFTP drives) so you reclaim device space. With built-in Send Nearby, you can also transfer local or cloud files over Wi-Fi between phone and PC without USB cables or internet data, even while VPN tunnels or mobile hotspots are running.",
       oneLiner:
         "Free open-source Android, Windows, and Linux file manager with encrypted unlimited Telegram cloud storage and VPN-safe Wi-Fi file transfer (Send Nearby) between phone, PC, and cloud drives.",
-      statusLabel: "Open Source · v2.0.0",
+      statusLabel: "Open Source",
       statusTone: "os",
       sourceLabel: "GNU AGPLv3",
       sourceTone: "os",
@@ -542,13 +549,13 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "ARZHIVA Desktop file manager and encrypted cloud hub interface",
       },
       metrics: [
-        { value: "v2.0.0", label: "Open-Source Release" },
+        { value: `v${APP_VERSIONS.arzhiva}`, label: "Current Release" },
         { value: "7 Sources", label: "Local, Drive, TG, S3, NAS & more" },
         { value: "AES-256", label: "Client-Side Encryption" },
         { value: "VPN-Safe", label: "Direct Wi-Fi Transfers" },
       ],
-      downloadsHeading: "Download Latest Release Directly (v2.0.0)",
-      downloadsSub: "Direct v2.0.0 installers for Android, Windows, and Linux (plus universal APK & experimental macOS build on GitHub)",
+      downloadsHeading: `Download Latest Release Directly (v${APP_VERSIONS.arzhiva})`,
+      downloadsSub: "Direct installers for Android, Windows, and Linux (plus universal APK & experimental macOS build on GitHub)",
       featuresHeading: "What ARZHIVA Does for You",
       featuresSub: "Free · Zero intermediary server · GNU AGPLv3",
       features: [
@@ -732,28 +739,28 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "Android (ARM64)",
           title: "Android APK — Modern Phones",
-          meta: "v2.0.0 · arm64-v8a (~35 MB) · Recommended for Android 8+",
+          meta: "arm64-v8a (~35 MB) · Recommended for Android 8+",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "Download Android ARM64 .apk ↓",
         },
         {
           os: "Windows x64",
           title: "Windows Installer (.msi)",
-          meta: "v2.0.0 · Bundled JVM + VLC media support · Win 10/11",
+          meta: "Bundled JVM + VLC media support · Win 10/11",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0.msi",
           buttonLabel: "Download Windows .msi ↓",
         },
         {
           os: "Linux AppImage",
           title: "Portable Linux (.AppImage)",
-          meta: "v2.0.0 · x86_64 universal portable binary for any distro",
+          meta: "x86_64 universal portable binary for any distro",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-x86_64.AppImage",
           buttonLabel: "Download .AppImage ↓",
         },
         {
           os: "Ubuntu / Debian",
           title: "Debian Package (.deb)",
-          meta: "v2.0.0 · amd64 native installer with desktop entry",
+          meta: "amd64 native installer with desktop entry",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/arzhiva_2.0.0_amd64.deb",
           buttonLabel: "Download .deb ↓",
         },
@@ -781,7 +788,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "ARZHIVA Case Study →", href: "/case-studies/" },
       ],
       licensingNote:
-        "ARZHIVA v2.0.0+ is open-source copyleft software licensed under GNU AGPLv3 (with upstream TeleDrive Apache 2.0 attribution preserved in NOTICE and THIRD_PARTY_LICENSES). The ARZHIVA brand name, logo, and application ID remain reserved for official releases.",
+        "ARZHIVA is open-source copyleft software licensed under GNU AGPLv3 (with upstream TeleDrive Apache 2.0 attribution preserved in NOTICE and THIRD_PARTY_LICENSES). The ARZHIVA brand name, logo, and application ID remain reserved for official releases.",
       externalLinks: [
         { label: "Browse ARZHIVA on GitHub (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/arzhiva" },
         { label: "All GitHub Releases (incl. Universal APK) ↗", href: "https://github.com/erfanhita/arzhiva/releases/latest" },
@@ -813,7 +820,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "Which operating systems have prebuilt installers?",
-          a: "Prebuilt v2.0.0 installers (Android arm64-v8a and universal APKs, Windows .msi, Linux .AppImage and .deb) are published directly on GitHub Releases and linked above. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached without physical Mac verification yet.",
+          a: "Prebuilt installers (Android arm64-v8a and universal APKs, Windows .msi, Linux .AppImage and .deb) are published directly on GitHub Releases and linked above. An experimental unsigned Apple Silicon macOS (.dmg) CI package is also attached without physical Mac verification yet.",
         },
       ],
     },
@@ -821,7 +828,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "rata",
       name: "Rata",
       brandSubtitle: "Open-Source Offline Notes, Daily Planner & Pomodoro",
-      inspectLabel: "Explore Rata v2.0.0 →",
+      inspectLabel: "Explore Rata →",
       archHeading: "Behind the App: Adaptive Flutter Shell & Local Document Tools",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
@@ -840,51 +847,51 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Keep your notes, daily checklists, dual calendar, documents, and focus timer in one quiet offline workspace. Released as 100% free, open-source software under GNU AGPLv3, Rata runs on Android, Windows, Linux, and macOS with 0 ads, 0 accounts, and 0 external servers.",
       oneLiner:
         "Free, open-source (GNU AGPLv3) offline notes, daily checklists, Gregorian/Jalali calendar, Writer Mode, and Pomodoro studio for Android, Windows, Linux, and macOS.",
-      statusLabel: "Open Source · v2.0.0",
+      statusLabel: "Open Source",
       statusTone: "os",
       sourceLabel: "GNU AGPLv3",
       sourceTone: "os",
-      stack: ["Flutter v2.0.0", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "4 OSes · EN / FA"],
+      stack: ["Flutter", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "4 OSes · EN / FA"],
       visualKind: "phones",
       cardPreview: {
         src: "/images/projects/rata-v2-desktop-home-en.webp",
-        alt: "Rata v2.0.0 desktop workspace showing notes, checklists, and sidebar rail",
+        alt: "Rata desktop workspace showing notes, checklists, and sidebar rail",
       },
       metrics: [
-        { value: "v2.0.0", label: "GNU AGPLv3 Release" },
+        { value: `v${APP_VERSIONS.rata}`, label: "Current Release" },
         { value: "4 OSes", label: "Android, Win, Linux, macOS" },
         { value: "5 Formats", label: "PDF, DOCX, MD, HTML, TXT" },
         { value: "Offline", label: "Zero Ads · Zero Accounts" },
       ],
       downloadCtaLabel: "Download Android / Desktop ↓",
-      downloadsHeading: "Download Rata v2.0.0 Directly (Free & Open Source)",
+      downloadsHeading: `Download Rata Directly (v${APP_VERSIONS.rata})`,
       downloadsSub: "Direct builds for Android, Windows, Linux, and macOS (ARM32 APK on GitHub Releases)",
       downloads: [
         {
           os: "Android (ARM64)",
           title: "Android Direct APK",
-          meta: "v2.0.0 · 33.1 MB · Most modern Android phones (EN/Gregorian default, 0 store SDKs)",
+          meta: "33.1 MB · Most modern Android phones (EN/Gregorian default, 0 store SDKs)",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-android-arm64.apk",
           buttonLabel: "Download Android ARM64 .apk ↓",
         },
         {
           os: "Windows x64",
           title: "Windows Portable (.zip)",
-          meta: "v2.0.0 · 21.1 MB · Unzip and open rata.exe on 64-bit Windows",
+          meta: "21.1 MB · Unzip and open rata.exe on 64-bit Windows",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-windows-x64.zip",
           buttonLabel: "Download Windows .zip ↓",
         },
         {
           os: "Linux x64",
           title: "Linux Archive (.tar.gz)",
-          meta: "v2.0.0 · 18.5 MB · Extract bundle and launch ./rata on 64-bit Linux",
+          meta: "18.5 MB · Extract bundle and launch ./rata on 64-bit Linux",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-linux-x64.tar.gz",
           buttonLabel: "Download Linux .tar.gz ↓",
         },
         {
           os: "macOS",
           title: "macOS Bundle (.zip)",
-          meta: "v2.0.0 · 40.3 MB · Unzip archive and launch Rata.app",
+          meta: "40.3 MB · Unzip archive and launch Rata.app",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-macos.zip",
           buttonLabel: "Download macOS .zip ↓",
         },
@@ -963,23 +970,23 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           ],
         ],
       },
-      galleryNote: "Unframed v2.0.0 Desktop windows (1360x860) and Android screens captured directly from Rata",
+      galleryNote: "Unframed desktop windows (1360x860) and Android screens captured directly from Rata",
       desktopScreenshots: [
         {
           src: "/images/projects/rata-v2-desktop-home-en.webp",
-          alt: "Rata v2.0.0 English desktop Home workspace with sidebar navigation and multi-column note cards",
+          alt: "Rata English desktop Home workspace with sidebar navigation and multi-column note cards",
           caption: "Desktop Home & Multi-Column Workspace (Light Sage)",
           detail: "Collapsible sidebar rail, direct checklist ticking, active focus streak, and instant local search.",
         },
         {
           src: "/images/projects/rata-v2-desktop-calendar-en.webp",
-          alt: "Rata v2.0.0 English desktop split two-pane Gregorian calendar in Dark Sage mode",
+          alt: "Rata English desktop split two-pane Gregorian calendar in Dark Sage mode",
           caption: "Split Two-Pane Calendar (Dark Sage)",
           detail: "Monthly Gregorian grid paired side by side with daily notes, progress checklists, and custom events.",
         },
         {
           src: "/images/projects/rata-v2-desktop-writer-en.webp",
-          alt: "Rata v2.0.0 English desktop Writer Mode full-page rich text editor with chapters and toolbar",
+          alt: "Rata English desktop Writer Mode full-page rich text editor with chapters and toolbar",
           caption: "Desktop Writer Mode & Document Studio",
           detail: "Live word and reading-time counters, image/sketch/voice embeds, and 5-format offline export.",
         },
@@ -987,19 +994,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       screenshots: [
         {
           src: "/images/projects/rata-v2-mobile-home-en.webp",
-          alt: "Rata v2.0.0 English Android Home screen with floating bottom bar and checklists",
+          alt: "Rata English Android Home screen with floating bottom bar and checklists",
           caption: "Android Home & Direct Checklists (Light Sage)",
           detail: "Floating bottom navigation below 840 px, direct task checkboxes, and long-press multi-select.",
         },
         {
           src: "/images/projects/rata-v2-mobile-pomodoro-en.webp",
-          alt: "Rata v2.0.0 English Android 25:00 Pomodoro timer in Dark Amber theme",
+          alt: "Rata English Android 25:00 Pomodoro timer in Dark Amber theme",
           caption: "Pomodoro Focus Timer (Dark Amber)",
           detail: "25-minute focus blocks linked to active notes, focus analytics, Zen mode, and optional study tracks.",
         },
         {
           src: "/images/projects/rata-v2-mobile-writer-en.webp",
-          alt: "Rata v2.0.0 English Android Writer Mode editor with formatting toolbar and chapters",
+          alt: "Rata English Android Writer Mode editor with formatting toolbar and chapters",
           caption: "Mobile Writer Mode & 5-Format Export",
           detail: "Distraction-free chapter writing with inline sketches, voice notes, PDF reading, and DOCX editing.",
         },
@@ -1021,7 +1028,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Software Architecture Principles →", href: "/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "From v2.0.0 onward, Rata is free, open-source copyleft software licensed under GNU AGPLv3 on GitHub. Per the repository NOTICE file, the \"Rata\" / \"رتا\" name, official logos, and package ID ir.hita.rata remain reserved for official releases so forks use distinct branding.",
+        "Rata is free, open-source copyleft software licensed under GNU AGPLv3 on GitHub. Per the repository NOTICE file, the \"Rata\" / \"رتا\" name, official logos, and package ID ir.hita.rata remain reserved for official releases so forks use distinct branding.",
       externalLinks: [
         { label: "Browse Rata on GitHub (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/rata" },
         { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
@@ -1058,7 +1065,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "babri-khan",
       name: "Babri Khan",
       brandSubtitle: "Persian Heads Up, Charades & Word Party Game",
-      inspectLabel: "View Babri Khan v1.3.0 →",
+      inspectLabel: "View Babri Khan →",
       archHeading: "Behind the Game: Native Jetpack Compose, Gyroscope Tilt & AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
@@ -1071,34 +1078,34 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/babri-khan/",
       metaTitle: "Babri Khan | Persian Word Party Game - Erfan Hita",
       metaDescription:
-        "Persian Heads Up and forehead word-guessing party game for Android (v1.3.0). Play offline with 79 decks, 21,095 cards, 5 modes, and 2–4 teams.",
+        "Persian Heads Up and forehead word-guessing party game for Android. Play offline with 79 decks, 21,095 cards, 5 modes, and 2–4 teams.",
       heroTitle: "Babri Khan, Persian Word Guessing and Heads Up Game",
       heroLead:
-        "Place one Android phone on your forehead while your group sees the Persian word on screen. Teammates give clues through explanations, examples, charades, or sound effects without saying the word itself. Version 1.3.0 brings a warm cardstock redesign, 79 themed decks, 21,095 Persian cards, 5 play modes, Mix Mode, and offline 2–4 team rounds with zero internet or paper setup.",
+        "Place one Android phone on your forehead while your group sees the Persian word on screen. Teammates give clues through explanations, examples, charades, or sound effects without saying the word itself. Built with a warm cardstock look, 79 themed decks, 21,095 Persian cards, 5 play modes, Mix Mode, and offline 2–4 team rounds with zero internet or paper setup.",
       oneLiner:
-        "Persian Heads Up and forehead word-guessing party game for Android (v1.3.0); 100% offline with 79 decks, 21,095 cards, 5 modes, and 2–4 team tournaments.",
-      statusLabel: "Released · v1.3.0",
+        "Persian Heads Up and forehead word-guessing party game for Android; 100% offline with 79 decks, 21,095 cards, 5 modes, and 2–4 team tournaments.",
+      statusLabel: "Released",
       statusTone: "rel",
       sourceLabel: "Closed Source",
       sourceTone: "priv",
-      stack: ["Kotlin", "Jetpack Compose v1.3.0", "79 Decks · 21,095 Cards", "5 Play Modes", "Gyroscope + AudioTrack"],
+      stack: ["Kotlin", "Jetpack Compose", "79 Decks · 21,095 Cards", "5 Play Modes", "Gyroscope + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
         src: "/images/projects/babrikhan-v13-hero.webp",
-        alt: "Babri Khan v1.3.0 market banner showing the royal cat mascot, 79 topic decks, 21,000+ cards, and offline play",
+        alt: "Babri Khan market banner showing the royal cat mascot, 79 topic decks, 21,000+ cards, and offline play",
       },
       cardPreview: {
         src: "/images/projects/babrikhan-v13-hero.webp",
-        alt: "Babri Khan v1.3.0 Persian Heads Up party game showcase banner",
+        alt: "Babri Khan Persian Heads Up party game showcase banner",
       },
       metrics: [
-        { value: "v1.3.0", label: "Production Release (~6.8 MB)" },
+        { value: `v${APP_VERSIONS.babriKhan}`, label: "Current Release (~6.8 MB)" },
         { value: "79 Decks", label: "12 Groups (4 Free · 12 Bundles)" },
         { value: "21,095", label: "Persian Cards (0 Dupes / Deck)" },
         { value: "5 Modes", label: "Plus 2–4 Team & Mix Mode" },
       ],
-      featuresHeading: "What Changed in v1.3.0 for Party Nights",
-      featuresSub: "100% offline · Android 7.0+ · ~3.5 MB smaller APK",
+      featuresHeading: "What You Get for Party Nights",
+      featuresSub: "100% offline · Android 7.0+ · ~6.8 MB lightweight APK",
       features: [
         {
           title: "79 Persian Decks & 21,095 Cards Across 12 Groups",
@@ -1123,7 +1130,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           title: "Warm Cardstock Redesign & Forehead Tilt Controls",
           detail:
-            "Version 1.3.0 replaces the older dark layout with a sunlit cream-and-terracotta tabletop palette and physical card shadows. Tilt down to score, tilt up to pass, or switch to large 48dp touch buttons when preferred.",
+            "A sunlit cream-and-terracotta tabletop palette with physical card shadows keeps cards easy to read in bright or dim rooms. Tilt down to score, tilt up to pass, or switch to large 48dp touch buttons when preferred.",
         },
         {
           title: "Transparent Card Previews & Full Offline Play",
@@ -1149,17 +1156,17 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Tilt down for each correct guess and tilt up to pass hard cards. At the end of the round, tap any row on the scorecard to toggle Correct or Pass and save your real record.",
         },
       ],
-      galleryNote: "Official v1.3.0 Cafe Bazaar & Myket showcase screens (cardstock redesign)",
+      galleryNote: "Official Cafe Bazaar & Myket showcase screens from Babri Khan",
       landscapeShowcase: {
         src: "/images/projects/babrikhan-v13-gameplay.webp",
-        alt: "Babri Khan v1.3.0 active landscape gameplay displaying a Persian food card with forehead tilt and touch buttons",
+        alt: "Babri Khan active landscape gameplay displaying a Persian food card with forehead tilt and touch buttons",
         caption: "Landscape Forehead Gameplay & Touch Fallback",
         detail: "High-contrast Persian card typography readable across a room, pairing forehead tilt gestures with on-screen Correct and Pass buttons.",
       },
       screenshots: [
         {
           src: "/images/projects/babrikhan-v13-home-decks.webp",
-          alt: "Babri Khan v1.3.0 home screen showing 79 themed decks, 21,000+ cards, 4 free starter decks, and bundle card",
+          alt: "Babri Khan home screen showing 79 themed decks, 21,000+ cards, 4 free starter decks, and bundle card",
           caption: "79 Decks & 21,095 Cards",
           detail: "Warm cardstock home screen with 4 free starter decks, 12 topic groups, and instant offline launch.",
         },
@@ -1192,12 +1199,12 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Hardware & Sound",
           heading: "Low-Latency AudioTrack Buffers & Calibrated Sensors",
-          body: "Standard MediaPlayer calls can stutter when players flip several cards per second. Babri Khan synthesizes PCM sound cues directly through Android's AudioTrack API and reads calibrated accelerometer and gyroscope thresholds via SystemClock.elapsedRealtime(). In v1.3.0, live rawPitch state broadcasting stopped during active rounds to keep scrolling and card transitions smooth.",
+          body: "Standard MediaPlayer calls can stutter when players flip several cards per second. Babri Khan synthesizes PCM sound cues directly through Android's AudioTrack API and reads calibrated accelerometer and gyroscope thresholds via SystemClock.elapsedRealtime(), avoiding unnecessary rawPitch state broadcasting during active rounds so card transitions stay smooth.",
         },
         {
           eyebrow: "Release Engineering",
           heading: "Native Jetpack Compose & Lean Store Builds",
-          body: "Built in native Kotlin and Jetpack Compose without a heavy 3D engine. Version 1.3.0 trims roughly 3.5 MB from the APK, keeping arm64-v8a installs around ~6.8 MB while isolating Cafe Bazaar and Myket billing integrations cleanly in separate build flavors.",
+          body: "Built in native Kotlin and Jetpack Compose without a heavy 3D engine, keeping arm64-v8a installs lean at around ~6.8 MB while isolating Cafe Bazaar and Myket billing integrations cleanly in separate build flavors.",
         },
       ],
       relatedLinks: [
@@ -1205,15 +1212,15 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Clean Module Boundaries →", href: "/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "Babri Khan is a closed-source commercial Android game distributed on Cafe Bazaar and Myket. The source repository stays private; install the free v1.3.0 store release below (optional in-app decks and bundles).",
+        "Babri Khan is a closed-source commercial Android game distributed on Cafe Bazaar and Myket. The source repository stays private; install the free store release below (optional in-app decks and bundles).",
       externalLinks: [
         { label: "Get on Cafe Bazaar ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "Get on Myket ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
       ],
       faq: [
         {
-          q: "What is new in Babri Khan v1.3.0?",
-          a: "Version 1.3.0 adds a complete warm cardstock UI redesign, the Classic Persian Proverbs deck (87 complete proverbs), 5 play modes, Mix Mode for 2–5 decks, team pass limits, one-tap Correct/Pass editing on results screens, 2-card pre-purchase previews, purchase restoration fixes, and an APK about 3.5 MB smaller.",
+          q: "Which play modes and team rules does Babri Khan support?",
+          a: "Babri Khan includes 5 play modes (Normal, Charades/Pantomime, Sound-Only, One-Word, and 5-Second Blitz), Mix Mode to shuffle 2–5 decks together, 2–4 team tournaments with optional pass limits, one-tap Correct/Pass editing on results screens, and 2-card pre-purchase previews inside a ~6.8 MB offline APK.",
         },
         {
           q: "How many decks and cards are free vs paid?",
@@ -1262,19 +1269,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، سرپتکت را مستقیم با یک پرامپت به هوش مصنوعی کدنویسی خود وصل کنید تا ممیزی سئو تکنیکال، تحلیل سرچ کنسول، بررسی اسکیما، سرعت صفحه و رد لینک‌های اسپم (disavow.txt) را روی سیستم خودتان اجرا کند.",
       oneLiner:
         "ابزار سئو سایت رایگان و متن‌باز با سرور MCP، کرال دوگانه HTML و مرورگر، تحلیل سرچ کنسول بدون نیاز به OAuth و پنل وب فارسی و انگلیسی.",
-      statusLabel: "نسخه v1.2.0 متن‌باز",
+      statusLabel: "متن‌باز",
       statusTone: "dev",
       sourceLabel: "مجوز Apache 2.0",
       sourceTone: "os",
       stack: ["Python 3.11+", "پنل وب FastAPI", "سرور MCP", "SQLite محلی", "Scrapy + Playwright", "Docker"],
       visualKind: "browser",
-      browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect v1.2.0",
+      browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
         src: "/images/projects/serptect-fa-architecture.webp",
         alt: "نمای فارسی پنل وب سرپتکت شامل جدول تحقیق کلمات کلیدی (CSV) و ساختار صفحات سایت",
       },
       metrics: [
-        { value: "v1.2.0", label: "نسخه متن‌باز" },
+        { value: `v${APP_VERSIONS.serptect}`, label: "نسخه فعلی" },
         { value: "Apache 2.0", label: "مجوز عمومی" },
         { value: "فارسی / انگلیسی", label: "پنل وب دوزبانه" },
         { value: "دیتابیس مجزا", label: "ایزوله برای هر سایت" },
@@ -1331,7 +1338,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "با serptect demo و serptect web --lang fa (یا docker compose up --build) پنل روی 127.0.0.1:8000 باز می‌شود و می‌توانید با یک کلیک دمو را حذف کنید.",
         },
       ],
-      galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت v1.2.0 روی داده‌های نمونه ایزوله DemoTech Store",
+      galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت روی داده‌های نمونه ایزوله DemoTech Store",
       screenshots: [
         {
           src: "/images/projects/serptect-fa-overview.webp",
@@ -1385,11 +1392,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
       ],
       licensingNote:
-        "نسخه v1.2.0 سرپتکت به‌صورت یک ابزار سئو رایگان و متن‌باز با مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. اگر این ابزار زمان کار شما را کم کرد، ثبت یک Star در گیت‌هاب به دیده‌شدن پروژه کمک می‌کند.",
+        "سرپتکت به‌صورت یک ابزار سئو رایگان و متن‌باز با مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. اگر این ابزار زمان کار شما را کم کرد، ثبت یک Star در گیت‌هاب به دیده‌شدن پروژه کمک می‌کند.",
       externalLinks: [
         { label: "راهنمای فارسی و پرامپت AI در گیت‌هاب ↗", href: "https://github.com/erfanhita/serptect/blob/main/docs/README.fa.md" },
         { label: "استار و مشاهده کد منبع (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
-        { label: "یادداشت‌های انتشار v1.2.0 ↗", href: "https://github.com/erfanhita/serptect/releases/tag/v1.2.0" },
+        { label: "یادداشت‌های انتشار در گیت‌هاب ↗", href: "https://github.com/erfanhita/serptect/releases/latest" },
       ],
       faq: [
         {
@@ -1441,7 +1448,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "حافظه گوشی یا کامپیوترتان پر شده و نمی‌خواهید هر ماه برای فضای ابری اشتراک بخرید؟ آرژیوا یک فایل منیجر رایگان و متن‌باز برای اندروید، ویندوز و لینوکس است که فایل‌ها را رمزگذاری می‌کند و در فضای ابری نامحدود تلگرام (یا سرویس‌های S3، آروان‌کلود، WebDAV و NAS) ذخیره می‌کند تا حافظه دستگاه را آزاد کنید. همچنین با بخش Send Nearby، فایل‌های حافظه گوشی یا حتی فایل‌های داخل فضای ابری را بدون کابل و با وای‌فای بین گوشی و کامپیوتر ارسال می‌کنید؛ حتی زمانی که VPN یا هات‌اسپات موبایل روشن است.",
       oneLiner:
         "فایل منیجر رایگان و متن‌باز برای اندروید، ویندوز و لینوکس با فضای ابری رمزگذاری‌شده تلگرام و انتقال وای‌فای بدون کابل (Send Nearby) بین گوشی، کامپیوتر و فضای ابری حتی با VPN روشن.",
-      statusLabel: "متن‌باز · v2.0.0",
+      statusLabel: "متن‌باز",
       statusTone: "os",
       sourceLabel: "مجوز GNU AGPLv3",
       sourceTone: "os",
@@ -1452,13 +1459,13 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         alt: "نمای محیط دسکتاپ فایل منیجر و فضای ابری رمزگذاری‌شده آرژیوا",
       },
       metrics: [
-        { value: "v2.0.0", label: "نسخه متن‌باز" },
+        { value: `v${APP_VERSIONS.arzhiva}`, label: "نسخه فعلی" },
         { value: "۷ منبع", label: "دستگاه، درایو، تلگرام، S3، NAS و..." },
         { value: "AES-256", label: "رمزنگاری سمت کاربر" },
         { value: "سازگار با VPN", label: "انتقال مستقیم وای‌فای" },
       ],
-      downloadsHeading: "دانلود مستقیم آخرین نسخه (v2.0.0)",
-      downloadsSub: "فایل‌های آماده v2.0.0 برای اندروید، ویندوز و لینوکس (نسخه APK عمومی و بیلد آزمایشی مک در گیت‌هاب)",
+      downloadsHeading: `دانلود مستقیم آخرین نسخه (v${APP_VERSIONS.arzhiva})`,
+      downloadsSub: "فایل‌های آماده برای اندروید، ویندوز و لینوکس (نسخه APK عمومی و بیلد آزمایشی مک در گیت‌هاب)",
       featuresHeading: "آرژیوا چه کاری برای شما انجام می‌دهد؟",
       featuresSub: "رایگان · بدون سرور میانی · مجوز متن‌باز GNU AGPLv3",
       features: [
@@ -1642,28 +1649,28 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           os: "اندروید (پیشنهادی ARM64)",
           title: "فایل نصب اندروید — گوشی‌های جدید",
-          meta: "نسخه ۲.۰.۰ · arm64-v8a (~۳۵ مگابایت) · اندروید ۸ و بالاتر",
+          meta: "arm64-v8a (~۳۵ مگابایت) · اندروید ۸ و بالاتر",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-arm64-v8a-release.apk",
           buttonLabel: "دانلود اندروید ARM64 (.apk) ↓",
         },
         {
           os: "ویندوز (Windows x64)",
           title: "نصاب ویندوز (.msi)",
-          meta: "نسخه ۲.۰.۰ · همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰ و ۱۱",
+          meta: "همراه با JVM داخلی و پشتیبانی پخش ویدیو · ویندوز ۱۰ و ۱۱",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0.msi",
           buttonLabel: "دانلود نسخه ویندوز (.msi) ↓",
         },
         {
           os: "لینوکس پورتابل (AppImage)",
           title: "نسخه پورتابل لینوکس (.AppImage)",
-          meta: "نسخه ۲.۰.۰ · اجرای بدون نصب روی تمامی توزیع‌های x86_64",
+          meta: "اجرای بدون نصب روی تمامی توزیع‌های x86_64",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/Arzhiva-2.0.0-x86_64.AppImage",
           buttonLabel: "دانلود لینوکس (.AppImage) ↓",
         },
         {
           os: "اوبونتو / دبیان (Linux .deb)",
           title: "بسته نصبی دبیان و اوبونتو (.deb)",
-          meta: "نسخه ۲.۰.۰ · معماری amd64 با میانبر منوی دسکتاپ",
+          meta: "معماری amd64 با میانبر منوی دسکتاپ",
           href: "https://github.com/erfanhita/arzhiva/releases/download/v2.0.0/arzhiva_2.0.0_amd64.deb",
           buttonLabel: "دانلود بسته دبیان (.deb) ↓",
         },
@@ -1682,7 +1689,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "تست و مستندسازی",
           heading: "تصمیم‌های مستند معماری و تست‌های خودکار",
-          body: "تصمیم‌های کلیدی نسخه ۲.۰ به‌صورت اسناد ADR در مخزن کد ثبت شده‌اند و عملکرد جستجوی آفلاین، انتقال بین منابع، LocalSend v2 و بای‌پس VPN با مجموعه‌ای از تست‌های خودکار Gradle بررسی می‌شوند.",
+          body: "تصمیم‌های کلیدی معماری به‌صورت اسناد ADR در مخزن کد ثبت شده‌اند و عملکرد جستجوی آفلاین، انتقال بین منابع، LocalSend v2 و بای‌پس VPN با مجموعه‌ای از تست‌های خودکار Gradle بررسی می‌شوند.",
         },
       ],
       relatedLinks: [
@@ -1691,7 +1698,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "گزارش فنی کامل آرژیوا ←", href: "/fa/case-studies/" },
       ],
       licensingNote:
-        "آرژیوا از نسخه ۲.۰.۰ با مجوز متن‌باز GNU AGPLv3 منتشر می‌شود (با حفظ حقوق Apache 2.0 پروژه پایه TeleDrive در فایل NOTICE). نام برند «آرژیوا / ARZHIVA»، لوگو و شناسه برنامه فقط برای نسخه‌های رسمی محفوظ است.",
+        "آرژیوا با مجوز متن‌باز GNU AGPLv3 منتشر می‌شود (با حفظ حقوق Apache 2.0 پروژه پایه TeleDrive در فایل NOTICE). نام برند «آرژیوا / ARZHIVA»، لوگو و شناسه برنامه فقط برای نسخه‌های رسمی محفوظ است.",
       externalLinks: [
         { label: "مشاهده کد در گیت‌هاب (GNU AGPLv3) ↗", href: "https://github.com/erfanhita/arzhiva" },
         { label: "همه فایل‌های ریلیز در گیت‌هاب (از جمله APK عمومی) ↗", href: "https://github.com/erfanhita/arzhiva/releases/latest" },
@@ -1723,7 +1730,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           q: "نسخه‌های آماده آرژیوا برای چه سیستم‌عامل‌هایی منتشر شده است؟",
-          a: "نصاب‌های نسخه ۲.۰.۰ شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) روی همین صفحه و گیت‌هاب آماده دانلود هستند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک تست نشده است.",
+          a: "نصاب‌های آماده شامل اندروید (.apk جداگانه arm64-v8a و universal)، ویندوز (.msi) و لینوکس (.AppImage و .deb) روی همین صفحه و گیت‌هاب آماده دانلود هستند. بیلد مک اپل سیلیکون (.dmg) آزمایشی و امضانشده است و هنوز روی سخت‌افزار واقعی مک تست نشده است.",
         },
       ],
     },
@@ -1731,7 +1738,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "rata",
       name: "رتا (Rata)",
       brandSubtitle: "دفترچه یادداشت، برنامه‌ریزی روزانه و پومودورو (متن‌باز)",
-      inspectLabel: "مشاهده و دانلود رتا ۲.۰ ←",
+      inspectLabel: "مشاهده و دانلود رتا ←",
       archHeading: "جزئیات فنی: پوسته واکنش‌گرای فلاتر و ابزارهای محلی سند",
       logo: {
         src: "/images/projects/rata-logo-sm.webp",
@@ -1747,54 +1754,54 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "دانلود دفترچه یادداشت فارسی رایگان و رمزدار رتا؛ اپلیکیشن برنامه‌ریزی روزانه، تقویم شمسی، تایمر پومودورو و حالت نویسنده (متن‌باز و آفلاین).",
       heroTitle: "رتا، دفترچه یادداشت فارسی رایگان، اپلیکیشن برنامه‌ریزی روزانه و تایمر پومودورو",
       heroLead:
-        "یادداشت‌ها، چک‌لیست‌های روزانه، تقویم شمسی و میلادی، جلسات مطالعه و اسناد خود را در یک محیط آرام و کاملاً آفلاین نگه دارید. رتا از نسخه ۲.۰ به‌صورت ۱۰۰٪ رایگان، بدون تبلیغ و با مجوز متن‌باز GNU AGPLv3 برای اندروید، ویندوز، لینوکس و مک منتشر شده است و تمام داده‌های شما را بدون نیاز به حساب کاربری روی حافظه دستگاه خودتان حفظ می‌کند.",
+        "یادداشت‌ها، چک‌لیست‌های روزانه، تقویم شمسی و میلادی، جلسات مطالعه و اسناد خود را در یک محیط آرام و کاملاً آفلاین نگه دارید. رتا به‌صورت ۱۰۰٪ رایگان، بدون تبلیغ و با مجوز متن‌باز GNU AGPLv3 برای اندروید، ویندوز، لینوکس و مک منتشر شده است و تمام داده‌های شما را بدون نیاز به حساب کاربری روی حافظه دستگاه خودتان حفظ می‌کند.",
       oneLiner:
         "دفترچه یادداشت فارسی رایگان و متن‌باز (GNU AGPLv3) برای برنامه‌ریزی روزانه، مدیریت کارها، تقویم شمسی و میلادی، حالت نویسنده و برنامه پومودورو؛ ۱۰۰٪ آفلاین برای اندروید و دسکتاپ.",
-      statusLabel: "متن‌باز · v2.0.0",
+      statusLabel: "متن‌باز",
       statusTone: "os",
-      sourceLabel: "GNU AGPLv3",
+      sourceLabel: "مجوز GNU AGPLv3",
       sourceTone: "os",
-      stack: ["Flutter v2.0.0", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "۴ سیستم‌عامل · EN / FA"],
+      stack: ["Flutter", "BLoC", "Hive CE", "Flutter Quill", "PDF / DOCX / MD", "۴ سیستم‌عامل · EN / FA"],
       visualKind: "phones",
       cardPreview: {
         src: "/images/projects/rata-v2-desktop-home-fa.webp",
-        alt: "نمای دسکتاپ فارسی دفترچه یادداشت رتا نسخه ۲.۰ با چک‌لیست روزانه و سایدبار راست‌به‌چپ",
+        alt: "نمای دسکتاپ فارسی دفترچه یادداشت رتا با چک‌لیست روزانه و سایدبار راست‌به‌چپ",
       },
       metrics: [
-        { value: "v2.0.0", label: "انتشار متن‌باز (GNU AGPLv3)" },
+        { value: `v${APP_VERSIONS.rata}`, label: "نسخه فعلی" },
         { value: "۴ سیستم‌عامل", label: "اندروید، ویندوز، لینوکس و مک" },
         { value: "۵ فرمت", label: "خروجی PDF، DOCX، MD، HTML و TXT" },
         { value: "آفلاین", label: "بدون تبلیغ و حساب کاربری" },
       ],
       downloadCtaLabel: "دانلود مستقیم اندروید و دسکتاپ ↓",
-      downloadsHeading: "دانلود و نصب دفترچه یادداشت فارسی رتا (نسخه v2.0.0)",
+      downloadsHeading: `دانلود و نصب دفترچه یادداشت فارسی رتا (v${APP_VERSIONS.rata})`,
       downloadsSub: "فایل‌های مستقیم اندروید، ویندوز، لینوکس و مک از گیت‌هاب (نسخه فارسی پیش‌فرض در کافه‌بازار و مایکت)",
       downloads: [
         {
           os: "اندروید مستقیم (ARM64)",
           title: "فایل APK مستقیم (اکثر گوشی‌ها)",
-          meta: "نسخه v2.0.0 · حدود ۳۳.۱ مگابایت · بدون وابستگی به مارکت (قابل تغییر به فارسی در تنظیمات)",
+          meta: "حدود ۳۳.۱ مگابایت · بدون وابستگی به مارکت (قابل تغییر به فارسی در تنظیمات)",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-android-arm64.apk",
           buttonLabel: "دانلود APK مستقیم (ARM64) ↓",
         },
         {
           os: "ویندوز ۶۴ بیتی",
           title: "نسخه ویندوز (.zip)",
-          meta: "نسخه v2.0.0 · حدود ۲۱.۱ مگابایت · فایل زیپ را استخراج و rata.exe را اجرا کنید",
+          meta: "حدود ۲۱.۱ مگابایت · فایل زیپ را استخراج و rata.exe را اجرا کنید",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-windows-x64.zip",
           buttonLabel: "دانلود نسخه ویندوز (.zip) ↓",
         },
         {
           os: "لینوکس ۶۴ بیتی",
           title: "نسخه لینوکس (.tar.gz)",
-          meta: "نسخه v2.0.0 · حدود ۱۸.۵ مگابایت · آرشیو را استخراج و ./rata را اجرا کنید",
+          meta: "حدود ۱۸.۵ مگابایت · آرشیو را استخراج و ./rata را اجرا کنید",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-linux-x64.tar.gz",
           buttonLabel: "دانلود نسخه لینوکس (.tar.gz) ↓",
         },
         {
           os: "مک (macOS)",
           title: "نسخه مک (.zip)",
-          meta: "نسخه v2.0.0 · حدود ۴۰.۳ مگابایت · فایل زیپ را باز و Rata.app را اجرا کنید",
+          meta: "حدود ۴۰.۳ مگابایت · فایل زیپ را باز و Rata.app را اجرا کنید",
           href: "https://github.com/erfanhita/rata/releases/download/v2.0.0/rata-v2.0.0-macos.zip",
           buttonLabel: "دانلود نسخه مک (.zip) ↓",
         },
@@ -1873,11 +1880,11 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
           ],
         ],
       },
-      galleryNote: "اسکرین‌شات‌های واقعی و خام نسخه ۲.۰ از محیط دسکتاپ (1360x860) و موبایل فارسی رتا",
+      galleryNote: "اسکرین‌شات‌های واقعی و خام از محیط دسکتاپ (1360x860) و موبایل فارسی رتا",
       desktopScreenshots: [
         {
           src: "/images/projects/rata-v2-desktop-home-fa.webp",
-          alt: "نمای صفحه اصلی دسکتاپ فارسی رتا نسخه ۲.۰ با سایدبار راست‌به‌چپ و چک‌لیست‌های روزانه",
+          alt: "نمای صفحه اصلی دسکتاپ فارسی رتا با سایدبار راست‌به‌چپ و چک‌لیست‌های روزانه",
           caption: "نمای اصلی دسکتاپ و چک‌لیست‌ها (تم روشن سبز)",
           detail: "سایدبار جمع‌شونده، چیدمان چندستونه کارت‌ها، تیک مستقیم کارها و زنجیره تمرکز روزانه.",
         },
@@ -1897,19 +1904,19 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       screenshots: [
         {
           src: "/images/projects/rata-v2-mobile-home-fa.webp",
-          alt: "صفحه اصلی فارسی دفترچه یادداشت رتا نسخه ۲.۰ در اندروید با نوار پایین شناور",
+          alt: "صفحه اصلی فارسی دفترچه یادداشت رتا در اندروید با نوار پایین شناور",
           caption: "صفحه اصلی اندروید و چک‌لیست‌ها (تم روشن سبز)",
           detail: "نوار پایین شناور، تیک مستقیم کارها از صفحه اصلی و انتخاب گروهی کارت‌ها با نگه داشتن انگشت.",
         },
         {
           src: "/images/projects/rata-v2-mobile-pomodoro-fa.webp",
-          alt: "تایمر پومودورو فارسی رتا نسخه ۲.۰ در اندروید با تم تاریک کهربایی",
+          alt: "تایمر پومودورو فارسی رتا در اندروید با تم تاریک کهربایی",
           caption: "تایمر پومودورو و تحلیل تمرکز (تم تاریک کهربایی)",
           detail: "بازه‌های تمرکز ۲۵ دقیقه‌ای، اتصال به یادداشت فعال، گزارش روزانه و هفتگی و صداهای آرامش‌بخش مطالعه.",
         },
         {
           src: "/images/projects/rata-v2-mobile-writer-fa.webp",
-          alt: "حالت نویسنده و ویرایشگر فارسی رتا نسخه ۲.۰ در اندروید با چیدمان راست‌به‌چپ",
+          alt: "حالت نویسنده و ویرایشگر فارسی رتا در اندروید با چیدمان راست‌به‌چپ",
           caption: "حالت نویسنده موبایل و خروجی سند",
           detail: "نوشتن فصل‌به‌فصل، خواندن PDF، ویرایش فایل ورد (DOCX) و خروجی PDF، DOCX، Markdown، HTML و TXT.",
         },
@@ -1918,7 +1925,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "معماری و پوسته واکنش‌گرا",
           heading: "یک کد واحد فلاتر برای موبایل و دسکتاپ",
-          body: "در نسخه ۲.۰، ساختار برنامه با Flutter، الگوی BLoC و دیتابیس محلی Hive CE بازطراحی شده است تا یک کد واحد هم روی گوشی اندروید و هم روی نمایشگرهای عریض ویندوز، لینوکس و مک با سایدبار جمع‌شونده و تقویم دوپنله روان کار کند و رفتار آن با تست‌های خودکار CI سنجیده شود.",
+          body: "ساختار برنامه با Flutter، الگوی BLoC و دیتابیس محلی Hive CE پیاده‌سازی شده است تا یک کد واحد هم روی گوشی اندروید و هم روی نمایشگرهای عریض ویندوز، لینوکس و مک با سایدبار جمع‌شونده و تقویم دوپنله روان کار کند و رفتار آن با تست‌های خودکار CI سنجیده شود.",
         },
         {
           eyebrow: "ابزارهای سند و ایزولاسیون انتشار",
@@ -1931,7 +1938,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "معماری داده و مدیریت وضعیت ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "رتا از نسخه ۲.۰.۰ به‌صورت کاملاً رایگان و متن‌باز با مجوز GNU AGPLv3 روی گیت‌هاب منتشر می‌شود. طبق فایل NOTICE مخزن، نام برند «رتا / Rata»، لوگو و شناسه رسمی ir.hita.rata برای انتشارهای رسمی محفوظ است و هر نسخه تغییریافته باید با نام و شناسه مستقل منتشر شود.",
+        "رتا به‌صورت کاملاً رایگان و متن‌باز با مجوز GNU AGPLv3 روی گیت‌هاب منتشر می‌شود. طبق فایل NOTICE مخزن، نام برند «رتا / Rata»، لوگو و شناسه رسمی ir.hita.rata برای انتشارهای رسمی محفوظ است و هر نسخه تغییریافته باید با نام و شناسه مستقل منتشر شود.",
       externalLinks: [
         { label: "مشاهده سورس رتا در گیت‌هاب ↗", href: "https://github.com/erfanhita/rata" },
         { label: "دریافت از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/ir.hita.rata" },
@@ -1968,7 +1975,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       slug: "babri-khan",
       name: "ببری خان",
       brandSubtitle: "بازی دورهمی ایرانی، حدس کلمه و پانتومیم",
-      inspectLabel: "بررسی نسخه ۱.۳.۰ ببری خان ←",
+      inspectLabel: "بررسی بازی ببری خان ←",
       archHeading: "جزئیات فنی: کاتلین بومی، حسگر حرکتی و صدای بدون تأخیر AudioTrack",
       logo: {
         src: "/images/projects/babrikhan-logo-sm.webp",
@@ -1981,34 +1988,34 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/babri-khan/",
       metaTitle: "بازی دورهمی ببری خان | حدس کلمه و پانتومیم - عرفان هیتا",
       metaDescription:
-        "دانلود ببری خان نسخه ۱.۳.۰ برای اندروید. بازی دورهمی خانوادگی، حدس کلمه گروهی، اسم روی پیشانی و پانتومیم آفلاین با ۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی.",
+        "دانلود ببری خان برای اندروید؛ بازی دورهمی خانوادگی، حدس کلمه گروهی، اسم روی پیشانی و پانتومیم آفلاین با ۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی.",
       heroTitle: "ببری خان، بازی دورهمی، حدس کلمه گروهی و پانتومیم",
       heroLead:
-        "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن کمک کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است. ببری خان یک بازی دورهمی اندروید و هدزآپ (Heads Up) فارسی برای جمع‌های دوستانه و بازی دورهمی خانوادگی است که در نسخه ۱.۳.۰ با ظاهر گرم «جعبه مقوایی»، ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و اجرای کاملاً آفلاین عرضه شده است.",
+        "گوشی را افقی روی پیشانی بگذارید تا فقط دوستانتان کلمه روی صفحه را ببینند و با توضیح، مثال، پانتومیم یا صدا درآوردن کمک کنند قبل از تمام شدن وقت کلمه را حدس بزنید. فقط گفتن خود کلمه ممنوع است. ببری خان یک بازی دورهمی اندروید و هدزآپ (Heads Up) فارسی برای جمع‌های دوستانه و خانوادگی است که با ظاهر گرم «جعبه مقوایی»، ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و اجرای کاملاً آفلاین عرضه شده است.",
       oneLiner:
-        "بازی دورهمی، حدس کلمه گروهی و پانتومیم آفلاین برای اندروید (نسخه ۱.۳.۰) با ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و مسابقه ۲ تا ۴ تیمه.",
-      statusLabel: "منتشرشده · v1.3.0",
+        "بازی دورهمی، حدس کلمه گروهی و پانتومیم آفلاین برای اندروید با ۷۹ دسته موضوعی، ۲۱٬۰۹۵ کارت فارسی، ۵ سبک بازی و مسابقه ۲ تا ۴ تیمه.",
+      statusLabel: "منتشرشده",
       statusTone: "rel",
       sourceLabel: "کد اختصاصی (Closed)",
       sourceTone: "priv",
-      stack: ["Kotlin نیتیو", "Jetpack Compose v1.3.0", "۷۹ دسته · ۲۱٬۰۹۵ کارت", "۵ سبک بازی", "ژیروسکوپ + AudioTrack"],
+      stack: ["Kotlin نیتیو", "Jetpack Compose", "۷۹ دسته · ۲۱٬۰۹۵ کارت", "۵ سبک بازی", "ژیروسکوپ + AudioTrack"],
       visualKind: "banner",
       heroBanner: {
         src: "/images/projects/babrikhan-v13-hero.webp",
-        alt: "بنر بازی ببری خان نسخه ۱.۳.۰ با نماد ببری خان، ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت واقعی و اجرای کاملاً آفلاین",
+        alt: "بنر بازی ببری خان با نماد ببری خان، ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت واقعی و اجرای کاملاً آفلاین",
       },
       cardPreview: {
         src: "/images/projects/babrikhan-v13-hero.webp",
-        alt: "تصویر معرفی نسخه ۱.۳.۰ بازی دورهمی، حدس کلمه و پانتومیم ببری خان",
+        alt: "تصویر معرفی بازی دورهمی، حدس کلمه و پانتومیم ببری خان",
       },
       metrics: [
-        { value: "v1.3.0", label: "نسخه منتشرشده (حدود ۶.۸ مگابایت)" },
+        { value: `v${APP_VERSIONS.babriKhan}`, label: "نسخه فعلی (حدود ۶.۸ مگابایت)" },
         { value: "۷۹ دسته", label: "۱۲ گروه اصلی (۴ دسته رایگان)" },
         { value: "۲۱٬۰۹۵", label: "کارت فارسی (بدون تکرار در هر دسته)" },
         { value: "۵ سبک بازی", label: "همراه با مسابقه تیمی و ترکیب دسته‌ها" },
       ],
-      featuresHeading: "در نسخه ۱.۳.۰ ببری خان چه امکاناتی آماده است؟",
-      featuresSub: "۱۰۰٪ آفلاین · اندروید ۷ به بالا · کاهش حدود ۳.۵ مگابایتی حجم برنامه",
+      featuresHeading: "امکانات بازی دورهمی ببری خان",
+      featuresSub: "۱۰۰٪ آفلاین · اندروید ۷ به بالا · حجم سبک حدود ۶.۸ مگابایت",
       features: [
         {
           title: "۷۹ دسته فارسی و ۲۱٬۰۹۵ کارت در ۱۲ گروه موضوعی",
@@ -2059,17 +2066,17 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "با هر حدس درست گوشی را به سمت پایین و برای رد کردن کلمه سخت به سمت بالا خم کنید. در پایان وقت، اگر حرکت گوشی اشتباه ثبت شد، با یک لمس در کارنامه «درست ⇄ پاس» را اصلاح کنید.",
         },
       ],
-      galleryNote: "اسکرین‌شات‌های رسمی کافه‌بازار و مایکت از نسخه ۱.۳.۰ (بازطراحی جعبه مقوایی)",
+      galleryNote: "اسکرین‌شات‌های رسمی کافه‌بازار و مایکت از محیط بازی ببری خان",
       landscapeShowcase: {
         src: "/images/projects/babrikhan-v13-gameplay.webp",
-        alt: "تصویر گیم‌پلی افقی نسخه ۱.۳.۰ ببری خان با کارت «ساطری‌پلو»، تایمر و دکمه‌های لمسی درست و پاس",
+        alt: "تصویر گیم‌پلی افقی ببری خان با کارت «ساطری‌پلو»، تایمر و دکمه‌های لمسی درست و پاس",
         caption: "گیم‌پلی افقی روی پیشانی با فونت درشت فارسی",
         detail: "نمایش پرکنتراست کلمه برای خواندن آسان در فاصله مهمانی، همراه با پشتیبانی هم‌زمان از حسگر حرکتی سر و دکمه‌های لمسی روی صفحه.",
       },
       screenshots: [
         {
           src: "/images/projects/babrikhan-v13-home-decks.webp",
-          alt: "صفحه خانه نسخه ۱.۳.۰ ببری خان با نمایش ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت و ۴ دسته رایگان",
+          alt: "صفحه خانه ببری خان با نمایش ۷۹ دسته موضوعی، بیش از ۲۱٬۰۰۰ کارت و ۴ دسته رایگان",
           caption: "۷۹ دسته و ۲۱٬۰۹۵ کارت فارسی",
           detail: "صفحه اصلی با سبک گرم مقوایی، ۴ دسته رایگان برای شروع فوری و دسترسی به ۱۲ گروه موضوعی.",
         },
@@ -2087,7 +2094,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         },
         {
           src: "/images/projects/babrikhan-v13-results-edit.webp",
-          alt: "صفحه نتایج نسخه ۱.۳.۰ ببری خان با دکمه اصلاح سریع درست و پاس و پیشنهاد دسته ضرب‌المثل‌های ایرانی",
+          alt: "صفحه نتایج ببری خان با دکمه اصلاح سریع درست و پاس و پیشنهاد دسته ضرب‌المثل‌های ایرانی",
           caption: "اصلاح سریع «درست ⇄ پاس»",
           detail: "تغییر وضعیت هر کلمه با یک لمس در پایان راند انفرادی و تیمی همراه با به‌روزرسانی لحظه‌ای امتیاز.",
         },
@@ -2102,7 +2109,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "حسگر و صدا",
           heading: "پخش صدای بدون تأخیر با AudioTrack و کالیبراسیون حسگر حرکتی",
-          body: "پخش‌کننده معمولی MediaPlayer در ریتم تند بازی دچار مکث می‌شود. ببری خان افکت‌های صوتی PCM را مستقیم با API سطح پایین AudioTrack پخش می‌کند و زاویه گوشی را با شتاب‌سنج، ژیروسکوپ و تایمر SystemClock.elapsedRealtime() می‌سنجد. در نسخه ۱.۳.۰، انتشار مداوم داده خام rawPitch حین بازی متوقف شد تا اسکرول و جابه‌جایی کارت‌ها روان‌تر اجرا شوند.",
+          body: "پخش‌کننده معمولی MediaPlayer در ریتم تند بازی دچار مکث می‌شود. ببری خان افکت‌های صوتی PCM را مستقیم با API سطح پایین AudioTrack پخش می‌کند و زاویه گوشی را با شتاب‌سنج، ژیروسکوپ و تایمر SystemClock.elapsedRealtime() می‌سنجد و از انتشار اضافی داده خام rawPitch حین بازی پرهیز می‌کند تا اسکرول و جابه‌جایی کارت‌ها روان بماند.",
         },
         {
           eyebrow: "کاتلین بومی و انتشار",
@@ -2115,15 +2122,15 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اصول معماری نرم‌افزار ←", href: "/fa/developer/architecture-backend-ai/" },
       ],
       licensingNote:
-        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت منتشر می‌شود. سورس آن خصوصی می‌ماند و برای دانلود بازی دورهمی و دانلود بازی پانتومیم ببری خان، نسخه اصلی ۱.۳.۰ به‌صورت رایگان از لینک‌های زیر نصب می‌شود (بسته‌های بیشتر اختیاری و درون‌برنامه‌ای هستند).",
+        "ببری خان یک محصول تجاری با سورس بسته است و روی کافه‌بازار و مایکت منتشر می‌شود. سورس آن خصوصی می‌ماند و برای دانلود بازی دورهمی و پانتومیم ببری خان، نسخه اصلی به‌صورت رایگان از لینک‌های زیر نصب می‌شود (بسته‌های بیشتر اختیاری و درون‌برنامه‌ای هستند).",
       externalLinks: [
         { label: "نصب ببری خان از کافه‌بازار ↗", href: "https://cafebazaar.ir/app/com.babrikhan.app.bazaar" },
         { label: "نصب ببری خان از مایکت ↗", href: "https://myket.ir/app/com.babrikhan.app.myket" },
       ],
       faq: [
         {
-          q: "در نسخه ۱.۳.۰ ببری خان چه تغییراتی انجام شده است؟",
-          a: "بازطراحی کامل رابط کاربری با سبک گرم مقوایی، افزودن دسته «ضرب‌المثل‌های ایرانی» با ۸۷ ضرب‌المثل کامل، ۵ سبک بازی (عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای)، ترکیب هم‌زمان ۲ تا ۵ دسته، تعیین سقف پاس در مسابقه تیمی، اصلاح سریع «درست ⇄ پاس» در نتایج، پیش‌نمایش ۲ کارت پیش از خرید، رفع اشکال بازیابی خریدها و کاهش حدود ۳.۵ مگابایتی حجم برنامه از تغییرات این نسخه است.",
+          q: "ببری خان چه سبک‌های بازی و امکاناتی برای جمع‌های تیمی دارد؟",
+          a: "ببری خان ۵ سبک بازی (عادی، پانتومیم، صدابازی، تک‌کلمه‌ای و ۵ ثانیه‌ای)، حالت ترکیبی برای بُر زدن هم‌زمان ۲ تا ۵ دسته، مسابقه ۲ تا ۴ تیمه با امکان تعیین سقف پاس، اصلاح سریع «درست ⇄ پاس» در صفحه نتایج و پیش‌نمایش ۲ کارت پیش از خرید را در یک فایل سبک حدود ۶.۸ مگابایتی ارائه می‌دهد.",
         },
         {
           q: "چند دسته در ببری خان رایگان است و قیمت بسته‌ها چطور محاسبه می‌شود؟",
@@ -2269,7 +2276,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "Which of your software projects are open source vs closed source?",
-          a: "ARZHIVA (GNU AGPLv3), Rata (GNU AGPLv3), and SerpTect (Apache 2.0) are open source on GitHub, whereas the commercial store game Babri Khan (v1.3.0) stays private to protect store infrastructure.",
+          a: "ARZHIVA (GNU AGPLv3), Rata (GNU AGPLv3), and SerpTect (Apache 2.0) are open source on GitHub, whereas the commercial store game Babri Khan stays private to protect store infrastructure.",
         },
       ],
     },
@@ -2400,7 +2407,7 @@ export const PILLAR_PAGES_CLEAN: Record<Lang, Record<Pillar, PillarPageData>> = 
         },
         {
           q: "کدام پروژه‌های شما متن‌باز هستند و کدام‌ها سورس بسته دارند؟",
-          a: "آرژیوا (GNU AGPLv3)، رتا (GNU AGPLv3) و سرپتکت (Apache 2.0) به‌صورت متن‌باز در گیت‌هاب منتشر شده‌اند و فقط بازی تجاری ببری خان (v1.3.0) به دلیل زیرساخت فروش سورس خصوصی دارد.",
+          a: "آرژیوا (GNU AGPLv3)، رتا (GNU AGPLv3) و سرپتکت (Apache 2.0) به‌صورت متن‌باز در گیت‌هاب منتشر شده‌اند و فقط بازی تجاری ببری خان به دلیل زیرساخت فروش سورس خصوصی دارد.",
         },
       ],
     },
@@ -2630,19 +2637,19 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "Mobile & Desktop · Shipped Builds",
       h1: "Flutter and cross-platform apps built for daily trust.",
       lead: "Shared codebases only help users when they feel crisp on every device. Whether shipping Kotlin Multiplatform desktop/Android tools or native Jetpack Compose and Flutter applications, attention stays on responsive UI timing, local storage reliability, and true bilingual RTL/LTR craft.",
-      primaryCta: { label: "Explore Rata v2.0.0 →", href: "/projects/rata/" },
+      primaryCta: { label: "Explore Rata →", href: "/projects/rata/" },
       secondaryCta: { label: "View Babri Khan Modes →", href: "/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "01 · Open-Source Flutter Product",
           heading: "Flutter + BLoC + Hive CE Across 4 Operating Systems",
-          body: "Rata v2.0.0 (open source under GNU AGPLv3) opens straight into local Hive CE storage on Android, Windows, Linux, and macOS with zero account setup. Predictable BLoC streams keep checklists, dual Gregorian/Jalali calendars, Pomodoro stats, Quill editing, and 5-format document export responsive across phones and desktops.",
-          tags: ["Flutter v2.0.0", "BLoC", "Hive CE", "GNU AGPLv3"],
+          body: "Rata (open source under GNU AGPLv3) opens straight into local Hive CE storage on Android, Windows, Linux, and macOS with zero account setup. Predictable BLoC streams keep checklists, dual Gregorian/Jalali calendars, Pomodoro stats, Quill editing, and 5-format document export responsive across phones and desktops.",
+          tags: ["Flutter", "BLoC", "Hive CE", "GNU AGPLv3"],
         },
         {
           eyebrow: "02 · Native & Multiplatform Craft",
           heading: "Kotlin Multiplatform & Jetpack Compose",
-          body: "Across ARZHIVA 2.0, shared Compose Multiplatform screens run smoothly on Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan (v1.3.0) uses native Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
+          body: "Across ARZHIVA, shared Compose Multiplatform screens run smoothly on Android, Windows, Linux, and macOS while keeping native file pickers clean. Meanwhile, Babri Khan uses native Jetpack Compose alongside IMU gyroscope thresholds and low-latency AudioTrack SFX.",
           tags: ["KMP + Compose", "TDLib", "Gyroscope", "AudioTrack"],
         },
         {
@@ -2661,7 +2668,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "Open Source",
       relatedTitle: "Explore ARZHIVA on 4 Operating Systems",
-      relatedBody: "Audit the Kotlin Multiplatform repository, documented architectural decisions, and v2.0.0 desktop/mobile installers on the ARZHIVA page.",
+      relatedBody: "Audit the Kotlin Multiplatform repository, documented architectural decisions, and desktop/mobile installers on the ARZHIVA page.",
       relatedPrimary: { label: "Explore ARZHIVA Vault →", href: "/projects/arzhiva/" },
       relatedLinks: [
         { label: "Modular Architecture & Encryption →", href: "/developer/architecture-backend-ai/" },
@@ -2971,19 +2978,19 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       eyebrow: "فلاتر و دارت · محصولات واقعی",
       h1: "برنامه‌نویسی فلاتر برای اپلیکیشن‌های روان و آفلاین",
       lead: "کد مشترک زمانی ارزش دارد که کاربر روی گوشی و دسکتاپ هیچ افت سرعتی حس نکند. از فلاتر و Jetpack Compose تا Kotlin Multiplatform، تمرکز من روی حس تایپ، ذخیره‌سازی سریع و طراحی بومی دوزبانه است.",
-      primaryCta: { label: "مشاهده و دانلود رتا ۲.۰ ←", href: "/fa/projects/rata/" },
+      primaryCta: { label: "مشاهده و دانلود رتا ←", href: "/fa/projects/rata/" },
       secondaryCta: { label: "بررسی بازی ببری خان ←", href: "/fa/projects/babri-khan/" },
       blocks: [
         {
           eyebrow: "۰۱ · محصول متن‌باز فلاتر",
           heading: "فلاتر، BLoC و سرعت آفلاین Hive CE روی ۴ سیستم‌عامل",
-          body: "رتا نسخه ۲.۰ (متن‌باز با مجوز GNU AGPLv3) بدون نیاز به اینترنت و ثبت‌نام روی اندروید، ویندوز، لینوکس و مک اجرا می‌شود و چک‌لیست روزانه، ویرایشگر نویسندگی، خروجی ۵ فرمت، قفل بیومتریک و تحلیل پومودورو را با تقویم شمسی و میلادی ترکیب می‌کند.",
-          tags: ["Flutter v2.0.0", "BLoC", "Hive CE", "GNU AGPLv3"],
+          body: "رتا (متن‌باز با مجوز GNU AGPLv3) بدون نیاز به اینترنت و ثبت‌نام روی اندروید، ویندوز، لینوکس و مک اجرا می‌شود و چک‌لیست روزانه، ویرایشگر نویسندگی، خروجی ۵ فرمت، قفل بیومتریک و تحلیل پومودورو را با تقویم شمسی و میلادی ترکیب می‌کند.",
+          tags: ["Flutter", "BLoC", "Hive CE", "GNU AGPLv3"],
         },
         {
           eyebrow: "۰۲ · نیتیو و کراس‌پلتفرم",
           heading: "کاتلین مالتی‌پلتفرم و Jetpack Compose",
-          body: "در آرژیوا ۲.۰، رابط کاربری مشترک Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان (نسخه v1.3.0) نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
+          body: "در آرژیوا، رابط کاربری مشترک Compose Multiplatform هم روی اندروید و هم روی ویندوز، لینوکس و مک اجرا می‌شود. در بازی ببری خان نیز رابط نیتیو Jetpack Compose با تشخیص زاویه ژیروسکوپ و موتور صوتی بدون تاخیر AudioTrack ترکیب شده است.",
           tags: ["KMP + Compose", "TDLib", "ژیروسکوپ", "AudioTrack"],
         },
         {
@@ -3002,7 +3009,7 @@ export const SPECIALIZATIONS: Record<Lang, Record<SpecializationPageData["key"],
       ],
       relatedEyebrow: "متن‌باز",
       relatedTitle: "آرژیوا روی چهار سیستم‌عامل",
-      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم، مستندات معماری و فایل‌های نصب مستقیم نسخه ۲.۰.۰ را در صفحه آرژیوا ببینید.",
+      relatedBody: "ساختار کامل کاتلین مالتی‌پلتفرم، مستندات معماری و فایل‌های نصب مستقیم را در صفحه آرژیوا ببینید.",
       relatedPrimary: { label: "بررسی مخزن و دانلود آرژیوا ←", href: "/fa/projects/arzhiva/" },
       relatedLinks: [
         { label: "معماری نرم‌افزار و رمزنگاری ←", href: "/fa/developer/architecture-backend-ai/" },
@@ -3143,7 +3150,7 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "Multi-Platform Crypto Architecture · Open Source",
-        title: "Sharing One Kotlin Core Across Android and Desktop in ARZHIVA 2.0",
+        title: "Sharing One Kotlin Core Across Android and Desktop in ARZHIVA",
         dateAndSource: "2026-12-14 · FIRST_PARTY_MEASURED (GitHub Repo & CI Runs)",
         problem:
           "Duplicating AES-256-GCM chunk encryption, 7 storage backends (Local, Google Drive, Telegram, S3, WebDAV, SMB, SFTP), LocalSend v2 LAN sharing, and Room FTS4 search across Android and desktop operating systems creates sync regressions and divergent crypto edge cases.",
@@ -3151,11 +3158,11 @@ export const CASE_STUDIES: Record<
           "Isolated chunking, key derivation, StreamingStorageProvider adapters, and offline FTS4 indexing inside shared Kotlin Multiplatform source sets, documented key tradeoffs as ADRs inside the repository, and verified targets via automated Gradle suites and GitHub Actions packaging.",
         findings: [
           "Shared Kotlin modules unify core cryptography, 7 storage backends, and Compose Multiplatform screens across mobile and desktop builds with zero Clean Architecture violations.",
-          "Release v2.0.0 ships split Android APKs (~35 MB arm64-v8a + universal) plus prebuilt Windows (.msi) and Linux (.AppImage, .deb) installers with a local WebDAV server.",
+          "Prebuilt installers ship split Android APKs (~35 MB arm64-v8a + universal) plus Windows (.msi) and Linux (.AppImage, .deb) packages with a local WebDAV server.",
           "AppImage CI verification checks extraction of AppRun, libvlc.so.5, and video plugins on Ubuntu 22.04.",
         ],
         limitation:
-          "The v2.0.0 macOS Apple Silicon (.dmg) build compiles on GitHub Actions, but it is unsigned, skips TDLight native runtime tests in that job, and has not been tested on physical Mac hardware.",
+          "The experimental macOS Apple Silicon (.dmg) build compiles on GitHub Actions, but it is unsigned, skips TDLight native runtime tests in that job, and has not been tested on physical Mac hardware.",
         linkLabel: "Explore Software Architecture →",
         linkHref: "/developer/architecture-backend-ai/",
         secondaryLinkLabel: "Explore ARZHIVA Releases →",
@@ -3176,7 +3183,7 @@ export const CASE_STUDIES: Record<
         findings: [
           "Initial run (run_1797077540) crawled 34 URLs in 1.73 s and flagged 2 over-length Persian titles (585 px on /fa/projects/arzhiva/, 596 px on /fa/developer/architecture-backend-ai/) plus 4 descriptions up to 939 px.",
           "Post-fix re-crawl (run_1797079704) completed in 1.83 s with max title width reduced to 563 px (0 > 580 px) and max description width reduced to 895 px (0 > 920 px).",
-          "SchemaGeoAnalyzer scored 100/100 across 36 built routes (27/27 AI crawlers allowed in Go-Live robots.txt and llms.txt valid across 4 sections); SerpTect v1.2.0 combines crawling, bilingual FastAPI views, and MCP tools behind automated pytest checks.",
+          "SchemaGeoAnalyzer scored 100/100 across 36 built routes (27/27 AI crawlers allowed in Go-Live robots.txt and llms.txt valid across 4 sections); SerpTect combines crawling, bilingual FastAPI views, and MCP tools behind automated pytest checks.",
         ],
         limitation:
           "The 1.7–1.8 s crawl timing covers 34 lightweight static pages, not a multi-thousand-URL store. This audit records internal pre-launch QA, not a third-party client engagement.",
@@ -3233,7 +3240,7 @@ export const CASE_STUDIES: Record<
       },
       {
         eyebrow: "معماری کراس‌پلتفرم · متن‌باز",
-        title: "اجرای آرژیوا ۲.۰ روی موبایل و دسکتاپ با یک هسته مشترک کاتلین",
+        title: "اجرای آرژیوا روی موبایل و دسکتاپ با یک هسته مشترک کاتلین",
         dateAndSource: "۲۳ آذر ۱۴۰۵ · سنجش مستقیم روی مخزن کد و CI",
         problem:
           "پیاده‌سازی جداگانه رمزنگاری AES-256-GCM، ۷ منبع ذخیره‌سازی (دستگاه، Google Drive، تلگرام، S3، WebDAV، SMB و SFTP)، انتقال وای‌فای LocalSend v2 و جستجوی محلی Room FTS4 برای هر سیستم‌عامل، باعث ناهماهنگی و خطاهای امنیتی می‌شود.",
@@ -3241,7 +3248,7 @@ export const CASE_STUDIES: Record<
           "لایه رمزنگاری، مدیریت تکه‌ها، قرارداد واحد StreamingStorageProvider و ایندکس آفلاین FTS4 در ماژول مشترک Kotlin Multiplatform جدا شدند، تصمیم‌های کلیدی به‌صورت مستندات ADR ثبت شد و خروجی‌ها با تست‌های خودکار Gradle و پایپ‌لاین گیت‌هاب بیلد شدند.",
         findings: [
           "کد مشترک کاتلین و رابط کاربری Compose Multiplatform تمام ۷ منبع ذخیره‌سازی را روی موبایل و دسکتاپ با معماری تمیز یکپارچه نگه می‌دارند.",
-          "نسخه ۲.۰.۰ شامل فایل اندروید (arm64-v8a با حجم حدود ۳۵ مگابایت + universal) و نصاب‌های آماده ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV است.",
+          "خروجی‌های آماده شامل فایل اندروید (arm64-v8a با حجم حدود ۳۵ مگابایت + universal) و نصاب‌های ویندوز (.msi) و لینوکس (.AppImage و .deb) همراه با سرور محلی WebDAV است.",
           "پایپ‌لاین لینوکس در Ubuntu 22.04 استخراج فایل اجرایی AppRun و کتابخانه libvlc.so.5 را به‌طور خودکار راستی‌آزمایی می‌کند.",
         ],
         limitation:
@@ -3266,7 +3273,7 @@ export const CASE_STUDIES: Record<
         findings: [
           "اجرای اول (run_1797077540) ۳۴ مسیر را در ۱.۷۳ ثانیه بررسی کرد و ۲ تایتل فارسی بالای سقف (۵۸۵ پیکسل در /fa/projects/arzhiva/ و ۵۹۶ پیکسل در /fa/developer/architecture-backend-ai/) به همراه ۴ متای بالای ۹۲۰ تا ۹۳۹ پیکسل را ثبت کرد.",
           "اجرای دوم پس از اصلاح (run_1797079704) در ۱.۸۳ ثانیه با حداکثر عرض تایتل ۵۶۳ پیکسل و حداکثر عرض متای ۸۹۵ پیکسل (بدون سرریز پیکسلی) ثبت شد.",
-          "تحلیلگر SchemaGeoAnalyzer امتیاز ۱۰۰ از ۱۰۰ را روی ۳۶ صفحه نهایی ثبت کرد و نسخه v1.2.0 سرپتکت کرال، پنل وب دوزبانه و ابزارهای MCP را پشت تست‌های خودکار pytest اجرا می‌کند.",
+          "تحلیلگر SchemaGeoAnalyzer امتیاز ۱۰۰ از ۱۰۰ را روی ۳۶ صفحه نهایی ثبت کرد و سرپتکت کرال، پنل وب دوزبانه و ابزارهای MCP را پشت تست‌های خودکار pytest اجرا می‌کند.",
         ],
         limitation:
           "زمان کرال ۱.۷ تا ۱.۸ ثانیه روی ۳۴ صفحه استاتیک و سبک اندازه‌گیری شده است (نه یک فروشگاه چند هزار صفحه‌ای) و نتیجه کنترل کیفیت داخلی پیش از انتشار همین سایت است.",
@@ -3306,12 +3313,12 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "Published Guide · Kotlin Multiplatform",
         title: "Why Active VPNs Break LAN Transfers and How to Fix It",
         summary:
-          "How VPN routing, fake-IP adapters, and Android 17 ACCESS_LOCAL_NETWORK break Wi-Fi transfers, with real Kotlin socket-binding code from ARZHIVA v2.0.0.",
+          "How VPN routing, fake-IP adapters, and Android 17 ACCESS_LOCAL_NETWORK break Wi-Fi transfers, with real Kotlin socket-binding code from ARZHIVA.",
         status: "Published",
         href: "/blog/lan-file-transfer-with-active-vpn/",
         linkLabel: "Read Full Article →",
         secondaryHref: "/projects/arzhiva/",
-        secondaryLabel: "Explore ARZHIVA v2.0.0 →",
+        secondaryLabel: "Explore ARZHIVA →",
       },
       {
         pillar: "seo",
@@ -3399,7 +3406,7 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         eyebrow: "مقاله در دست تدوین · نرم‌افزار",
         title: "چالش‌های واقعی پیاده‌سازی TDLib و رمزنگاری فایل در Kotlin Multiplatform",
         summary:
-          "مرور تصمیم‌های معماری و تست‌های پروژه آرژیوا ۲.۰ روی موبایل و سه سیستم‌عامل دسکتاپ.",
+          "مرور تصمیم‌های معماری و تست‌های پروژه آرژیوا روی موبایل و سه سیستم‌عامل دسکتاپ.",
         status: "در حال آماده‌سازی",
         href: "/fa/projects/arzhiva/",
         linkLabel: "کد و دانلود آرژیوا ←",

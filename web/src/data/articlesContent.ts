@@ -300,11 +300,11 @@ export const FULL_ARTICLES: Record<
           [
             "Android code (AndroidLocalLanNetworkBinding) queries ",
             { label: "ConnectivityManager", href: "https://developer.android.com/reference/android/net/ConnectivityManager", external: true },
-            " for networks with TRANSPORT_WIFI or TRANSPORT_ETHERNET while explicitly excluding TRANSPORT_VPN and TRANSPORT_CELLULAR. Note two real-world caveats in the snippet below: cm.allNetworks is deprecated since Android 12 (API 31), so new code should track updates via registerNetworkCallback() (ARZHIVA v2.0.0 still reads allNetworks defensively), and TRANSPORT_WIFI_AWARE is a separate peer-to-peer transport that should not be assumed to support normal LAN broadcast, multicast, or subnet scans (ARZHIVA v2.0.0 currently gives it fallback score 2).",
+            " for networks with TRANSPORT_WIFI or TRANSPORT_ETHERNET while explicitly excluding TRANSPORT_VPN and TRANSPORT_CELLULAR. Note two real-world caveats in the snippet below: cm.allNetworks is deprecated since Android 12 (API 31), so new code should track updates via registerNetworkCallback() (ARZHIVA still reads allNetworks defensively), and TRANSPORT_WIFI_AWARE is a separate peer-to-peer transport that should not be assumed to support normal LAN broadcast, multicast, or subnet scans (ARZHIVA currently gives it fallback score 2).",
           ],
         ],
         codeBlock: {
-          caption: "AndroidLocalLanNetworkBinding.kt — ARZHIVA v2.0.0 transport scoring (prefer registerNetworkCallback on API 31+)",
+          caption: "AndroidLocalLanNetworkBinding.kt — ARZHIVA transport scoring (prefer registerNetworkCallback on API 31+)",
           code: "private fun allLanCandidateNetworks(cm: ConnectivityManager): List<Network> =\n    runCatching {\n        val scored = mutableListOf<Pair<Int, Network>>()\n        cm.allNetworks.forEach { network ->\n            val caps = cm.getNetworkCapabilities(network) ?: return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return@forEach\n            val score = when {\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> 0\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> 1\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI_AWARE) -> 2\n                else -> return@forEach\n            }\n            scored.add(score to network)\n        }\n        scored.sortedBy { it.first }.map { it.second }\n    }.getOrDefault(emptyList())",
         },
         closingParagraphs: [
@@ -391,7 +391,7 @@ export const FULL_ARTICLES: Record<
           ],
         ],
         codeBlock: {
-          caption: "Recommended Android 17 runtime permission check (ARZHIVA v2.0.0 uses a Context-free property since targetSdk = 37)",
+          caption: "Recommended Android 17 runtime permission check (ARZHIVA uses a Context-free property since targetSdk = 37)",
           code: "// Inside a helper receiving context: Context\nfun localNetworkPermission(context: Context): String? =\n    if (Build.VERSION.SDK_INT >= 37 &&\n        context.applicationInfo.targetSdkVersion >= 37\n    ) {\n        \"android.permission.ACCESS_LOCAL_NETWORK\"\n    } else {\n        null\n    }",
         },
         table: {
@@ -451,7 +451,7 @@ export const FULL_ARTICLES: Record<
       },
     ],
     nextLinks: [
-      { label: "Explore ARZHIVA v2.0.0 →", href: "/projects/arzhiva/" },
+      { label: "Explore ARZHIVA →", href: "/projects/arzhiva/" },
       { label: "Software Architecture Pillar →", href: "/developer/" },
     ],
   },
@@ -505,7 +505,7 @@ export const FULL_ARTICLES: Record<
         ],
         codeBlock: {
           caption: "Local vs. outbound data boundaries in a stdio SEO MCP server",
-          code: "=== STAYS LOCAL ON DISK ===\n[Local SerpTect MCP Server (Python 3.11+, v1.2.0, 94 tools)]\n   |---> SQLite DBs  (tenants/<slug>/data/tenant_seo.db)\n   |---> Skills      (skills/<slug>/SKILL.md + SERPTECT_GLOBAL_SKILLS_DIR)\n   |---> Guards      (SSRFGuard + redirect checks + confirm=True software gate)\n          ^\n          |  MCP over stdio (local process, no open port)\n          v\n[AI Coding Agent: Claude Code / Cursor / Antigravity / Claude Desktop]\n          |\n=== LEAVES THE MACHINE ===\n   |---> Tool outputs sent into chat  ---> Cloud LLM provider\n   |---> Controlled outbound HTTP     ---> Target websites\n   |---> Optional API calls           ---> PageSpeed Insights / GSC (when configured)",
+          code: "=== STAYS LOCAL ON DISK ===\n[Local SerpTect MCP Server (Python 3.11+, 94 tools)]\n   |---> SQLite DBs  (tenants/<slug>/data/tenant_seo.db)\n   |---> Skills      (skills/<slug>/SKILL.md + SERPTECT_GLOBAL_SKILLS_DIR)\n   |---> Guards      (SSRFGuard + redirect checks + confirm=True software gate)\n          ^\n          |  MCP over stdio (local process, no open port)\n          v\n[AI Coding Agent: Claude Code / Cursor / Antigravity / Claude Desktop]\n          |\n=== LEAVES THE MACHINE ===\n   |---> Tool outputs sent into chat  ---> Cloud LLM provider\n   |---> Controlled outbound HTTP     ---> Target websites\n   |---> Optional API calls           ---> PageSpeed Insights / GSC (when configured)",
         },
       },
       {
@@ -623,7 +623,7 @@ export const FULL_ARTICLES: Record<
         heading: "Verified Security Scope (and Real Gaps to Know)",
         paragraphs: [
           [
-            "Before connecting any local MCP server to your coding agent, inspect the actual guards in code. Here is what core/crawler/security.py (SSRFGuard) and related entrypoints in SerpTect v1.2.0 do as of December 22, 2026.",
+            "Before connecting any local MCP server to your coding agent, inspect the actual guards in code. Here is what core/crawler/security.py (SSRFGuard) and related entrypoints in SerpTect do as of December 22, 2026.",
           ],
         ],
         bullets: [
@@ -658,7 +658,7 @@ export const FULL_ARTICLES: Record<
       },
     ],
     nextLinks: [
-      { label: "Explore SerpTect v1.2.0 →", href: "/projects/serptect/" },
+      { label: "Explore SerpTect →", href: "/projects/serptect/" },
       { label: "Technical SEO Pillar →", href: "/seo/" },
     ],
   },
@@ -682,7 +682,7 @@ export const FULL_ARTICLES: Record<
     tldrHeading: "پاسخ کوتاه و کاربردی",
     tldrPoints: [
       "فلاتر تمام رابط کاربری را مستقیم با موتور گرافیکی Impeller و Skia رسم می‌کند و ظاهر برنامه در گوشی‌های قدیمی و جدید اندروید یکسان می‌ماند.",
-      "در اپلیکیشن دوزبانه و متن‌باز رتا (v2.0.0 با مجوز GNU AGPLv3)، ترکیب فلاتر با الگوی BLoC و دیتابیس محلی Hive CE امکان ثبت فوری و آفلاین یادداشت‌ها را با تقویم شمسی و میلادی روی موبایل و دسکتاپ ممکن کرده است.",
+      "در اپلیکیشن دوزبانه و متن‌باز رتا (با مجوز GNU AGPLv3)، ترکیب فلاتر با الگوی BLoC و دیتابیس محلی Hive CE امکان ثبت فوری و آفلاین یادداشت‌ها را با تقویم شمسی و میلادی روی موبایل و دسکتاپ ممکن کرده است.",
       "وقتی هدف پروژه اشتراک‌گذاری منطق رمزنگاری، فایل سیستم یا دسکتاپ روی ویندوز، لینوکس و مک باشد، کاتلین مالتی‌پلتفرم (Kotlin Multiplatform) مانند ساختار آرژیوا انعطاف بیشتری می‌دهد.",
     ],
     sections: [
@@ -705,16 +705,16 @@ export const FULL_ARTICLES: Record<
           [
             "انتخاب ابزار نباید بر اساس تعصب یا تبلیغات انجام شود. در کدهای واقعی خود برای هر محصول، مسیر متفاوتی بر اساس نیاز سخت‌افزاری و پلتفرم انتخاب کرده‌ام. این انتخاب در ",
             { label: "تجربه واقعی ساخت رتا با فلاتر", href: "/fa/projects/rata/" },
-            " با نسخه متن‌باز v2.0.0، در ",
+            "، در ",
             { label: "پروژه متن‌باز آرژیوا (ARZHIVA)", href: "/fa/projects/arzhiva/" },
             " با کاتلین مالتی‌پلتفرم (Kotlin Multiplatform) و در ",
             { label: "بازی اندرویدی ببری خان", href: "/fa/projects/babri-khan/" },
-            " با کاتلین بومی و Jetpack Compose نسخه v1.3.0 آزموده شده است. مقایسه فنی این سه ساختار به این صورت است:",
+            " با کاتلین بومی و Jetpack Compose آزموده شده است. مقایسه فنی این سه ساختار به این صورت است:",
           ],
         ],
         table: {
           caption: "مقایسه مهندسی فلاتر، کاتلین مالتی‌پلتفرم و اندروید نیتیو در سه محصول واقعی",
-          headers: ["معیار فنی", "فلاتر (رتا v2.0.0)", "کاتلین مالتی‌پلتفرم (آرژیوا v2.0.0)", "اندروید نیتیو (ببری خان v1.3.0)"],
+          headers: ["معیار فنی", "فلاتر (رتا)", "کاتلین مالتی‌پلتفرم (آرژیوا)", "اندروید نیتیو (ببری خان)"],
           rows: [
             ["زبان و رابط کاربری", "Dart و رندر اختصاصی Flutter", "Kotlin و Compose Multiplatform", "Kotlin و Jetpack Compose"],
             ["هدف انتشار", "اندروید (بازار، مایکت، مستقیم) + ویندوز، لینوکس و مک", "اندروید، ویندوز، لینوکس و مک", "گوشی و تبلت اندروید"],
