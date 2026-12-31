@@ -3357,6 +3357,18 @@ export const BLOG_COPY: Record<Lang, { metaTitle: string; metaDescription: strin
         secondaryLabel: "معماری نرم‌افزار و هوش مصنوعی ←",
       },
       {
+        pillar: "seo",
+        eyebrow: "مقاله منتشرشده · سئو تکنیکال و معماری",
+        title: "کنیبالیزیشن چیست؟ روش تشخیص و رفع در سئو",
+        summary:
+          "چطور بفهمیم چند صفحه سایت برای یک جست‌وجو با هم رقابت می‌کنند؟ آموزش عملی در سرچ کنسول، نمودار تفاوت دو وضعیت، جدول ۴ تصمیم و چک‌لیست ۵ مرحله‌ای پس از ادغام.",
+        status: "منتشرشده",
+        href: "/fa/blog/what-is-keyword-cannibalization/",
+        linkLabel: "مطالعه مقاله کامل ←",
+        secondaryHref: "/fa/seo/website-architecture/",
+        secondaryLabel: "معماری سایت و کیورد مپینگ ←",
+      },
+      {
         pillar: "dev",
         eyebrow: "مقاله منتشرشده · فلاتر و موبایل",
         title: "فلاتر چیست و چه زمانی انتخاب درستی است؟ (تجربه واقعی محصول)",

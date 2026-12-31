@@ -182,6 +182,20 @@ const articleSchema: Record<string, unknown> = {
             </p>
           ))}
 
+          {sec.image && (
+            <figure class="article-figure">
+              <img
+                src={sec.image.src}
+                alt={sec.image.alt}
+                width={sec.image.width}
+                height={sec.image.height}
+                loading="lazy"
+                decoding="async"
+              />
+              {sec.image.caption && <figcaption>{sec.image.caption}</figcaption>}
+            </figure>
+          )}
+
           {sec.codeBlock && (
             <pre class="article-code" aria-label={sec.codeBlock.caption}><code>{sec.codeBlock.code}</code></pre>
           )}
