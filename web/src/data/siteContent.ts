@@ -236,6 +236,7 @@ export const SOCIAL_PROFILES = {
   devto: "https://dev.to/erfanhita",
   hashnode: "https://hashnode.com/@erfanhita",
   x: "https://x.com/erfan_hita",
+  saashub: "https://www.saashub.com/u/erfanhita",
   telegramHandle: "@Erfan_Hita",
   email: "erfan.hita@gmail.com",
 } as const;
@@ -264,6 +265,7 @@ export const PERSON_JSONLD_EN = {
     SOCIAL_PROFILES.devto,
     SOCIAL_PROFILES.hashnode,
     SOCIAL_PROFILES.x,
+    SOCIAL_PROFILES.saashub,
   ],
 };
 
