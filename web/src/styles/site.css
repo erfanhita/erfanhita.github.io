@@ -2736,20 +2736,17 @@ html[dir="rtl"] .article-reading-progress > span { transform-origin: right cente
 .article-hero-grid > * { min-width: 0; }
 html[lang="fa"] .article-hero-grid .pillar-h1 {
   max-width: none;
+  font-size: clamp(1.55rem, 2.85vw, 2.55rem);
+  line-height: 1.32;
 }
 @media (min-width: 901px) {
-  html[lang="fa"] .article-hero-grid { min-height: 390px; }
-  html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 132px; }
-  html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 152px; }
-}
-@media (min-width: 1200px) {
-  html[lang="fa"] .article-hero-grid { min-height: 484px; }
-  html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 208px; }
-  html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 162px; }
+  html[lang="fa"] .article-hero-grid { min-height: 360px; }
+  html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 108px; }
+  html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 156px; }
 }
 @media (max-width: 900px) {
   .article-hero-grid { grid-template-columns: minmax(0, 1fr); }
-  html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 124px; }
+  html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 98px; }
   html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 196px; }
   html[lang="fa"] .article-hero-grid .article-meta-bar { min-height: 68px; align-content: flex-start; }
   html[lang="fa"] .article-hero-grid .article-tldr { min-height: 444px; }
