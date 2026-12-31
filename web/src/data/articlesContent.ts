@@ -1129,8 +1129,8 @@ export const FULL_ARTICLES: Record<
           ],
         ],
         image: {
-          src: "/assets/fa-cannibalization-diagram-1200.webp",
-          srcSet: "/assets/fa-cannibalization-diagram-800.webp 800w, /assets/fa-cannibalization-diagram-1200.webp 1200w, /assets/fa-cannibalization-diagram-1800.webp 1800w",
+          src: "/assets/fa-cannibalization-diagram-900.webp",
+          srcSet: "/assets/fa-cannibalization-diagram-800.webp 800w, /assets/fa-cannibalization-diagram-900.webp 900w, /assets/fa-cannibalization-diagram-1200.webp 1200w, /assets/fa-cannibalization-diagram-1800.webp 1800w",
           sizes: "(max-width: 900px) 100vw, 860px",
           alt: "نمودار مفهومی مقایسه کنیبالیزیشن مخرب با حضور سالم دو صفحه در نتایج گوگل",
           width: 1200,

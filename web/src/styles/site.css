@@ -2670,7 +2670,7 @@ html[lang="fa"] .article-hero-grid .pillar-h1 {
   html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 132px; }
   html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 152px; }
 }
-@media (min-width: 1360px) {
+@media (min-width: 1200px) {
   html[lang="fa"] .article-hero-grid { min-height: 484px; }
   html[lang="fa"] .article-hero-grid .pillar-h1 { min-height: 208px; }
   html[lang="fa"] .article-hero-grid .pillar-lead { min-height: 162px; }
