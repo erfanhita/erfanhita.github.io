@@ -16,6 +16,7 @@ const contactHref = isFa ? "/fa/contact/" : "/contact/";
 
 const siteOrigin = "https://erfanhita.com";
 const articleUrl = `${siteOrigin}${article.path}`;
+const hasArticleImages = article.sections.some((sec) => Boolean(sec.image));
 
 const articleImage = `${siteOrigin}${
   article.pillar === "dev"
@@ -184,16 +185,32 @@ const articleSchema: Record<string, unknown> = {
 
           {sec.image && (
             <figure class="article-figure">
-              <img
-                src={sec.image.src}
-                srcset={sec.image.srcSet}
-                sizes={sec.image.sizes}
-                alt={sec.image.alt}
-                width={sec.image.width}
-                height={sec.image.height}
-                loading="lazy"
-                decoding="async"
-              />
+              <button
+                type="button"
+                class="article-figure-trigger"
+                data-zoom-src={sec.image.zoomSrc || sec.image.src}
+                data-zoom-alt={sec.image.alt}
+                data-zoom-caption={sec.image.caption || sec.image.alt}
+                aria-label={
+                  isFa
+                    ? `بزرگ‌نمایی تصویر: ${sec.image.alt}`
+                    : `Enlarge image: ${sec.image.alt}`
+                }
+              >
+                <img
+                  src={sec.image.src}
+                  srcset={sec.image.srcSet}
+                  sizes={sec.image.sizes}
+                  alt={sec.image.alt}
+                  width={sec.image.width}
+                  height={sec.image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="article-figure-hint" aria-hidden="true">
+                  {isFa ? "بزرگ‌نمایی ⤢" : "Zoom ⤢"}
+                </span>
+              </button>
               {sec.image.caption && <figcaption>{sec.image.caption}</figcaption>}
             </figure>
           )}
@@ -336,4 +353,111 @@ const articleSchema: Record<string, unknown> = {
       </div>
     </div>
   </section>
+
+  {hasArticleImages && (
+    <>
+      <dialog
+        class="shot-lightbox"
+        data-shot-lightbox
+        aria-label={isFa ? "پیش‌نمایش بزرگ تصویر" : "Enlarged image preview"}
+      >
+        <div class="shot-lightbox-bar">
+          <span class="shot-lightbox-caption" data-lightbox-caption></span>
+          <div class="shot-lightbox-actions">
+            <button
+              type="button"
+              class="shot-lightbox-zoom"
+              data-lightbox-zoom
+              data-label-in={isFa ? "بزرگ‌تر +" : "Zoom +"}
+              data-label-out={isFa ? "نمای کامل −" : "Fit −"}
+            >
+              {isFa ? "بزرگ‌تر +" : "Zoom +"}
+            </button>
+            <button
+              type="button"
+              class="shot-lightbox-close"
+              data-lightbox-close
+              aria-label={isFa ? "بستن پیش‌نمایش" : "Close preview"}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <div class="shot-lightbox-body" data-lightbox-body>
+          <img
+            data-lightbox-img
+            alt={isFa ? "پیش‌نمایش بزرگ تصویر" : "Enlarged image preview"}
+          />
+        </div>
+      </dialog>
+
+      <script is:inline>
+        (function () {
+          function initArticleLightbox() {
+            var dialog = document.querySelector("[data-shot-lightbox]");
+            if (!dialog || dialog.dataset.bound === "true") return;
+            dialog.dataset.bound = "true";
+            var body = dialog.querySelector("[data-lightbox-body]");
+            var img = dialog.querySelector("[data-lightbox-img]");
+            var caption = dialog.querySelector("[data-lightbox-caption]");
+            var closeBtn = dialog.querySelector("[data-lightbox-close]");
+            var zoomBtn = dialog.querySelector("[data-lightbox-zoom]");
+            function setZoomed(state) {
+              if (!body) return;
+              body.classList.toggle("is-zoomed", state);
+              if (zoomBtn) {
+                zoomBtn.textContent = state
+                  ? zoomBtn.getAttribute("data-label-out") || "Fit −"
+                  : zoomBtn.getAttribute("data-label-in") || "Zoom +";
+              }
+              if (state) {
+                body.scrollTop = 0;
+                body.scrollLeft = 0;
+              }
+            }
+            document.querySelectorAll("[data-zoom-src]").forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                if (!img) return;
+                setZoomed(false);
+                img.src = btn.getAttribute("data-zoom-src") || "";
+                img.alt = btn.getAttribute("data-zoom-alt") || "";
+                if (caption) caption.textContent = btn.getAttribute("data-zoom-caption") || "";
+                if (typeof dialog.showModal === "function") dialog.showModal();
+              });
+            });
+            if (zoomBtn) {
+              zoomBtn.addEventListener("click", function () {
+                if (!body) return;
+                setZoomed(!body.classList.contains("is-zoomed"));
+              });
+            }
+            if (img) {
+              img.addEventListener("click", function () {
+                if (!body) return;
+                setZoomed(!body.classList.contains("is-zoomed"));
+              });
+            }
+            if (closeBtn) {
+              closeBtn.addEventListener("click", function () {
+                setZoomed(false);
+                dialog.close();
+              });
+            }
+            dialog.addEventListener("close", function () {
+              setZoomed(false);
+            });
+            dialog.addEventListener("click", function (e) {
+              if (e.target === dialog) dialog.close();
+            });
+          }
+          if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initArticleLightbox, { once: true });
+          } else {
+            initArticleLightbox();
+          }
+          document.addEventListener("astro:page-load", initArticleLightbox);
+        })();
+      </script>
+    </>
+  )}
 </BaseLayout>

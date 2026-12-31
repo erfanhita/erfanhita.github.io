@@ -2269,9 +2269,11 @@ html[dir="rtl"] .editorial-split .chapter-rule { transform-origin: right center;
   background-color: var(--surface-dark);
   color: var(--ink-onDark);
   width: min(1120px, 94vw);
-  max-height: 92vh;
+  max-height: 92dvh;
   overflow: hidden;
+  margin: auto;
 }
+body:has(.shot-lightbox[open]) { overflow: hidden; }
 .shot-lightbox::backdrop { background: rgba(7, 8, 10, 0.82); backdrop-filter: blur(8px); }
 .shot-lightbox-bar {
   display: flex;
@@ -2281,10 +2283,17 @@ html[dir="rtl"] .editorial-split .chapter-rule { transform-origin: right center;
   padding: 12px 18px;
   border-bottom: 1px solid var(--border-darkLine);
 }
-.shot-lightbox-caption { font-size: 14px; font-weight: 600; color: var(--ink-onDark); }
-.shot-lightbox-actions { display: flex; align-items: center; gap: 8px; }
+.shot-lightbox-caption {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-onDark);
+  line-height: 1.5;
+}
+.shot-lightbox-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .shot-lightbox-zoom {
-  min-height: 40px;
+  min-height: 44px;
   padding-inline: 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-darkStrong);
@@ -2293,10 +2302,11 @@ html[dir="rtl"] .editorial-split .chapter-rule { transform-origin: right center;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
 }
 .shot-lightbox-close {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid var(--border-darkStrong);
   background-color: var(--surface-darkElevated);
@@ -2304,18 +2314,44 @@ html[dir="rtl"] .editorial-split .chapter-rule { transform-origin: right center;
   font-size: 22px;
   line-height: 1;
   cursor: pointer;
+  flex-shrink: 0;
 }
 .shot-lightbox-body {
   padding: 18px;
-  max-height: calc(92vh - 70px);
+  max-height: calc(92dvh - 76px);
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.shot-lightbox-body img { max-height: calc(92vh - 110px); width: auto; max-width: 100%; border-radius: 10px; cursor: zoom-in; }
+.shot-lightbox-body img { max-height: calc(92dvh - 116px); width: auto; max-width: 100%; border-radius: 10px; cursor: zoom-in; }
 .shot-lightbox-body.is-zoomed { display: block; }
 .shot-lightbox-body.is-zoomed img { max-height: none; max-width: none; width: 160%; cursor: zoom-out; }
+@media (max-width: 640px) {
+  .shot-lightbox {
+    width: 96vw;
+    max-width: 96vw;
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+  .shot-lightbox-bar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .shot-lightbox-caption {
+    font-size: 12.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .shot-lightbox-zoom { padding-inline: 12px; font-size: 12.5px; }
+  .shot-lightbox-body { padding: 10px; max-height: calc(92dvh - 72px); }
+  .shot-lightbox-body img { max-height: calc(92dvh - 96px); border-radius: 8px; }
+  .shot-lightbox-body.is-zoomed img { width: 220%; }
+}
 
 /* ARZHIVA Vault Card */
 .vault-showcase {
@@ -2486,10 +2522,46 @@ html[dir="rtl"] .editorial-split .chapter-rule { transform-origin: right center;
   background-color: var(--surface-card);
   overflow: hidden;
 }
+.article-figure-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: inherit;
+}
+.article-figure-trigger:focus-visible {
+  outline: 2px solid var(--accent-cool);
+  outline-offset: -2px;
+}
 .article-figure img {
   display: block;
   width: 100%;
   height: auto;
+}
+.article-figure-hint {
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(23, 23, 23, 0.78);
+  color: #FAF8F4;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 180ms var(--ease-out);
+  pointer-events: none;
+}
+.article-figure-trigger:hover .article-figure-hint,
+.article-figure-trigger:focus-visible .article-figure-hint { opacity: 1; }
+@media (hover: none) {
+  .article-figure-hint { opacity: 0.92; }
 }
 .article-figure figcaption {
   padding: 12px 18px;
