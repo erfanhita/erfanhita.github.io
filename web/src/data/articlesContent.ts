@@ -229,11 +229,11 @@ export const FULL_ARTICLES: Record<
         { label: "LocalSend Protocol", href: "https://github.com/localsend/protocol", external: true },
         "-compatible transfer engine inside ",
         { label: "ARZHIVA", href: "/projects/arzhiva/" },
-        ", I tracked these failures down to four layers and solved them with physical-interface binding, bounded subnet discovery, and explicit OS permission checks.",
+        ", I tracked these failures down to four independent causes and solved them with physical-interface binding, bounded subnet discovery, and explicit OS permission checks.",
       ],
     ],
     publishedDate: "2026-12-22",
-    updatedDate: "2026-12-22",
+    updatedDate: "2026-12-31",
     readingTime: "7 min read",
     tldrHeading: "Direct Summary",
     tldrPoints: [
@@ -251,21 +251,21 @@ export const FULL_ARTICLES: Record<
             "Most local-first transfer apps follow a two-step pattern: announce peers over UDP multicast (224.0.0.167:53317), then transfer files over direct HTTP or HTTPS on port 53317.",
           ],
           [
-            "Depending on your VPN client's routing rules and DNS mode (v2ray, Hiddify, Clash, xray, or WireGuard), one or more of four failures can happen (not necessarily in one fixed order).",
+            "Depending on your VPN client's routing rules and DNS mode (v2ray, Hiddify, Clash, xray, or WireGuard) and your app's Android target SDK, one or more of four independent causes can break discovery (not in a fixed sequential order).",
           ],
         ],
         codeBlock: {
           caption: "Conceptual path split: internet traffic stays in VPN while LAN sockets bind to Wi-Fi",
-          code: "Normal internet traffic          Local Wi-Fi transfer (Send Nearby)\n-----------------------          ----------------------------------\n[App] -> [VPN Tunnel (tun0)]     [App] -> [Network.bindSocket / SocketFactory]\n      -> [Encrypted Route]             -> [Physical Wi-Fi (wlan0)]\n      -> [Public Internet]             -> [Nearby Device on 192.168.1.x:53317]",
+          code: "Normal internet traffic          Local Wi-Fi transfer (Send Nearby)\n-----------------------          ----------------------------------\n[App] -> [VPN Tunnel (tun0)]     [App] -> [Network.bindSocket / SocketFactory]\n      -> [Encrypted Route]             -> [Physical Wi-Fi (wlan0)]\n      -> [Public Internet]             -> [Router] -> [Peer 192.168.1.x:53317]",
         },
         table: {
-          caption: "Four networking layers that break peer discovery under an active VPN",
-          headers: ["Failure Layer", "What Happens Under Active Routing or Policy Rules", "Visible Symptom"],
+          caption: "Four independent causes that break peer discovery on local Wi-Fi",
+          headers: ["Cause", "What Happens Under Active Routing or Policy Rules", "Visible Symptom"],
           rows: [
             ["Tunnel Capture (tun0 / wg0)", "Default route forwards UDP multicast into the virtual tunnel", "0 nearby devices appear"],
-            ["Fake-IP Ranges (198.18.0.0/15)", "Benchmark ranges (used by some proxy fake-IP modes) pollute interface lists", "App announces an unreachable IP"],
+            ["Fake-IP Ranges (198.18.0.0/15)", "Benchmark ranges defined in RFC 2544 (cataloged in RFC 6890) pollute interface lists in fake-IP proxy modes", "App announces an unreachable IP"],
             ["Multicast Drop / AP Isolation", "Router or VPN drops multicast while direct TCP port 53317 still responds", "Manual IP works, scan stays empty"],
-            ["OS Lockdown or Missing Permission", "Android 17 denies ACCESS_LOCAL_NETWORK, or VPN sets isBypassable == false", "SecurityException or EPERM"],
+            ["OS Lockdown or Missing Permission", "Android 17 denies ACCESS_LOCAL_NETWORK (targetSdk >= 37), or VPN blocks bypassing the tunnel", "SecurityException or EPERM"],
           ],
         },
         closingParagraphs: [
@@ -282,21 +282,28 @@ export const FULL_ARTICLES: Record<
             "Never trust the first interface returned by NetworkInterface.getNetworkInterfaces(). Inside Kotlin Multiplatform (shared/), ARZHIVA defines a platform contract (LocalLanNetworkBinding) that returns real local interfaces along with each interface's IPv4 address, prefixLength (subnet mask length), and gatewayAddress.",
           ],
           [
-            "Desktop JVM code (JvmLocalLanNetworkBinding) excludes virtual tunnel names (tun0, wg0, v2ray, clash, xray, nekobox, hiddify, tailscale) and drops benchmark fake-IP addresses in 198.18.0.0/15 (used by some proxy clients such as sing-box or Clash fake-IP modes, though not by every VPN).",
+            "Desktop JVM code (JvmLocalLanNetworkBinding) excludes virtual tunnel names (tun0, wg0, v2ray, clash, xray, nekobox, hiddify, tailscale), skips link-local 169.254.0.0/16 addresses when listing own LAN interfaces, and drops benchmark fake-IP addresses in 198.18.0.0/15 (defined in RFC 2544 and cataloged in ",
+            { label: "RFC 6890", href: "https://datatracker.ietf.org/doc/html/rfc6890", external: true },
+            ", used by some proxy clients such as sing-box or Clash fake-IP modes).",
           ],
           [
-            "Android code (AndroidLocalLanNetworkBinding) queries ConnectivityManager for networks with TRANSPORT_WIFI or TRANSPORT_ETHERNET while explicitly excluding TRANSPORT_VPN and TRANSPORT_CELLULAR.",
+            "Android code (AndroidLocalLanNetworkBinding) queries ",
+            { label: "ConnectivityManager", href: "https://developer.android.com/reference/android/net/ConnectivityManager", external: true },
+            " for networks with TRANSPORT_WIFI or TRANSPORT_ETHERNET while explicitly excluding TRANSPORT_VPN and TRANSPORT_CELLULAR. Note two real-world caveats in the snippet below: cm.allNetworks is deprecated since Android 12 (API 31), so new code should track updates via registerNetworkCallback() (ARZHIVA v2.0.0 still reads allNetworks defensively), and TRANSPORT_WIFI_AWARE is a separate peer-to-peer transport that should not be assumed to support normal LAN broadcast, multicast, or subnet scans (ARZHIVA v2.0.0 currently gives it fallback score 2).",
           ],
         ],
         codeBlock: {
-          caption: "AndroidLocalLanNetworkBinding.kt — ranking physical Wi-Fi and Ethernet networks",
+          caption: "AndroidLocalLanNetworkBinding.kt — ARZHIVA v2.0.0 transport scoring (prefer registerNetworkCallback on API 31+)",
           code: "private fun allLanCandidateNetworks(cm: ConnectivityManager): List<Network> =\n    runCatching {\n        val scored = mutableListOf<Pair<Int, Network>>()\n        cm.allNetworks.forEach { network ->\n            val caps = cm.getNetworkCapabilities(network) ?: return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)) return@forEach\n            if (caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return@forEach\n            val score = when {\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> 0\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> 1\n                caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI_AWARE) -> 2\n                else -> return@forEach\n            }\n            scored.add(score to network)\n        }\n        scored.sortedBy { it.first }.map { it.second }\n    }.getOrDefault(emptyList())",
         },
         closingParagraphs: [
           [
+            "Transport checks alone do not filter fake-IP addresses; ARZHIVA inspects LinkProperties.linkAddresses and passes validated numeric IPv4 strings through isPrivateOrLinkLocalLanIp (checking isSiteLocalAddress || isLinkLocalAddress, while excluding 169.254.0.0/16 when listing own LAN interfaces). Avoid calling InetAddress.getByName() on untrusted hostnames because it triggers DNS lookups.",
+          ],
+          [
             "One Android detail also saves subtle bugs on older devices: ",
             { label: "WifiManager.MulticastLock", href: "https://developer.android.com/reference/android/net/wifi/WifiManager.MulticastLock", external: true },
-            ". Prior to Android 13 with T Extensions 7, apps had to hold a multicast lock even in the foreground to receive multicast packets reliably. From T Extensions 7 onward, the OS manages foreground multicast reception automatically, while background discovery still needs careful radio and battery handling.",
+            ". Prior to Android 13 T Extensions 7 (including Android 13 devices without T Extensions 7), apps still had to hold a multicast lock even in the foreground to receive multicast packets reliably. From T Extensions 7 onward, the OS manages foreground multicast reception automatically, while background discovery still needs careful radio and battery handling.",
           ],
         ],
       },
@@ -312,7 +319,7 @@ export const FULL_ARTICLES: Record<
         ],
         codeBlock: {
           caption: "AndroidLocalLanNetworkBinding.kt — pinning UDP discovery onto physical Wi-Fi",
-          code: "override fun bindUdpSocket(socket: DatagramSocket): Boolean {\n    if (!isVpnActive()) return false\n    val network = findPreferredLanNetwork() ?: return false\n    return runCatching {\n        network.bindSocket(socket)\n        true\n    }.getOrDefault(false)\n}",
+          code: "// Inside AndroidLocalLanNetworkBinding : JvmLocalLanNetworkBinding()\noverride fun bindUdpSocket(socket: DatagramSocket): Boolean {\n    if (!isVpnActive()) return false\n    val network = findPreferredLanNetwork() ?: return false\n    return runCatching {\n        network.bindSocket(socket)\n        true\n    }.getOrDefault(false)\n}",
         },
       },
       {
@@ -331,7 +338,9 @@ export const FULL_ARTICLES: Record<
           [
             { bold: "An important caveat: RFC1918 vs. your actual subnet. " },
             { label: "RFC 1918", href: "https://datatracker.ietf.org/doc/html/rfc1918", external: true },
-            " defines three private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). ARZHIVA's current guard (isPrivateOrLinkLocalLanIp) checks private and link-local addresses while excluding Tailscale (100.64.x.x) and loopback (127.0.0.1). If your users also reach corporate 10.x.x.x networks through a VPN, comparing the destination IP against the selected interface's real subnet (address + prefixLength) and route table is the stricter check.",
+            " defines three private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16). ARZHIVA's current guard (isPrivateOrLinkLocalLanIp) checks site-local and link-local IPv4 addresses, which naturally excludes ",
+            { label: "RFC 6598", href: "https://datatracker.ietf.org/doc/html/rfc6598", external: true },
+            " Shared Address Space (100.64.0.0/10, used by Tailscale and carrier-grade NAT), RFC 2544 benchmark fake-IP addresses (198.18.0.0/15), and loopback (127.0.0.1). If your users also reach corporate 10.x.x.x networks through a VPN, comparing the destination IP against the selected interface's real subnet (address + prefixLength) and route table is the stricter check.",
           ],
           [
             "Socket binding by itself does not replace encryption or guarantee zero external exposure. Once the destination belongs to the local Wi-Fi subnet, binding keeps transfer traffic on the local network path instead of routing it through the VPN. HTTPS/TLS and explicit peer confirmation still matter for protecting file contents.",
@@ -349,7 +358,7 @@ export const FULL_ARTICLES: Record<
         bullets: [
           [{ bold: "Per-interface multicast (224.0.0.167:53317): " }, "Pinned via IP_MULTICAST_IF onto non-tunnel interfaces."],
           [{ bold: "Directed subnet broadcast: " }, "Calculated from each interface's IP and prefix (for example, 192.168.1.255:53317) with broadcast = true."],
-          [{ bold: "Bounded unicast fallback probe: " }, "candidateSubnetHosts clamps the effective prefix (prefixLength.coerceIn(24, 30), capped at maxHosts = 512), probes hosts with a 450 ms connect timeout and 64 concurrent workers, then sends a reciprocal POST /api/localsend/v2/register reply."],
+          [{ bold: "Bounded IPv4 unicast fallback probe: " }, "candidateSubnetHosts collects ARP neighbors, default gateways, and each active IPv4 LAN interface subnet (each clamped to /24–/30, yielding up to 253 peer hosts per /24 — 254 usable minus self) under a shared global cap of maxHosts = 512 across multiple interfaces (such as Wi-Fi plus Ethernet or hotspot). It probes each candidate with GET /api/localsend/v2/info (1,200 ms connect timeout, 1,600 ms socket timeout, 2,500 ms request timeout, HTTP-to-HTTPS fallback) bounded by Semaphore(10) (OkHttp maxRequests = 12, maxRequestsPerHost = 2), then sends a reciprocal POST /api/localsend/v2/register reply to discovered peers."],
         ],
         closingParagraphs: [
           [
@@ -367,12 +376,12 @@ export const FULL_ARTICLES: Record<
             ". Access to LAN addresses is blocked by default until the app declares and requests android.permission.ACCESS_LOCAL_NETWORK at runtime.",
           ],
           [
-            "ARZHIVA targets targetSdk = 37, declares the permission in AndroidManifest.xml, and maps it on Build.VERSION.SDK_INT >= 37. Because a denied runtime permission can trigger EPERM or TCP timeouts with no VPN installed, blaming every SecurityException on VPN lockdown misleads users.",
+            "ARZHIVA sets targetSdk = 37 in android/build.gradle.kts, declares the permission in AndroidManifest.xml, and maps it on Build.VERSION.SDK_INT >= 37. In reusable helpers where targetSdk might be lower than 37, check both Build.VERSION.SDK_INT >= 37 and context.applicationInfo.targetSdkVersion >= 37, since apps targeting SDK 36 or lower keep implicit local access. Because a denied runtime permission can trigger EPERM or TCP timeouts with no VPN installed, blaming every SecurityException on VPN lockdown misleads users.",
           ],
         ],
         codeBlock: {
-          caption: "AppPermissionManifest.kt — Android 17 runtime permission mapping",
-          code: "AppPermission.LOCAL_NETWORK ->\n    if (Build.VERSION.SDK_INT >= 37) {\n        \"android.permission.ACCESS_LOCAL_NETWORK\"\n    } else {\n        null\n    }",
+          caption: "Recommended Android 17 runtime permission check (ARZHIVA v2.0.0 uses a Context-free property since targetSdk = 37)",
+          code: "// Inside a helper receiving context: Context\nfun localNetworkPermission(context: Context): String? =\n    if (Build.VERSION.SDK_INT >= 37 &&\n        context.applicationInfo.targetSdkVersion >= 37\n    ) {\n        \"android.permission.ACCESS_LOCAL_NETWORK\"\n    } else {\n        null\n    }",
         },
         table: {
           caption: "Three-state diagnostic UX separating Android 17 permission from VPN lockdown",
@@ -380,7 +389,7 @@ export const FULL_ARTICLES: Record<
           rows: [
             ["Physical LAN socket bound cleanly alongside VPN", "VPN active · Direct Wi-Fi available", "None, transfer directly"],
             ["ACCESS_LOCAL_NETWORK denied (Android 17+, targetSdk >= 37)", "Local network permission required", "Grant Nearby / Local Network permission"],
-            ["VPN enforces isBypassable == false or OS blocks direct socket", "VPN blocking direct LAN access", "Enable Allow LAN / split-tunnel in VPN"],
+            ["Direct socket bind blocked by VPN or OS policy (SecurityException / EPERM)", "VPN blocking direct LAN access", "Enable Allow LAN / split-tunnel in VPN"],
           ],
         },
       },
@@ -400,9 +409,9 @@ export const FULL_ARTICLES: Record<
           caption: "FIRST_PARTY_MEASURED status verified in ARZHIVA v2.0.0 source and unit tests",
           headers: ["Component", "Verified Status", "Scope / Caveat"],
           rows: [
-            ["VPN tunnel & fake-IP filtering", "Unit-tested in LocalSendProtocolTest inside Gradle CI", "Filters tun0, wg0, 198.18.0.0/15, and 100.64.x.x"],
-            ["Android 17 ACCESS_LOCAL_NETWORK", "Declared in AndroidManifest.xml with targetSdk = 37 and SDK >= 37 mapping", "Must be granted on Android 17 devices"],
-            ["Non-bypassable VPN detection", "Checks VpnTransportInfo.isBypassable == false + SecurityException / EPERM fallback", "Depends on VPN app setting lockdown flags"],
+            ["VPN tunnel & fake-IP filtering", "Unit-tested in LocalSendProtocolTest inside Gradle CI", "Filters tun0, wg0, 198.18.0.0/15 (RFC 2544/6890), 100.64.0.0/10 (RFC 6598); skips 169.254.0.0/16 for own interfaces"],
+            ["Android 17 ACCESS_LOCAL_NETWORK", "Declared in AndroidManifest.xml; targetSdk = 37 in android/build.gradle.kts; SDK >= 37 mapping", "Reusable helpers should check targetSdkVersion >= 37 too"],
+            ["Non-bypassable VPN detection", "Defensively reflects @SystemApi VpnTransportInfo.isBypassable inside runCatching + SecurityException / EPERM fallback", "Public SDK apps should rely primarily on real socket errors"],
             ["Private-IP vs. subnet routing", "Uses isPrivateOrLinkLocalLanIp today with prefixLength tracked per interface", "Corporate 10.x.x.x VPNs need stricter subnet matching"],
           ],
         },
@@ -423,11 +432,11 @@ export const FULL_ARTICLES: Record<
       },
       {
         q: "What happens when a VPN enables strict always-on lockdown mode?",
-        a: "Android reports isBypassable == false and blocks direct physical socket binding, so apps must surface an honest warning prompting the user to enable Allow LAN or transfer over an alternative path.",
+        a: "The VPN prevents apps from bypassing the tunnel, so direct physical socket binding can fail with SecurityException or EPERM. VpnTransportInfo.isBypassable is a restricted @SystemApi (not part of the public SDK), so standard Android apps should rely primarily on socket bind/connect failures after confirming ACCESS_LOCAL_NETWORK is granted, then prompt the user to enable Allow LAN or use an alternative transfer path.",
       },
       {
         q: "Why filter 198.18.0.0/15 and 100.64.0.0/10 when discovering local peers?",
-        a: "Proxy apps like Clash, v2ray, and Tailscale assign fake-IP and CGNAT ranges to tunnel interfaces; ignoring them prevents peer discovery from advertising unreachable virtual addresses.",
+        a: "Proxy clients in fake-IP mode expose RFC 2544 benchmark addresses (198.18.0.0/15, cataloged in RFC 6890), while Tailscale and carrier-grade NAT use RFC 6598 Shared Address Space (100.64.0.0/10); filtering them prevents peer discovery from advertising unreachable virtual addresses.",
       },
     ],
     nextLinks: [
