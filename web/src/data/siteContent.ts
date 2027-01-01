@@ -340,9 +340,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "SerpTect",
-      brandSubtitle: "Open-Source Technical SEO & Site Architecture Engine",
-      inspectLabel: "Inspect SerpTect Engine →",
-      archHeading: "Behind the Engine: Local Architecture, Isolation & Testing",
+      brandSubtitle: "Open-Source Local SEO Workspace & Automation Suite",
+      inspectLabel: "Explore SerpTect →",
+      archHeading: "How SerpTect Keeps SEO Work Organized and Private",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "SerpTect official emblem",
@@ -354,127 +354,127 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/serptect/",
       metaTitle: "SerpTect | Technical SEO Automation - Erfan Hita",
       metaDescription:
-        "Open-source Screaming Frog alternative in Python: 5-layer crawl, DOM diffs, outbound 404s, local CWV, keyword mapping, and 95-tool MCP UI.",
-      heroTitle: "SerpTect, Open-Source Screaming Frog Alternative & SEO Engine",
+        "Open-source local SEO workspace for site architecture, keywords, Search Console imports, content briefs, redirects, audits, and GEO.",
+      heroTitle: "SerpTect, Your Open-Source SEO Workspace",
       heroLead:
-        "Skip annual per-seat crawler fees and messy spreadsheets. Connect 95 MCP tools to Claude Code, Cursor, or Antigravity, click Full 5-Layer Audit in Crawl Studio, or run serptect full-audit for a 7-tab Excel workbook covering crawl graph, mobile DOM diffs, outbound 404s, local Core Web Vitals, and GEO readiness.",
+        "SerpTect brings the core parts of an SEO project into one free, local workspace. Plan site architecture, organize keywords, read Search Console exports, prepare content briefs, manage redirects, audit technical health, and check AI visibility without annual subscriptions or scattered spreadsheets.",
       oneLiner:
-        "Free open-source Screaming Frog alternative and 95-tool SEO MCP server with a 5-layer local crawl, outbound 404 checker, GSC CSV import, and bilingual EN/FA Web UI.",
+        "Free open-source local SEO workspace for site architecture, keyword planning, Search Console imports, content briefs, redirects, and technical audits.",
       statusLabel: "Open Source",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "FastAPI Web UI (108 Routes)", "95-Tool MCP Server", "SQLite Local DB", "Scrapy + Playwright", "Docker"],
+      stack: ["Python", "Bilingual Web UI", "AI Agent Support (MCP)", "Isolated Local DB", "Excel & Word Exports", "Docker"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
         src: "/images/projects/serptect-en-architecture.webp",
-        alt: "SerpTect English FastAPI Web UI displaying imported keywords CSV and site architecture keyword-mapping table",
+        alt: "SerpTect English web interface displaying imported keywords and site architecture mapping table",
       },
       metrics: [
         { value: `v${APP_VERSIONS.serptect}`, label: "Current Release" },
-        { value: "95 Tools", label: "Self-Documenting MCP" },
-        { value: "5 Layers", label: "Full-Site Audit" },
-        { value: "Apache 2.0", label: "Public License" },
+        { value: "Apache 2.0", label: "Open-Source License" },
+        { value: "EN / FA", label: "Bilingual Web UI" },
+        { value: "Local First", label: "Separate Space per Site" },
       ],
-      featuresHeading: "What SerpTect Automates for You",
-      featuresSub: "5-layer local crawl · 1-prompt AI agent setup · Zero recurring fees",
+      featuresHeading: "What You Can Manage Inside SerpTect",
+      featuresSub: "One organized workspace for strategy, content, and technical SEO",
       features: [
         {
-          title: "5-Layer Full-Site Audit & 7-Tab Excel Export",
+          title: "Site Architecture & Keyword Planning",
           detail:
-            "Combines Scrapy crawl graphs, mobile Playwright DOM diffs, optional SiteOne Rust HTTP asset checks, outbound 404 checks (lychee or built-in async httpx), Schema/GEO, and optional local Lighthouse Core Web Vitals. For example, running it on a 44-page site checks HTML, links, images over 100 KB, 27 AI bots, and template CWV in roughly 1 minute with zero API quota.",
+            "Import keyword CSV exports from tools like Semrush, Ahrefs, Keyword Planner, KWFinder, or Ubersuggest, then group terms by search intent. For example, if two blog posts aim at the same search query, SerpTect maps one clear home for each topic so pages do not compete against each other.",
         },
         {
-          title: "1-Prompt AI Agent Setup (95 MCP Tools + Custom Skills)",
+          title: "Google Search Console Without Complex Setup",
           detail:
-            "Built-in operating instructions let Claude Code, Antigravity, Cursor, and Claude Desktop run audits (including run_full_site_audit) and read your own SKILL.md checklists read-only without manual prompt coaching.",
+            "Upload exported Search Console reports directly into the dashboard with no OAuth or API keys required. Real click, impression, CTR, and position records stay separated from third-party estimates.",
         },
         {
-          title: "Full-Document JS DOM Diffs & Screaming Frog-Parity Rules",
+          title: "Redirect Planning, Site Migration & Content Pruning",
           detail:
-            "Compares complete raw HTML against mobile-rendered Playwright DOM with no 250 KB truncation. Suppose a JS page adds its H1 only after hydration—SerpTect flags it alongside 10 parity rules covering mixed content, meta refresh, viewport, OpenGraph, URL hygiene, internal nofollow, JS console errors, and robots.txt-blocked CSS/JS.",
+            "Review older articles, separate commercial pages from genuine blog posts, and decide what to keep, improve, merge, or remove. Export clean 301 and 410 redirect rules for Nginx, .htaccess, or Next.js along with spreadsheet plans.",
         },
         {
-          title: "Zero-OAuth Search Console & Keywords CSV Import",
+          title: "Competitor Analysis & Writer-Ready Content Briefs",
           detail:
-            "Upload GSC .zip/.csv exports plus Semrush, Ahrefs, Keyword Planner, KWFinder, or Ubersuggest files straight into isolated SQLite storage with automatic intent tagging.",
+            "Inspect competitor topic gaps and build clear content briefs you can read right inside the dashboard or export as clean Word documents ready to send to writers.",
         },
         {
-          title: "Outbound 404 Checker, Disavow & Regression Monitor",
+          title: "Technical Audits, Speed, Broken Links & Monitoring",
           detail:
-            "Maps broken external URLs (404/5xx) back to source Inlinks while separating WAF bot-gated codes (403/429/999). Screens toxic backlinks safely, measures TTFB and CLS hazards, and watches critical URLs for regressions.",
+            "Check HTTP status, redirects, canonical tags, mobile JavaScript rendering, broken external links, and page speed readiness in one run. Screen suspicious backlinks into a safer disavow.txt file and watch key pages for unexpected changes.",
         },
         {
-          title: "Site Architecture & AI Visibility Scoring (SchemaGeoAnalyzer)",
+          title: "AI Search Readiness (GEO) & AI Agent Integration",
           detail:
-            "Assigns every URL its primary keyword, parent-child hierarchy, live SERP proof, and action (keep, optimize, split, merge, 301, or 410) to avoid cannibalization. Scores JSON-LD @graph, /llms.txt, and 27 AI crawlers in one pass.",
+            "Review structured data, llms.txt, and robots.txt rules for AI crawlers. Connect SerpTect directly to Claude Code, Cursor, Antigravity, or Claude Desktop so your agent can work with your projects and read your own SKILL.md checklists.",
         },
       ],
-      quickStartHeading: "Quick Start in 3 Steps",
+      quickStartHeading: "Getting Started in 3 Simple Steps",
       quickStartSteps: [
         {
-          title: "Paste 1 Prompt Into Your AI Agent (or Run pip)",
+          title: "Install Locally or Ask Your AI Agent",
           detail:
-            "Tell Claude Code, Antigravity, or Cursor to clone erfanhita/serptect, run pip install -e ., and register serptect mcp-config (optionally with your own SKILL.md folder).",
+            "Follow the one-prompt setup guide on GitHub with Claude Code, Cursor, or Antigravity, or install SerpTect directly on your computer using Python.",
         },
         {
-          title: "Run a 5-Layer Full-Site Audit in One Line",
+          title: "Import Data or Run a Check",
           detail:
-            "Run serptect full-audit <url> --out ./audit-out to produce 7-tab Excel, Markdown, and JSON reports. Point SERPTECT_TOOLS_DIR at optional lychee, SiteOne, and Lighthouse binaries for Rust speed and zero-quota local CWV.",
+            "Upload Search Console and keyword spreadsheets into a project, review existing URLs and content briefs, or run a single command to inspect a live website.",
         },
         {
-          title: "Launch the Bilingual Web UI or Docker",
+          title: "Open the Web Dashboard and Export Reports",
           detail:
-            "Run serptect demo && serptect web (or docker compose up --build) on 127.0.0.1:8000, click Full 5-Layer Audit in Crawl Studio, or delete DemoTech Store whenever you add your own sites.",
+            "Launch the bilingual English and Persian dashboard locally or with Docker, explore the included sample project, and export Excel, Word, HTML, or Markdown deliverables.",
         },
       ],
-      galleryNote: "Live English LTR captures from SerpTect running on isolated synthetic DemoTech Store sample data",
+      galleryNote: "Live English interface captures from SerpTect running on the isolated DemoTech Store sample project",
       screenshots: [
         {
           src: "/images/projects/serptect-en-overview.webp",
-          alt: "SerpTect English project overview dashboard with Run First Crawl and Star on GitHub controls",
-          caption: "Project Overview & One-Click First Crawl (EN)",
+          alt: "SerpTect English project overview dashboard with workspace summaries and quick actions",
+          caption: "Project Overview & Quick Actions (EN)",
           detail:
-            "Shows page architecture totals, technical findings, tenant isolation status, and direct access to run a first crawl.",
+            "Shows project progress, page architecture summaries, technical findings, and workspace status in one view.",
         },
         {
           src: "/images/projects/serptect-en-architecture.webp",
-          alt: "SerpTect English keywords CSV import and site architecture keyword-mapping table",
-          caption: "Keywords CSV Import & Site Architecture Map (EN)",
+          alt: "SerpTect English keywords import and site architecture keyword-mapping table",
+          caption: "Keywords Import & Site Architecture Map (EN)",
           detail:
-            "Imports multi-source keyword CSVs with automatic search-intent tags above a structured parent-child URL table that prevents cannibalization.",
+            "Organizes imported keywords by search intent above a parent-child URL table that helps prevent internal keyword overlap.",
         },
         {
           src: "/images/projects/serptect-en-gsc.webp",
-          alt: "SerpTect English Google Search Console CSV import panel showing clicks, impressions, CTR, and position",
-          caption: "Search Console CSV / ZIP Import — No OAuth (EN)",
+          alt: "SerpTect English Google Search Console import panel showing clicks, impressions, CTR, and position",
+          caption: "Performance Reports — No OAuth Needed (EN)",
           detail:
-            "Loads exported Search Console Queries, Pages, and Dates into local SQLite tagged as first-party measured data so real stats never mix with estimates.",
+            "Loads exported Search Console performance reports directly on your computer while keeping real site stats separate from estimates.",
         },
         {
           src: "/images/projects/serptect-en-toolkit.webp",
-          alt: "SerpTect English Speed readiness audit, Backlink Disavow builder, and Regression Watchlist panel",
-          caption: "Speed · Disavow · Regression Monitor (EN)",
+          alt: "SerpTect English speed check, backlink disavow builder, and monitoring watchlist panel",
+          caption: "Speed · Backlink Disavow · Change Monitoring (EN)",
           detail:
-            "Measures TTFB and CLS risks, flags toxic backlink candidates for human review, and watches critical URLs for regressions.",
+            "Checks loading readiness, helps review suspicious backlinks safely, and alerts you if important pages drop or change unexpectedly.",
         },
       ],
       sections: [
         {
-          eyebrow: "Built for AI Workflows",
-          heading: "Modular Engine, CLI, MCP Server & FastAPI Workspace",
-          body: "Instead of fragile prompt chains, SerpTect separates deterministic crawling (Scrapy), Chromium DOM verification (Playwright), entity checks (SchemaGeoAnalyzer), CLI audits, and self-documenting MCP tools behind one clean bilingual FastAPI workspace.",
+          eyebrow: "Built for Complete Projects",
+          heading: "Strategy, Content, and Technical Work Together",
+          body: "Most SEO tools cover only one slice of a project, leaving you jumping between a crawler, keyword sheets, Search Console exports, redirect files, and writer documents. SerpTect connects those stages inside one consistent local dashboard, with an optional command-line interface and AI agent integration.",
         },
         {
-          eyebrow: "Provenance & Isolation",
-          heading: "Verified Data Labels, Network Safety & Per-Site Isolation",
-          body: "Every metric clearly marks its source so real Search Console stats never mix with live crawl observations or third-party estimates. Outbound network requests pass safety checks (SSRFGuard), and path guards keep each website's local SQLite database isolated on disk.",
+          eyebrow: "Trustworthy Data & Privacy",
+          heading: "Clear Data Sources and Separate Storage per Site",
+          body: "Every project stores its files and history separately on your own machine, so client work never overlaps. SerpTect also labels where each metric came from so real Search Console performance never gets confused with estimates or automated checks.",
         },
         {
-          eyebrow: "Public Code Boundary",
-          heading: "Automated CI Testing Under Apache 2.0",
-          body: "The public Apache 2.0 release ships the 5-layer engine (173 core modules, 243 Python files), CLI, Docker files, 95-tool MCP server, 108-route FastAPI Web UI, and 344 passing pytest checks (10 conditional skips without optional binaries). Private client databases and personal SEO skills stay outside Git.",
+          eyebrow: "Open-Source Scope",
+          heading: "Free Under Apache 2.0, Ready for Daily Work",
+          body: "SerpTect publishes its core workspace, web dashboard, exports, and automated checks openly on GitHub under Apache 2.0. Optional external tools can be added for faster asset audits or local Core Web Vitals checks, while personal checklists and client databases stay private outside Git.",
         },
       ],
       relatedLinks: [
@@ -483,39 +483,35 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "Python SEO Automation →", href: "/seo/automation/" },
       ],
       licensingNote:
-        "SerpTect is open-source software licensed under Apache 2.0 on GitHub. If it saves you time on technical SEO audits or AI agent workflows, leaving a Star on GitHub helps other engineers and SEOs find the project.",
+        "SerpTect is free, open-source software under Apache 2.0 on GitHub. If it helps your SEO projects run more smoothly, leaving a Star on GitHub helps other teams discover it.",
       externalLinks: [
-        { label: "Star & Inspect SerpTect on GitHub ↗", href: "https://github.com/erfanhita/serptect" },
-        { label: "View GitHub Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/latest" },
+        { label: "Star & Explore SerpTect on GitHub ↗", href: "https://github.com/erfanhita/serptect" },
+        { label: "View Latest Release Notes ↗", href: "https://github.com/erfanhita/serptect/releases/latest" },
       ],
       faq: [
         {
-          q: "Can Claude Code, Antigravity, or Cursor run SerpTect without manual explanation?",
-          a: "Connected agents discover workflows automatically because SerpTect embeds operating instructions directly on its MCP server and exposes get_ai_quickstart_guide with provenance rules and safety checks.",
+          q: "Is SerpTect only a website crawler?",
+          a: "No. Crawling and technical audits are only one part of SerpTect. It also manages keyword research, site architecture, Search Console imports, redirect planning, article pruning, competitor gaps, content briefs, backlink disavow files, change monitoring, and AI search checks.",
         },
         {
-          q: "Do I need Google Cloud OAuth credentials to view Search Console data?",
-          a: "Exporting a .zip or .csv file from Google Search Console (Performance → Export → Download CSV) and importing it via the Web UI or serptect gsc import works with zero OAuth setup.",
+          q: "Do I need programming skills to use SerpTect?",
+          a: "You can work inside the bilingual web dashboard for most day-to-day tasks. If you already use AI coding assistants like Claude Code, Cursor, or Antigravity, the repository also includes a one-prompt setup guide.",
         },
         {
-          q: "Can I connect my own custom SKILL.md checklists?",
-          a: "Passing --skills-dir to serptect mcp-config or setting SERPTECT_GLOBAL_SKILLS_DIR lets your AI agent read personal skills read-only without copying them into the repository.",
+          q: "Do I need Google Cloud OAuth to analyze Search Console data?",
+          a: "No. Export a CSV or ZIP report from Google Search Console and upload it straight into SerpTect with no API keys or OAuth setup.",
         },
         {
-          q: "Does SerpTect replace paid backlink or search volume databases?",
-          a: "SerpTect replaces recurring local crawler seats, spreadsheet mapping, and GEO/speed checks; for global backlink indexes or third-party volumes, import CSV exports from Ahrefs, Semrush, or GSC.",
+          q: "Does SerpTect replace tools like Semrush or Ahrefs?",
+          a: "No. SerpTect does not maintain a global backlink index or search volume database. Export CSV files from those platforms or Search Console and bring them into SerpTect to organize, map, audit, and report.",
         },
         {
-          q: "How does SerpTect isolate data when auditing multiple client websites on one machine?",
-          a: "Each website lives inside its own isolated SQLite file (tenants/<slug>/data/tenant_seo.db), preventing lock contention and keeping queries, crawl diffs, and reports strictly separated.",
+          q: "Can I use SerpTect for several different client websites safely?",
+          a: "Yes. Each website lives in its own separate local workspace and database on your computer, keeping data, exports, and audit history isolated.",
         },
         {
-          q: "Do I have to install lychee, SiteOne, or Lighthouse to run SerpTect?",
-          a: "No. Scrapy, Playwright, SchemaGeoAnalyzer, and built-in async httpx link checking run out of the box. Optional open-source binaries add Rust HTTP speed checks and zero-quota local Lighthouse scores when placed on PATH or in SERPTECT_TOOLS_DIR.",
-        },
-        {
-          q: "What happens if an AI coding agent tries to delete tenant records via MCP?",
-          a: "Destructive MCP operations enforce explicit confirm=True safety gates so accidental or unreviewed agent calls cannot wipe stored crawl snapshots or architecture plans.",
+          q: "How do custom checklists and AI agents work with SerpTect?",
+          a: "You can connect your own folder of SKILL.md checklists in read-only mode. Connected AI agents follow those guidelines automatically without copying or modifying your personal files.",
         },
       ],
     },
@@ -1253,9 +1249,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
     {
       slug: "serptect",
       name: "سرپتکت (SerpTect)",
-      brandSubtitle: "ابزار بررسی سئو سایت، سئو تکنیکال و معماری سایت",
-      inspectLabel: "بررسی ابزار سرپتکت ←",
-      archHeading: "جزئیات فنی: ساختار ماژولار، جداسازی هر سایت و تست خودکار",
+      brandSubtitle: "محیط کاری متن‌باز برای مدیریت و اتوماسیون سئو",
+      inspectLabel: "آشنایی با سرپتکت ←",
+      archHeading: "سرپتکت چطور کارهای سئو را منظم و امن نگه می‌دارد؟",
       logo: {
         src: "/images/projects/serptect-logo.svg",
         alt: "لوگوی سرپتکت",
@@ -1267,127 +1263,127 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/serptect/",
       metaTitle: "سرپتکت | ابزار بررسی و اتوماسیون سئو - عرفان هیتا",
       metaDescription:
-        "جایگزین متن‌باز Screaming Frog با پایتون؛ کرال ۵ لایه، مقایسه DOM، لینک‌های ۴۰۴ خروجی، CWV محلی، معماری سایت و پنل فارسی.",
-      heroTitle: "سرپتکت، جایگزین متن‌باز Screaming Frog و موتور کرال ۵ لایه سئو",
+        "سرپتکت؛ ابزار متن‌باز مدیریت و اتوماسیون سئو شامل معماری سایت، کلمات کلیدی، سرچ کنسول، بریف محتوا، ریدایرکت، ممیزی فنی و GEO.",
+      heroTitle: "سرپتکت، محیط کاری یکپارچه و متن‌باز برای سئو",
       heroLead:
-        "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، ۹۵ ابزار MCP را با یک پرامپت به هوش مصنوعی کدنویسی خود وصل کنید، در پنل Crawl Studio دکمه Full 5-Layer Audit را بزنید یا دستور serptect full-audit را اجرا کنید تا فایل اکسل ۷ شیتی، مقایسه DOM، لینک‌های ۴۰۴ خروجی، Core Web Vitals محلی و امتیاز GEO را روی سیستم خودتان بگیرید.",
+        "سرپتکت بخش‌های اصلی یک پروژه سئو را در یک محیط کاری رایگان و روی سیستم خودتان جمع می‌کند. از معماری سایت، دسته‌بندی کلمات کلیدی و سرچ کنسول تا بریف محتوا، ریدایرکت، ممیزی فنی و آمادگی هوش مصنوعی، همه‌چیز در یک پنل دوزبانه است.",
       oneLiner:
-        "جایگزین رایگان و متن‌باز Screaming Frog با سرور MCP دارای ۹۵ ابزار، کرال ۵ لایه محلی، بررسی لینک‌های خروجی، تحلیل سرچ کنسول بدون OAuth و پنل وب فارسی و انگلیسی.",
+        "ابزار سئو رایگان و متن‌باز برای معماری سایت، تحقیق کلمات کلیدی، سرچ کنسول، بریف محتوا، مدیریت ریدایرکت‌ها و ممیزی فنی روی سیستم خودتان.",
       statusLabel: "متن‌باز",
       statusTone: "dev",
       sourceLabel: "مجوز Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "پنل وب FastAPI (۱۰۸ مسیر)", "سرور MCP (۹۵ ابزار)", "SQLite محلی", "Scrapy + Playwright", "Docker"],
+      stack: ["Python", "پنل وب فارسی و انگلیسی", "اتصال به هوش مصنوعی (MCP)", "دیتابیس محلی مجزا", "خروجی اکسل و Word", "Docker"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
         src: "/images/projects/serptect-fa-architecture.webp",
-        alt: "نمای فارسی پنل وب سرپتکت شامل جدول تحقیق کلمات کلیدی (CSV) و ساختار صفحات سایت",
+        alt: "نمای فارسی پنل وب سرپتکت شامل جدول تحقیق کلمات کلیدی و ساختار صفحات سایت",
       },
       metrics: [
         { value: `v${APP_VERSIONS.serptect}`, label: "نسخه فعلی" },
-        { value: "۹۵ ابزار", label: "سرور MCP خودتوضیح" },
-        { value: "۵ لایه", label: "ممیزی کامل سایت" },
-        { value: "Apache 2.0", label: "مجوز عمومی" },
+        { value: "Apache 2.0", label: "مجوز متن‌باز" },
+        { value: "فارسی / انگلیسی", label: "پنل وب دوزبانه" },
+        { value: "اجرای محلی", label: "فضای مجزا برای هر سایت" },
       ],
-      featuresHeading: "سرپتکت چه کارهایی را برای شما خودکار می‌کند؟",
-      featuresSub: "ممیزی ۵ لایه محلی · راه‌اندازی با ۱ پرامپت هوش مصنوعی · بدون هزینه اشتراک",
+      featuresHeading: "در سرپتکت چه کارهایی را می‌توانید انجام دهید؟",
+      featuresSub: "یک محیط منظم برای استراتژی، محتوا و بخش فنی سئو",
       features: [
         {
-          title: "ممیزی ۵ لایه کل سایت و خروجی اکسل ۷ شیتی",
+          title: "معماری سایت و برنامه‌ریزی کلمات کلیدی",
           detail:
-            "گراف کرال Scrapy، مقایسه موبایلی Playwright، بررسی فایل‌های ثابت SiteOne (اختیاری)، لینک‌های ۴۰۴ خروجی (lychee یا httpx داخلی)، GEO و Lighthouse محلی (اختیاری) را ترکیب می‌کند و فایل‌های audit_report.xlsx، Markdown و JSON ساختارمند می‌سازد.",
+            "فایل‌های CSV کلمات کلیدی را از ابزارهایی مانند Semrush، Ahrefs، Keyword Planner، KWFinder و Ubersuggest وارد کنید. سرپتکت آن‌ها را بر اساس نیت جستجو دسته‌بندی می‌کند و برای هر صفحه اصلی یا فرعی یک کلمه کلیدی مشخص می‌گذارد تا دو صفحه با هم رقابت نکنند.",
         },
         {
-          title: "اتصال به هوش مصنوعی سئو در ۱ پرامپت (۹۵ ابزار MCP)",
+          title: "تحلیل سرچ کنسول بدون تنظیمات پیچیده",
           detail:
-            "راهنمای داخلی سرور MCP باعث می‌شود Claude Code، Antigravity، Cursor و Claude Desktop بدون توضیح اضافه با سرپتکت (از جمله ابزار run_full_site_audit) کار کنند و اسکیل‌های شخصی (SKILL.md) شما را فقط‌به‌صورت خواندنی بخوانند.",
+            "فایل خروجی سرچ کنسول گوگل را مستقیم داخل پنل آپلود کنید، بدون اینکه نیاز به OAuth یا کلید API داشته باشید. آمار واقعی کلیک، ایمپرشن، نرخ کلیک (CTR) و جایگاه همیشه از تخمین ابزارهای دیگر جدا می‌ماند.",
         },
         {
-          title: "مقایسه کامل DOM و ۱۰ قانون تازه هم‌سطح Screaming Frog",
+          title: "مدیریت ریدایرکت، انتقال سایت و بررسی مقالات قدیمی",
           detail:
-            "HTML خام کامل را بدون برش ۲۵۰ کیلوبایت با خروجی موبایلی Playwright مقایسه می‌کند. خطاهای Mixed Content، ریدایرکت Meta Refresh، نبود Viewport و OpenGraph، بهداشت URL، لینک‌های داخلی nofollow، خطای کنسول جاوااسکریپت و فایل‌های مسدودشده در robots.txt را هم ثبت می‌کند.",
+            "صفحات قدیمی و مقالات وبلاگ را بررسی کنید، صفحات تجاری را از مطالب آموزشی جدا نمایید و برای هر آدرس تصمیم بگیرید بماند، بهبود یابد، ادغام شود یا حذف گردد. قوانین ریدایرکت ۳۰۱ و ۴۱۰ نیز به‌صورت فایل آماده برای سرور و اکسل اجرایی ساخته می‌شود.",
         },
         {
-          title: "تحلیل سرچ کنسول و وارد کردن CSV کلمات کلیدی بدون OAuth",
+          title: "تحلیل رقبا و بریف محتوای آماده برای نویسنده",
           detail:
-            "خروجی‌های .zip و .csv سرچ کنسول و فایل‌های Semrush، Ahrefs، Keyword Planner، KWFinder و Ubersuggest را مستقیم در دیتابیس ایزوله هر سایت وارد می‌کند.",
+            "ساختار و کمبودهای محتوایی رقبا را بررسی کنید و بریف محتوای مرتب بسازید. متن بریف را می‌توانید مستقیم داخل پنل ببینید یا به‌صورت فایل Word راست‌به‌چپ و آماده ارسال به نویسنده دانلود کنید.",
         },
         {
-          title: "لینک‌های ۴۰۴ خروجی، رد لینک اسپم (Disavow) و هشدار افت سئو",
+          title: "ممیزی فنی، سرعت، لینک‌های شکسته و پایش افت",
           detail:
-            "لینک‌های خراب خارجی (404/5xx) را همراه با صفحات مبدا (Inlinks) مشخص می‌کند و خطاهای WAF (403/429/999) را جدا نگه می‌دارد. دامنه‌های معتبر را در فایل disavow.txt محافظت می‌کند و افت صفحات کلیدی را هشدار می‌دهد.",
+            "وضعیت صفحات، مقایسه HTML خام با نسخه رندرشده در مرورگر، سرعت، لینک‌های شکسته خارجی و خطاهای ریدایرکت را یکجا بررسی کنید. همچنین می‌توانید لینک‌های مشکوک را برای ساخت فایل ایمن رد لینک (disavow.txt) پالایش کنید و برای افت ناگهانی صفحات مهم هشدار بگیرید.",
         },
         {
-          title: "معماری سایت بدون کنیبالیزیشن و امتیازدهی هوش مصنوعی (GEO)",
+          title: "آمادگی برای هوش مصنوعی (GEO) و اتصال به ایجنت‌ها",
           detail:
-            "برای هر صفحه از سایت کلمه کلیدی اصلی، جایگاه والد و فرزند، شواهد SERP و اقدام نهایی (حفظ، بهینه‌سازی، ادغام، ریدایرکت ۳۰۱ یا حذف ۴۱۰) را مشخص می‌کند. اسکیما JSON-LD، فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی را هم می‌سنجد.",
+            "اسکیما، فایل معرفی سایت برای هوش مصنوعی (llms.txt) و دسترسی ربات‌های AI را در robots.txt بررسی کنید. سرپتکت مستقیم به Claude Code، Cursor، Antigravity و Claude Desktop متصل می‌شود تا بتواند بر اساس چک‌لیست‌های شخصی شما (SKILL.md) کار کند.",
         },
       ],
-      quickStartHeading: "شروع سریع در ۳ قدم",
+      quickStartHeading: "شروع کار در سه قدم ساده",
       quickStartSteps: [
         {
-          title: "اتصال با ۱ پرامپت هوش مصنوعی یا نصب سبک",
+          title: "سرپتکت را نصب کنید یا به هوش مصنوعی بسپارید.",
           detail:
-            "از پرامپت آماده داخل صفحه گیت‌هاب استفاده کنید تا هوش مصنوعی سرپتکت را کلون و نصب کند، یا خودتان دستور pip install -e . را اجرا کنید.",
+            "از راهنمای یک‌خطی صفحه گیت‌هاب با Claude Code، Cursor یا Antigravity استفاده کنید یا سرپتکت را مستقیم با پایتون روی سیستم خودتان نصب کنید.",
         },
         {
-          title: "اجرای ممیزی ۵ لایه کل سایت با یک دستور",
+          title: "داده‌های پروژه را وارد کنید یا بررسی سایت را بزنید.",
           detail:
-            "با دستور serptect full-audit <url> --out ./audit-out فایل اکسل ۷ شیتی، گزارش Markdown و JSON بگیرید. اگر باینری‌های اختیاری lychee، SiteOne و Lighthouse را در SERPTECT_TOOLS_DIR بگذارید، تست سرعت محلی هم فعال می‌شود.",
+            "خروجی سرچ کنسول و فایل کلمات کلیدی را داخل یک پروژه آپلود کنید، وضعیت صفحات و بریف‌ها را ببینید یا یک بررسی کامل روی سایت اجرا کنید.",
         },
         {
-          title: "اجرای پنل وب فارسی یا Docker",
+          title: "پنل وب دوزبانه را باز کنید و گزارش بگیرید.",
           detail:
-            "با serptect demo و serptect web --lang fa (یا docker compose up --build) پنل روی 127.0.0.1:8000 باز می‌شود و می‌توانید در Crawl Studio دکمه Full 5-Layer Audit را بزنید.",
+            "پنل فارسی و انگلیسی را روی سیستم خودتان یا با Docker بالا بیاورید، پروژه نمونه را ببینید و در پایان خروجی اکسل، Word، HTML یا Markdown دریافت کنید.",
         },
       ],
-      galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت روی داده‌های نمونه ایزوله DemoTech Store",
+      galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت روی پروژه نمونه ایزوله DemoTech Store",
       screenshots: [
         {
           src: "/images/projects/serptect-fa-overview.webp",
-          alt: "نمای کلی داشبورد فارسی سرپتکت شامل دکمه اجرای اولین کرال و استار در گیت‌هاب",
-          caption: "نمای کلی پروژه و شروع کرال",
+          alt: "نمای کلی داشبورد فارسی سرپتکت شامل خلاصه وضعیت پروژه و دسترسی سریع",
+          caption: "نمای کلی پروژه و دسترسی سریع",
           detail:
-            "خلاصه صفحات معماری، یافته‌های فنی و جداسازی پروژه‌ها در دیتابیس SQLite جداگانه نمایش داده می‌شود.",
+            "خلاصه وضعیت صفحات معماری، یافته‌های فنی و بخش‌های فعال پروژه در یک نگاه نمایش داده می‌شود.",
         },
         {
           src: "/images/projects/serptect-fa-architecture.webp",
-          alt: "نمای فارسی جدول وارد کردن فایل CSV کلمات کلیدی و ساختار صفحات سایت در سرپتکت",
-          caption: "تحقیق کلمات کلیدی (CSV) و معماری سایت",
+          alt: "نمای فارسی بخش وارد کردن کلمات کلیدی و جدول معماری صفحات سایت در سرپتکت",
+          caption: "کلمات کلیدی و نقشه معماری سایت",
           detail:
-            "کلمات کلیدی با تشخیص خودکار نیت جستجو بالای جدول ساختار والد و فرزند صفحات سایت دسته‌بندی می‌شوند تا از هم‌پوشانی و کنیبالیزیشن جلوگیری شود.",
+            "کلمات کلیدی بر اساس نیت جستجو بالای جدول ساختار والد و فرزند صفحات مرتب می‌شوند تا از هم‌پوشانی و رقابت داخلی صفحات جلوگیری شود.",
         },
         {
           src: "/images/projects/serptect-fa-gsc.webp",
-          alt: "بخش تحلیل آمار سرچ کنسول فارسی با وارد کردن فایل CSV یا ZIP بدون نیاز به OAuth",
+          alt: "بخش تحلیل آمار سرچ کنسول فارسی با آپلود مستقیم فایل خروجی بدون نیاز به OAuth",
           caption: "تحلیل سرچ کنسول بدون OAuth",
           detail:
-            "خروجی‌های Queries، Pages و Dates سرچ کنسول مستقیم با برچسب «داده واقعی سایت» وارد می‌شوند تا با تخمین ابزارهای دیگر قاطی نشوند.",
+            "آمار واقعی سرچ کنسول با برچسب مجزا روی سیستم خودتان ذخیره می‌شود تا با تخمین ابزارهای دیگر اشتباه نشود.",
         },
         {
           src: "/images/projects/serptect-fa-toolkit.webp",
-          alt: "ابزار بررسی سرعت، ساخت فایل رد لینک‌های اسپم (disavow.txt) و پایش تغییرات در پنل فارسی سرپتکت",
+          alt: "بخش بررسی سرعت، ساخت فایل رد لینک اسپم و پایش تغییرات در پنل فارسی سرپتکت",
           caption: "سرعت · رد لینک اسپم · پایش تغییرات",
           detail:
-            "زمان پاسخ سرور و ریسک CLS را می‌سنجد، لینک‌های مشکوک را برای بررسی انسانی جدا می‌کند و افت صفحات کلیدی را هشدار می‌دهد.",
+            "وضعیت سرعت صفحه را می‌سنجد، لینک‌های مشکوک را برای بررسی انسانی جدا می‌کند و افت صفحات کلیدی را هشدار می‌دهد.",
         },
       ],
       sections: [
         {
-          eyebrow: "طراحی‌شده برای کار با هوش مصنوعی",
-          heading: "موتور ماژولار، CLI، سرور MCP و پنل وب دوزبانه",
-          body: "به‌جای پرامپت‌های شکننده، سرپتکت کارهای کرال (Scrapy)، بررسی رندر مرورگر (Playwright)، تحلیل اسکیما و GEO و ابزارهای MCP را در یک ساختار تمیز پایتونی و پنل وب فارسی و انگلیسی کنار هم قرار می‌دهد.",
+          eyebrow: "ساخته‌شده برای کار واقعی",
+          heading: "استراتژی، محتوا و بخش فنی در یک محیط یکپارچه",
+          body: "بسیاری از ابزارهای سئو فقط یک تکه از کار را پوشش می‌دهند و شما را بین فایل‌های اکسل، خروجی سرچ کنسول، برنامه کرال، لیست ریدایرکت‌ها و فایل‌های نویسنده جابه‌جا می‌کنند. سرپتکت این مراحل را در یک پنل وب منظم کنار هم قرار می‌دهد و کنار آن امکان کار با ترمینال و دستیارهای هوش مصنوعی را نیز فراهم می‌کند.",
         },
         {
-          eyebrow: "اصالت داده و امنیت",
-          heading: "تفکیک داده واقعی از تخمین، امنیت شبکه و جداسازی هر سایت",
-          body: "سرپتکت آمار واقعی سرچ کنسول را از داده‌های کرال زنده و تخمین ابزارهای دیگر جدا نگه می‌دارد تا اعداد اشتباهی قاطی نشوند. درخواست‌های شبکه از فیلتر امنیتی (SSRFGuard) عبور می‌کنند و هر وب‌سایت دیتابیس SQLite کاملاً جداگانه روی سیستم دارد.",
+          eyebrow: "دقت داده و حریم خصوصی",
+          heading: "جداسازی داده واقعی از تخمین و استقلال هر پروژه",
+          body: "اطلاعات و تاریخچه هر وب‌سایت به‌صورت جداگانه روی سیستم خودتان نگهداری می‌شود تا داده هیچ دو پروژه‌ای با هم تداخل پیدا نکند. علاوه بر این، منبع هر عدد مشخص است تا آمار واقعی سرچ کنسول با تخمین‌ها یا بررسی‌های خودکار مخلوط نشود.",
         },
         {
           eyebrow: "مرزبندی انتشار عمومی",
-          heading: "تست خودکار CI با مجوز Apache 2.0",
-          body: "در نسخه عمومی گیت‌هاب موتور ۵ لایه (۱۷۳ ماژول هسته و ۲۴۳ فایل پایتون)، CLI، فایل‌های Docker، سرور MCP با ۹۵ ابزار، پنل وب ۱۰۸ مسیری و ۳۴۴ تست پاس‌شده pytest (و ۱۰ تست شرطی بدون ابزارهای اختیاری) منتشر شده‌اند. دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی خارج از گیت باقی مانده‌اند.",
+          heading: "رایگان با مجوز Apache 2.0 و قابل توسعه در تیم",
+          body: "هسته اصلی، پنل وب دوزبانه، خروجی‌های اکسل و Word و تست‌های خودکار سرپتکت به‌صورت متن‌باز روی گیت‌هاب منتشر شده‌اند. در صورت نیاز می‌توانید ابزارهای اختیاری برای بررسی سریع‌تر فایل‌های سایت یا سنجش محلی سرعت اضافه کنید، اما اطلاعات مشتریان و چک‌لیست‌های شخصی همیشه خارج از گیت باقی می‌مانند.",
         },
       ],
       relatedLinks: [
@@ -1396,7 +1392,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         { label: "اتوماسیون سئو با پایتون ←", href: "/fa/seo/automation/" },
       ],
       licensingNote:
-        "سرپتکت به‌صورت یک ابزار سئو رایگان و متن‌باز با مجوز Apache 2.0 روی گیت‌هاب منتشر شده است. اگر این ابزار زمان کار شما را کم کرد، ثبت یک Star در گیت‌هاب به دیده‌شدن پروژه کمک می‌کند.",
+        "سرپتکت یک ابزار سئو رایگان و متن‌باز با مجوز Apache 2.0 روی گیت‌هاب است. اگر در پروژه‌های شما کار را ساده‌تر کرد، ثبت یک Star در گیت‌هاب به دیده‌شدن آن کمک می‌کند.",
       externalLinks: [
         { label: "راهنمای فارسی و پرامپت AI در گیت‌هاب ↗", href: "https://github.com/erfanhita/serptect/blob/main/docs/README.fa.md" },
         { label: "استار و مشاهده کد منبع (Apache 2.0) ↗", href: "https://github.com/erfanhita/serptect" },
@@ -1404,32 +1400,28 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       ],
       faq: [
         {
-          q: "هوش مصنوعی مثل Claude Code یا Antigravity چطور سرپتکت را بدون توضیح اضافه اجرا می‌کند؟",
-          a: "سرور MCP سرپتکت راهنمای عملیاتی داخلی و ابزار get_ai_quickstart_guide دارد؛ مثلاً به‌محض اتصال، ایجنت ابزارها، قوانین اصالت داده و روش اجرا را خودش می‌خواند و شروع به کار می‌کند.",
+          q: "آیا سرپتکت فقط یک ابزار کرال سایت است؟",
+          a: "خیر. کرال و ممیزی فنی تنها بخشی از سرپتکت است. این ابزار کارهایی مانند تحقیق کلمات کلیدی، معماری سایت، تحلیل سرچ کنسول، مدیریت ریدایرکت‌ها، بررسی مقالات قدیمی، تحلیل رقبا، تولید بریف محتوا، ساخت فایل رد لینک اسپم، پایش تغییرات و آمادگی برای هوش مصنوعی را نیز در یک محیط واحد انجام می‌دهد.",
         },
         {
-          q: "برای تحلیل سرچ کنسول در سرپتکت نیاز به تنظیم OAuth یا کلید API گوگل هست؟",
-          a: "خروجی .zip یا .csv را مستقیم از سرچ کنسول دانلود کنید و از طریق پنل وب یا دستور serptect gsc import بدون هیچ تنظیم OAuth وارد نمایید.",
+          q: "آیا برای کار با سرپتکت باید برنامه‌نویسی بلد باشم؟",
+          a: "خیر. بیشتر کارهای روزمره از طریق پنل وب فارسی و انگلیسی انجام می‌شود. اگر با دستیارهای هوش مصنوعی مانند Claude Code، Cursor یا Antigravity کار می‌کنید، راهنمای راه‌اندازی با یک پرامپت نیز در گیت‌هاب قرار دارد.",
         },
         {
-          q: "اتصال اسکیل‌های شخصی (SKILL.md) به سرپتکت چطور انجام می‌شود؟",
-          a: "با متغیر SERPTECT_GLOBAL_SKILLS_DIR یا فلگ --skills-dir در دستور serptect mcp-config، هوش مصنوعی اسکیل‌های شما را فقط‌به‌صورت خواندنی می‌خواند و داخل مخزن کپی نمی‌کند.",
+          q: "آیا برای تحلیل سرچ کنسول نیاز به تنظیم OAuth یا کلید API گوگل هست؟",
+          a: "خیر. کافی است فایل خروجی سرچ کنسول را دانلود کنید و مستقیم داخل پنل سرپتکت آپلود کنید.",
         },
         {
-          q: "آیا سرپتکت جایگزین دیتابیس بک‌لینک یا حجم جستجوی Semrush و Ahrefs است؟",
-          a: "سرپتکت جایگزین هزینه‌های کرالر محلی، فایل‌های اکسل معماری و بررسی سرعت و GEO می‌شود؛ برای حجم جستجو یا بک‌لینک می‌توانید خروجی CSV ابزارهای دیگر را وارد کنید.",
+          q: "آیا سرپتکت جایگزین ابزارهایی مانند Semrush یا Ahrefs می‌شود؟",
+          a: "خیر. سرپتکت بانک ابری بک‌لینک یا حجم جستجو نگه نمی‌دارد. شما می‌توانید خروجی CSV آن ابزارها یا سرچ کنسول را وارد سرپتکت کنید تا کار دسته‌بندی، معماری، بررسی و گزارش‌سازی را منظم‌تر انجام دهید.",
         },
         {
-          q: "اگر چند سایت مشتری روی یک سیستم بررسی شوند، داده‌ها قاطی می‌شوند؟",
-          a: "هر سایت در فایل دیتابیس SQLite اختصاصی خودش (tenants/<slug>/data/tenant_seo.db) نگهداری می‌شود تا نتایج کرال، گزارش‌ها و کلمات کلیدی هیچ دو پروژه‌ای با هم تداخل نکنند.",
+          q: "اگر چند سایت مختلف را روی یک سیستم مدیریت کنم، اطلاعاتشان قاطی می‌شود؟",
+          a: "خیر. هر سایت فضای کاری و دیتابیس مستقل خودش را روی سیستم شما دارد و گزارش‌ها، کلمات کلیدی و تاریخچه بررسی آن کاملاً جدا نگه داشته می‌شود.",
         },
         {
-          q: "آیا برای اجرای سرپتکت نصب ابزارهای lychee، SiteOne و Lighthouse اجباری است؟",
-          a: "خیر. موتورهای داخلی Scrapy، Playwright، SchemaGeoAnalyzer و بررسی لینک‌های خارجی با httpx بدون هیچ فایل اضافه‌ای اجرا می‌شوند. قرار دادن باینری‌های اختیاری در مسیر PATH یا متغیر SERPTECT_TOOLS_DIR فقط سرعت بررسی فایل‌های ثابت و امتیاز محلی Lighthouse را اضافه می‌کند.",
-        },
-        {
-          q: "اگر ایجنت هوش مصنوعی به‌اشتباه دستور حذف داده را از طریق MCP بزند چه می‌شود؟",
-          a: "ابزارهای حساس و حذفی روی سرور MCP تنها با تأیید صریح confirm=True اجرا می‌شوند تا یک فراخوانی ناخواسته نتواند سوابق کرال یا نقشه معماری سایت را پاک کند.",
+          q: "هوش مصنوعی و چک‌لیست‌های شخصی چطور به سرپتکت وصل می‌شوند؟",
+          a: "شما می‌توانید پوشه چک‌لیست‌های شخصی خودتان (SKILL.md) را به‌صورت فقط‌خواندنی به سرپتکت معرفی کنید. در این حالت، ایجنت هوش مصنوعی طبق استاندارد خودتان کار می‌کند بدون اینکه فایل‌های شما را تغییر دهد یا داخل مخزن کپی کند.",
         },
       ],
     },
