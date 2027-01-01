@@ -1,8 +1,31 @@
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-function catmullRomToPath(pts: Array<[number, number]>, tension = 0.54): string {
-  if (pts.length < 2) return "";
+interface CurveSample {
+  s: number;
+  x: number;
+  y: number;
+  maxY: number;
+  ang: number;
+}
+
+interface SampledCurve {
+  d: string;
+  totalLen: number;
+  samples: CurveSample[];
+}
+
+function buildCatmullRomCurve(
+  pts: Array<[number, number]>,
+  tension = 0.54,
+  stepsPerSeg = 14,
+  collectSamples = true
+): SampledCurve {
+  if (pts.length < 2) return { d: "", totalLen: 0, samples: [] };
   let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  let totalLen = 0;
+  let maxY = pts[0][1];
+  const samples: CurveSample[] = [];
+
   for (let i = 0; i < pts.length - 1; i++) {
     const p0 = pts[i - 1] || pts[i];
     const p1 = pts[i];
@@ -12,16 +35,74 @@ function catmullRomToPath(pts: Array<[number, number]>, tension = 0.54): string 
     const c1y = p1[1] + ((p2[1] - p0[1]) / 6) * tension * 2;
     const c2x = p2[0] - ((p3[0] - p1[0]) / 6) * tension * 2;
     const c2y = p2[1] - ((p3[1] - p1[1]) / 6) * tension * 2;
+
     d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+
+    let prevX = p1[0];
+    let prevY = p1[1];
+    if (collectSamples && i === 0) {
+      const dx0 = 3 * (c1x - p1[0]);
+      const dy0 = 3 * (c1y - p1[1]);
+      const ang0 = (Math.atan2(dy0, dx0) * 180) / Math.PI - 45;
+      samples.push({ s: 0, x: prevX, y: prevY, maxY, ang: ang0 });
+    }
+
+    for (let step = 1; step <= stepsPerSeg; step++) {
+      const t = step / stepsPerSeg;
+      const u = 1 - t;
+      const u2 = u * u;
+      const t2 = t * t;
+      const x = u2 * u * p1[0] + 3 * u2 * t * c1x + 3 * u * t2 * c2x + t2 * t * p2[0];
+      const y = u2 * u * p1[1] + 3 * u2 * t * c1y + 3 * u * t2 * c2y + t2 * t * p2[1];
+      totalLen += Math.hypot(x - prevX, y - prevY);
+      if (y > maxY) maxY = y;
+      if (collectSamples) {
+        const dx = 3 * u2 * (c1x - p1[0]) + 6 * u * t * (c2x - c1x) + 3 * t2 * (p2[0] - c2x);
+        const dy = 3 * u2 * (c1y - p1[1]) + 6 * u * t * (c2y - c1y) + 3 * t2 * (p2[1] - c2y);
+        const ang = (Math.atan2(dy, dx) * 180) / Math.PI - 45;
+        samples.push({ s: totalLen, x, y, maxY, ang });
+      }
+      prevX = x;
+      prevY = y;
+    }
   }
-  return d;
+
+  return { d, totalLen, samples };
 }
 
-function buildOffsetPath(
+function cubicBezierLength(
+  x0: number,
+  y0: number,
+  cx1: number,
+  cy1: number,
+  cx2: number,
+  cy2: number,
+  x1: number,
+  y1: number,
+  steps = 16
+): number {
+  let len = 0;
+  let px = x0;
+  let py = y0;
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    const u = 1 - t;
+    const u2 = u * u;
+    const t2 = t * t;
+    const x = u2 * u * x0 + 3 * u2 * t * cx1 + 3 * u * t2 * cx2 + t2 * t * x1;
+    const y = u2 * u * y0 + 3 * u2 * t * cy1 + 3 * u * t2 * cy2 + t2 * t * y1;
+    len += Math.hypot(x - px, y - py);
+    px = x;
+    py = y;
+  }
+  return len;
+}
+
+function buildOffsetCurve(
   basePts: Array<[number, number]>,
   dist: number,
   wobbleAmp = 0
-): string {
+): SampledCurve {
   const shifted: Array<[number, number]> = basePts.map((pt, i) => {
     const prev = basePts[Math.max(0, i - 1)];
     const next = basePts[Math.min(basePts.length - 1, i + 1)];
@@ -33,7 +114,35 @@ function buildOffsetPath(
     const wob = wobbleAmp ? Math.sin(i * 1.9) * wobbleAmp : 0;
     return [pt[0] + nx * (dist + wob), pt[1] + ny * (dist + wob)];
   });
-  return catmullRomToPath(shifted, 0.54);
+  return buildCatmullRomCurve(shifted, 0.54, 10, false);
+}
+
+function sampleAtLength(samples: CurveSample[], targetS: number): { x: number; y: number; ang: number } | null {
+  const len = samples.length;
+  if (!len) return null;
+  if (targetS <= samples[0].s) return samples[0];
+  const last = samples[len - 1];
+  if (targetS >= last.s) return last;
+  let lo = 0;
+  let hi = len - 1;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (samples[mid].s < targetS) lo = mid + 1;
+    else hi = mid;
+  }
+  const a = samples[Math.max(0, lo - 1)];
+  const b = samples[lo];
+  const span = b.s - a.s;
+  const t = span > 0.01 ? (targetS - a.s) / span : 0;
+  // Shortest-arc angle interpolation to avoid wraparound jitter across +-180deg
+  let da = b.ang - a.ang;
+  if (da > 180) da -= 360;
+  else if (da < -180) da += 360;
+  return {
+    x: a.x + (b.x - a.x) * t,
+    y: a.y + (b.y - a.y) * t,
+    ang: a.ang + da * t,
+  };
 }
 
 function layoutBoxRelativeTo(el: HTMLElement | null, root: HTMLElement) {
@@ -62,7 +171,7 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
   const nib = scope.querySelector<SVGGElement>(".ribbon-nib");
   if (!svg || !mainPath || !threadPath || !nib) return () => {};
 
-  let samples: Array<{ y: number; s: number; x: number; px: number; py: number; ang: number }> = [];
+  let samples: CurveSample[] = [];
   let totalLen = 0;
   let bLenA = 0;
   let bLenB = 0;
@@ -88,20 +197,20 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
 
   function lenForY(yTarget: number): number {
     if (!samples.length) return 0;
-    if (yTarget <= samples[0].y) return 0;
+    if (yTarget <= samples[0].maxY) return 0;
     const last = samples[samples.length - 1];
-    if (yTarget >= last.y) return totalLen;
+    if (yTarget >= last.maxY) return totalLen;
     let lo = 0;
     let hi = samples.length - 1;
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
-      if (samples[mid].y < yTarget) lo = mid + 1;
+      if (samples[mid].maxY < yTarget) lo = mid + 1;
       else hi = mid;
     }
     const a = samples[Math.max(0, lo - 1)];
     const b = samples[lo];
-    const span = b.y - a.y;
-    const t = span > 0.01 ? (yTarget - a.y) / span : 0;
+    const span = b.maxY - a.maxY;
+    const t = span > 0.01 ? (yTarget - a.maxY) / span : 0;
     return a.s + (b.s - a.s) * t;
   }
 
@@ -117,16 +226,11 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     threadPath!.style.strokeDashoffset = `${threadLen * (1 - Math.max(0, ratio - 0.025))}`;
 
     if (clamped > 6 && clamped < totalLen - 16 && samples.length > 1) {
-      const idxFloat = ratio * (samples.length - 1);
-      const i0 = Math.min(samples.length - 2, Math.floor(idxFloat));
-      const frac = idxFloat - i0;
-      const p0 = samples[i0];
-      const p1 = samples[i0 + 1];
-      const px = p0.px + (p1.px - p0.px) * frac;
-      const py = p0.py + (p1.py - p0.py) * frac;
-      const ang = p0.ang + (p1.ang - p0.ang) * frac;
-      nib!.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${ang.toFixed(1)}deg) scale(${cachedNibScale})`;
-      setNibVis(true);
+      const pt = sampleAtLength(samples, clamped);
+      if (pt) {
+        nib!.style.transform = `translate3d(${pt.x.toFixed(1)}px,${pt.y.toFixed(1)}px,0) rotate(${pt.ang.toFixed(1)}deg) scale(${cachedNibScale})`;
+        setNibVis(true);
+      }
     } else {
       setNibVis(false);
     }
@@ -137,11 +241,12 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     targetDrawn = lenForY(yInScope);
   }
 
-  function buildGeometry(): void {
+  function buildGeometry(force = false): void {
     if (!alive) return;
     const W = Math.round(scope!.clientWidth);
     const H = Math.round(scope!.scrollHeight);
     if (W < 100 || H < 300) return;
+    if (!force && lastW > 0 && Math.abs(W - lastW) < 4 && Math.abs(H - lastH) < 20) return;
 
     const isMobile = W <= 880;
     const mx = (frac: number) => (isRtl ? W * (1 - frac) : W * frac);
@@ -265,35 +370,27 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
       );
     }
 
-    svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    mainPath!.setAttribute("d", catmullRomToPath(pts, 0.54));
-    if (bristleA) bristleA.setAttribute("d", buildOffsetPath(pts, isMobile ? 3.2 : 6, isMobile ? 1 : 2.1));
-    if (bristleB) bristleB.setAttribute("d", buildOffsetPath(pts, isMobile ? -3.4 : -6.2, isMobile ? 1.1 : 2.3));
-    threadPath!.setAttribute("d", buildOffsetPath(pts, isMobile ? 6.5 : 13, 0));
+    // Pure-JS Bezier arc-length + point sampling (0 SVG getPointAtLength / getTotalLength DOM calls!)
+    const mainCurve = buildCatmullRomCurve(pts, 0.54, 12, true);
+    const curveA = bristleA ? buildOffsetCurve(pts, isMobile ? 3.2 : 6, isMobile ? 1 : 2.1) : null;
+    const curveB = bristleB ? buildOffsetCurve(pts, isMobile ? -3.4 : -6.2, isMobile ? 1.1 : 2.3) : null;
+    const curveThread = buildOffsetCurve(pts, isMobile ? 6.5 : 13, 0);
 
-    totalLen = mainPath!.getTotalLength();
-    bLenA = bristleA ? bristleA.getTotalLength() : 0;
-    bLenB = bristleB ? bristleB.getTotalLength() : 0;
-    threadLen = threadPath!.getTotalLength();
-
-    const N = 220;
-    samples = [];
-    let maxY = -Infinity;
-    const rawPts: Array<{ x: number; y: number; s: number }> = [];
-    for (let i = 0; i <= N; i++) {
-      const s = (i / N) * totalLen;
-      const pt = mainPath!.getPointAtLength(s);
-      rawPts.push({ x: pt.x, y: pt.y, s });
-    }
-    for (let i = 0; i <= N; i++) {
-      const cur = rawPts[i];
-      const nxt = rawPts[Math.min(N, i + 1)];
-      if (cur.y > maxY) maxY = cur.y;
-      const ang = (Math.atan2(nxt.y - cur.y, nxt.x - cur.x) * 180) / Math.PI - 45;
-      samples.push({ y: maxY, s: cur.s, x: cur.x, px: cur.x, py: cur.y, ang });
-    }
     scopeTopDoc = scope!.getBoundingClientRect().top + window.scrollY;
     cachedNibScale = window.innerWidth <= 880 ? 0.78 : 1.05;
+
+    // Batch all SVG DOM writes together after all layout reads (zero layout thrashing)
+    svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    mainPath!.setAttribute("d", mainCurve.d);
+    if (bristleA && curveA) bristleA.setAttribute("d", curveA.d);
+    if (bristleB && curveB) bristleB.setAttribute("d", curveB.d);
+    threadPath!.setAttribute("d", curveThread.d);
+
+    totalLen = mainCurve.totalLen;
+    bLenA = curveA ? curveA.totalLen : 0;
+    bLenB = curveB ? curveB.totalLen : 0;
+    threadLen = curveThread.totalLen;
+    samples = mainCurve.samples;
 
     mainPath!.style.strokeDasharray = `${totalLen}`;
     if (bristleA) bristleA.style.strokeDasharray = `${bLenA}`;
@@ -302,6 +399,7 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
 
     lastW = W;
     lastH = H;
+    lastAppliedDrawn = -1;
     updateTarget();
     curDrawn = targetDrawn;
     applyDraw(curDrawn);
@@ -321,7 +419,7 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     rafId = window.requestAnimationFrame(tick);
   }
 
-  buildGeometry();
+  buildGeometry(true);
   window.addEventListener(
     "scroll",
     () => {
@@ -337,7 +435,7 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
     if (Math.abs(Math.round(r.width) - lastW) < 4 && Math.abs(Math.round(r.height) - lastH) < 24) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      buildGeometry();
+      buildGeometry(true);
       ScrollTrigger.refresh();
     }, 150);
   });
@@ -345,7 +443,8 @@ export function initHomePaintbrushRibbon(isRtl: boolean, signal: AbortSignal): (
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      window.setTimeout(buildGeometry, 80);
+      if (!alive) return;
+      window.setTimeout(() => buildGeometry(false), 80);
     });
   }
 
@@ -376,12 +475,16 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
   const SVG_NS = "http://www.w3.org/2000/svg";
   let W = 0;
   let H = 0;
+  let lastBuiltW = 0;
+  let lastBuiltH = 0;
   let isMobile = false;
   let appLen = 0;
   let appLenA = 0;
   let appLenB = 0;
+  let appSamples: CurveSample[] = [];
   let flourishPath: SVGPathElement | null = null;
   let flourishLen = 0;
+  let flourishSamples: CurveSample[] = [];
   let st: ScrollTrigger | null = null;
   let lastProgress = 0;
   let resizeTimer: number | undefined;
@@ -432,12 +535,9 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
 
     if (clamped < APP_END) {
       nibSvg!.classList.remove("is-front");
-      if (clamped > 0.008) {
-        const len = Math.max(0.1, appProg * appLen);
-        const pt = core!.getPointAtLength(len);
-        const ahead = core!.getPointAtLength(Math.min(appLen, len + 8));
-        const ang = (Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 180) / Math.PI - 45;
-        activeNib = [pt.x, pt.y, ang, 1];
+      if (clamped > 0.008 && appSamples.length > 1) {
+        const pt = sampleAtLength(appSamples, Math.max(0.1, appProg * appLen));
+        if (pt) activeNib = [pt.x, pt.y, pt.ang, 1];
       }
       wordData.forEach((wd) => {
         wd.el.style.clipPath = isRtl ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
@@ -495,12 +595,9 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
         const fp = Math.max(0, Math.min(1, (clamped - WORDS_END) / (1 - WORDS_END)));
         const drawT = Math.min(1, fp / 0.78);
         flourishPath.style.strokeDashoffset = `${flourishLen * (1 - drawT)}`;
-        if (fp < 0.94) {
-          const fl = Math.max(0.1, drawT * flourishLen);
-          const fpt = flourishPath.getPointAtLength(fl);
-          const fah = flourishPath.getPointAtLength(Math.min(flourishLen, fl + 4));
-          const fang = (Math.atan2(fah.y - fpt.y, fah.x - fpt.x) * 180) / Math.PI - 45;
-          activeNib = [fpt.x, fpt.y, fang, 1 - Math.max(0, (fp - 0.78) * 1.4)];
+        if (fp < 0.94 && flourishSamples.length > 1) {
+          const fpt = sampleAtLength(flourishSamples, Math.max(0.1, drawT * flourishLen));
+          if (fpt) activeNib = [fpt.x, fpt.y, fpt.ang, 1 - Math.max(0, (fp - 0.78) * 1.4)];
         }
       } else if (flourishPath) {
         flourishPath.style.strokeDashoffset = `${flourishLen}`;
@@ -512,12 +609,19 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
     else nib!.classList.remove("is-visible");
   }
 
-  function measureAndBuild(): void {
+  function measureAndBuild(force = false): void {
     if (!alive) return;
     const stR = stage!.getBoundingClientRect();
-    W = Math.round(stR.width);
-    H = Math.round(stR.height);
-    if (W < 100 || H < 200) return;
+    const newW = Math.round(stR.width);
+    const newH = Math.round(stR.height);
+    if (newW < 100 || newH < 200) return;
+    if (!force && lastBuiltW > 0 && Math.abs(newW - lastBuiltW) < 4 && Math.abs(newH - lastBuiltH) < 8) {
+      return;
+    }
+    W = newW;
+    H = newH;
+    lastBuiltW = newW;
+    lastBuiltH = newH;
     isMobile = W <= 780;
 
     const mx = (f: number) => (isRtl ? W * (1 - f) : W * f);
@@ -609,15 +713,20 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
       ];
     }
 
+    const appCurve = buildCatmullRomCurve(approachPts, 0.54, 14, true);
+    const appCurveA = bA ? buildOffsetCurve(approachPts, isMobile ? 3.2 : 6, isMobile ? 1 : 2) : null;
+    const appCurveB = bB ? buildOffsetCurve(approachPts, isMobile ? -3.2 : -6, isMobile ? 1 : 2) : null;
+
     svg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
     nibSvg!.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    core!.setAttribute("d", catmullRomToPath(approachPts, 0.54));
-    if (bA) bA.setAttribute("d", buildOffsetPath(approachPts, isMobile ? 3.2 : 6, isMobile ? 1 : 2));
-    if (bB) bB.setAttribute("d", buildOffsetPath(approachPts, isMobile ? -3.2 : -6, isMobile ? 1 : 2));
+    core!.setAttribute("d", appCurve.d);
+    if (bA && appCurveA) bA.setAttribute("d", appCurveA.d);
+    if (bB && appCurveB) bB.setAttribute("d", appCurveB.d);
 
-    appLen = core!.getTotalLength();
-    appLenA = bA ? bA.getTotalLength() : 0;
-    appLenB = bB ? bB.getTotalLength() : 0;
+    appLen = appCurve.totalLen;
+    appSamples = appCurve.samples;
+    appLenA = appCurveA ? appCurveA.totalLen : 0;
+    appLenB = appCurveB ? appCurveB.totalLen : 0;
     core!.style.strokeDasharray = `${appLen}`;
     if (bA) bA.style.strokeDasharray = `${appLenA}`;
     if (bB) bB.style.strokeDasharray = `${appLenB}`;
@@ -633,6 +742,7 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
         prev.lastIdx = i;
       }
     });
+    const frag = document.createDocumentFragment();
     groups.forEach((grp, gi) => {
       const fw = wordData[grp.firstIdx];
       const lw = wordData[grp.lastIdx];
@@ -642,25 +752,34 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
       const mx1 = sx + (ex - sx) * 0.34;
       const mx2 = sx + (ex - sx) * 0.68;
       const wave = (gi % 2 === 0 ? -1 : 1) * (isMobile ? 1.8 : 2.8);
-      const dLine = `M ${sx.toFixed(1)} ${y.toFixed(1)} C ${mx1.toFixed(1)} ${(y + wave).toFixed(1)}, ${mx2.toFixed(1)} ${(y - wave * 0.7).toFixed(1)}, ${ex.toFixed(1)} ${(y + 0.4).toFixed(1)}`;
+      const y1 = y + wave;
+      const y2 = y - wave * 0.7;
+      const ey = y + 0.4;
+      const dLine = `M ${sx.toFixed(1)} ${y.toFixed(1)} C ${mx1.toFixed(1)} ${y1.toFixed(1)}, ${mx2.toFixed(1)} ${y2.toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      const lineLen = cubicBezierLength(sx, y, mx1, y1, mx2, y2, ex, ey, 16);
 
       const wash = document.createElementNS(SVG_NS, "path");
       wash.setAttribute("class", "vb-word-wash");
       wash.setAttribute("d", dLine);
       wash.setAttribute("stroke-width", isMobile ? "9" : "12");
-      strokesGroup!.appendChild(wash);
+      wash.style.strokeDasharray = `${lineLen}`;
+      frag.appendChild(wash);
 
       const stroke = document.createElementNS(SVG_NS, "path");
       stroke.setAttribute("class", "vb-word-stroke");
       stroke.setAttribute("d", dLine);
       stroke.setAttribute("stroke-width", isMobile ? "2.8" : "3.6");
-      strokesGroup!.appendChild(stroke);
+      stroke.style.strokeDasharray = `${lineLen}`;
+      frag.appendChild(stroke);
 
-      const washLen = wash.getTotalLength();
-      const strokeLen = stroke.getTotalLength();
-      wash.style.strokeDasharray = `${washLen}`;
-      stroke.style.strokeDasharray = `${strokeLen}`;
-      lineStrokes.push({ firstIdx: grp.firstIdx, lastIdx: grp.lastIdx, wash, washLen, stroke, strokeLen });
+      lineStrokes.push({
+        firstIdx: grp.firstIdx,
+        lastIdx: grp.lastIdx,
+        wash,
+        washLen: lineLen,
+        stroke,
+        strokeLen: lineLen,
+      });
     });
 
     const last = wordData[wordData.length - 1];
@@ -672,25 +791,28 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
       [clampFX(last.endX + dir * (isMobile ? 15 : 46)), fy + 5],
       [clampFX(last.endX + dir * (isMobile ? 6 : 24)), fy + 12],
     ];
+    const fCurve = buildCatmullRomCurve(fPts, 0.6, 12, true);
     flourishPath = document.createElementNS(SVG_NS, "path");
     flourishPath.setAttribute("class", "vb-word-stroke");
-    flourishPath.setAttribute("d", catmullRomToPath(fPts, 0.6));
+    flourishPath.setAttribute("d", fCurve.d);
     flourishPath.setAttribute("stroke-width", isMobile ? "2.6" : "3.4");
-    strokesGroup!.appendChild(flourishPath);
-    flourishLen = flourishPath.getTotalLength();
+    flourishLen = fCurve.totalLen;
+    flourishSamples = fCurve.samples;
     flourishPath.style.strokeDasharray = `${flourishLen}`;
+    frag.appendChild(flourishPath);
+    strokesGroup!.appendChild(frag);
 
     renderProgress(lastProgress);
   }
 
-  measureAndBuild();
+  measureAndBuild(true);
   st = ScrollTrigger.create({
     trigger: track,
     start: "top top",
     end: "bottom bottom",
     scrub: 0.22,
     invalidateOnRefresh: true,
-    onRefresh: () => measureAndBuild(),
+    onRefresh: () => measureAndBuild(false),
     onUpdate: (self) => renderProgress(self.progress),
   });
   renderProgress(st.progress || 0);
@@ -699,7 +821,7 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
     if (Math.abs(window.innerWidth - W) < 8) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(() => {
-      measureAndBuild();
+      measureAndBuild(true);
       ScrollTrigger.refresh();
     }, 180);
   };
@@ -707,10 +829,8 @@ export function initHomeStickySignature(isRtl: boolean): () => void {
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
-      window.setTimeout(() => {
-        measureAndBuild();
-        ScrollTrigger.refresh();
-      }, 120);
+      if (!alive) return;
+      window.setTimeout(() => measureAndBuild(false), 120);
     });
   }
 

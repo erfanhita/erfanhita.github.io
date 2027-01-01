@@ -830,10 +830,12 @@ export function initPageMotion(): void {
 
     /* Crosshair registration rails stay crisp & static (zero continuous scroll overhead) */
 
-    /* Subtle calm entrance on shared FAQ items (plays once -> releases GPU layer!) */
-    document.querySelectorAll<HTMLElement>(".faq-item").forEach((item) => {
-      revealOnce(item, { y: 18 }, item, 0.42);
-    });
+    /* Subtle calm entrance on shared FAQ items (on inner pages immediately; homepage defers below-fold!) */
+    if (mode !== "home") {
+      document.querySelectorAll<HTMLElement>(".faq-item").forEach((item) => {
+        revealOnce(item, { y: 18 }, item, 0.42);
+      });
+    }
 
     /* ======================================================================
        PAGE FAMILY A: HOMEPAGE (Exact approved v10 + Paintbrush!)
@@ -845,70 +847,90 @@ export function initPageMotion(): void {
       heroTl.from("[data-hero-in]", { y: 16, duration: 0.5, stagger: 0.07 }, 0.04);
       heroTl.from("[data-door]", { y: 22, scale: 0.97, duration: 0.6, stagger: 0.08 }, 0.08);
 
-      const mHead = document.querySelector(".manifesto-head h2");
-      if (mHead) revealOnce(mHead, { y: 24 }, mHead, 0.46);
+      let homeBelowFoldLoaded = false;
+      let homeBelowCtx: gsap.Context | null = null;
+      let homeBelowMm: gsap.MatchMedia | null = null;
 
-      const workTitle = document.querySelector(".work-header .display-xl");
-      if (workTitle) revealOnce(workTitle, { y: 24, x: dirSign * -18 }, workTitle, 0.46);
+      const initHomeBelowFoldTriggers = () => {
+        if (homeBelowFoldLoaded || signal.aborted) return;
+        homeBelowFoldLoaded = true;
+        homeBelowMm = gsap.matchMedia();
+        homeBelowCtx = gsap.context(() => {
+          document.querySelectorAll<HTMLElement>(".faq-item").forEach((item) => {
+            revealOnce(item, { y: 18 }, item, 0.42);
+          });
 
-      const fPhone = document.querySelector(".mat-device--phone");
-      if (fPhone) {
-        gsap.fromTo(
-          fPhone,
-          { y: 28, rotation: isRtl ? -3.5 : 3.5 },
-          {
-            y: -24,
-            rotation: isRtl ? 1.5 : -1.5,
-            ease: "none",
-            scrollTrigger: { trigger: ".work-mat--arzhiva", start: "top 95%", end: "bottom 15%", scrub: 0.18 },
+          const mHead = document.querySelector(".manifesto-head h2");
+          if (mHead) revealOnce(mHead, { y: 24 }, mHead, 0.46);
+
+          const workTitle = document.querySelector(".work-header .display-xl");
+          if (workTitle) revealOnce(workTitle, { y: 24, x: dirSign * -18 }, workTitle, 0.46);
+
+          const fPhone = document.querySelector(".mat-device--phone");
+          if (fPhone) {
+            gsap.fromTo(
+              fPhone,
+              { y: 28, rotation: isRtl ? -3.5 : 3.5 },
+              {
+                y: -24,
+                rotation: isRtl ? 1.5 : -1.5,
+                ease: "none",
+                scrollTrigger: { trigger: ".work-mat--arzhiva", start: "top 95%", end: "bottom 15%", scrub: 0.18 },
+              }
+            );
           }
-        );
-      }
 
-      const isNarrow = window.innerWidth <= 880;
-      document.querySelectorAll<HTMLElement>(".service-row").forEach((row, idx) => {
-        const side = idx % 2 === 0 ? -1 : 1;
-        revealOnce(row, { x: dirSign * side * (isNarrow ? 14 : 28) }, row, 0.44);
-        const rule = row.querySelector(".row-rule");
-        if (rule) revealOnce(rule, { scaleX: 0 }, row, 0.48);
-      });
+          const isNarrow = window.innerWidth <= 880;
+          document.querySelectorAll<HTMLElement>(".service-row").forEach((row, idx) => {
+            const side = idx % 2 === 0 ? -1 : 1;
+            revealOnce(row, { x: dirSign * side * (isNarrow ? 14 : 28) }, row, 0.44);
+            const rule = row.querySelector(".row-rule");
+            if (rule) revealOnce(rule, { scaleX: 0 }, row, 0.48);
+          });
 
-      document.querySelectorAll<HTMLElement>(".note-card").forEach((card) => {
-        revealOnce(card, { y: 24 }, card, 0.44);
-      });
+          document.querySelectorAll<HTMLElement>(".note-card").forEach((card) => {
+            revealOnce(card, { y: 24 }, card, 0.44);
+          });
 
-      const voidTrack = document.querySelector(".void-pin-track");
-      const voidPortrait = document.querySelector(".void-portrait-wrap");
-      if (voidPortrait && voidTrack) revealOnce(voidPortrait, { y: 32, scale: 0.96 }, voidTrack, 0.55);
-      const closingTitle = document.querySelector(".closing-title");
-      if (closingTitle && voidTrack) revealOnce(closingTitle, { y: 24 }, voidTrack, 0.5);
+          const voidTrack = document.querySelector(".void-pin-track");
+          const voidPortrait = document.querySelector(".void-portrait-wrap");
+          if (voidPortrait && voidTrack) revealOnce(voidPortrait, { y: 32, scale: 0.96 }, voidTrack, 0.55);
+          const closingTitle = document.querySelector(".closing-title");
+          if (closingTitle && voidTrack) revealOnce(closingTitle, { y: 24 }, voidTrack, 0.5);
 
-      mm.add("(min-width: 881px)", () => {
-        const deck = document.querySelector(".deck-grid");
-        const c0 = document.querySelector('[data-deck="0"]');
-        const c1 = document.querySelector('[data-deck="1"]');
-        const c2 = document.querySelector('[data-deck="2"]');
-        if (deck && c0 && c1 && c2) {
-          revealOnce(c0, { x: dirSign * 64, rotation: dirSign * 4, y: 28 }, deck, 0.52);
-          revealOnce(c1, { y: 36 }, deck, 0.52);
-          revealOnce(c2, { x: -dirSign * 64, rotation: -dirSign * 4, y: 28 }, deck, 0.52);
-        }
+          homeBelowMm!.add("(min-width: 881px)", () => {
+            const deck = document.querySelector(".deck-grid");
+            const c0 = document.querySelector('[data-deck="0"]');
+            const c1 = document.querySelector('[data-deck="1"]');
+            const c2 = document.querySelector('[data-deck="2"]');
+            if (deck && c0 && c1 && c2) {
+              revealOnce(c0, { x: dirSign * 64, rotation: dirSign * 4, y: 28 }, deck, 0.52);
+              revealOnce(c1, { y: 36 }, deck, 0.52);
+              revealOnce(c2, { x: -dirSign * 64, rotation: -dirSign * 4, y: 28 }, deck, 0.52);
+            }
 
-        const cards = Array.from(document.querySelectorAll(".work-card"));
-        if (cards.length === 4) {
-          revealOnce(cards.slice(0, 2), { y: 28 }, cards[0], 0.48);
-          revealOnce(cards.slice(2, 4), { y: 28 }, cards[2], 0.48);
-        }
-      });
+            const cards = Array.from(document.querySelectorAll(".work-card"));
+            if (cards.length === 4) {
+              revealOnce(cards.slice(0, 2), { y: 28 }, cards[0], 0.48);
+              revealOnce(cards.slice(2, 4), { y: 28 }, cards[2], 0.48);
+            }
+          });
 
-      mm.add("(max-width: 880px)", () => {
-        document.querySelectorAll<HTMLElement>(".play-card").forEach((card, idx) => {
-          const side = idx % 2 === 0 ? -1 : 1;
-          revealOnce(card, { x: side * 20, y: 20 }, card, 0.44);
+          homeBelowMm!.add("(max-width: 880px)", () => {
+            document.querySelectorAll<HTMLElement>(".play-card").forEach((card, idx) => {
+              const side = idx % 2 === 0 ? -1 : 1;
+              revealOnce(card, { x: side * 20, y: 20 }, card, 0.44);
+            });
+            document.querySelectorAll<HTMLElement>(".work-card").forEach((card) => {
+              revealOnce(card, { y: 26 }, card, 0.44);
+            });
+          });
         });
-        document.querySelectorAll<HTMLElement>(".work-card").forEach((card) => {
-          revealOnce(card, { y: 26 }, card, 0.44);
-        });
+      };
+
+      registerCleanup(() => {
+        homeBelowCtx?.revert();
+        homeBelowMm?.revert();
       });
 
       if (fine) {
@@ -963,55 +985,77 @@ export function initPageMotion(): void {
         }
       }
 
-      /* Paintbrush Ribbon + Sticky Word-by-Word Signature (Deferred until scroll/near-viewport!) */
+      /* Paintbrush Ribbon + Sticky Word-by-Word Signature (Strictly deferred until real scroll/interaction!) */
       let homeCancelled = false;
-      let homeLoaded = false;
+      let ribbonLoaded = false;
+      let signatureLoaded = false;
       const homeCleanups: Array<() => void> = [];
-      let homeIo: IntersectionObserver | null = null;
-      const loadHomeMotion = () => {
-        if (homeLoaded || homeCancelled || signal.aborted) return;
-        homeLoaded = true;
-        if (homeIo) {
-          homeIo.disconnect();
-          homeIo = null;
+      let sigIo: IntersectionObserver | null = null;
+      let homeModPromise: Promise<typeof import("./homeMotion")> | null = null;
+
+      const getHomeMotionMod = () => {
+        if (!homeModPromise) homeModPromise = import("./homeMotion");
+        return homeModPromise;
+      };
+
+      const loadSignature = () => {
+        if (signatureLoaded || homeCancelled || signal.aborted) return;
+        signatureLoaded = true;
+        if (sigIo) {
+          sigIo.disconnect();
+          sigIo = null;
         }
-        void import("./homeMotion").then(({ initHomePaintbrushRibbon, initHomeStickySignature }) => {
+        void getHomeMotionMod().then(({ initHomeStickySignature }) => {
           if (homeCancelled || signal.aborted) return;
-          homeCleanups.push(initHomePaintbrushRibbon(isRtl, signal));
           homeCleanups.push(initHomeStickySignature(isRtl));
         });
       };
+
+      const loadRibbon = () => {
+        initHomeBelowFoldTriggers();
+        if (ribbonLoaded || homeCancelled || signal.aborted) return;
+        ribbonLoaded = true;
+        void getHomeMotionMod().then(({ initHomePaintbrushRibbon }) => {
+          if (homeCancelled || signal.aborted) return;
+          homeCleanups.push(initHomePaintbrushRibbon(isRtl, signal));
+          // Initialize sticky signature lazily only when user scrolls within 900px of #contact
+          const voidTrackEl = document.querySelector<HTMLElement>("[data-void-pin-track]");
+          if (voidTrackEl && "IntersectionObserver" in window) {
+            sigIo = new IntersectionObserver(
+              (entries) => {
+                if (entries.some((e) => e.isIntersecting)) loadSignature();
+              },
+              { rootMargin: "900px 0px" }
+            );
+            sigIo.observe(voidTrackEl);
+          } else {
+            loadSignature();
+          }
+        });
+      };
+
       registerCleanup(() => {
         homeCancelled = true;
-        if (homeIo) {
-          homeIo.disconnect();
-          homeIo = null;
+        if (sigIo) {
+          sigIo.disconnect();
+          sigIo = null;
         }
         homeCleanups.forEach((fn) => fn());
       });
-      if (window.scrollY > 40) {
-        loadHomeMotion();
+
+      if (window.scrollY > 10 || (window.location.hash && window.location.hash !== "#top")) {
+        loadRibbon();
+        if (window.location.hash === "#contact") loadSignature();
       } else {
-        window.addEventListener("scroll", loadHomeMotion, { passive: true, once: true, signal });
-        window.addEventListener("touchmove", loadHomeMotion, { passive: true, once: true, signal });
-        let idleTimer: number | undefined;
-        if ("requestIdleCallback" in window) {
-          const idleId = window.requestIdleCallback(loadHomeMotion, { timeout: 1400 });
-          registerCleanup(() => window.cancelIdleCallback(idleId));
-        } else {
-          idleTimer = window.setTimeout(loadHomeMotion, 900);
-          registerCleanup(() => { if (idleTimer) window.clearTimeout(idleTimer); });
-        }
-        const ribScope = document.querySelector<HTMLElement>("[data-ribbon-scope]");
-        if (ribScope && "IntersectionObserver" in window) {
-          homeIo = new IntersectionObserver(
-            (entries) => {
-              if (entries.some((e) => e.isIntersecting)) loadHomeMotion();
-            },
-            { rootMargin: "220px 0px" }
-          );
-          homeIo.observe(ribScope);
-        }
+        const onKeyScroll = (e: KeyboardEvent) => {
+          if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === "End" || e.key === " ") {
+            loadRibbon();
+          }
+        };
+        window.addEventListener("scroll", loadRibbon, { passive: true, once: true, signal });
+        window.addEventListener("wheel", loadRibbon, { passive: true, once: true, signal });
+        window.addEventListener("touchmove", loadRibbon, { passive: true, once: true, signal });
+        window.addEventListener("keydown", onKeyScroll, { passive: true, signal });
       }
     }
 

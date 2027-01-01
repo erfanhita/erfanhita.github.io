@@ -354,7 +354,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/serptect/",
       metaTitle: "SerpTect | Technical SEO Automation - Erfan Hita",
       metaDescription:
-        "Open-source Python technical SEO crawler and site architecture tool with Scrapy vs Playwright DOM diffs, keyword mapping, GEO scoring, and FastAPI UI.",
+        "Open-source Python SEO crawler and site architecture engine with Scrapy vs Playwright DOM diffs, keyword mapping, GEO scoring, FastAPI UI.",
       heroTitle: "SerpTect, Open-Source Technical SEO and Crawl Engine",
       heroLead:
         "Skip expensive annual crawler subscriptions and messy spreadsheets. Connect SerpTect directly to Claude Code, Cursor, or Antigravity via MCP—or run it from the terminal—for HTML vs browser audits, Search Console CSV imports, speed checks, disavow screening, and AI/GEO readiness.",
@@ -1263,7 +1263,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/serptect/",
       metaTitle: "سرپتکت | ابزار بررسی و اتوماسیون سئو - عرفان هیتا",
       metaDescription:
-        "ابزار متن‌باز بررسی سئو سایت و اتوماسیون سئو با پایتون؛ کرال دوگانه Scrapy و Playwright، معماری سایت بدون کنیبالیزیشن، امتیاز GEO و پنل فارسی FastAPI.",
+        "ابزار متن‌باز سئو تکنیکال با پایتون؛ کرال Scrapy و Playwright، معماری بدون کنیبالیزیشن، امتیاز GEO و پنل فارسی FastAPI.",
       heroTitle: "سرپتکت، ابزار بررسی سئو سایت و معماری سئو تکنیکال",
       heroLead:
         "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، سرپتکت را مستقیم با یک پرامپت به هوش مصنوعی کدنویسی خود وصل کنید تا ممیزی سئو تکنیکال، تحلیل سرچ کنسول، بررسی اسکیما، سرعت صفحه و رد لینک‌های اسپم (disavow.txt) را روی سیستم خودتان اجرا کند.",
