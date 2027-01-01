@@ -357,7 +357,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "Open-source local SEO workspace for site architecture, keywords, Search Console imports, content briefs, redirects, audits, and GEO.",
       heroTitle: "SerpTect, Your Open-Source SEO Workspace",
       heroLead:
-        "SerpTect brings the core parts of an SEO project into one free, local workspace. Plan site architecture, organize keywords, read Search Console exports, prepare content briefs, manage redirects, audit technical health, and check AI visibility without annual subscriptions or scattered spreadsheets.",
+        "SerpTect brings the core parts of an SEO project into one free, local workspace. Plan site architecture, organize keywords, read Search Console exports, prepare content briefs, manage redirects, run full-site crawls and technical audits, and check AI visibility without annual subscriptions.",
       oneLiner:
         "Free open-source local SEO workspace for site architecture, keyword planning, Search Console imports, content briefs, redirects, and technical audits.",
       statusLabel: "Open Source",
@@ -401,9 +401,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Inspect competitor topic gaps and build clear content briefs you can read right inside the dashboard or export as clean Word documents ready to send to writers.",
         },
         {
-          title: "Technical Audits, Speed, Broken Links & Monitoring",
+          title: "Full-Site Crawling, Audits, Speed & Monitoring",
           detail:
-            "Check HTTP status, redirects, canonical tags, mobile JavaScript rendering, broken external links, and page speed readiness in one run. Screen suspicious backlinks into a safer disavow.txt file and watch key pages for unexpected changes.",
+            "Crawl an entire website and export a complete Excel report without paying for annual desktop crawler subscriptions. Check HTTP status, redirects, canonical tags, mobile JavaScript rendering, broken external links, and loading readiness, screen suspicious backlinks into a safer disavow.txt file, and watch key pages for unexpected changes.",
         },
         {
           title: "AI Search Readiness (GEO) & AI Agent Integration",
@@ -1266,7 +1266,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         "سرپتکت؛ ابزار متن‌باز مدیریت و اتوماسیون سئو شامل معماری سایت، کلمات کلیدی، سرچ کنسول، بریف محتوا، ریدایرکت، ممیزی فنی و GEO.",
       heroTitle: "سرپتکت، محیط کاری یکپارچه و متن‌باز برای سئو",
       heroLead:
-        "سرپتکت بخش‌های اصلی یک پروژه سئو را در یک محیط کاری رایگان و روی سیستم خودتان جمع می‌کند. از معماری سایت، دسته‌بندی کلمات کلیدی و سرچ کنسول تا بریف محتوا، ریدایرکت، ممیزی فنی و آمادگی هوش مصنوعی، همه‌چیز در یک پنل دوزبانه است.",
+        "سرپتکت بخش‌های اصلی یک پروژه سئو را در یک محیط کاری رایگان و روی سیستم خودتان جمع می‌کند. از معماری سایت، دسته‌بندی کلمات کلیدی و سرچ کنسول تا بریف محتوا، ریدایرکت، کرال و ممیزی فنی و آمادگی هوش مصنوعی، همه‌چیز در یک پنل دوزبانه است.",
       oneLiner:
         "ابزار سئو رایگان و متن‌باز برای معماری سایت، تحقیق کلمات کلیدی، سرچ کنسول، بریف محتوا، مدیریت ریدایرکت‌ها و ممیزی فنی روی سیستم خودتان.",
       statusLabel: "متن‌باز",
@@ -1310,9 +1310,9 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "ساختار و کمبودهای محتوایی رقبا را بررسی کنید و بریف محتوای مرتب بسازید. متن بریف را می‌توانید مستقیم داخل پنل ببینید یا به‌صورت فایل Word راست‌به‌چپ و آماده ارسال به نویسنده دانلود کنید.",
         },
         {
-          title: "ممیزی فنی، سرعت، لینک‌های شکسته و پایش افت",
+          title: "کرال کامل سایت، ممیزی فنی، سرعت و پایش افت",
           detail:
-            "وضعیت صفحات، مقایسه HTML خام با نسخه رندرشده در مرورگر، سرعت، لینک‌های شکسته خارجی و خطاهای ریدایرکت را یکجا بررسی کنید. همچنین می‌توانید لینک‌های مشکوک را برای ساخت فایل ایمن رد لینک (disavow.txt) پالایش کنید و برای افت ناگهانی صفحات مهم هشدار بگیرید.",
+            "کل سایت را بدون محدودیت و بدون نیاز به اشتراک سالانه کرالرهای دسکتاپی کرال کنید و گزارش اکسل کامل بگیرید. وضعیت صفحات، مقایسه HTML خام با نسخه رندرشده در مرورگر، خطاهای ریدایرکت، لینک‌های شکسته خارجی و سرعت یکجا بررسی می‌شوند و در کنار آن می‌توانید لینک‌های مشکوک را برای ساخت فایل ایمن رد لینک (disavow.txt) پالایش کنید و برای افت ناگهانی صفحات مهم هشدار بگیرید.",
         },
         {
           title: "آمادگی برای هوش مصنوعی (GEO) و اتصال به ایجنت‌ها",
