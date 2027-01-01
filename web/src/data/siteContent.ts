@@ -352,7 +352,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "Back to SEO Architecture",
       path: "/projects/serptect/",
       altPath: "/fa/projects/serptect/",
-      metaTitle: "SerpTect | Technical SEO Automation - Erfan Hita",
+      metaTitle: "SerpTect | Open-Source SEO Workspace - Erfan Hita",
       metaDescription:
         "Open-source local SEO workspace for site architecture, keywords, Search Console imports, content briefs, redirects, audits, and GEO.",
       heroTitle: "SerpTect, Your Open-Source SEO Workspace",
@@ -1261,7 +1261,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       backPillarLabel: "بازگشت به بخش سئو",
       path: "/fa/projects/serptect/",
       altPath: "/projects/serptect/",
-      metaTitle: "سرپتکت | ابزار بررسی و اتوماسیون سئو - عرفان هیتا",
+      metaTitle: "سرپتکت | ابزار بررسی سئو سایت SerpTect - عرفان هیتا",
       metaDescription:
         "سرپتکت؛ ابزار متن‌باز مدیریت و اتوماسیون سئو شامل معماری سایت، کلمات کلیدی، سرچ کنسول، بریف محتوا، ریدایرکت، ممیزی فنی و GEO.",
       heroTitle: "سرپتکت، محیط کاری یکپارچه و متن‌باز برای سئو",
