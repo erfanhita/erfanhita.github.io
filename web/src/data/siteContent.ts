@@ -230,7 +230,7 @@ export interface ArticleSlot {
 }
 
 export const APP_VERSIONS = {
-  serptect: "1.2.0",
+  serptect: "1.3.0",
   arzhiva: "2.0.0",
   rata: "2.0.0",
   babriKhan: "1.3.0",
@@ -354,17 +354,17 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/fa/projects/serptect/",
       metaTitle: "SerpTect | Technical SEO Automation - Erfan Hita",
       metaDescription:
-        "Open-source Python SEO crawler and site architecture engine with Scrapy vs Playwright DOM diffs, keyword mapping, GEO scoring, FastAPI UI.",
-      heroTitle: "SerpTect, Open-Source Technical SEO and Crawl Engine",
+        "Open-source Screaming Frog alternative in Python: 5-layer crawl, DOM diffs, outbound 404s, local CWV, keyword mapping, and 95-tool MCP UI.",
+      heroTitle: "SerpTect, Open-Source Screaming Frog Alternative & SEO Engine",
       heroLead:
-        "Skip expensive annual crawler subscriptions and messy spreadsheets. Connect SerpTect directly to Claude Code, Cursor, or Antigravity via MCP—or run it from the terminal—for HTML vs browser audits, Search Console CSV imports, speed checks, disavow screening, and AI/GEO readiness.",
+        "Skip annual per-seat crawler fees and messy spreadsheets. Connect 95 MCP tools to Claude Code, Cursor, or Antigravity, click Full 5-Layer Audit in Crawl Studio, or run serptect full-audit for a 7-tab Excel workbook covering crawl graph, mobile DOM diffs, outbound 404s, local Core Web Vitals, and GEO readiness.",
       oneLiner:
-        "Free open-source local SEO crawler and MCP server with raw vs Playwright DOM diffs, keyword mapping, GSC CSV import, and a bilingual EN/FA interface.",
+        "Free open-source Screaming Frog alternative and 95-tool SEO MCP server with a 5-layer local crawl, outbound 404 checker, GSC CSV import, and bilingual EN/FA Web UI.",
       statusLabel: "Open Source",
       statusTone: "dev",
       sourceLabel: "Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "FastAPI Web UI", "MCP Server", "SQLite Local DB", "Scrapy + Playwright", "Docker"],
+      stack: ["Python 3.11+", "FastAPI Web UI (108 Routes)", "95-Tool MCP Server", "SQLite Local DB", "Scrapy + Playwright", "Docker"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=en — SerpTect Web UI (EN)",
       cardPreview: {
@@ -373,22 +373,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: `v${APP_VERSIONS.serptect}`, label: "Current Release" },
+        { value: "95 Tools", label: "Self-Documenting MCP" },
+        { value: "5 Layers", label: "Full-Site Audit" },
         { value: "Apache 2.0", label: "Public License" },
-        { value: "EN / FA", label: "Bilingual Web UI" },
-        { value: "Local DB", label: "Isolated per Website" },
       ],
       featuresHeading: "What SerpTect Automates for You",
-      featuresSub: "1-prompt AI agent setup · Zero recurring crawl fees",
+      featuresSub: "5-layer local crawl · 1-prompt AI agent setup · Zero recurring fees",
       features: [
         {
-          title: "1-Prompt AI Agent Setup (MCP + Custom Skills)",
+          title: "5-Layer Full-Site Audit & 7-Tab Excel Export",
           detail:
-            "Built-in operating instructions let Claude Code, Antigravity, Cursor, and Claude Desktop run audits and read your own SKILL.md checklists automatically without manual prompt coaching.",
+            "Combines Scrapy crawl graphs, mobile Playwright DOM diffs, optional SiteOne Rust HTTP asset checks, outbound 404 checks (lychee or built-in async httpx), Schema/GEO, and optional local Lighthouse Core Web Vitals. For example, running it on a 44-page site checks HTML, links, images over 100 KB, 27 AI bots, and template CWV in roughly 1 minute with zero API quota.",
         },
         {
-          title: "Dual-Layer Crawl Audits (Raw HTML vs. Playwright DOM)",
+          title: "1-Prompt AI Agent Setup (95 MCP Tools + Custom Skills)",
           detail:
-            "Catches JavaScript templates that look healthy in a browser yet drop canonical tags, H1s, or internal links at initial HTTP 200.",
+            "Built-in operating instructions let Claude Code, Antigravity, Cursor, and Claude Desktop run audits (including run_full_site_audit) and read your own SKILL.md checklists read-only without manual prompt coaching.",
+        },
+        {
+          title: "Full-Document JS DOM Diffs & Screaming Frog-Parity Rules",
+          detail:
+            "Compares complete raw HTML against mobile-rendered Playwright DOM with no 250 KB truncation. Suppose a JS page adds its H1 only after hydration—SerpTect flags it alongside 10 parity rules covering mixed content, meta refresh, viewport, OpenGraph, URL hygiene, internal nofollow, JS console errors, and robots.txt-blocked CSS/JS.",
         },
         {
           title: "Zero-OAuth Search Console & Keywords CSV Import",
@@ -396,19 +401,14 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Upload GSC .zip/.csv exports plus Semrush, Ahrefs, Keyword Planner, KWFinder, or Ubersuggest files straight into isolated SQLite storage with automatic intent tagging.",
         },
         {
-          title: "Speed Readiness, Backlink Disavow & Regression Monitor",
+          title: "Outbound 404 Checker, Disavow & Regression Monitor",
           detail:
-            "Measures TTFB, HTML weight, compression, and CLS image risks, screens toxic links while protecting trusted domains, and alerts on 404, canonical, noindex, H1, or GEO drops.",
+            "Maps broken external URLs (404/5xx) back to source Inlinks while separating WAF bot-gated codes (403/429/999). Screens toxic backlinks safely, measures TTFB and CLS hazards, and watches critical URLs for regressions.",
         },
         {
-          title: "Site Architecture & Keyword Mapping Without Cannibalization",
+          title: "Site Architecture & AI Visibility Scoring (SchemaGeoAnalyzer)",
           detail:
-            "Replaces scattered spreadsheets with one structured page plan: assigns every URL its primary keyword, parent-child hierarchy, live SERP proof, and exact action (keep, optimize, split, merge, 301 redirect, or 410) so two pages never compete for the same query.",
-        },
-        {
-          title: "AI Visibility & GEO Scoring (SchemaGeoAnalyzer)",
-          detail:
-            "Checks JSON-LD @graph entities, OpenGraph metadata, /llms.txt validity, and robots.txt rules across 27 AI crawlers in one command.",
+            "Assigns every URL its primary keyword, parent-child hierarchy, live SERP proof, and action (keep, optimize, split, merge, 301, or 410) to avoid cannibalization. Scores JSON-LD @graph, /llms.txt, and 27 AI crawlers in one pass.",
         },
       ],
       quickStartHeading: "Quick Start in 3 Steps",
@@ -419,14 +419,14 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "Tell Claude Code, Antigravity, or Cursor to clone erfanhita/serptect, run pip install -e ., and register serptect mcp-config (optionally with your own SKILL.md folder).",
         },
         {
-          title: "Run Real SEO Checks in One Line",
+          title: "Run a 5-Layer Full-Site Audit in One Line",
           detail:
-            "Use serptect audit <url> --geo --html report.html, serptect speed <url>, serptect gsc import, serptect keywords import, or serptect disavow with zero config files.",
+            "Run serptect full-audit <url> --out ./audit-out to produce 7-tab Excel, Markdown, and JSON reports. Point SERPTECT_TOOLS_DIR at optional lychee, SiteOne, and Lighthouse binaries for Rust speed and zero-quota local CWV.",
         },
         {
           title: "Launch the Bilingual Web UI or Docker",
           detail:
-            "Run serptect demo && serptect web (or docker compose up --build) on 127.0.0.1:8000, inspect DemoTech Store, and click Delete Demo whenever you add your own sites.",
+            "Run serptect demo && serptect web (or docker compose up --build) on 127.0.0.1:8000, click Full 5-Layer Audit in Crawl Studio, or delete DemoTech Store whenever you add your own sites.",
         },
       ],
       galleryNote: "Live English LTR captures from SerpTect running on isolated synthetic DemoTech Store sample data",
@@ -474,7 +474,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "Public Code Boundary",
           heading: "Automated CI Testing Under Apache 2.0",
-          body: "The public Apache 2.0 release ships the full engine, CLI, Docker files, MCP server, bilingual FastAPI Web UI, and automated pytest checks across Python and Chromium rendering. Private client databases and personal SEO skills stay outside Git.",
+          body: "The public Apache 2.0 release ships the 5-layer engine (173 core modules, 243 Python files), CLI, Docker files, 95-tool MCP server, 108-route FastAPI Web UI, and 344 passing pytest checks (10 conditional skips without optional binaries). Private client databases and personal SEO skills stay outside Git.",
         },
       ],
       relatedLinks: [
@@ -508,6 +508,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           q: "How does SerpTect isolate data when auditing multiple client websites on one machine?",
           a: "Each website lives inside its own isolated SQLite file (tenants/<slug>/data/tenant_seo.db), preventing lock contention and keeping queries, crawl diffs, and reports strictly separated.",
+        },
+        {
+          q: "Do I have to install lychee, SiteOne, or Lighthouse to run SerpTect?",
+          a: "No. Scrapy, Playwright, SchemaGeoAnalyzer, and built-in async httpx link checking run out of the box. Optional open-source binaries add Rust HTTP speed checks and zero-quota local Lighthouse scores when placed on PATH or in SERPTECT_TOOLS_DIR.",
         },
         {
           q: "What happens if an AI coding agent tries to delete tenant records via MCP?",
@@ -1263,17 +1267,17 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       altPath: "/projects/serptect/",
       metaTitle: "سرپتکت | ابزار بررسی و اتوماسیون سئو - عرفان هیتا",
       metaDescription:
-        "ابزار متن‌باز سئو تکنیکال با پایتون؛ کرال Scrapy و Playwright، معماری بدون کنیبالیزیشن، امتیاز GEO و پنل فارسی FastAPI.",
-      heroTitle: "سرپتکت، ابزار بررسی سئو سایت و معماری سئو تکنیکال",
+        "جایگزین متن‌باز Screaming Frog با پایتون؛ کرال ۵ لایه، مقایسه DOM، لینک‌های ۴۰۴ خروجی، CWV محلی، معماری سایت و پنل فارسی.",
+      heroTitle: "سرپتکت، جایگزین متن‌باز Screaming Frog و موتور کرال ۵ لایه سئو",
       heroLead:
-        "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، سرپتکت را مستقیم با یک پرامپت به هوش مصنوعی کدنویسی خود وصل کنید تا ممیزی سئو تکنیکال، تحلیل سرچ کنسول، بررسی اسکیما، سرعت صفحه و رد لینک‌های اسپم (disavow.txt) را روی سیستم خودتان اجرا کند.",
+        "به‌جای اشتراک سالانه کرالرها و چند فایل اکسل پراکنده، ۹۵ ابزار MCP را با یک پرامپت به هوش مصنوعی کدنویسی خود وصل کنید، در پنل Crawl Studio دکمه Full 5-Layer Audit را بزنید یا دستور serptect full-audit را اجرا کنید تا فایل اکسل ۷ شیتی، مقایسه DOM، لینک‌های ۴۰۴ خروجی، Core Web Vitals محلی و امتیاز GEO را روی سیستم خودتان بگیرید.",
       oneLiner:
-        "ابزار سئو سایت رایگان و متن‌باز با سرور MCP، کرال دوگانه HTML و مرورگر، تحلیل سرچ کنسول بدون نیاز به OAuth و پنل وب فارسی و انگلیسی.",
+        "جایگزین رایگان و متن‌باز Screaming Frog با سرور MCP دارای ۹۵ ابزار، کرال ۵ لایه محلی، بررسی لینک‌های خروجی، تحلیل سرچ کنسول بدون OAuth و پنل وب فارسی و انگلیسی.",
       statusLabel: "متن‌باز",
       statusTone: "dev",
       sourceLabel: "مجوز Apache 2.0",
       sourceTone: "os",
-      stack: ["Python 3.11+", "پنل وب FastAPI", "سرور MCP", "SQLite محلی", "Scrapy + Playwright", "Docker"],
+      stack: ["Python 3.11+", "پنل وب FastAPI (۱۰۸ مسیر)", "سرور MCP (۹۵ ابزار)", "SQLite محلی", "Scrapy + Playwright", "Docker"],
       visualKind: "browser",
       browserLabel: "localhost:8000/?lang=fa — پنل وب دوزبانه SerpTect",
       cardPreview: {
@@ -1282,22 +1286,27 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
       },
       metrics: [
         { value: `v${APP_VERSIONS.serptect}`, label: "نسخه فعلی" },
+        { value: "۹۵ ابزار", label: "سرور MCP خودتوضیح" },
+        { value: "۵ لایه", label: "ممیزی کامل سایت" },
         { value: "Apache 2.0", label: "مجوز عمومی" },
-        { value: "فارسی / انگلیسی", label: "پنل وب دوزبانه" },
-        { value: "دیتابیس مجزا", label: "ایزوله برای هر سایت" },
       ],
       featuresHeading: "سرپتکت چه کارهایی را برای شما خودکار می‌کند؟",
-      featuresSub: "راه‌اندازی با ۱ پرامپت هوش مصنوعی · بدون هزینه اشتراک ماهانه",
+      featuresSub: "ممیزی ۵ لایه محلی · راه‌اندازی با ۱ پرامپت هوش مصنوعی · بدون هزینه اشتراک",
       features: [
         {
-          title: "اتصال به هوش مصنوعی سئو در ۱ پرامپت (MCP و اسکیل شخصی)",
+          title: "ممیزی ۵ لایه کل سایت و خروجی اکسل ۷ شیتی",
           detail:
-            "راهنمای داخلی سرور MCP باعث می‌شود Claude Code، Antigravity، Cursor و Claude Desktop بدون توضیح اضافه با سرپتکت کار کنند و اسکیل‌های شخصی (SKILL.md) شما را فقط‌به‌صورت خواندنی بخوانند.",
+            "گراف کرال Scrapy، مقایسه موبایلی Playwright، بررسی فایل‌های ثابت SiteOne (اختیاری)، لینک‌های ۴۰۴ خروجی (lychee یا httpx داخلی)، GEO و Lighthouse محلی (اختیاری) را ترکیب می‌کند و فایل‌های audit_report.xlsx، Markdown و JSON ساختارمند می‌سازد.",
         },
         {
-          title: "کشف خطاهای رندر جاوااسکریپت (مقایسه View Source با Playwright)",
+          title: "اتصال به هوش مصنوعی سئو در ۱ پرامپت (۹۵ ابزار MCP)",
           detail:
-            "صفحاتی را که در مرورگر سالم دیده می‌شوند اما در HTML اولیه کنونیکال، H1 یا لینک‌های داخلی ندارند، سریع شناسایی می‌کند.",
+            "راهنمای داخلی سرور MCP باعث می‌شود Claude Code، Antigravity، Cursor و Claude Desktop بدون توضیح اضافه با سرپتکت (از جمله ابزار run_full_site_audit) کار کنند و اسکیل‌های شخصی (SKILL.md) شما را فقط‌به‌صورت خواندنی بخوانند.",
+        },
+        {
+          title: "مقایسه کامل DOM و ۱۰ قانون تازه هم‌سطح Screaming Frog",
+          detail:
+            "HTML خام کامل را بدون برش ۲۵۰ کیلوبایت با خروجی موبایلی Playwright مقایسه می‌کند. خطاهای Mixed Content، ریدایرکت Meta Refresh، نبود Viewport و OpenGraph، بهداشت URL، لینک‌های داخلی nofollow، خطای کنسول جاوااسکریپت و فایل‌های مسدودشده در robots.txt را هم ثبت می‌کند.",
         },
         {
           title: "تحلیل سرچ کنسول و وارد کردن CSV کلمات کلیدی بدون OAuth",
@@ -1305,19 +1314,14 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "خروجی‌های .zip و .csv سرچ کنسول و فایل‌های Semrush، Ahrefs، Keyword Planner، KWFinder و Ubersuggest را مستقیم در دیتابیس ایزوله هر سایت وارد می‌کند.",
         },
         {
-          title: "بررسی سرعت، رد لینک‌های اسپم (Disavow) و هشدار افت سئو",
+          title: "لینک‌های ۴۰۴ خروجی، رد لینک اسپم (Disavow) و هشدار افت سئو",
           detail:
-            "زمان پاسخ سرور (TTFB)، حجم HTML، فشرده‌سازی و ریسک CLS را می‌سنجد. دامنه‌های معتبر را در فایل disavow.txt محافظت می‌کند و تغییر کد HTTP به 404 یا اضافه‌شدن noindex را هشدار می‌دهد.",
+            "لینک‌های خراب خارجی (404/5xx) را همراه با صفحات مبدا (Inlinks) مشخص می‌کند و خطاهای WAF (403/429/999) را جدا نگه می‌دارد. دامنه‌های معتبر را در فایل disavow.txt محافظت می‌کند و افت صفحات کلیدی را هشدار می‌دهد.",
         },
         {
-          title: "معماری سایت و کیورد ریسرچ بدون کنیبالیزیشن",
+          title: "معماری سایت بدون کنیبالیزیشن و امتیازدهی هوش مصنوعی (GEO)",
           detail:
-            "به‌جای فایل‌های اکسل پراکنده، برای هر صفحه از سایت مشخص می‌کند چه کلمه کلیدی اصلی را هدف بگیرد، زیرمجموعه کدام صفحه باشد، چه شواهدی در نتایج گوگل (SERP) دارد و در نهایت صفحه باید بماند، بهینه شود، ادغام شود یا ریدایرکت ۳۰۱ بگیرد تا دو صفحه روی یک کلمه رقابت نکنند.",
-        },
-        {
-          title: "بررسی اسکیما سایت و آمادگی هوش مصنوعی (GEO)",
-          detail:
-            "ساختار JSON-LD، تگ‌های OpenGraph، فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی در robots.txt را امتیازدهی می‌کند.",
+            "برای هر صفحه از سایت کلمه کلیدی اصلی، جایگاه والد و فرزند، شواهد SERP و اقدام نهایی (حفظ، بهینه‌سازی، ادغام، ریدایرکت ۳۰۱ یا حذف ۴۱۰) را مشخص می‌کند. اسکیما JSON-LD، فایل llms.txt و دسترسی ۲۷ ربات هوش مصنوعی را هم می‌سنجد.",
         },
       ],
       quickStartHeading: "شروع سریع در ۳ قدم",
@@ -1328,14 +1332,14 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
             "از پرامپت آماده داخل صفحه گیت‌هاب استفاده کنید تا هوش مصنوعی سرپتکت را کلون و نصب کند، یا خودتان دستور pip install -e . را اجرا کنید.",
         },
         {
-          title: "ممیزی سئو تکنیکال، سرعت و سرچ کنسول",
+          title: "اجرای ممیزی ۵ لایه کل سایت با یک دستور",
           detail:
-            "با دستورات سرپتکت مانند serptect audit <url> --geo --html report.html، serptect speed <url> و serptect gsc import گزارش واقعی بگیرید.",
+            "با دستور serptect full-audit <url> --out ./audit-out فایل اکسل ۷ شیتی، گزارش Markdown و JSON بگیرید. اگر باینری‌های اختیاری lychee، SiteOne و Lighthouse را در SERPTECT_TOOLS_DIR بگذارید، تست سرعت محلی هم فعال می‌شود.",
         },
         {
           title: "اجرای پنل وب فارسی یا Docker",
           detail:
-            "با serptect demo و serptect web --lang fa (یا docker compose up --build) پنل روی 127.0.0.1:8000 باز می‌شود و می‌توانید با یک کلیک دمو را حذف کنید.",
+            "با serptect demo و serptect web --lang fa (یا docker compose up --build) پنل روی 127.0.0.1:8000 باز می‌شود و می‌توانید در Crawl Studio دکمه Full 5-Layer Audit را بزنید.",
         },
       ],
       galleryNote: "تصاویر واقعی نسخه فارسی (RTL) سرپتکت روی داده‌های نمونه ایزوله DemoTech Store",
@@ -1383,7 +1387,7 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           eyebrow: "مرزبندی انتشار عمومی",
           heading: "تست خودکار CI با مجوز Apache 2.0",
-          body: "در نسخه عمومی گیت‌هاب موتور اصلی، CLI، فایل‌های Docker، سرور MCP، پنل وب دوزبانه و تست‌های خودکار pytest (با تست رندر Chromium) منتشر شده‌اند. دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی کاملاً خارج از گیت باقی مانده‌اند.",
+          body: "در نسخه عمومی گیت‌هاب موتور ۵ لایه (۱۷۳ ماژول هسته و ۲۴۳ فایل پایتون)، CLI، فایل‌های Docker، سرور MCP با ۹۵ ابزار، پنل وب ۱۰۸ مسیری و ۳۴۴ تست پاس‌شده pytest (و ۱۰ تست شرطی بدون ابزارهای اختیاری) منتشر شده‌اند. دیتابیس‌های واقعی مشتریان و اسکیل‌های شخصی خارج از گیت باقی مانده‌اند.",
         },
       ],
       relatedLinks: [
@@ -1418,6 +1422,10 @@ export const PROJECTS: Record<Lang, ProjectItem[]> = {
         {
           q: "اگر چند سایت مشتری روی یک سیستم بررسی شوند، داده‌ها قاطی می‌شوند؟",
           a: "هر سایت در فایل دیتابیس SQLite اختصاصی خودش (tenants/<slug>/data/tenant_seo.db) نگهداری می‌شود تا نتایج کرال، گزارش‌ها و کلمات کلیدی هیچ دو پروژه‌ای با هم تداخل نکنند.",
+        },
+        {
+          q: "آیا برای اجرای سرپتکت نصب ابزارهای lychee، SiteOne و Lighthouse اجباری است؟",
+          a: "خیر. موتورهای داخلی Scrapy، Playwright، SchemaGeoAnalyzer و بررسی لینک‌های خارجی با httpx بدون هیچ فایل اضافه‌ای اجرا می‌شوند. قرار دادن باینری‌های اختیاری در مسیر PATH یا متغیر SERPTECT_TOOLS_DIR فقط سرعت بررسی فایل‌های ثابت و امتیاز محلی Lighthouse را اضافه می‌کند.",
         },
         {
           q: "اگر ایجنت هوش مصنوعی به‌اشتباه دستور حذف داده را از طریق MCP بزند چه می‌شود؟",
